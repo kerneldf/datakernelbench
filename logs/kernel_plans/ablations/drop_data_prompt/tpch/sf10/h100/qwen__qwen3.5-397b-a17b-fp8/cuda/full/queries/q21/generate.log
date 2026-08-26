@@ -1,0 +1,24 @@
+baseline eager=127.969ms compile=129.895ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=8690 out=10956
+  Error building extension 'q21_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q21_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q21_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q21_cuda_708nwtmg/_q21_kernels.cu -o _q21_kernels.cuda.o 
+round 2: status=no_speedup correctness=pass in=15638 out=3112
+  compile_ref=129.895ms candidate=141.954ms speedup=0.915x
+round 3: status=no_speedup correctness=pass in=18658 out=3077
+  compile_ref=129.895ms candidate=130.57ms speedup=0.995x
+round 4: status=fail correctness=error_run_candidate in=21648 out=3081
+  run_query exceeded timed timeout: 3522.3ms > 3×129.9ms=389.7ms (baseline_compile=129.9ms)
+round 5: status=no_speedup correctness=pass in=24409 out=2636
+  compile_ref=129.895ms candidate=147.113ms speedup=0.883x
+round 6: status=fail correctness=error_run_candidate in=27002 out=3118
+  type object 'Aggregation' has no attribute 'index'
+round 7: status=no_speedup correctness=pass in=30403 out=2542
+  compile_ref=129.895ms candidate=147.104ms speedup=0.883x
+round 8: status=no_speedup correctness=pass in=32970 out=3073
+  compile_ref=129.895ms candidate=131.971ms speedup=0.984x
+round 9: status=no_speedup correctness=pass in=35672 out=3229
+  compile_ref=129.895ms candidate=130.065ms speedup=0.999x
+round 10: status=fail correctness=error_run_candidate in=38680 out=2963
+  query only supports numeric, datetime, timedelta, or bool dtypes.
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/q21.py from round 9 (130.065ms, speedup=0.999x, best correct)
+---- q21 ---- finished 2026-05-24 08:16:03 (elapsed 13m 52.4s)
+

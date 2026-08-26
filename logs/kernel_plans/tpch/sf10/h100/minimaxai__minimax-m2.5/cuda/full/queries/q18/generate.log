@@ -1,0 +1,15 @@
+baseline eager=20.921ms compile=21.181ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=7979 out=11890
+  Error building extension 'q18_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q18_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q18_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q18_cuda_alc8rdy0/_q18_kernels.cu -o _q18_kernels.cuda.o 
+round 2: status=fail correctness=error_load_candidate in=14734 out=2762
+  Error building extension 'q18_cuda_ext_v1': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q18_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q18_cuda_ext_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q18_cuda_1_vdr38c/_q18_kernels.cu -o _q18_kernels.cuda.o 
+round 3: status=fail correctness=error_run_candidate in=21226 out=2709
+  module 'torch' has no attribute 'from_cupy'
+round 4: status=no_speedup correctness=pass in=24359 out=2679
+  compile_ref=21.181ms candidate=21.793ms speedup=0.972x
+round 5: status=no_speedup correctness=pass in=27125 out=3315
+  compile_ref=21.181ms candidate=22.218ms speedup=0.953x
+round 6: status=fail correctness=error_load_candidate in=29896 out=7518
+  invalid syntax (q18.py, line 1)
+round 7: status=fail correctness=error_load_candidate in=32270 out=2049
+  Error building extension 'q18_cuda_ext_v5': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q18_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q18_cuda_ext_v5 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q18_cuda_kztrf5mu/_q18_kernels.cu -o _q18_kernels.cuda.o 

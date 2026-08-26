@@ -1,0 +1,24 @@
+baseline eager=521.457ms compile=296.175ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9171 out=2119
+  'out_sums'
+round 2: status=fail correctness=error_load_candidate in=12461 out=2091
+  unterminated triple-quoted string literal (detected at line 169) (q01.py, line 10)
+round 3: status=fail correctness=mismatch_values in=14949 out=2352
+  table: 4 rows x 10 columns: ['l_returnflag', 'l_linestatus', 'sum_qty', 'sum_base_price', 'sum_disc_price', 'sum_charge', 'avg_qty', 'avg_price', 'avg_disc', 'count_order']
+round 4: status=fail correctness=error_run_candidate in=17730 out=2228
+  scatter(): Expected self.dtype to be equal to src.dtype
+round 5: status=no_speedup correctness=pass in=20660 out=2521
+  compile_ref=296.175ms candidate=686.222ms speedup=0.432x
+round 6: status=no_speedup correctness=pass in=23351 out=2808
+  compile_ref=296.175ms candidate=691.925ms speedup=0.428x
+round 7: status=no_speedup correctness=pass in=26329 out=2564
+  compile_ref=296.175ms candidate=556.926ms speedup=0.532x
+round 8: status=no_speedup correctness=pass in=29063 out=2318
+  compile_ref=296.175ms candidate=554.675ms speedup=0.534x
+round 9: status=fail correctness=error_run_candidate in=31551 out=2136
+  Expected index [59986052] to be no larger than self [4] apart from dimension 0 and to be no larger size than src [44338532]
+round 10: status=no_speedup correctness=pass in=34277 out=2276
+  compile_ref=296.175ms candidate=689.384ms speedup=0.43x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/full/q01.py from round 8 (554.675ms, speedup=0.534x, best correct)
+---- q01 ---- finished 2026-05-24 06:45:25 (elapsed 10m 18.0s)
+

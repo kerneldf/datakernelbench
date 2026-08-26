@@ -1,0 +1,8 @@
+baseline eager=9.847ms compile=8.759ms (from results/, reference for all rounds)
+round 1: status=error_extract correctness=None in=9361 out=16380
+  No ```python ... ``` code block in the response.
+round 2: status=pass correctness=pass in=10127 out=7704
+  compile_ref=8.759ms candidate=5.958ms speedup=1.47x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/gcp__gemini-3.1-pro-preview/cuda/full/q17.py from round 2 (5.958ms, speedup=1.470x, best correct)
+---- q17 ---- finished 2026-05-24 07:49:06 (elapsed 4m 9.2s)
+

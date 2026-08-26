@@ -1,0 +1,10 @@
+baseline eager=127.969ms compile=129.895ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=8842 out=3574
+  Error building extension 'q21_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q21_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q21_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q21_cuda_ac62w0vr/_q21_kernels.cu -o _q21_kernels.cuda.o 
+round 2: status=fail correctness=error_load_candidate in=15643 out=2779
+  Error building extension 'q21_cuda_ext_v1': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q21_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q21_cuda_ext_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q21_cuda_8c9xmou4/_q21_kernels.cu -o _q21_kernels.cuda.o 
+round 3: status=pass correctness=pass in=22283 out=2854
+  compile_ref=129.895ms candidate=122.047ms speedup=1.064x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/cuda/full/q21.py from round 3 (122.047ms, speedup=1.064x, best correct)
+---- q21 ---- finished 2026-05-24 04:34:20 (elapsed 4m 8.4s)
+

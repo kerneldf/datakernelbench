@@ -1,0 +1,10 @@
+baseline eager=20.644ms compile=22.816ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=10463 out=3499
+  at 39:29:
+round 2: status=fail correctness=error_load_candidate in=16402 out=2987
+  No module named 'importfile'
+round 3: status=pass correctness=pass in=19748 out=3011
+  compile_ref=22.816ms candidate=12.611ms speedup=1.809x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-haiku-4-5/triton/core/q22.py from round 3 (12.611ms, speedup=1.809x, best correct)
+---- q22 ---- finished 2026-05-24 11:24:32 (elapsed 1m 14.1s)
+

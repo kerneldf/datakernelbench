@@ -1,0 +1,21 @@
+defaults:
+  - _self_
+  - override hydra/job_logging: none
+  - override hydra/hydra_logging: none
+
+benchmark: tpch
+scale_factor: 10
+llm_provider: litellm  # litellm | rits (RITS: RITS_API_KEY, RITS_BASE_URL in .env)
+model: aws/claude-opus-4-7
+prompt_path: prompts/baseline/base.md
+max_llm_rounds: 1
+max_diffs: 5
+limit: null
+debug: false
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .
+  job:
+    chdir: false

@@ -1,0 +1,84 @@
+{
+  "query": "q19",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 2,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/full/q19.py",
+  "baseline": {
+    "baseline_eager_ms": 69.059,
+    "baseline_eager_spread_ms": 1.959,
+    "baseline_compile_ms": 68.594,
+    "baseline_compile_spread_ms": 1.062,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 14237,
+        "output_tokens": 3141,
+        "total_tokens": 17378
+      },
+      "timing": null,
+      "message": "type object 'Series' has no attribute 'from_pandas'",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_xa93swq5/q19.py\", line 171, in run_query\n    p_brand_id=_encode_brand(pt[\"p_brand\"], brand1, brand2, brand3),\n               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/dkb_kernel_plan_xa93swq5/q19.py\", line 89, in _encode_brand\n    out = cudf.Series.from_pandas(\n          ^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: type object 'Series' has no attribute 'from_pandas'. Did you mean: 'to_pandas'?\n"
+    },
+    {
+      "round": 2,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 18337,
+        "output_tokens": 2993,
+        "total_tokens": 21330
+      },
+      "timing": {
+        "baseline_eager_ms": 69.059,
+        "baseline_eager_spread_ms": 1.959,
+        "baseline_compile_ms": 68.594,
+        "baseline_compile_spread_ms": 1.062,
+        "candidate_ms": 26.495,
+        "candidate_spread_ms": 1.856,
+        "speedup_vs_eager": 2.607,
+        "speedup_vs_compile": 2.589,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_02.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 2,
+    "total_input_tokens": 32574,
+    "total_output_tokens": 6134,
+    "total_tokens": 38708,
+    "last_round": {
+      "round": 2,
+      "status": "pass",
+      "input_tokens": 18337,
+      "output_tokens": 2993,
+      "total_tokens": 21330
+    },
+    "max_speedup": {
+      "value": 2.589,
+      "round": 2
+    },
+    "best_correct_ms": {
+      "value": 26.495,
+      "round": 2,
+      "speedup_vs_compile": 2.589
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 01:34:27",
+    "finished_at": "2026-05-24 01:35:25",
+    "elapsed_seconds": 57.75
+  }
+}

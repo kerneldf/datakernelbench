@@ -1,0 +1,20 @@
+column_name,column_type,min,max,approx_unique,avg,std,q25,q50,q75,count,null_percentage
+p_promo_sk,BIGINT,1,300,339,150.5,86.74675786448736,76,150,226,300,0.0
+p_promo_id,VARCHAR,AAAAAAAAAABAAAAA,AAAAAAAAPPAAAAAA,296,,,,,,300,0.0
+p_start_date_sk,BIGINT,2450100,2450913,249,2450526.170068027,224.20979552997596,2450337,2450545,2450717,300,2.0
+p_end_date_sk,BIGINT,2450132,2450955,251,2450561.156462585,225.51560038305124,2450368,2450584,2450750,300,2.0
+p_item_sk,BIGINT,28,17926,305,8997.836177474403,5196.638304875605,4213,9041,13216,300,2.33
+p_cost,"DECIMAL(15,2)",1000.00,1000.00,1,1000.0,0.0,1000,1000,1000,300,2.0
+p_response_target,BIGINT,1,1,1,1.0,0.0,1,1,1,300,2.33
+p_promo_name,VARCHAR,able,pri,9,,,,,,300,2.33
+p_channel_dmail,VARCHAR,N,Y,2,,,,,,300,1.67
+p_channel_email,VARCHAR,N,N,1,,,,,,300,1.67
+p_channel_catalog,VARCHAR,N,N,1,,,,,,300,1.33
+p_channel_tv,VARCHAR,N,N,1,,,,,,300,2.0
+p_channel_radio,VARCHAR,N,N,1,,,,,,300,2.0
+p_channel_press,VARCHAR,N,N,1,,,,,,300,2.33
+p_channel_event,VARCHAR,N,N,1,,,,,,300,1.33
+p_channel_demo,VARCHAR,N,N,1,,,,,,300,1.0
+p_channel_details,VARCHAR,About final properties receive. Ach,Young families act. Most full prizes avert eastern glasses,310,,,,,,300,0.67
+p_purpose,VARCHAR,Unknown,Unknown,1,,,,,,300,1.33
+p_discount_active,VARCHAR,N,N,1,,,,,,300,2.33

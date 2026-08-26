@@ -1,0 +1,6 @@
+baseline eager=45.245ms compile=45.512ms (from results/, reference for all rounds)
+round 1: status=pass correctness=pass in=9307 out=13912
+  compile_ref=45.512ms candidate=35.391ms speedup=1.286x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/q02.py from round 1 (35.391ms, speedup=1.286x, best correct)
+---- q02 ---- finished 2026-05-24 06:38:44 (elapsed 3m 29.7s)
+

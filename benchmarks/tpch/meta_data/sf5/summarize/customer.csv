@@ -1,0 +1,9 @@
+column_name,column_type,min,max,approx_unique,avg,std,q25,q50,q75,count,null_percentage
+c_custkey,BIGINT,1,750000,789341,375000.5,216506.49528362887,188916,375140,562640,750000,0.0
+c_name,VARCHAR,Customer#000000001,Customer#000750000,729280,,,,,,750000,0.0
+c_address,VARCHAR,"   2Ksa,hc rgy7p",zzyfcslAW4uUy9WXMAG,698414,,,,,,750000,0.0
+c_nationkey,INTEGER,0,24,26,11.997128,7.208326275789645,6,12,18,750000,0.0
+c_phone,VARCHAR,10-100-106-1617,34-999-998-5763,747041,,,,,,750000,0.0
+c_acctbal,"DECIMAL(15,2)",-999.99,9999.99,505245,4501.027982653333,3175.356724108524,1757,4490,7249,750000,0.0
+c_mktsegment,VARCHAR,AUTOMOBILE,MACHINERY,4,,,,,,750000,0.0
+c_comment,VARCHAR, Tiresias about the quickly express ideas detect quickly regular dependencies. even requests wake across the,zzle; fluffily special accounts cajole-- special packages grow quickly ,689707,,,,,,750000,0.0

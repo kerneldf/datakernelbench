@@ -1,0 +1,8 @@
+baseline eager=101.279ms compile=105.868ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8068 out=13744
+  cupy does not support object
+round 2: status=pass correctness=pass in=11076 out=2186
+  compile_ref=105.868ms candidate=97.293ms speedup=1.088x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/cuda/full/q09.py from round 2 (97.293ms, speedup=1.088x, best correct)
+---- q09 ---- finished 2026-05-24 02:48:49 (elapsed 6m 37.2s)
+

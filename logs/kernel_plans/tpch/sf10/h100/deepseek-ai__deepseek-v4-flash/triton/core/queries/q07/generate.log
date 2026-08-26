@@ -1,0 +1,14 @@
+baseline eager=46.062ms compile=46.615ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=10259 out=3056
+  dynamic_func() missing 1 required positional argument: 'BLOCK_SIZE'
+round 2: status=fail correctness=error_run_candidate in=14226 out=2912
+  at 26:49:
+round 3: status=fail correctness=error_run_candidate in=19092 out=2943
+  at 45:36:
+round 4: status=fail correctness=error_run_candidate in=24039 out=2941
+  at 46:36:
+round 5: status=pass correctness=pass in=28967 out=2922
+  compile_ref=46.615ms candidate=41.438ms speedup=1.125x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/core/q07.py from round 5 (41.438ms, speedup=1.125x, best correct)
+---- q07 ---- finished 2026-05-24 11:19:38 (elapsed 2m 57.7s)
+

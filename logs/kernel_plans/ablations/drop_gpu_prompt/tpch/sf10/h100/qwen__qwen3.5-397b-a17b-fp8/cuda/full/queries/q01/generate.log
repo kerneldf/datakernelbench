@@ -1,0 +1,14 @@
+baseline eager=521.457ms compile=296.175ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=8591 out=6165
+  Error building extension 'tpch_q1_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q1_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=tpch_q1_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 --use_fast_math -std=c++20 -c /tmp/tpch_q1_cuda_u1nc6xit/_q1_kernels.cu -o _q1_kernels.cuda.o 
+round 2: status=fail correctness=mismatch_rows in=19074 out=4795
+  table: 4 rows x 10 columns: ['l_returnflag', 'l_linestatus', 'sum_qty', 'sum_base_price', 'sum_disc_price', 'sum_charge', 'avg_qty', 'avg_price', 'avg_disc', 'count_order']
+round 3: status=fail correctness=error_run_candidate in=23583 out=5593
+  'int' object has no attribute 'item'
+round 4: status=fail correctness=mismatch_rows in=28898 out=4803
+  table: 4 rows x 10 columns: ['l_returnflag', 'l_linestatus', 'sum_qty', 'sum_base_price', 'sum_disc_price', 'sum_charge', 'avg_qty', 'avg_price', 'avg_disc', 'count_order']
+round 5: status=pass correctness=pass in=33746 out=4900
+  compile_ref=296.175ms candidate=241.548ms speedup=1.226x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/q01.py from round 5 (241.548ms, speedup=1.226x, best correct)
+---- q01 ---- finished 2026-05-24 06:34:52 (elapsed 8m 22.2s)
+

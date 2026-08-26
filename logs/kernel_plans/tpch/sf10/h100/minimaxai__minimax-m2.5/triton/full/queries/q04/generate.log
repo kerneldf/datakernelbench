@@ -1,0 +1,12 @@
+baseline eager=48.305ms compile=50.300ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8030 out=4503
+  name 'late_orderkey' is not defined
+round 2: status=fail correctness=error_run_candidate in=12092 out=2274
+  at 52:12:
+round 3: status=fail correctness=error_run_candidate in=15832 out=2464
+  error encountered during parsing
+round 4: status=pass correctness=pass in=19351 out=2450
+  compile_ref=50.3ms candidate=44.086ms speedup=1.141x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/triton/full/q04.py from round 4 (44.086ms, speedup=1.141x, best correct)
+---- q04 ---- finished 2026-05-24 01:56:32 (elapsed 4m 10.2s)
+

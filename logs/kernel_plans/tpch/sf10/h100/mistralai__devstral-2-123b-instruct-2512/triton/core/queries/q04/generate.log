@@ -1,0 +1,24 @@
+baseline eager=48.305ms compile=50.300ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=8832 out=2217
+  module 'triton' has no attribute 'int64'
+round 2: status=fail correctness=error_load_candidate in=11539 out=1970
+  cannot import name 'symbolic' from 'triton.language.core' (/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/core.py)
+round 3: status=fail correctness=error_run_candidate in=14073 out=1963
+  at 29:21:
+round 4: status=fail correctness=error_run_candidate in=18040 out=1985
+  at 30:19:
+round 5: status=fail correctness=error_run_candidate in=22131 out=1950
+  at 37:31:
+round 6: status=fail correctness=error_run_candidate in=26273 out=1833
+  at 21:11:
+round 7: status=fail correctness=error_run_candidate in=30366 out=1922
+  at 21:59:
+round 8: status=fail correctness=error_run_candidate in=34587 out=1865
+  at 21:59:
+round 9: status=fail correctness=error_run_candidate in=38748 out=1879
+  at 22:21:
+round 10: status=fail correctness=error_run_candidate in=42875 out=1848
+  at 21:44:
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/core/q04.py from round 10 (latest, no correct output)
+---- q04 ---- finished 2026-05-24 15:26:55 (elapsed 5m 50.2s)
+

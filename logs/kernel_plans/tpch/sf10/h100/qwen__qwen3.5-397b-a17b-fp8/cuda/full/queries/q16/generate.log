@@ -1,0 +1,13 @@
+baseline eager=55.871ms compile=56.000ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=8916 out=8495
+  Error building extension 'q16_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q16_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q16_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q16_cuda_du_7n33p/_q16_kernels.cu -o _q16_kernels.cuda.o 
+round 2: status=fail correctness=mismatch_values in=14513 out=3372
+  table: 27840 rows x 4 columns: ['p_brand', 'p_type', 'p_size', 'supplier_cnt']
+round 3: status=fail correctness=error_load_candidate in=18028 out=4891
+  Error building extension 'q16_cuda_ext_v2': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q16_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q16_cuda_ext_v2 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 --extended-lambda -std=c++20 -c /tmp/q16_cuda_lcyra5yn/_q16_kernels.cu -o _q16_kernels.cuda.o 
+round 4: status=fail correctness=error_run_candidate in=25231 out=3801
+  CUDA error at: /__w/rmm/rmm/cpp/src/cuda_stream_view.cpp:45: cudaErrorInvalidAddressSpace operation not supported on global/shared address space
+CUDA illegal access in round 4 — stopping repair loop for q16
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/q16.py from round 4 (latest, no correct output)
+---- q16 ---- finished 2026-05-24 02:59:01 (elapsed 5m 39.5s)
+

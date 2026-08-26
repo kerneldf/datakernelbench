@@ -1,0 +1,9 @@
+baseline eager=20.921ms compile=21.181ms (from results/, reference for all rounds)
+round 1: status=no_speedup correctness=pass in=8127 out=12097
+  compile_ref=21.181ms candidate=21.001ms speedup=1.009x
+round 2: status=fail correctness=error_run_candidate in=10034 out=2479
+  CUDA error: an illegal memory access was encountered
+CUDA illegal access in round 2 — stopping repair loop for q18
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/cuda/core/q18.py from round 1 (21.001ms, speedup=1.009x, best correct)
+---- q18 ---- finished 2026-05-24 13:26:30 (elapsed 6m 6.8s)
+

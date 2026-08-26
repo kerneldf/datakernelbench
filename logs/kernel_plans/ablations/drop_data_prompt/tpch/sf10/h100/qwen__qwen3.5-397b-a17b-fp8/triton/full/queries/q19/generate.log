@@ -1,0 +1,8 @@
+baseline eager=69.059ms compile=68.594ms (from results/, reference for all rounds)
+round 1: status=fail correctness=mismatch_values in=8647 out=3772
+  table: 1 rows x 1 columns: ['value']
+round 2: status=pass correctness=pass in=12092 out=6705
+  compile_ref=68.594ms candidate=38.835ms speedup=1.766x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/q19.py from round 2 (38.835ms, speedup=1.766x, best correct)
+---- q19 ---- finished 2026-05-24 07:24:56 (elapsed 2m 13.1s)
+

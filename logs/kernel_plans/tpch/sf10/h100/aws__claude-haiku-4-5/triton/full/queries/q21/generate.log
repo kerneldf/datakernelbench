@@ -1,0 +1,14 @@
+baseline eager=127.969ms compile=129.895ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=10847 out=4144
+  at 65:11:
+round 2: status=fail correctness=error_load_candidate in=17403 out=3756
+  No module named 'importfile'
+round 3: status=fail correctness=error_run_candidate in=21519 out=3691
+  at 71:11:
+round 4: status=fail correctness=error_run_candidate in=27388 out=5122
+  run_query exceeded correctness timeout: 65000.2ms > max(1min, 20×129.9ms)=60000.0ms (baseline_compile=129.9ms)
+round 5: status=pass correctness=pass in=32666 out=3095
+  compile_ref=129.895ms candidate=118.487ms speedup=1.096x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-haiku-4-5/triton/full/q21.py from round 5 (118.487ms, speedup=1.096x, best correct)
+---- q21 ---- finished 2026-05-24 01:47:20 (elapsed 3m 12.5s)
+

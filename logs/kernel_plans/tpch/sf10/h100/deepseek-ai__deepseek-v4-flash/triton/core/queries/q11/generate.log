@@ -1,0 +1,16 @@
+baseline eager=26.288ms compile=26.460ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8642 out=2047
+  'out_ptr'
+round 2: status=fail correctness=error_run_candidate in=11895 out=1720
+  at 21:14:
+round 3: status=fail correctness=error_run_candidate in=15736 out=1610
+  name 'triton' is not defined
+round 4: status=fail correctness=mismatch_rows in=18624 out=1614
+  table: 0 rows x 2 columns: ['ps_partkey', 'value']
+round 5: status=fail correctness=mismatch_rows in=20372 out=1623
+  table: 0 rows x 2 columns: ['ps_partkey', 'value']
+round 6: status=pass correctness=pass in=22129 out=1494
+  compile_ref=26.46ms candidate=13.443ms speedup=1.968x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/core/q11.py from round 6 (13.443ms, speedup=1.968x, best correct)
+---- q11 ---- finished 2026-05-24 11:27:21 (elapsed 2m 3.5s)
+

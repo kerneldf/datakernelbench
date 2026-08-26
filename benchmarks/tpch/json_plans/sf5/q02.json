@@ -1,0 +1,354 @@
+[
+    {
+        "name": "TOP_N",
+        "children": [
+            {
+                "name": "PROJECTION",
+                "children": [
+                    {
+                        "name": "PROJECTION",
+                        "children": [
+                            {
+                                "name": "FILTER",
+                                "children": [
+                                    {
+                                        "name": "CTE",
+                                        "children": [
+                                            {
+                                                "name": "HASH_JOIN",
+                                                "children": [
+                                                    {
+                                                        "name": "SEQ_SCAN",
+                                                        "children": [],
+                                                        "extra_info": {
+                                                            "Table": "memory.main.supplier",
+                                                            "Type": "Sequential Scan",
+                                                            "Projections": [
+                                                                "s_suppkey",
+                                                                "s_nationkey",
+                                                                "s_acctbal",
+                                                                "s_name",
+                                                                "s_address",
+                                                                "s_phone",
+                                                                "s_comment"
+                                                            ],
+                                                            "Estimated Cardinality": "50000"
+                                                        }
+                                                    },
+                                                    {
+                                                        "name": "HASH_JOIN",
+                                                        "children": [
+                                                            {
+                                                                "name": "SEQ_SCAN",
+                                                                "children": [],
+                                                                "extra_info": {
+                                                                    "Table": "memory.main.nation",
+                                                                    "Type": "Sequential Scan",
+                                                                    "Projections": [
+                                                                        "n_nationkey",
+                                                                        "n_regionkey",
+                                                                        "n_name"
+                                                                    ],
+                                                                    "Estimated Cardinality": "25"
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "SEQ_SCAN",
+                                                                "children": [],
+                                                                "extra_info": {
+                                                                    "Table": "memory.main.region",
+                                                                    "Type": "Sequential Scan",
+                                                                    "Projections": "r_regionkey",
+                                                                    "Filters": "r_name='EUROPE'",
+                                                                    "Estimated Cardinality": "1"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "extra_info": {
+                                                            "Join Type": "INNER",
+                                                            "Conditions": "n_regionkey = r_regionkey",
+                                                            "Estimated Cardinality": "5"
+                                                        }
+                                                    }
+                                                ],
+                                                "extra_info": {
+                                                    "Join Type": "INNER",
+                                                    "Conditions": "s_nationkey = n_nationkey",
+                                                    "Estimated Cardinality": "9615"
+                                                }
+                                            },
+                                            {
+                                                "name": "LEFT_DELIM_JOIN",
+                                                "children": [
+                                                    {
+                                                        "name": "HASH_JOIN",
+                                                        "children": [
+                                                            {
+                                                                "name": "HASH_JOIN",
+                                                                "children": [
+                                                                    {
+                                                                        "name": "SEQ_SCAN",
+                                                                        "children": [],
+                                                                        "extra_info": {
+                                                                            "Table": "memory.main.partsupp",
+                                                                            "Type": "Sequential Scan",
+                                                                            "Projections": [
+                                                                                "ps_partkey",
+                                                                                "ps_suppkey",
+                                                                                "ps_supplycost"
+                                                                            ],
+                                                                            "Estimated Cardinality": "4000000"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "name": "SEQ_SCAN",
+                                                                        "children": [],
+                                                                        "extra_info": {
+                                                                            "Table": "memory.main.part",
+                                                                            "Type": "Sequential Scan",
+                                                                            "Projections": [
+                                                                                "p_partkey",
+                                                                                "p_mfgr"
+                                                                            ],
+                                                                            "Filters": [
+                                                                                "p_size=15",
+                                                                                "suffix(p_type, 'BRASS')"
+                                                                            ],
+                                                                            "Estimated Cardinality": "22223"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "extra_info": {
+                                                                    "Join Type": "INNER",
+                                                                    "Conditions": "ps_partkey = p_partkey",
+                                                                    "Estimated Cardinality": "89523"
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "CTE_SCAN",
+                                                                "children": [],
+                                                                "extra_info": {
+                                                                    "CTE Index": "23",
+                                                                    "Estimated Cardinality": "9615"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "extra_info": {
+                                                            "Join Type": "INNER",
+                                                            "Conditions": "ps_suppkey = s_suppkey",
+                                                            "Estimated Cardinality": "19115"
+                                                        }
+                                                    },
+                                                    {
+                                                        "name": "HASH_JOIN",
+                                                        "children": [
+                                                            {
+                                                                "name": "COLUMN_DATA_SCAN",
+                                                                "children": [],
+                                                                "extra_info": {
+                                                                    "Estimated Cardinality": "0"
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "PROJECTION",
+                                                                "children": [
+                                                                    {
+                                                                        "name": "PROJECTION",
+                                                                        "children": [
+                                                                            {
+                                                                                "name": "HASH_GROUP_BY",
+                                                                                "children": [
+                                                                                    {
+                                                                                        "name": "PROJECTION",
+                                                                                        "children": [
+                                                                                            {
+                                                                                                "name": "PROJECTION",
+                                                                                                "children": [
+                                                                                                    {
+                                                                                                        "name": "HASH_JOIN",
+                                                                                                        "children": [
+                                                                                                            {
+                                                                                                                "name": "HASH_JOIN",
+                                                                                                                "children": [
+                                                                                                                    {
+                                                                                                                        "name": "SEQ_SCAN",
+                                                                                                                        "children": [],
+                                                                                                                        "extra_info": {
+                                                                                                                            "Table": "memory.main.partsupp",
+                                                                                                                            "Type": "Sequential Scan",
+                                                                                                                            "Projections": [
+                                                                                                                                "ps_partkey",
+                                                                                                                                "ps_suppkey",
+                                                                                                                                "ps_supplycost"
+                                                                                                                            ],
+                                                                                                                            "Estimated Cardinality": "4000000"
+                                                                                                                        }
+                                                                                                                    },
+                                                                                                                    {
+                                                                                                                        "name": "DELIM_SCAN",
+                                                                                                                        "children": [],
+                                                                                                                        "extra_info": {
+                                                                                                                            "Delim Index": "1",
+                                                                                                                            "Estimated Cardinality": "18932"
+                                                                                                                        }
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                                "extra_info": {
+                                                                                                                    "Join Type": "INNER",
+                                                                                                                    "Conditions": "ps_partkey = p_partkey",
+                                                                                                                    "Estimated Cardinality": "76266"
+                                                                                                                }
+                                                                                                            },
+                                                                                                            {
+                                                                                                                "name": "PROJECTION",
+                                                                                                                "children": [
+                                                                                                                    {
+                                                                                                                        "name": "CTE_SCAN",
+                                                                                                                        "children": [],
+                                                                                                                        "extra_info": {
+                                                                                                                            "CTE Index": "23",
+                                                                                                                            "Estimated Cardinality": "9615"
+                                                                                                                        }
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                                "extra_info": {
+                                                                                                                    "Projections": [
+                                                                                                                        "#0",
+                                                                                                                        "#7",
+                                                                                                                        "#10"
+                                                                                                                    ],
+                                                                                                                    "Estimated Cardinality": "9615"
+                                                                                                                }
+                                                                                                            }
+                                                                                                        ],
+                                                                                                        "extra_info": {
+                                                                                                            "Join Type": "INNER",
+                                                                                                            "Conditions": "ps_suppkey = s_suppkey",
+                                                                                                            "Estimated Cardinality": "16284"
+                                                                                                        }
+                                                                                                    }
+                                                                                                ],
+                                                                                                "extra_info": {
+                                                                                                    "Projections": [
+                                                                                                        "__internal_compress_integral_uinteger(#0, 1)",
+                                                                                                        "#1",
+                                                                                                        "#2",
+                                                                                                        "#3",
+                                                                                                        "#4"
+                                                                                                    ],
+                                                                                                    "Estimated Cardinality": "16284"
+                                                                                                }
+                                                                                            }
+                                                                                        ],
+                                                                                        "extra_info": {
+                                                                                            "Projections": [
+                                                                                                "p_partkey",
+                                                                                                "ps_supplycost"
+                                                                                            ],
+                                                                                            "Estimated Cardinality": "16284"
+                                                                                        }
+                                                                                    }
+                                                                                ],
+                                                                                "extra_info": {
+                                                                                    "Groups": "#0",
+                                                                                    "Aggregates": "min(#1)",
+                                                                                    "Estimated Cardinality": "8142"
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "extra_info": {
+                                                                            "Projections": [
+                                                                                "__internal_decompress_integral_bigint(#0, 1)",
+                                                                                "#1"
+                                                                            ],
+                                                                            "Estimated Cardinality": "8142"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "extra_info": {
+                                                                    "Projections": [
+                                                                        "min(ps_supplycost)",
+                                                                        "p_partkey"
+                                                                    ],
+                                                                    "Estimated Cardinality": "8142"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "extra_info": {
+                                                            "Join Type": "LEFT",
+                                                            "Conditions": "p_partkey IS NOT DISTINCT FROM p_partkey",
+                                                            "Estimated Cardinality": "0"
+                                                        }
+                                                    },
+                                                    {
+                                                        "name": "HASH_GROUP_BY",
+                                                        "children": [],
+                                                        "extra_info": {
+                                                            "Groups": "#3",
+                                                            "Aggregates": "",
+                                                            "Estimated Cardinality": "18932"
+                                                        }
+                                                    }
+                                                ],
+                                                "extra_info": {
+                                                    "Join Type": "LEFT",
+                                                    "Conditions": "p_partkey IS NOT DISTINCT FROM p_partkey",
+                                                    "Estimated Cardinality": "0",
+                                                    "Delim Index": "1"
+                                                }
+                                            }
+                                        ],
+                                        "extra_info": {
+                                            "CTE Name": "__common_subplan_1",
+                                            "Table Index": "23",
+                                            "Estimated Cardinality": "0"
+                                        }
+                                    }
+                                ],
+                                "extra_info": {
+                                    "Expression": "(ps_supplycost = SUBQUERY)",
+                                    "Estimated Cardinality": "19115"
+                                }
+                            }
+                        ],
+                        "extra_info": {
+                            "Projections": [
+                                "#3",
+                                "#4",
+                                "#7",
+                                "#8",
+                                "#9",
+                                "#10",
+                                "#11",
+                                "#14"
+                            ],
+                            "Estimated Cardinality": "19115"
+                        }
+                    }
+                ],
+                "extra_info": {
+                    "Projections": [
+                        "s_acctbal",
+                        "s_name",
+                        "n_name",
+                        "p_partkey",
+                        "p_mfgr",
+                        "s_address",
+                        "s_phone",
+                        "s_comment"
+                    ],
+                    "Estimated Cardinality": "19115"
+                }
+            }
+        ],
+        "extra_info": {
+            "Top": "100",
+            "Order By": [
+                "memory.main.supplier.s_acctbal DESC",
+                "memory.main.nation.n_name ASC",
+                "memory.main.supplier.s_name ASC",
+                "memory.main.part.p_partkey ASC"
+            ]
+        }
+    }
+]

@@ -1,0 +1,15 @@
+baseline eager=20.921ms compile=21.181ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=7908 out=10279
+  Conflicting meta-parameters: BLOCK_SIZE. Make sure that you don't re-define auto-tuned symbols.
+round 2: status=fail correctness=error_run_candidate in=11244 out=2591
+  at 21:12:
+round 3: status=fail correctness=error_run_candidate in=15215 out=2652
+  at 32:16:
+round 4: status=fail correctness=error_run_candidate in=19233 out=3234
+  at 40:14:
+round 5: status=fail correctness=error_run_candidate in=23438 out=2518
+  std::bad_alloc: out_of_memory: CUDA error (failed to allocate 120000000 bytes) at: /tmp/pip-build-env-2ukpgnrr/normal/lib/python3.11/site-packages/librmm/include/rmm/mr/cuda_memory_resource.hpp:51: cudaErrorMemoryAllocation out of memory
+CUDA illegal access in round 5 — stopping repair loop for q18
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/q18.py from round 5 (latest, no correct output)
+---- q18 ---- finished 2026-05-24 07:22:26 (elapsed 3m 51.9s)
+

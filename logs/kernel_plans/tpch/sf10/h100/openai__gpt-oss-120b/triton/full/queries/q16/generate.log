@@ -1,0 +1,17 @@
+baseline eager=55.871ms compile=56.000ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8241 out=4924
+  Conflicting meta-parameters: BLOCK_SIZE. Make sure that you don't re-define auto-tuned symbols.
+round 2: status=fail correctness=error_run_candidate in=11564 out=2777
+  at 35:8:
+round 3: status=fail correctness=error_run_candidate in=15456 out=2947
+  error encountered during parsing
+round 4: status=fail correctness=error_run_candidate in=19002 out=2888
+  at 27:46:
+round 5: status=fail correctness=error_run_candidate in=22931 out=2643
+  error encountered during parsing
+round 6: status=fail correctness=error_run_candidate in=26489 out=3110
+  std::bad_alloc: out_of_memory: CUDA error (failed to allocate 479888416 bytes) at: /tmp/pip-build-env-2ukpgnrr/normal/lib/python3.11/site-packages/librmm/include/rmm/mr/cuda_memory_resource.hpp:51: cudaErrorMemoryAllocation out of memory
+CUDA illegal access in round 6 — stopping repair loop for q16
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/triton/full/q16.py from round 6 (latest, no correct output)
+---- q16 ---- finished 2026-05-24 01:56:05 (elapsed 1m 57.4s)
+

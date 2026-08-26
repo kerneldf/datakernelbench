@@ -1,0 +1,10 @@
+baseline eager=46.062ms compile=46.615ms (from results/, reference for all rounds)
+round 1: status=fail correctness=mismatch_values in=11594 out=4367
+  table: 4 rows x 4 columns: ['supp_nation', 'cust_nation', 'l_year', 'revenue']
+round 2: status=fail correctness=mismatch_values in=16290 out=4139
+  table: 4 rows x 4 columns: ['supp_nation', 'cust_nation', 'l_year', 'revenue']
+round 3: status=pass correctness=pass in=20756 out=3906
+  compile_ref=46.615ms candidate=39.5ms speedup=1.18x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-haiku-4-5/cuda/full/q07.py from round 3 (39.500ms, speedup=1.180x, best correct)
+---- q07 ---- finished 2026-05-24 01:43:39 (elapsed 3m 30.2s)
+

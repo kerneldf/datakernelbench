@@ -1,0 +1,12 @@
+baseline eager=10.150ms compile=9.674ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=12611 out=1978
+  run_query exceeded timed timeout: 72.4ms > 3×9.7ms=29.0ms (baseline_compile=9.7ms)
+round 2: status=fail correctness=mismatch_values in=14798 out=2138
+  table: 1 rows x 1 columns: ['value']
+round 3: status=fail correctness=mismatch_values in=17195 out=1998
+  table: 1 rows x 1 columns: ['value']
+round 4: status=pass correctness=pass in=19452 out=2227
+  compile_ref=9.674ms candidate=5.602ms speedup=1.727x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/full/q06.py from round 4 (5.602ms, speedup=1.727x, best correct)
+---- q06 ---- finished 2026-05-24 01:20:29 (elapsed 1m 16.5s)
+

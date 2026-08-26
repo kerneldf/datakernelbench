@@ -1,0 +1,8 @@
+baseline eager=127.969ms compile=129.895ms (from results/, reference for all rounds)
+round 1: status=no_speedup correctness=pass in=9353 out=7454
+  compile_ref=129.895ms candidate=186.225ms speedup=0.698x
+round 2: status=pass correctness=pass in=13321 out=4552
+  compile_ref=129.895ms candidate=119.438ms speedup=1.088x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/q21.py from round 2 (119.438ms, speedup=1.088x, best correct)
+---- q21 ---- finished 2026-05-24 03:28:17 (elapsed 2m 20.4s)
+

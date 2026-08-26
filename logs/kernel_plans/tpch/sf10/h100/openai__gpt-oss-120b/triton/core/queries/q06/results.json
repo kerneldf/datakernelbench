@@ -1,0 +1,84 @@
+{
+  "query": "q06",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 2,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/triton/core/q06.py",
+  "baseline": {
+    "baseline_eager_ms": 10.15,
+    "baseline_eager_spread_ms": 0.903,
+    "baseline_compile_ms": 9.674,
+    "baseline_compile_spread_ms": 0.871,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 7748,
+        "output_tokens": 2566,
+        "total_tokens": 10314
+      },
+      "timing": null,
+      "message": "name 'triton' is not defined",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_ukh5v_bh/q06.py\", line 181, in run_query\n    res = _query_core(\n        l_shipdate_days_t,\n    ...<7 lines>...\n        quantity_hi,\n    )\n  File \"/tmp/dkb_kernel_plan_ukh5v_bh/q06.py\", line 136, in _query_core\n    return _launch_q6(\n        l_extendedprice,\n    ...<7 lines>...\n        quantity_hi,\n    )\n  File \"/tmp/dkb_kernel_plan_ukh5v_bh/q06.py\", line 107, in _launch_q6\n    _K._q6_kernel[grid](\n    ~~~~~~~~~~~~~~~~~~~^\n        l_extendedprice,\n        ^^^^^^^^^^^^^^^^\n    ...<7 lines>...\n        n,\n        ^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 164, in _bench\n    return self.do_bench(kernel_call, quantiles=(0.5, 0.2, 0.8))\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/testing.py\", line 149, in do_bench\n    fn()\n    ~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 150, in kernel_call\n    self.fn.run(\n    ~~~~~~~~~~~^\n        *args,\n        ^^^^^^\n        **current,\n        ^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 754, in run\n    grid = grid(bound_args)\n  File \"/tmp/dkb_kernel_plan_ukh5v_bh/q06.py\", line 105, in <lambda>\n    grid = lambda meta: (triton.cdiv(n, meta[\"BLOCK_SIZE\"]),)\n                         ^^^^^^\nNameError: name 'triton' is not defined\n"
+    },
+    {
+      "round": 2,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 10456,
+        "output_tokens": 1840,
+        "total_tokens": 12296
+      },
+      "timing": {
+        "baseline_eager_ms": 10.15,
+        "baseline_eager_spread_ms": 0.903,
+        "baseline_compile_ms": 9.674,
+        "baseline_compile_spread_ms": 0.871,
+        "candidate_ms": 5.708,
+        "candidate_spread_ms": 2.152,
+        "speedup_vs_eager": 1.778,
+        "speedup_vs_compile": 1.695,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_02.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 2,
+    "total_input_tokens": 18204,
+    "total_output_tokens": 4406,
+    "total_tokens": 22610,
+    "last_round": {
+      "round": 2,
+      "status": "pass",
+      "input_tokens": 10456,
+      "output_tokens": 1840,
+      "total_tokens": 12296
+    },
+    "max_speedup": {
+      "value": 1.695,
+      "round": 2
+    },
+    "best_correct_ms": {
+      "value": 5.708,
+      "round": 2,
+      "speedup_vs_compile": 1.695
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 11:12:00",
+    "finished_at": "2026-05-24 11:12:38",
+    "elapsed_seconds": 38.078
+  }
+}

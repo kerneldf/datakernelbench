@@ -1,0 +1,125 @@
+{
+  "query": "q08",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 5,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/core/q08.py",
+  "baseline": {
+    "baseline_eager_ms": 62.009,
+    "baseline_eager_spread_ms": 1.545,
+    "baseline_compile_ms": 64.43,
+    "baseline_compile_spread_ms": 2.696,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 9464,
+        "output_tokens": 2980,
+        "total_tokens": 12444
+      },
+      "timing": null,
+      "message": "table: 2 rows x 2 columns: ['o_year', 'mkt_share']\nmismatched: 2/4 cells (50.0%) across 1/2 columns\n  mkt_share: 2/2 rows\n    row 0: baseline=np.float64(0.03882014251433208)  candidate=np.float64(0.03936934096271121)\n    row 1: baseline=np.float64(0.039489687491840036)  candidate=np.float64(0.03929720094196925)",
+      "py_file": "round_01.py"
+    },
+    {
+      "round": 2,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 12669,
+        "output_tokens": 2436,
+        "total_tokens": 15105
+      },
+      "timing": null,
+      "message": "table: 2 rows x 2 columns: ['o_year', 'mkt_share']\nmismatched: 2/4 cells (50.0%) across 1/2 columns\n  mkt_share: 2/2 rows\n    row 0: baseline=np.float64(0.03882014251433208)  candidate=np.float64(0.03921788144972416)\n    row 1: baseline=np.float64(0.039489687491840036)  candidate=np.float64(0.03922786720087628)",
+      "py_file": "round_02.py"
+    },
+    {
+      "round": 3,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 15330,
+        "output_tokens": 2436,
+        "total_tokens": 17766
+      },
+      "timing": null,
+      "message": "table: 2 rows x 2 columns: ['o_year', 'mkt_share']\nmismatched: 2/4 cells (50.0%) across 1/2 columns\n  mkt_share: 2/2 rows\n    row 0: baseline=np.float64(0.03882014251433208)  candidate=np.float64(0.039025117987790806)\n    row 1: baseline=np.float64(0.039489687491840036)  candidate=np.float64(0.03901364885598337)",
+      "py_file": "round_03.py"
+    },
+    {
+      "round": 4,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 17991,
+        "output_tokens": 2436,
+        "total_tokens": 20427
+      },
+      "timing": null,
+      "message": "table: 2 rows x 2 columns: ['o_year', 'mkt_share']\nmismatched: 2/4 cells (50.0%) across 1/2 columns\n  mkt_share: 2/2 rows\n    row 0: baseline=np.float64(0.03882014251433208)  candidate=np.float64(0.039233095901993864)\n    row 1: baseline=np.float64(0.039489687491840036)  candidate=np.float64(0.03916159231482805)",
+      "py_file": "round_04.py"
+    },
+    {
+      "round": 5,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 20652,
+        "output_tokens": 2420,
+        "total_tokens": 23072
+      },
+      "timing": {
+        "baseline_eager_ms": 62.009,
+        "baseline_eager_spread_ms": 1.545,
+        "baseline_compile_ms": 64.43,
+        "baseline_compile_spread_ms": 2.696,
+        "candidate_ms": 56.721,
+        "candidate_spread_ms": 27.993,
+        "speedup_vs_eager": 1.093,
+        "speedup_vs_compile": 1.136,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_05.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 5,
+    "total_input_tokens": 76106,
+    "total_output_tokens": 12708,
+    "total_tokens": 88814,
+    "last_round": {
+      "round": 5,
+      "status": "pass",
+      "input_tokens": 20652,
+      "output_tokens": 2420,
+      "total_tokens": 23072
+    },
+    "max_speedup": {
+      "value": 1.136,
+      "round": 5
+    },
+    "best_correct_ms": {
+      "value": 56.721,
+      "round": 5,
+      "speedup_vs_compile": 1.136
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 11:19:52",
+    "finished_at": "2026-05-24 11:22:23",
+    "elapsed_seconds": 151.621
+  }
+}

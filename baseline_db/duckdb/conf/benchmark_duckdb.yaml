@@ -1,0 +1,19 @@
+defaults:
+  - _self_
+  - override hydra/job_logging: none
+  - override hydra/hydra_logging: none
+
+benchmark: tpch
+scale_factor: 10
+
+warmup: 2
+runs: 5
+limit: null
+debug: false
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .
+  job:
+    chdir: false

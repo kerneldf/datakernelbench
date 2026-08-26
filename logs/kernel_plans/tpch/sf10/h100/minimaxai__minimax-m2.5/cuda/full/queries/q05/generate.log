@@ -1,0 +1,8 @@
+baseline eager=74.967ms compile=79.207ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8401 out=11891
+  cuDF does not support conversion to host memory via the `tolist()` method. Consider using `.to_arrow().to_pylist()` to construct a Python list.
+round 2: status=pass correctness=pass in=11269 out=2447
+  compile_ref=79.207ms candidate=61.682ms speedup=1.284x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/cuda/full/q05.py from round 2 (61.682ms, speedup=1.284x, best correct)
+---- q05 ---- finished 2026-05-24 02:21:53 (elapsed 5m 39.7s)
+

@@ -1,0 +1,60 @@
+{
+  "query": "q20",
+  "passed": false,
+  "correct": false,
+  "output_source": "latest",
+  "output_round": 1,
+  "final_status": "fail",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/q20.py",
+  "baseline": {
+    "baseline_eager_ms": 60.342,
+    "baseline_eager_spread_ms": 0.378,
+    "baseline_compile_ms": 59.821,
+    "baseline_compile_spread_ms": 2.584,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 8892,
+        "output_tokens": 11685,
+        "total_tokens": 20577
+      },
+      "timing": null,
+      "message": "CUDA error: device-side assert triggered\nSearch for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_tee44hq2/q20.py\", line 246, in run_query\n    selected_idx_t = _query_core(\n        ps_keys_sorted, ps_avail_sorted, ps_supp_sorted,\n        li_uniq_keys, li_sums,\n        s_suppkey, s_row_idx,\n    )\n  File \"/tmp/dkb_kernel_plan_tee44hq2/q20.py\", line 138, in _query_core\n    qual_supp = out_supp[out_mask_ps.to(torch.bool)]\n                ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntorch.AcceleratorError: CUDA error: device-side assert triggered\nSearch for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n\n"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 1,
+    "total_input_tokens": 8892,
+    "total_output_tokens": 11685,
+    "total_tokens": 20577,
+    "last_round": {
+      "round": 1,
+      "status": "fail",
+      "input_tokens": 8892,
+      "output_tokens": 11685,
+      "total_tokens": 20577
+    },
+    "max_speedup": {
+      "value": null,
+      "round": null
+    },
+    "best_correct_ms": {
+      "value": null,
+      "round": null,
+      "speedup_vs_compile": null
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 07:25:17",
+    "finished_at": "2026-05-24 07:27:24",
+    "elapsed_seconds": 126.88
+  }
+}

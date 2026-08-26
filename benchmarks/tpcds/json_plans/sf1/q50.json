@@ -1,0 +1,274 @@
+[
+    {
+        "name": "TOP_N",
+        "children": [
+            {
+                "name": "PROJECTION",
+                "children": [
+                    {
+                        "name": "HASH_GROUP_BY",
+                        "children": [
+                            {
+                                "name": "PROJECTION",
+                                "children": [
+                                    {
+                                        "name": "PROJECTION",
+                                        "children": [
+                                            {
+                                                "name": "PROJECTION",
+                                                "children": [
+                                                    {
+                                                        "name": "HASH_JOIN",
+                                                        "children": [
+                                                            {
+                                                                "name": "HASH_JOIN",
+                                                                "children": [
+                                                                    {
+                                                                        "name": "SEQ_SCAN",
+                                                                        "children": [],
+                                                                        "extra_info": {
+                                                                            "Table": "memory.main.date_dim",
+                                                                            "Type": "Sequential Scan",
+                                                                            "Projections": "d_date_sk",
+                                                                            "Filters": "d_date_sk>=2450816 AND d_date_sk<=2452642",
+                                                                            "Estimated Cardinality": "73049"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "name": "HASH_JOIN",
+                                                                        "children": [
+                                                                            {
+                                                                                "name": "SEQ_SCAN",
+                                                                                "children": [],
+                                                                                "extra_info": {
+                                                                                    "Table": "memory.main.store_sales",
+                                                                                    "Type": "Sequential Scan",
+                                                                                    "Projections": [
+                                                                                        "ss_ticket_number",
+                                                                                        "ss_item_sk",
+                                                                                        "ss_sold_date_sk",
+                                                                                        "ss_customer_sk",
+                                                                                        "ss_store_sk"
+                                                                                    ],
+                                                                                    "Filters": "ss_customer_sk>=2",
+                                                                                    "Estimated Cardinality": "2880404"
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "name": "HASH_JOIN",
+                                                                                "children": [
+                                                                                    {
+                                                                                        "name": "SEQ_SCAN",
+                                                                                        "children": [],
+                                                                                        "extra_info": {
+                                                                                            "Table": "memory.main.store_returns",
+                                                                                            "Type": "Sequential Scan",
+                                                                                            "Projections": [
+                                                                                                "sr_ticket_number",
+                                                                                                "sr_item_sk",
+                                                                                                "sr_returned_date_sk",
+                                                                                                "sr_customer_sk"
+                                                                                            ],
+                                                                                            "Estimated Cardinality": "287867"
+                                                                                        }
+                                                                                    },
+                                                                                    {
+                                                                                        "name": "FILTER",
+                                                                                        "children": [
+                                                                                            {
+                                                                                                "name": "SEQ_SCAN",
+                                                                                                "children": [],
+                                                                                                "extra_info": {
+                                                                                                    "Table": "memory.main.date_dim",
+                                                                                                    "Type": "Sequential Scan",
+                                                                                                    "Projections": "d_date_sk",
+                                                                                                    "Filters": [
+                                                                                                        "d_year=2001",
+                                                                                                        "d_moy=8"
+                                                                                                    ],
+                                                                                                    "Estimated Cardinality": "585"
+                                                                                                }
+                                                                                            }
+                                                                                        ],
+                                                                                        "extra_info": {
+                                                                                            "Expression": "(d_date_sk BETWEEN 2450820 AND 2452822)",
+                                                                                            "Estimated Cardinality": "585"
+                                                                                        }
+                                                                                    }
+                                                                                ],
+                                                                                "extra_info": {
+                                                                                    "Join Type": "INNER",
+                                                                                    "Conditions": "sr_returned_date_sk = d_date_sk",
+                                                                                    "Estimated Cardinality": "2305"
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "extra_info": {
+                                                                            "Join Type": "INNER",
+                                                                            "Conditions": [
+                                                                                "ss_ticket_number = sr_ticket_number",
+                                                                                "ss_item_sk = sr_item_sk",
+                                                                                "ss_customer_sk = sr_customer_sk"
+                                                                            ],
+                                                                            "Estimated Cardinality": "18883"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "extra_info": {
+                                                                    "Join Type": "INNER",
+                                                                    "Conditions": "d_date_sk = ss_sold_date_sk",
+                                                                    "Estimated Cardinality": "18883"
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "SEQ_SCAN",
+                                                                "children": [],
+                                                                "extra_info": {
+                                                                    "Table": "memory.main.store",
+                                                                    "Type": "Sequential Scan",
+                                                                    "Projections": [
+                                                                        "s_store_sk",
+                                                                        "s_store_name",
+                                                                        "s_company_id",
+                                                                        "s_street_number",
+                                                                        "s_street_name",
+                                                                        "s_street_type",
+                                                                        "s_suite_number",
+                                                                        "s_city",
+                                                                        "s_county",
+                                                                        "s_state",
+                                                                        "s_zip"
+                                                                    ],
+                                                                    "Filters": "s_store_sk<=10",
+                                                                    "Estimated Cardinality": "12"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "extra_info": {
+                                                            "Join Type": "INNER",
+                                                            "Conditions": "ss_store_sk = s_store_sk",
+                                                            "Estimated Cardinality": "56650"
+                                                        }
+                                                    }
+                                                ],
+                                                "extra_info": {
+                                                    "Projections": [
+                                                        "s_store_name",
+                                                        "s_company_id",
+                                                        "s_street_number",
+                                                        "s_street_name",
+                                                        "s_street_type",
+                                                        "s_suite_number",
+                                                        "s_city",
+                                                        "s_county",
+                                                        "s_state",
+                                                        "s_zip",
+                                                        "(sr_returned_date_sk - ss_sold_date_sk)"
+                                                    ],
+                                                    "Estimated Cardinality": "56650"
+                                                }
+                                            }
+                                        ],
+                                        "extra_info": {
+                                            "Projections": [
+                                                "__internal_compress_string_ubigint(#0)",
+                                                "__internal_compress_integral_utinyint(#1, 1)",
+                                                "__internal_compress_string_uinteger(#2)",
+                                                "__internal_compress_string_uhugeint(#3)",
+                                                "__internal_compress_string_uhugeint(#4)",
+                                                "__internal_compress_string_uhugeint(#5)",
+                                                "__internal_compress_string_uhugeint(#6)",
+                                                "#7",
+                                                "__internal_compress_string_uinteger(#8)",
+                                                "__internal_compress_string_ubigint(#9)",
+                                                "#10"
+                                            ],
+                                            "Estimated Cardinality": "56650"
+                                        }
+                                    }
+                                ],
+                                "extra_info": {
+                                    "Projections": [
+                                        "s_store_name",
+                                        "s_company_id",
+                                        "s_street_number",
+                                        "s_street_name",
+                                        "s_street_type",
+                                        "s_suite_number",
+                                        "s_city",
+                                        "s_county",
+                                        "s_state",
+                                        "s_zip",
+                                        "CASE  WHEN ((#10 <= 30)) THEN (1) ELSE 0 END",
+                                        "CASE  WHEN (((#10 > 30) AND (#10 <= 60))) THEN (1) ELSE 0 END",
+                                        "CASE  WHEN (((#10 > 60) AND (#10 <= 90))) THEN (1) ELSE 0 END",
+                                        "CASE  WHEN (((#10 > 90) AND (#10 <= 120))) THEN (1) ELSE 0 END",
+                                        "CASE  WHEN ((#10 > 120)) THEN (1) ELSE 0 END"
+                                    ],
+                                    "Estimated Cardinality": "56650"
+                                }
+                            }
+                        ],
+                        "extra_info": {
+                            "Groups": [
+                                "#0",
+                                "#1",
+                                "#2",
+                                "#3",
+                                "#4",
+                                "#5",
+                                "#6",
+                                "#7",
+                                "#8",
+                                "#9"
+                            ],
+                            "Aggregates": [
+                                "sum(#10)",
+                                "sum(#11)",
+                                "sum(#12)",
+                                "sum(#13)",
+                                "sum(#14)"
+                            ],
+                            "Estimated Cardinality": "56650"
+                        }
+                    }
+                ],
+                "extra_info": {
+                    "Projections": [
+                        "__internal_decompress_string(#0)",
+                        "__internal_decompress_integral_bigint(#1, 1)",
+                        "__internal_decompress_string(#2)",
+                        "__internal_decompress_string(#3)",
+                        "__internal_decompress_string(#4)",
+                        "__internal_decompress_string(#5)",
+                        "__internal_decompress_string(#6)",
+                        "#7",
+                        "__internal_decompress_string(#8)",
+                        "__internal_decompress_string(#9)",
+                        "#10",
+                        "#11",
+                        "#12",
+                        "#13",
+                        "#14"
+                    ],
+                    "Estimated Cardinality": "56650"
+                }
+            }
+        ],
+        "extra_info": {
+            "Top": "100",
+            "Order By": [
+                "memory.main.store.s_store_name ASC",
+                "memory.main.store.s_company_id ASC",
+                "memory.main.store.s_street_number ASC",
+                "memory.main.store.s_street_name ASC",
+                "memory.main.store.s_street_type ASC",
+                "memory.main.store.s_suite_number ASC",
+                "memory.main.store.s_city ASC",
+                "memory.main.store.s_county ASC",
+                "memory.main.store.s_state ASC",
+                "memory.main.store.s_zip ASC"
+            ]
+        }
+    }
+]

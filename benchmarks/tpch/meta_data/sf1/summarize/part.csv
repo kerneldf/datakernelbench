@@ -1,0 +1,10 @@
+column_name,column_type,min,max,approx_unique,avg,std,q25,q50,q75,count,null_percentage
+p_partkey,BIGINT,1,200000,186412,100000.5,57735.17125634945,50000,100000,150000,200000,0.0
+p_name,VARCHAR,almond antique blue royal burnished,yellow white seashell lavender black,190633,,,,,,200000,0.0
+p_mfgr,VARCHAR,Manufacturer#1,Manufacturer#5,4,,,,,,200000,0.0
+p_brand,VARCHAR,Brand#11,Brand#55,29,,,,,,200000,0.0
+p_type,VARCHAR,ECONOMY ANODIZED BRASS,STANDARD POLISHED TIN,141,,,,,,200000,0.0
+p_size,INTEGER,1,50,45,25.427105,14.441558749389538,13,25,38,200000,0.0
+p_container,VARCHAR,JUMBO BAG,WRAP PKG,37,,,,,,200000,0.0
+p_retailprice,"DECIMAL(15,2)",901.00,2098.99,18240,1499.496,294.67383409007,1249,1500,1750,200000,0.0
+p_comment,VARCHAR, Tires,zzle? fur,165077,,,,,,200000,0.0

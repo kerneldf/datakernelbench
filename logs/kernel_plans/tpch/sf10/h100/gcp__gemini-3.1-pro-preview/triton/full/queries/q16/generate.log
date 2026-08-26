@@ -1,0 +1,10 @@
+baseline eager=55.871ms compile=56.000ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=9792 out=16380
+  unterminated string literal (detected at line 4) (q16.py, line 4)
+round 2: status=fail correctness=error_run_candidate in=10879 out=10154
+  name 'triton' is not defined
+round 3: status=pass correctness=pass in=14683 out=2888
+  compile_ref=56.0ms candidate=40.211ms speedup=1.393x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/gcp__gemini-3.1-pro-preview/triton/full/q16.py from round 3 (40.211ms, speedup=1.393x, best correct)
+---- q16 ---- finished 2026-05-24 07:31:18 (elapsed 4m 31.1s)
+

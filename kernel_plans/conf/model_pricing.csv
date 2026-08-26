@@ -1,0 +1,6 @@
+model_name,litellm_model_name,input_cost_per_1m_tokens,output_cost_per_1m_tokens
+aws/claude-opus-4-7,bedrock/us.anthropic.claude-opus-4-7,3.8000,19.0000
+aws/claude-sonnet-4-6,bedrock/us.anthropic.claude-sonnet-4-6,2.2800,11.4000
+aws/claude-haiku-4-5,bedrock/us.anthropic.claude-haiku-4-5-20251001-v1:0,0.7600,3.8000
+azure/gpt-5.5,azure/gpt-5.5,2.5000,15.0000
+gcp/gemini-3.1-pro-preview,vertex_ai/gemini-3.1-pro-preview,2.0000,12.0000

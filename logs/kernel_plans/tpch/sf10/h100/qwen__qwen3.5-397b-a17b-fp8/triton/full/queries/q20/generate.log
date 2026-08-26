@@ -1,0 +1,10 @@
+baseline eager=60.342ms compile=59.821ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9433 out=10767
+  "fill_cuda" not implemented for 'Int1'
+round 2: status=fail correctness=mismatch_rows in=13076 out=3064
+  table: 1804 rows x 2 columns: ['s_name', 's_address']
+round 3: status=pass correctness=pass in=15956 out=3493
+  compile_ref=59.821ms candidate=51.492ms speedup=1.162x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/q20.py from round 3 (51.492ms, speedup=1.162x, best correct)
+---- q20 ---- finished 2026-05-24 02:41:56 (elapsed 3m 1.9s)
+

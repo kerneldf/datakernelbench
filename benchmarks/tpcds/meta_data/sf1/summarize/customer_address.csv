@@ -1,0 +1,14 @@
+column_name,column_type,min,max,approx_unique,avg,std,q25,q50,q75,count,null_percentage
+ca_address_sk,BIGINT,1,50000,45031,25000.5,14433.90106658626,12500,25000,37500,50000,0.0
+ca_address_id,VARCHAR,AAAAAAAAAAABAAAA,AAAAAAAAPPPLAAAA,42592,,,,,,50000,0.0
+ca_street_number,VARCHAR,1,999,1082,,,,,,50000,3.06
+ca_street_name,VARCHAR,10th ,Woodland Woodland,6651,,,,,,50000,2.96
+ca_street_type,VARCHAR,Ave,Wy,17,,,,,,50000,3.0
+ca_suite_number,VARCHAR,Suite 0,Suite Y,72,,,,,,50000,2.97
+ca_city,VARCHAR,Aberdeen,Youngstown,641,,,,,,50000,3.04
+ca_county,VARCHAR,Abbeville County,Ziebach County,1705,,,,,,50000,2.93
+ca_state,VARCHAR,AK,WY,55,,,,,,50000,3.1
+ca_zip,VARCHAR,00601,99981,4249,,,,,,50000,3.08
+ca_country,VARCHAR,United States,United States,1,,,,,,50000,3.05
+ca_gmt_offset,"DECIMAL(5,2)",-10.00,-5.00,6,-5.863595078853934,0.8713529457654385,-6,-6,-5,50000,3.11
+ca_location_type,VARCHAR,apartment,single family,3,,,,,,50000,2.98

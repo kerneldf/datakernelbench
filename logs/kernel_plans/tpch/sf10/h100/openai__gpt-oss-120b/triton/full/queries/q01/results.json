@@ -1,0 +1,143 @@
+{
+  "query": "q01",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 6,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/triton/full/q01.py",
+  "baseline": {
+    "baseline_eager_ms": 521.457,
+    "baseline_eager_spread_ms": 6.784,
+    "baseline_compile_ms": 296.175,
+    "baseline_compile_spread_ms": 31.54,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 8424,
+        "output_tokens": 4684,
+        "total_tokens": 13108
+      },
+      "timing": null,
+      "message": "name 'triton' is not defined",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan__9r9qcjh/q01.py\", line 317, in run_query\n    ) = _query_core(\n        ~~~~~~~~~~~^\n        l_returnflag_code_t,\n        ^^^^^^^^^^^^^^^^^^^^\n    ...<6 lines>...\n        shipdate_hi_days,\n        ^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan__9r9qcjh/q01.py\", line 223, in _query_core\n    sum_qty, sum_base, sum_disc_price, sum_charge, sum_disc, count = _launch_fused_agg(\n                                                                     ~~~~~~~~~~~~~~~~~^\n        l_returnflag_code,\n        ^^^^^^^^^^^^^^^^^^\n    ...<6 lines>...\n        shipdate_hi_days,\n        ^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan__9r9qcjh/q01.py\", line 126, in _launch_fused_agg\n    _K._q1_fused_kernel[grid](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~^\n        rf_code,\n        ^^^^^^^^\n    ...<13 lines>...\n        n,\n        ^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 164, in _bench\n    return self.do_bench(kernel_call, quantiles=(0.5, 0.2, 0.8))\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/testing.py\", line 149, in do_bench\n    fn()\n    ~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 150, in kernel_call\n    self.fn.run(\n    ~~~~~~~~~~~^\n        *args,\n        ^^^^^^\n        **current,\n        ^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 754, in run\n    grid = grid(bound_args)\n  File \"/tmp/dkb_kernel_plan__9r9qcjh/q01.py\", line 124, in <lambda>\n    grid = lambda meta: (triton.cdiv(n, meta[\"BLOCK_SIZE\"]),)\n                         ^^^^^^\nNameError: name 'triton' is not defined\n"
+    },
+    {
+      "round": 2,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 12601,
+        "output_tokens": 3561,
+        "total_tokens": 16162
+      },
+      "timing": null,
+      "message": "at 42:37:\n\n    # Derived expressions\n    disc_price = price * (1.0 - disc)\n    charge = disc_price * (1.0 + tax)\n\n    # Atomic accumulations (fp64 for sums, int32 for count)\n    tl.atomic_add(OUT_SUM_QTY + group, qty)\n    tl.atomic_add(OUT_SUM_BASE + group, price)\n    tl.atomic_add(OUT_SUM_DISC_PRICE + group, disc_price)\n    tl.atomic_add(OUT_SUM_CHARGE + group, charge)\n    tl.atomic_add(OUT_SUM_DISC + group, disc)\n    tl.atomic_add(OUT_COUNT + group, tl.int32(1))\n                                     ^\nTypeError(\"'dtype' object is not callable\")",
+      "py_file": "round_02.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_1l8bto_b/q01.py\", line 314, in run_query\n    ) = _query_core(\n        ~~~~~~~~~~~^\n        l_returnflag_code_t,\n        ^^^^^^^^^^^^^^^^^^^^\n    ...<6 lines>...\n        shipdate_hi_days,\n        ^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan_1l8bto_b/q01.py\", line 222, in _query_core\n     sum_charge, sum_disc, count) = _launch_fused_agg(\n                                    ~~~~~~~~~~~~~~~~~^\n        l_returnflag_code,\n        ^^^^^^^^^^^^^^^^^^\n    ...<6 lines>...\n        shipdate_hi_days,\n        ^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan_1l8bto_b/q01.py\", line 126, in _launch_fused_agg\n    _K._q1_fused_kernel[grid](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~^\n        rf_code,\n        ^^^^^^^^\n    ...<13 lines>...\n        n,\n        ^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 164, in _bench\n    return self.do_bench(kernel_call, quantiles=(0.5, 0.2, 0.8))\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/testing.py\", line 149, in do_bench\n    fn()\n    ~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 150, in kernel_call\n    self.fn.run(\n    ~~~~~~~~~~~^\n        *args,\n        ^^^^^^\n        **current,\n        ^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 739, in run\n    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 884, in _do_compile\n    kernel = self.compile(src, target=target, options=options.__dict__)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 307, in compile\n    module = src.make_ir(target, options, codegen_fns, module_map, context)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 80, in make_ir\n    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,\n                       module_map=module_map)\ntriton.compiler.errors.CompilationError: at 42:37:\n\n    # Derived expressions\n    disc_price = price * (1.0 - disc)\n    charge = disc_price * (1.0 + tax)\n\n    # Atomic accumulations (fp64 for sums, int32 for count)\n    tl.atomic_add(OUT_SUM_QTY + group, qty)\n    tl.atomic_add(OUT_SUM_BASE + group, price)\n    tl.atomic_add(OUT_SUM_DISC_PRICE + group, disc_price)\n    tl.atomic_add(OUT_SUM_CHARGE + group, charge)\n    tl.atomic_add(OUT_SUM_DISC + group, disc)\n    tl.atomic_add(OUT_COUNT + group, tl.int32(1))\n                                     ^\nTypeError(\"'dtype' object is not callable\")\n"
+    },
+    {
+      "round": 3,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 17168,
+        "output_tokens": 3293,
+        "total_tokens": 20461
+      },
+      "timing": null,
+      "message": "at 33:26:\n    rf = tl.load(RF_PTR + offs, mask=keep, other=0)\n    ls = tl.load(LS_PTR + offs, mask=keep, other=0)\n    qty = tl.load(QTY_PTR + offs, mask=keep, other=0.0)\n    price = tl.load(PRICE_PTR + offs, mask=keep, other=0.0)\n    disc = tl.load(DISC_PTR + offs, mask=keep, other=0.0)\n    tax = tl.load(TAX_PTR + offs, mask=keep, other=0.0)\n\n    # Compute dense group key (fits in int32)\n    group = rf * 256 + ls\n\n    # Derived values (use float64 literals)\n    disc_price = price * (tl.float64(1.0) - disc)\n                          ^\nTypeError(\"'dtype' object is not callable\")",
+      "py_file": "round_03.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_eovgrlzf/q01.py\", line 321, in run_query\n    ) = _query_core(\n        ~~~~~~~~~~~^\n        l_returnflag_code_t,\n        ^^^^^^^^^^^^^^^^^^^^\n    ...<6 lines>...\n        shipdate_hi_days,\n        ^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan_eovgrlzf/q01.py\", line 229, in _query_core\n    ) = _launch_fused_agg(\n        ~~~~~~~~~~~~~~~~~^\n        l_returnflag_code,\n        ^^^^^^^^^^^^^^^^^^\n    ...<6 lines>...\n        shipdate_hi_days,\n        ^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan_eovgrlzf/q01.py\", line 126, in _launch_fused_agg\n    _K._q1_fused_kernel[grid](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~^\n        rf_code,\n        ^^^^^^^^\n    ...<13 lines>...\n        n,\n        ^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 164, in _bench\n    return self.do_bench(kernel_call, quantiles=(0.5, 0.2, 0.8))\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/testing.py\", line 149, in do_bench\n    fn()\n    ~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 150, in kernel_call\n    self.fn.run(\n    ~~~~~~~~~~~^\n        *args,\n        ^^^^^^\n        **current,\n        ^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 739, in run\n    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 884, in _do_compile\n    kernel = self.compile(src, target=target, options=options.__dict__)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 307, in compile\n    module = src.make_ir(target, options, codegen_fns, module_map, context)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 80, in make_ir\n    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,\n                       module_map=module_map)\ntriton.compiler.errors.CompilationError: at 33:26:\n    rf = tl.load(RF_PTR + offs, mask=keep, other=0)\n    ls = tl.load(LS_PTR + offs, mask=keep, other=0)\n    qty = tl.load(QTY_PTR + offs, mask=keep, other=0.0)\n    price = tl.load(PRICE_PTR + offs, mask=keep, other=0.0)\n    disc = tl.load(DISC_PTR + offs, mask=keep, other=0.0)\n    tax = tl.load(TAX_PTR + offs, mask=keep, other=0.0)\n\n    # Compute dense group key (fits in int32)\n    group = rf * 256 + ls\n\n    # Derived values (use float64 literals)\n    disc_price = price * (tl.float64(1.0) - disc)\n                          ^\nTypeError(\"'dtype' object is not callable\")\n"
+    },
+    {
+      "round": 4,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 21792,
+        "output_tokens": 3503,
+        "total_tokens": 25295
+      },
+      "timing": null,
+      "message": "table: 4 rows x 10 columns: ['l_returnflag', 'l_linestatus', 'sum_qty', 'sum_base_price', 'sum_disc_price', 'sum_charge', 'avg_qty', 'avg_price', 'avg_disc', 'count_order']\nmismatched: 4/40 cells (10.0%) across 4/10 columns\n  avg_qty: 1/4 rows\n    row 0: baseline=np.float64(25.500975103007097)  candidate=np.float64(24.125029364001918)\n  avg_price: 1/4 rows\n    row 0: baseline=np.float64(38237.151008953624)  candidate=np.float64(36174.004608080904)\n  avg_disc: 1/4 rows\n    row 0: baseline=np.float64(0.050006574542790366)  candidate=np.float64(0.04730839014448859)\n  count_order: 1/4 rows\n    row 0: baseline=np.int64(14804077)  candidate=np.int64(15648412)",
+      "py_file": "round_04.py"
+    },
+    {
+      "round": 5,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 24961,
+        "output_tokens": 4125,
+        "total_tokens": 29086
+      },
+      "timing": null,
+      "message": "at 44:25:\n    disc_price = price * (1.0 - disc)\n    charge = disc_price * (1.0 + tax)\n\n    # Atomic accumulation per group\n    tl.atomic_add(OUT_SUM_QTY + group, qty)\n    tl.atomic_add(OUT_SUM_BASE + group, price)\n    tl.atomic_add(OUT_SUM_DISC_PRICE + group, disc_price)\n    tl.atomic_add(OUT_SUM_CHARGE + group, charge)\n    tl.atomic_add(OUT_SUM_DISC + group, disc)\n\n    # Conditional count increment\n    inc = tl.where(keep, tl.int32(1), tl.int32(0))\n                         ^\nTypeError(\"'dtype' object is not callable\")",
+      "py_file": "round_05.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_ij1w1fs1/q01.py\", line 322, in run_query\n    ) = _query_core(\n        ~~~~~~~~~~~^\n        l_returnflag_code_t,\n        ^^^^^^^^^^^^^^^^^^^^\n    ...<6 lines>...\n        shipdate_hi_days,\n        ^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan_ij1w1fs1/q01.py\", line 230, in _query_core\n    ) = _launch_fused_agg(\n        ~~~~~~~~~~~~~~~~~^\n        l_returnflag_code,\n        ^^^^^^^^^^^^^^^^^^\n    ...<6 lines>...\n        shipdate_hi_days,\n        ^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan_ij1w1fs1/q01.py\", line 129, in _launch_fused_agg\n    _K._q1_fused_kernel[grid](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~^\n        rf_code,\n        ^^^^^^^^\n    ...<13 lines>...\n        n,\n        ^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 164, in _bench\n    return self.do_bench(kernel_call, quantiles=(0.5, 0.2, 0.8))\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/testing.py\", line 149, in do_bench\n    fn()\n    ~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 150, in kernel_call\n    self.fn.run(\n    ~~~~~~~~~~~^\n        *args,\n        ^^^^^^\n        **current,\n        ^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 739, in run\n    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 884, in _do_compile\n    kernel = self.compile(src, target=target, options=options.__dict__)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 307, in compile\n    module = src.make_ir(target, options, codegen_fns, module_map, context)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 80, in make_ir\n    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,\n                       module_map=module_map)\ntriton.compiler.errors.CompilationError: at 44:25:\n    disc_price = price * (1.0 - disc)\n    charge = disc_price * (1.0 + tax)\n\n    # Atomic accumulation per group\n    tl.atomic_add(OUT_SUM_QTY + group, qty)\n    tl.atomic_add(OUT_SUM_BASE + group, price)\n    tl.atomic_add(OUT_SUM_DISC_PRICE + group, disc_price)\n    tl.atomic_add(OUT_SUM_CHARGE + group, charge)\n    tl.atomic_add(OUT_SUM_DISC + group, disc)\n\n    # Conditional count increment\n    inc = tl.where(keep, tl.int32(1), tl.int32(0))\n                         ^\nTypeError(\"'dtype' object is not callable\")\n"
+    },
+    {
+      "round": 6,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 29503,
+        "output_tokens": 3270,
+        "total_tokens": 32773
+      },
+      "timing": {
+        "baseline_eager_ms": 521.457,
+        "baseline_eager_spread_ms": 6.784,
+        "baseline_compile_ms": 296.175,
+        "baseline_compile_spread_ms": 31.54,
+        "candidate_ms": 227.08,
+        "candidate_spread_ms": 21.175,
+        "speedup_vs_eager": 2.296,
+        "speedup_vs_compile": 1.304,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_06.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 6,
+    "total_input_tokens": 114449,
+    "total_output_tokens": 22436,
+    "total_tokens": 136885,
+    "last_round": {
+      "round": 6,
+      "status": "pass",
+      "input_tokens": 29503,
+      "output_tokens": 3270,
+      "total_tokens": 32773
+    },
+    "max_speedup": {
+      "value": 1.304,
+      "round": 6
+    },
+    "best_correct_ms": {
+      "value": 227.08,
+      "round": 6,
+      "speedup_vs_compile": 1.304
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 01:27:23",
+    "finished_at": "2026-05-24 01:30:06",
+    "elapsed_seconds": 163.652
+  }
+}

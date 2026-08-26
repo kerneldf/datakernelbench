@@ -1,0 +1,12 @@
+baseline eager=60.342ms compile=59.821ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=10993 out=5350
+  run_query exceeded correctness timeout: 65000.5ms > max(1min, 20×59.8ms)=60000.0ms (baseline_compile=59.8ms)
+round 2: status=fail correctness=error_run_candidate in=16499 out=4188
+  run_query exceeded correctness timeout: 65001.7ms > max(1min, 20×59.8ms)=60000.0ms (baseline_compile=59.8ms)
+round 3: status=no_speedup correctness=pass in=20843 out=4311
+  compile_ref=59.821ms candidate=114.613ms speedup=0.522x
+round 4: status=pass correctness=pass in=25324 out=2454
+  compile_ref=59.821ms candidate=47.935ms speedup=1.248x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/full/q20.py from round 4 (47.935ms, speedup=1.248x, best correct)
+---- q20 ---- finished 2026-05-24 01:52:06 (elapsed 6m 12.1s)
+

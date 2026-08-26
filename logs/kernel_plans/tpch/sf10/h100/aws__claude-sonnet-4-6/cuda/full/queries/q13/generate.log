@@ -1,0 +1,12 @@
+baseline eager=61.622ms compile=61.660ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9623 out=3529
+  run_query exceeded timed timeout: 433.1ms > 3×61.7ms=185.0ms (baseline_compile=61.7ms)
+round 2: status=no_speedup correctness=pass in=13300 out=2492
+  compile_ref=61.66ms candidate=59.896ms speedup=1.029x
+round 3: status=fail correctness=mismatch_values in=15962 out=3849
+  table: 45 rows x 2 columns: ['c_count', 'custdist']
+round 4: status=pass correctness=pass in=20125 out=2793
+  compile_ref=61.66ms candidate=40.267ms speedup=1.531x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/q13.py from round 4 (40.267ms, speedup=1.531x, best correct)
+---- q13 ---- finished 2026-05-24 01:52:23 (elapsed 5m 26.3s)
+

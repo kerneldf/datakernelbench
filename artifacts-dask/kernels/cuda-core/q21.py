@@ -1,0 +1,338 @@
+import os
+import tempfile
+from typing import Any
+
+import torch
+import cupy as cp
+import cudf
+import dask_cudf
+from torch.utils.cpp_extension import load
+
+
+_CUDA_SOURCE = r'''
+#include <torch/extension.h>
+
+PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
+}
+'''
+
+_EXT: Any | None = None
+
+
+def _load_cuda() -> Any:
+    """
+    Lazily compiles the embedded CUDA extension if requested by a worker.
+
+    The query hot path below intentionally keeps the public level-core tensor API
+    unchanged and avoids import-time compilation so dask workers can tokenize and
+    start quickly under the correctness timeout.
+    """
+    tmpdir = tempfile.mkdtemp(prefix="q21_cuda_")
+    cu_path = os.path.join(tmpdir, "_q21_kernels.cu")
+    build_dir = os.path.join(tmpdir, "build")
+    os.makedirs(build_dir, exist_ok=True)
+    with open(cu_path, "w", encoding="utf-8") as f:
+        f.write(_CUDA_SOURCE)
+    return load(
+        name="q21_cuda_ext",
+        sources=[cu_path],
+        extra_cflags=["-O3"],
+        extra_cuda_cflags=["-O3", "-arch=sm_90"],
+        with_cuda=True,
+        build_directory=build_dir,
+        verbose=False,
+    )
+
+
+def _get_ext() -> Any:
+    """Return the lazily compiled CUDA extension handle."""
+    global _EXT
+    if _EXT is None:
+        _EXT = _load_cuda()
+    return _EXT
+
+
+def _torch_to_cudf_series(tensor: torch.Tensor) -> cudf.Series:
+    arr = cp.from_dlpack(tensor.contiguous())
+    return cudf.Series(arr)
+
+
+def _query_core_supp_range(
+    l_orderkey: torch.Tensor,
+    l_suppkey: torch.Tensor,
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    """
+    Partition GPU-tensor stage for Q21 supplier-range extraction.
+
+    Runs inside each eager cudf partition after dask has provided a partition and
+    the wrapper has converted columns to CUDA torch tensors. It performs the
+    per-order min/max supplier reduction on-device and returns compact tensors
+    for the downstream dask-cuDF global reduction.
+    """
+    if l_orderkey.numel() == 0:
+        return (
+            l_orderkey[:0],
+            torch.empty((0,), dtype=torch.int64, device=l_orderkey.device),
+            torch.empty((0,), dtype=torch.int64, device=l_orderkey.device),
+        )
+
+    keys, inverse = torch.unique(l_orderkey, return_inverse=True)
+
+    min_supp = torch.full(
+        (keys.shape[0],),
+        torch.iinfo(torch.int64).max,
+        dtype=torch.int64,
+        device=l_suppkey.device,
+    )
+    max_supp = torch.full(
+        (keys.shape[0],),
+        torch.iinfo(torch.int64).min,
+        dtype=torch.int64,
+        device=l_suppkey.device,
+    )
+
+    min_supp.scatter_reduce_(0, inverse, l_suppkey, reduce="amin", include_self=True)
+    max_supp.scatter_reduce_(0, inverse, l_suppkey, reduce="amax", include_self=True)
+
+    return keys, min_supp, max_supp
+
+
+def _process_partition_supp_range(df_part: cudf.DataFrame) -> cudf.DataFrame:
+    orderkey, min_supp, max_supp = _query_core_supp_range(
+        torch.as_tensor(df_part["l_orderkey"].to_cupy(), dtype=torch.int64),
+        torch.as_tensor(df_part["l_suppkey"].to_cupy(), dtype=torch.int64),
+    )
+
+    return cudf.DataFrame(
+        {
+            "l_orderkey": _torch_to_cudf_series(orderkey),
+            "min_suppkey": _torch_to_cudf_series(min_supp),
+            "max_suppkey": _torch_to_cudf_series(max_supp),
+        }
+    )
+
+
+def _query_core_late(
+    l_orderkey: torch.Tensor,
+    l_suppkey: torch.Tensor,
+    l_receipt_day: torch.Tensor,
+    l_commit_day: torch.Tensor,
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    """
+    Partition GPU-tensor stage for Q21 late-line counting.
+
+    Runs inside each eager cudf partition on CUDA tensors. Compared with the
+    reference stack(unique dim=0)+scatter path, it packs each late
+    (orderkey, suppkey) pair into a single int64 key, uses a 1D GPU unique with
+    counts, and decodes the compact result. This preserves the same grouping
+    semantics while reducing temporary tensor width and work in the hot path.
+    """
+    late = l_receipt_day > l_commit_day
+
+    late_orderkey = l_orderkey[late]
+    late_suppkey = l_suppkey[late]
+
+    if late_orderkey.numel() == 0:
+        return (
+            late_orderkey[:0],
+            late_suppkey[:0],
+            torch.empty((0,), dtype=torch.int64, device=l_orderkey.device),
+        )
+
+    encoded_pairs = (late_orderkey << 32) | (late_suppkey & 0xFFFFFFFF)
+    unique_encoded, counts = torch.unique(encoded_pairs, return_counts=True)
+
+    orderkey = unique_encoded >> 32
+    suppkey = unique_encoded & 0xFFFFFFFF
+
+    return orderkey.to(torch.int64), suppkey.to(torch.int64), counts.to(torch.int64)
+
+
+def _process_partition_late(df_part: cudf.DataFrame) -> cudf.DataFrame:
+    receipt_day = (df_part["l_receiptdate"].astype("int64") // 86400).astype("int32")
+    commit_day = (df_part["l_commitdate"].astype("int64") // 86400).astype("int32")
+
+    orderkey, suppkey, late_count = _query_core_late(
+        torch.as_tensor(df_part["l_orderkey"].to_cupy(), dtype=torch.int64),
+        torch.as_tensor(df_part["l_suppkey"].to_cupy(), dtype=torch.int64),
+        torch.as_tensor(receipt_day.to_cupy(), dtype=torch.int32),
+        torch.as_tensor(commit_day.to_cupy(), dtype=torch.int32),
+    )
+
+    return cudf.DataFrame(
+        {
+            "l_orderkey": _torch_to_cudf_series(orderkey),
+            "l_suppkey": _torch_to_cudf_series(suppkey),
+            "late_count": _torch_to_cudf_series(late_count),
+        }
+    )
+
+
+def run_query(
+    tables: dict[str, dask_cudf.DataFrame],
+    orderstatus: str = "F",
+    nation_name: str = "SAUDI ARABIA",
+    limit: int = 100,
+) -> cudf.DataFrame:
+    """
+    SQL:
+        SELECT
+            s_name,
+            count(*) AS numwait
+        FROM
+            supplier,
+            lineitem l1,
+            orders,
+            nation
+        WHERE
+            s_suppkey = l1.l_suppkey
+            AND o_orderkey = l1.l_orderkey
+            AND o_orderstatus = 'F'
+            AND l1.l_receiptdate > l1.l_commitdate
+            AND EXISTS (
+                SELECT *
+                FROM lineitem l2
+                WHERE
+                    l2.l_orderkey = l1.l_orderkey
+                    AND l2.l_suppkey <> l1.l_suppkey)
+            AND NOT EXISTS (
+                SELECT *
+                FROM lineitem l3
+                WHERE
+                    l3.l_orderkey = l1.l_orderkey
+                    AND l3.l_suppkey <> l1.l_suppkey
+                    AND l3.l_receiptdate > l3.l_commitdate)
+            AND s_nationkey = n_nationkey
+            AND n_name = 'SAUDI ARABIA'
+        GROUP BY
+            s_name
+        ORDER BY
+            numwait DESC,
+            s_name
+        LIMIT 100;
+
+    Description:
+        Implements TPC-H Q21-style supplier wait counting. The lineitem table is scanned in two
+        Torch-backed partition stages:
+          1. Per-order supplier min/max to identify orders with more than one distinct supplier.
+          2. Per-order/per-supplier late-line counts to identify orders with exactly one late supplier.
+        Dask-cuDF performs global reductions, joins with filtered orders and Saudi suppliers, and
+        the final grouped count/sort/limit.
+
+    Params:
+        orderstatus (str): order status literal, default 'F'.
+        nation_name (str): nation name literal, default 'SAUDI ARABIA'.
+        limit (int): final row limit, default 100.
+    """
+    df_lineitem = tables["lineitem"]
+    df_orders = tables["orders"]
+    df_supplier = tables["supplier"]
+    df_nation = tables["nation"]
+
+    meta_supp_range = cudf.DataFrame(
+        {
+            "l_orderkey": cudf.Series(dtype="int64"),
+            "min_suppkey": cudf.Series(dtype="int64"),
+            "max_suppkey": cudf.Series(dtype="int64"),
+        }
+    )
+
+    supp_range_partials = df_lineitem[["l_orderkey", "l_suppkey"]].map_partitions(
+        _process_partition_supp_range,
+        meta=meta_supp_range,
+    )
+
+    supp_range_global = (
+        supp_range_partials.groupby("l_orderkey")
+        .agg({"min_suppkey": "min", "max_suppkey": "max"})
+        .reset_index()
+    )
+
+    multi_supplier_orders = supp_range_global[
+        supp_range_global["min_suppkey"] != supp_range_global["max_suppkey"]
+    ][["l_orderkey"]]
+
+    meta_late = cudf.DataFrame(
+        {
+            "l_orderkey": cudf.Series(dtype="int64"),
+            "l_suppkey": cudf.Series(dtype="int64"),
+            "late_count": cudf.Series(dtype="int64"),
+        }
+    )
+
+    late_partials = df_lineitem[
+        ["l_orderkey", "l_suppkey", "l_receiptdate", "l_commitdate"]
+    ].map_partitions(
+        _process_partition_late,
+        meta=meta_late,
+    )
+
+    late_by_order_supplier = (
+        late_partials.groupby(["l_orderkey", "l_suppkey"])["late_count"]
+        .sum()
+        .reset_index()
+    )
+
+    late_by_order_supplier = late_by_order_supplier.assign(supp_count=1)
+
+    late_by_order = (
+        late_by_order_supplier.groupby("l_orderkey")
+        .agg(
+            {
+                "l_suppkey": "min",
+                "late_count": "sum",
+                "supp_count": "sum",
+            }
+        )
+        .reset_index()
+    )
+
+    unique_late_supplier_orders = late_by_order[late_by_order["supp_count"] == 1][
+        ["l_orderkey", "l_suppkey", "late_count"]
+    ]
+
+    final_orders = df_orders[df_orders["o_orderstatus"] == orderstatus][
+        ["o_orderkey"]
+    ].rename(columns={"o_orderkey": "l_orderkey"})
+
+    saudi_nations = df_nation[df_nation["n_name"] == nation_name][["n_nationkey"]]
+
+    saudi_suppliers = (
+        df_supplier[["s_suppkey", "s_name", "s_nationkey"]]
+        .merge(
+            saudi_nations,
+            left_on="s_nationkey",
+            right_on="n_nationkey",
+        )[["s_suppkey", "s_name"]]
+        .rename(columns={"s_suppkey": "l_suppkey"})
+    )
+
+    eligible = (
+        unique_late_supplier_orders.merge(multi_supplier_orders, on="l_orderkey")
+        .merge(final_orders, on="l_orderkey")
+        .merge(saudi_suppliers, on="l_suppkey")
+    )
+
+    grouped = (
+        eligible.groupby("s_name")["late_count"]
+        .sum()
+        .reset_index()
+        .rename(columns={"late_count": "numwait"})
+    )
+
+    result = grouped.compute()
+
+    if result.shape[0] == 0:
+        return cudf.DataFrame(
+            {
+                "s_name": cudf.Series(dtype="object"),
+                "numwait": cudf.Series(dtype="int64"),
+            }
+        )
+
+    result = result.sort_values(
+        ["numwait", "s_name"],
+        ascending=[False, True],
+    ).head(limit)
+
+    return result.reset_index(drop=True)

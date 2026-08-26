@@ -1,0 +1,203 @@
+{
+  "query": "q01",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 9,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/cuda/full/q01.py",
+  "baseline": {
+    "baseline_eager_ms": 521.457,
+    "baseline_eager_spread_ms": 6.784,
+    "baseline_compile_ms": 296.175,
+    "baseline_compile_spread_ms": 31.54,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 9305,
+        "output_tokens": 2839,
+        "total_tokens": 12144
+      },
+      "timing": null,
+      "message": "cuDF does not support conversion to host memory via the `tolist()` method. Consider using `.to_arrow().to_pylist()` to construct a Python list.",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_24c2z0ke/q01.py\", line 157, in run_query\n    rf_categories = rf_codes.cat.categories.tolist()\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/single_column_frame.py\", line 246, in tolist\n    raise TypeError(\n    ...<3 lines>...\n    )\nTypeError: cuDF does not support conversion to host memory via the `tolist()` method. Consider using `.to_arrow().to_pylist()` to construct a Python list.\n"
+    },
+    {
+      "round": 2,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 12756,
+        "output_tokens": 3019,
+        "total_tokens": 15775
+      },
+      "timing": null,
+      "message": "run_query exceeded correctness timeout: 65970.7ms > max(1min, 20\u00d7296.2ms)=60000.0ms (baseline_compile=296.2ms)",
+      "py_file": "round_02.py"
+    },
+    {
+      "round": 3,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 15923,
+        "output_tokens": 2724,
+        "total_tokens": 18647
+      },
+      "timing": null,
+      "message": "run_query exceeded correctness timeout: 71901.7ms > max(1min, 20\u00d7296.2ms)=60000.0ms (baseline_compile=296.2ms)",
+      "py_file": "round_03.py"
+    },
+    {
+      "round": 4,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 18795,
+        "output_tokens": 3178,
+        "total_tokens": 21973
+      },
+      "timing": null,
+      "message": "run_query exceeded correctness timeout: 66230.8ms > max(1min, 20\u00d7296.2ms)=60000.0ms (baseline_compile=296.2ms)",
+      "py_file": "round_04.py"
+    },
+    {
+      "round": 5,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 22121,
+        "output_tokens": 2762,
+        "total_tokens": 24883
+      },
+      "timing": null,
+      "message": "Can only use .cat accessor with a 'category' dtype",
+      "py_file": "round_05.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_6njzejdb/q01.py\", line 151, in run_query\n    rf_code = torch.as_tensor(rf_series.cat.codes.to_cupy(), dtype=torch.int32, device='cuda')\n                              ^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/series.py\", line 1488, in cat\n    return CategoricalAccessor(parent=self)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/accessors/categorical.py\", line 75, in __init__\n    raise AttributeError(\n        \"Can only use .cat accessor with a 'category' dtype\"\n    )\nAttributeError: Can only use .cat accessor with a 'category' dtype. Did you mean: 'at'?\n"
+    },
+    {
+      "round": 6,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 25556,
+        "output_tokens": 2732,
+        "total_tokens": 28288
+      },
+      "timing": {
+        "baseline_eager_ms": 521.457,
+        "baseline_eager_spread_ms": 6.784,
+        "baseline_compile_ms": 296.175,
+        "baseline_compile_spread_ms": 31.54,
+        "candidate_ms": 515.38,
+        "candidate_spread_ms": 23.872,
+        "speedup_vs_eager": 1.012,
+        "speedup_vs_compile": 0.575,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_06.py"
+    },
+    {
+      "round": 7,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 28449,
+        "output_tokens": 3448,
+        "total_tokens": 31897
+      },
+      "timing": {
+        "baseline_eager_ms": 521.457,
+        "baseline_eager_spread_ms": 6.784,
+        "baseline_compile_ms": 296.175,
+        "baseline_compile_spread_ms": 31.54,
+        "candidate_ms": 525.859,
+        "candidate_spread_ms": 185.327,
+        "speedup_vs_eager": 0.992,
+        "speedup_vs_compile": 0.563,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_07.py"
+    },
+    {
+      "round": 8,
+      "status": "fail",
+      "correctness": "mismatch_rows",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 32058,
+        "output_tokens": 3564,
+        "total_tokens": 35622
+      },
+      "timing": null,
+      "message": "table: 4 rows x 10 columns: ['l_returnflag', 'l_linestatus', 'sum_qty', 'sum_base_price', 'sum_disc_price', 'sum_charge', 'avg_qty', 'avg_price', 'avg_disc', 'count_order']\nrow count differs: baseline=4 candidate=1",
+      "py_file": "round_08.py"
+    },
+    {
+      "round": 9,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 35799,
+        "output_tokens": 3070,
+        "total_tokens": 38869
+      },
+      "timing": {
+        "baseline_eager_ms": 521.457,
+        "baseline_eager_spread_ms": 6.784,
+        "baseline_compile_ms": 296.175,
+        "baseline_compile_spread_ms": 31.54,
+        "candidate_ms": 206.809,
+        "candidate_spread_ms": 32.204,
+        "speedup_vs_eager": 2.521,
+        "speedup_vs_compile": 1.432,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_09.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 9,
+    "total_input_tokens": 200762,
+    "total_output_tokens": 27336,
+    "total_tokens": 228098,
+    "last_round": {
+      "round": 9,
+      "status": "pass",
+      "input_tokens": 35799,
+      "output_tokens": 3070,
+      "total_tokens": 38869
+    },
+    "max_speedup": {
+      "value": 1.432,
+      "round": 9
+    },
+    "best_correct_ms": {
+      "value": 206.809,
+      "round": 9,
+      "speedup_vs_compile": 1.432
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 01:22:49",
+    "finished_at": "2026-05-24 01:34:04",
+    "elapsed_seconds": 675.779
+  }
+}

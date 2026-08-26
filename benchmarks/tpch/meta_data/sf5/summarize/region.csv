@@ -1,0 +1,4 @@
+column_name,column_type,min,max,approx_unique,avg,std,q25,q50,q75,count,null_percentage
+r_regionkey,INTEGER,0,4,5,2.0,1.5811388300841898,1,2,3,5,0.0
+r_name,VARCHAR,AFRICA,MIDDLE EAST,5,,,,,,5,0.0
+r_comment,VARCHAR, foxes boost furiously along the carefully dogged tithes. slyly regular orbits according to the special epit,s are. furiously even pinto bea,5,,,,,,5,0.0

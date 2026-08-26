@@ -1,0 +1,7 @@
+benchmark,gpu,scale_factor,model,framework,level,prompt_drop,overall_speedup_vs_torch_compile,baseline_overall_speedup_vs_torch_compile,delta_vs_baseline
+tpch,h100,sf10,azure/gpt-5.5,cuda,full,drop_data_prompt,1.712,2.112,-0.4
+tpch,h100,sf10,azure/gpt-5.5,cuda,full,drop_gpu_prompt,1.84,2.112,-0.272
+tpch,h100,sf10,azure/gpt-5.5,cuda,full,none,2.112,2.112,0.0
+tpch,h100,sf10,azure/gpt-5.5,triton,full,drop_data_prompt,1.826,2.05,-0.224
+tpch,h100,sf10,azure/gpt-5.5,triton,full,drop_gpu_prompt,1.994,2.05,-0.056
+tpch,h100,sf10,azure/gpt-5.5,triton,full,none,2.05,2.05,0.0

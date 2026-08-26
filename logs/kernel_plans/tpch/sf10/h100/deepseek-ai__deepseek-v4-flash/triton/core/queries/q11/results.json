@@ -1,0 +1,142 @@
+{
+  "query": "q11",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 6,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/core/q11.py",
+  "baseline": {
+    "baseline_eager_ms": 26.288,
+    "baseline_eager_spread_ms": 0.289,
+    "baseline_compile_ms": 26.46,
+    "baseline_compile_spread_ms": 10.939,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 8642,
+        "output_tokens": 2047,
+        "total_tokens": 10689
+      },
+      "timing": null,
+      "message": "'out_ptr'",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_30gmsgla/q11.py\", line 190, in run_query\n    keys_t, values_t = _query_core(\n                       ~~~~~~~~~~~^\n        ps_partkey_t, ps_supplycost_t, ps_availqty_t, threshold_fraction\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan_30gmsgla/q11.py\", line 131, in _query_core\n    _K._q11_kernel_group_agg[grid](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        sorted_partkey, sorted_supplycost, sorted_availqty,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        unique_keys, group_sums, total_sum,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        threshold_fraction, n, n_groups,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 164, in _bench\n    return self.do_bench(kernel_call, quantiles=(0.5, 0.2, 0.8))\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/testing.py\", line 149, in do_bench\n    fn()\n    ~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 148, in kernel_call\n    self.pre_hook(full_nargs)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 61, in _pre_hook\n    kwargs[name].zero_()\n    ~~~~~~^^^^^^\nKeyError: 'out_ptr'\n"
+    },
+    {
+      "round": 2,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 11895,
+        "output_tokens": 1720,
+        "total_tokens": 13615
+      },
+      "timing": null,
+      "message": "at 21:14:\n\n    partkey = tl.load(partkey_ptr + offs, mask=mask, other=-1)\n    supplycost = tl.load(supplycost_ptr + offs, mask=mask, other=0.0)\n    availqty = tl.load(availqty_ptr + offs, mask=mask, other=0.0)\n\n    value = supplycost * availqty\n    total_block = tl.sum(tl.where(mask, value, 0.0))\n    tl.atomic_add(total_out_ptr, total_block)\n\n    group_id = pid\n    if group_id < n_groups:\n        low = unique_partkey_ptr[group_id]\n              ^\nDid you forget to add @triton.jit ? (`_semantic` argument must be provided outside of JIT functions.)",
+      "py_file": "round_02.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/core.py\", line 43, in wrapper\n    return fn(*args, **kwargs)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/core.py\", line 1104, in __getitem__\n    for dim, sl in enumerate(slices):\n                   ~~~~~~~~~^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/core.py\", line 41, in wrapper\n    raise ValueError(\"Did you forget to add @triton.jit ? \"\n                     \"(`_semantic` argument must be provided outside of JIT functions.)\")\nValueError: Did you forget to add @triton.jit ? (`_semantic` argument must be provided outside of JIT functions.)\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_zjvc_f99/q11.py\", line 161, in run_query\n    keys_t, values_t = _query_core(\n                       ~~~~~~~~~~~^\n        ps_partkey_t, ps_supplycost_t, ps_availqty_t, threshold_fraction\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan_zjvc_f99/q11.py\", line 102, in _query_core\n    _K._q11_kernel_group_agg[grid](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        sorted_partkey, sorted_supplycost, sorted_availqty,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        unique_keys, group_sums, total_sum,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        threshold_fraction, n, n_groups,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 164, in _bench\n    return self.do_bench(kernel_call, quantiles=(0.5, 0.2, 0.8))\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/testing.py\", line 149, in do_bench\n    fn()\n    ~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 150, in kernel_call\n    self.fn.run(\n    ~~~~~~~~~~~^\n        *args,\n        ^^^^^^\n        **current,\n        ^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 739, in run\n    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 884, in _do_compile\n    kernel = self.compile(src, target=target, options=options.__dict__)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 307, in compile\n    module = src.make_ir(target, options, codegen_fns, module_map, context)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 80, in make_ir\n    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,\n                       module_map=module_map)\ntriton.compiler.errors.CompilationError: at 21:14:\n\n    partkey = tl.load(partkey_ptr + offs, mask=mask, other=-1)\n    supplycost = tl.load(supplycost_ptr + offs, mask=mask, other=0.0)\n    availqty = tl.load(availqty_ptr + offs, mask=mask, other=0.0)\n\n    value = supplycost * availqty\n    total_block = tl.sum(tl.where(mask, value, 0.0))\n    tl.atomic_add(total_out_ptr, total_block)\n\n    group_id = pid\n    if group_id < n_groups:\n        low = unique_partkey_ptr[group_id]\n              ^\nDid you forget to add @triton.jit ? (`_semantic` argument must be provided outside of JIT functions.)\n"
+    },
+    {
+      "round": 3,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 15736,
+        "output_tokens": 1610,
+        "total_tokens": 17346
+      },
+      "timing": null,
+      "message": "name 'triton' is not defined",
+      "py_file": "round_03.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_4ymmovax/q11.py\", line 151, in run_query\n    keys_t, values_t = _query_core(\n                       ~~~~~~~~~~~^\n        ps_partkey_t, ps_supplycost_t, ps_availqty_t, threshold_fraction\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan_4ymmovax/q11.py\", line 92, in _query_core\n    _K._q11_kernel_group_agg[grid](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        sorted_partkey, sorted_supplycost, sorted_availqty,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        unique_keys, group_sums, total_sum,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        threshold_fraction, n, n_groups,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 164, in _bench\n    return self.do_bench(kernel_call, quantiles=(0.5, 0.2, 0.8))\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/testing.py\", line 149, in do_bench\n    fn()\n    ~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 150, in kernel_call\n    self.fn.run(\n    ~~~~~~~~~~~^\n        *args,\n        ^^^^^^\n        **current,\n        ^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 754, in run\n    grid = grid(bound_args)\n  File \"/tmp/dkb_kernel_plan_4ymmovax/q11.py\", line 91, in <lambda>\n    grid = lambda meta: (triton.cdiv(n, meta[\"BLOCK_SIZE\"]),)\n                         ^^^^^^\nNameError: name 'triton' is not defined\n"
+    },
+    {
+      "round": 4,
+      "status": "fail",
+      "correctness": "mismatch_rows",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 18624,
+        "output_tokens": 1614,
+        "total_tokens": 20238
+      },
+      "timing": null,
+      "message": "table: 0 rows x 2 columns: ['ps_partkey', 'value']\nrow count differs: baseline=0 candidate=1",
+      "py_file": "round_04.py"
+    },
+    {
+      "round": 5,
+      "status": "fail",
+      "correctness": "mismatch_rows",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 20372,
+        "output_tokens": 1623,
+        "total_tokens": 21995
+      },
+      "timing": null,
+      "message": "table: 0 rows x 2 columns: ['ps_partkey', 'value']\nrow count differs: baseline=0 candidate=1",
+      "py_file": "round_05.py"
+    },
+    {
+      "round": 6,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 22129,
+        "output_tokens": 1494,
+        "total_tokens": 23623
+      },
+      "timing": {
+        "baseline_eager_ms": 26.288,
+        "baseline_eager_spread_ms": 0.289,
+        "baseline_compile_ms": 26.46,
+        "baseline_compile_spread_ms": 10.939,
+        "candidate_ms": 13.443,
+        "candidate_spread_ms": 2.273,
+        "speedup_vs_eager": 1.956,
+        "speedup_vs_compile": 1.968,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_06.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 6,
+    "total_input_tokens": 97398,
+    "total_output_tokens": 10108,
+    "total_tokens": 107506,
+    "last_round": {
+      "round": 6,
+      "status": "pass",
+      "input_tokens": 22129,
+      "output_tokens": 1494,
+      "total_tokens": 23623
+    },
+    "max_speedup": {
+      "value": 1.968,
+      "round": 6
+    },
+    "best_correct_ms": {
+      "value": 13.443,
+      "round": 6,
+      "speedup_vs_compile": 1.968
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 11:25:18",
+    "finished_at": "2026-05-24 11:27:21",
+    "elapsed_seconds": 123.528
+  }
+}

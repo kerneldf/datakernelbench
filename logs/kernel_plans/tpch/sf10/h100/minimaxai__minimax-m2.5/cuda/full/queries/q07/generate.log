@@ -1,0 +1,15 @@
+baseline eager=46.062ms compile=46.615ms (from results/, reference for all rounds)
+round 1: status=error_extract correctness=None in=9504 out=16384
+  Response hit max_output_tokens=16384 before a complete ```python ... ``` block (output truncated).
+round 2: status=fail correctness=error_run_candidate in=10863 out=1679
+  'Series' object has no attribute 'to'
+round 3: status=fail correctness=error_run_candidate in=12869 out=1680
+  'Series' object has no attribute 'to'
+round 4: status=fail correctness=mismatch_rows in=14931 out=2029
+  table: 4 rows x 4 columns: ['supp_nation', 'cust_nation', 'l_year', 'revenue']
+round 5: status=fail correctness=error_run_candidate in=16734 out=2232
+  name 'np' is not defined
+round 6: status=fail correctness=error_run_candidate in=18879 out=1709
+  Unsupported type <class 'numpy.ndarray'>
+round 7: status=fail correctness=mismatch_rows in=21203 out=1738
+  table: 4 rows x 4 columns: ['supp_nation', 'cust_nation', 'l_year', 'revenue']

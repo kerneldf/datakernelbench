@@ -1,0 +1,8 @@
+baseline eager=46.062ms compile=46.615ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9459 out=9035
+  'c_nationkey'
+round 2: status=pass correctness=pass in=14589 out=4595
+  compile_ref=46.615ms candidate=40.826ms speedup=1.142x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/q07.py from round 2 (40.826ms, speedup=1.142x, best correct)
+---- q07 ---- finished 2026-05-24 07:03:18 (elapsed 4m 1.3s)
+

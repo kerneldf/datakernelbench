@@ -1,0 +1,8 @@
+baseline eager=74.967ms compile=79.207ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=13891 out=3383
+  run_query exceeded timed timeout: 239.4ms > 3×79.2ms=237.6ms (baseline_compile=79.2ms)
+round 2: status=pass correctness=pass in=17483 out=3027
+  compile_ref=79.207ms candidate=65.249ms speedup=1.214x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/q05.py from round 2 (65.249ms, speedup=1.214x, best correct)
+---- q05 ---- finished 2026-05-24 11:01:00 (elapsed 1m 8.1s)
+

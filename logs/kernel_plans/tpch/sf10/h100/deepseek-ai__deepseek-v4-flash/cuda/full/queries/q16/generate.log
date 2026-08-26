@@ -1,0 +1,24 @@
+baseline eager=55.871ms compile=56.000ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=9012 out=3855
+  Error building extension 'q16_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q16_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q16_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q16_cuda_712zhb9m/_q16_kernels.cu -o _q16_kernels.cuda.o 
+round 2: status=fail correctness=error_load_candidate in=22638 out=2886
+  Error building extension 'q16_cuda_ext_v1': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q16_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q16_cuda_ext_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q16_cuda_zb61ook8/_q16_kernels.cu -o _q16_kernels.cuda.o 
+round 3: status=fail correctness=mismatch_values in=28221 out=2893
+  table: 27840 rows x 4 columns: ['p_brand', 'p_type', 'p_size', 'supplier_cnt']
+round 4: status=fail correctness=mismatch_values in=31389 out=3029
+  table: 27840 rows x 4 columns: ['p_brand', 'p_type', 'p_size', 'supplier_cnt']
+round 5: status=fail correctness=mismatch_values in=34605 out=3018
+  table: 27840 rows x 4 columns: ['p_brand', 'p_type', 'p_size', 'supplier_cnt']
+round 6: status=no_speedup correctness=pass in=37810 out=3488
+  compile_ref=56.0ms candidate=75.085ms speedup=0.746x
+round 7: status=fail correctness=mismatch_values in=41459 out=3480
+  table: 27840 rows x 4 columns: ['p_brand', 'p_type', 'p_size', 'supplier_cnt']
+round 8: status=no_speedup correctness=pass in=45222 out=3257
+  compile_ref=56.0ms candidate=75.571ms speedup=0.741x
+round 9: status=fail correctness=mismatch_values in=48640 out=3101
+  table: 27840 rows x 4 columns: ['p_brand', 'p_type', 'p_size', 'supplier_cnt']
+round 10: status=fail correctness=mismatch_values in=52016 out=3211
+  table: 27840 rows x 4 columns: ['p_brand', 'p_type', 'p_size', 'supplier_cnt']
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/cuda/full/q16.py from round 6 (75.085ms, speedup=0.746x, best correct)
+---- q16 ---- finished 2026-05-24 02:48:28 (elapsed 12m 0.6s)
+

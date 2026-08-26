@@ -1,0 +1,12 @@
+baseline eager=71.267ms compile=72.337ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8910 out=2946
+  at 44:8:
+round 2: status=fail correctness=error_run_candidate in=13622 out=2484
+  at 26:21:
+round 3: status=fail correctness=error_load_candidate in=17836 out=3692
+  name 'cudf' is not defined
+round 4: status=pass correctness=pass in=22005 out=1827
+  compile_ref=72.337ms candidate=55.675ms speedup=1.299x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/q10.py from round 4 (55.675ms, speedup=1.299x, best correct)
+---- q10 ---- finished 2026-05-24 01:50:40 (elapsed 1m 55.4s)
+

@@ -1,0 +1,11 @@
+baseline eager=13.262ms compile=12.966ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8988 out=4894
+  dynamic_func() missing 1 required positional argument: 'BLOCK_SIZE'
+round 2: status=fail correctness=error_run_candidate in=14726 out=2321
+  Conflicting meta-parameters: BLOCK_SIZE. Make sure that you don't re-define auto-tuned symbols.
+round 3: status=fail correctness=error_run_candidate in=18109 out=2318
+  CUDA error: an illegal memory access was encountered
+CUDA illegal access in round 3 — stopping repair loop for q15
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/q15.py from round 3 (latest, no correct output)
+---- q15 ---- finished 2026-05-24 01:59:45 (elapsed 1m 38.2s)
+

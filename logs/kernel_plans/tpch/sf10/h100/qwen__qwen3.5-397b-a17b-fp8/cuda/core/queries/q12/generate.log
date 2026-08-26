@@ -1,0 +1,12 @@
+baseline eager=98.891ms compile=99.832ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=9090 out=10079
+  Error building extension 'q12_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q12_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q12_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q12_cuda_ahnrya7z/_q12_kernels.cu -o _q12_kernels.cuda.o 
+round 2: status=fail correctness=mismatch_values in=21797 out=3283
+  table: 2 rows x 3 columns: ['l_shipmode', 'high_line_count', 'low_line_count']
+round 3: status=fail correctness=mismatch_values in=24853 out=4107
+  table: 2 rows x 3 columns: ['l_shipmode', 'high_line_count', 'low_line_count']
+round 4: status=pass correctness=pass in=27994 out=4137
+  compile_ref=99.832ms candidate=86.414ms speedup=1.155x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/core/q12.py from round 4 (86.414ms, speedup=1.155x, best correct)
+---- q12 ---- finished 2026-05-24 11:45:00 (elapsed 6m 13.4s)
+

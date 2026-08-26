@@ -1,0 +1,10 @@
+baseline eager=55.871ms compile=56.000ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=8377 out=4251
+  Error building extension 'q16_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q16_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q16_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q16_cuda_pn0xg_je/_q16_kernels.cu -o _q16_kernels.cuda.o 
+round 2: status=fail correctness=error_load_candidate in=15771 out=3211
+  Error building extension 'q16_cuda_ext_v1': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q16_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q16_cuda_ext_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q16_cuda_kpo_yf4c/_q16_kernels.cu -o _q16_kernels.cuda.o 
+round 3: status=pass correctness=pass in=20991 out=2528
+  compile_ref=56.0ms candidate=39.353ms speedup=1.423x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/cuda/full/q16.py from round 3 (39.353ms, speedup=1.423x, best correct)
+---- q16 ---- finished 2026-05-24 03:38:20 (elapsed 4m 28.4s)
+

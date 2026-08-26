@@ -1,0 +1,10 @@
+baseline eager=71.267ms compile=72.337ms (from results/, reference for all rounds)
+round 1: status=fail correctness=mismatch_values in=10432 out=2867
+  table: 20 rows x 8 columns: ['c_custkey', 'c_name', 'revenue', 'c_acctbal', 'n_name', 'c_address', 'c_phone', 'c_comment']
+round 2: status=fail correctness=error_run_candidate in=13698 out=3016
+  run_query exceeded timed timeout: 277.2ms > 3×72.3ms=217.0ms (baseline_compile=72.3ms)
+round 3: status=pass correctness=pass in=16862 out=2812
+  compile_ref=72.337ms candidate=56.178ms speedup=1.288x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/core/q10.py from round 3 (56.178ms, speedup=1.288x, best correct)
+---- q10 ---- finished 2026-05-24 11:10:33 (elapsed 1m 59.1s)
+

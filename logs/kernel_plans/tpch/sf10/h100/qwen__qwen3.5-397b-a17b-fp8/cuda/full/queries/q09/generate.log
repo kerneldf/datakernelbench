@@ -1,0 +1,17 @@
+baseline eager=101.279ms compile=105.868ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8571 out=6252
+  cuDF does not support conversion to host memory via the `tolist()` method. Consider using `.to_arrow().to_pylist()` to construct a Python list.
+round 2: status=fail correctness=error_run_candidate in=12645 out=3704
+  name 'int32' is not defined
+round 3: status=fail correctness=mismatch_rows in=16685 out=3679
+  table: 175 rows x 3 columns: ['nation', 'o_year', 'sum_profit']
+round 4: status=fail correctness=mismatch_values in=20326 out=4293
+  table: 175 rows x 3 columns: ['nation', 'o_year', 'sum_profit']
+round 5: status=no_speedup correctness=pass in=24391 out=3811
+  compile_ref=105.868ms candidate=118.441ms speedup=0.894x
+round 6: status=fail correctness=error_run_candidate in=27955 out=4026
+  CUDA error: an illegal memory access was encountered
+CUDA illegal access in round 6 — stopping repair loop for q09
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/q09.py from round 5 (118.441ms, speedup=0.894x, best correct)
+---- q09 ---- finished 2026-05-24 02:16:56 (elapsed 8m 44.6s)
+

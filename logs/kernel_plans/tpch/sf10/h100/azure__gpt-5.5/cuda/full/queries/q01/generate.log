@@ -1,0 +1,6 @@
+baseline eager=521.457ms compile=296.175ms (from results/, reference for all rounds)
+round 1: status=pass correctness=pass in=8403 out=11346
+  compile_ref=296.175ms candidate=158.508ms speedup=1.869x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/azure__gpt-5.5/cuda/full/q01.py from round 1 (158.508ms, speedup=1.869x, best correct)
+---- q01 ---- finished 2026-05-24 01:08:44 (elapsed 4m 33.8s)
+

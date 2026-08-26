@@ -1,0 +1,8 @@
+baseline eager=20.921ms compile=21.181ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9814 out=3861
+  'bool' object is not callable
+round 2: status=pass correctness=pass in=14311 out=3078
+  compile_ref=21.181ms candidate=19.971ms speedup=1.061x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/q18.py from round 2 (19.971ms, speedup=1.061x, best correct)
+---- q18 ---- finished 2026-05-24 02:02:46 (elapsed 3m 5.2s)
+

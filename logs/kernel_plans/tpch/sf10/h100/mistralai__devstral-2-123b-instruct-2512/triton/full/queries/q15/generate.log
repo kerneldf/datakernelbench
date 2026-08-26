@@ -1,0 +1,20 @@
+baseline eager=13.262ms compile=12.966ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8952 out=2459
+  at 18:37:
+round 2: status=fail correctness=error_run_candidate in=13346 out=2704
+  'totals_ptr'
+round 3: status=fail correctness=error_run_candidate in=17218 out=2387
+  at 26:10:
+round 4: status=fail correctness=error_run_candidate in=21976 out=2307
+  at 23:10:
+round 5: status=fail correctness=error_run_candidate in=26219 out=2371
+  at 24:25:
+round 6: status=fail correctness=mismatch_values in=30516 out=2174
+  table: 1 rows x 5 columns: ['s_suppkey', 's_name', 's_address', 's_phone', 'total_revenue']
+round 7: status=fail correctness=mismatch_values in=33049 out=2074
+  table: 1 rows x 5 columns: ['s_suppkey', 's_name', 's_address', 's_phone', 'total_revenue']
+round 8: status=pass correctness=pass in=35330 out=2174
+  compile_ref=12.966ms candidate=8.494ms speedup=1.526x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/full/q15.py from round 8 (8.494ms, speedup=1.526x, best correct)
+---- q15 ---- finished 2026-05-24 07:35:20 (elapsed 5m 39.6s)
+

@@ -1,0 +1,101 @@
+w_substr,sm_type,web_name,30 days,31-60 days,61-90 days,91-120 days,>120 days
+,EXPRESS,site_0,266.0,293.0,315.0,321.0,0.0
+,EXPRESS,site_1,298.0,312.0,304.0,308.0,0.0
+,EXPRESS,site_2,301.0,304.0,316.0,313.0,0.0
+,EXPRESS,site_3,288.0,261.0,243.0,251.0,0.0
+,EXPRESS,site_4,230.0,277.0,291.0,272.0,0.0
+,LIBRARY,site_0,192.0,177.0,175.0,181.0,0.0
+,LIBRARY,site_1,222.0,212.0,214.0,219.0,0.0
+,LIBRARY,site_2,260.0,230.0,238.0,235.0,0.0
+,LIBRARY,site_3,217.0,248.0,247.0,269.0,0.0
+,LIBRARY,site_4,205.0,211.0,221.0,188.0,0.0
+,NEXT DAY,site_0,283.0,303.0,332.0,331.0,0.0
+,NEXT DAY,site_1,286.0,304.0,287.0,321.0,0.0
+,NEXT DAY,site_2,293.0,262.0,250.0,263.0,0.0
+,NEXT DAY,site_3,255.0,276.0,244.0,269.0,0.0
+,NEXT DAY,site_4,299.0,294.0,256.0,304.0,0.0
+,OVERNIGHT,site_0,230.0,238.0,212.0,236.0,0.0
+,OVERNIGHT,site_1,217.0,232.0,222.0,192.0,0.0
+,OVERNIGHT,site_2,174.0,169.0,169.0,177.0,0.0
+,OVERNIGHT,site_3,202.0,179.0,202.0,213.0,0.0
+,OVERNIGHT,site_4,247.0,216.0,277.0,236.0,0.0
+,REGULAR,site_0,198.0,213.0,217.0,208.0,0.0
+,REGULAR,site_1,253.0,241.0,238.0,243.0,0.0
+,REGULAR,site_2,241.0,238.0,223.0,230.0,0.0
+,REGULAR,site_3,196.0,203.0,238.0,197.0,0.0
+,REGULAR,site_4,194.0,173.0,168.0,183.0,0.0
+,TWO DAY,site_0,204.0,231.0,209.0,222.0,0.0
+,TWO DAY,site_1,191.0,193.0,188.0,167.0,0.0
+,TWO DAY,site_2,188.0,243.0,217.0,205.0,0.0
+,TWO DAY,site_3,249.0,254.0,204.0,248.0,0.0
+,TWO DAY,site_4,230.0,245.0,263.0,242.0,0.0
+Conventional childr,EXPRESS,site_0,300.0,279.0,328.0,296.0,0.0
+Conventional childr,EXPRESS,site_1,249.0,289.0,248.0,264.0,0.0
+Conventional childr,EXPRESS,site_2,262.0,286.0,262.0,270.0,0.0
+Conventional childr,EXPRESS,site_3,319.0,283.0,279.0,302.0,0.0
+Conventional childr,EXPRESS,site_4,314.0,285.0,267.0,318.0,0.0
+Conventional childr,LIBRARY,site_0,250.0,212.0,247.0,230.0,0.0
+Conventional childr,LIBRARY,site_1,224.0,238.0,237.0,232.0,0.0
+Conventional childr,LIBRARY,site_2,218.0,210.0,228.0,193.0,0.0
+Conventional childr,LIBRARY,site_3,166.0,189.0,176.0,196.0,0.0
+Conventional childr,LIBRARY,site_4,221.0,220.0,217.0,196.0,0.0
+Conventional childr,NEXT DAY,site_0,252.0,233.0,266.0,258.0,0.0
+Conventional childr,NEXT DAY,site_1,262.0,262.0,252.0,272.0,0.0
+Conventional childr,NEXT DAY,site_2,308.0,259.0,320.0,285.0,0.0
+Conventional childr,NEXT DAY,site_3,256.0,304.0,284.0,330.0,0.0
+Conventional childr,NEXT DAY,site_4,271.0,307.0,279.0,298.0,0.0
+Conventional childr,OVERNIGHT,site_0,159.0,176.0,160.0,196.0,0.0
+Conventional childr,OVERNIGHT,site_1,215.0,192.0,252.0,182.0,0.0
+Conventional childr,OVERNIGHT,site_2,243.0,235.0,233.0,216.0,0.0
+Conventional childr,OVERNIGHT,site_3,236.0,251.0,209.0,238.0,0.0
+Conventional childr,OVERNIGHT,site_4,198.0,185.0,226.0,196.0,0.0
+Conventional childr,REGULAR,site_0,268.0,257.0,255.0,220.0,0.0
+Conventional childr,REGULAR,site_1,216.0,203.0,195.0,221.0,0.0
+Conventional childr,REGULAR,site_2,178.0,187.0,156.0,184.0,0.0
+Conventional childr,REGULAR,site_3,211.0,198.0,196.0,218.0,0.0
+Conventional childr,REGULAR,site_4,236.0,226.0,229.0,252.0,0.0
+Conventional childr,TWO DAY,site_0,219.0,200.0,239.0,215.0,0.0
+Conventional childr,TWO DAY,site_1,248.0,226.0,210.0,232.0,0.0
+Conventional childr,TWO DAY,site_2,245.0,219.0,256.0,245.0,0.0
+Conventional childr,TWO DAY,site_3,214.0,167.0,207.0,207.0,0.0
+Conventional childr,TWO DAY,site_4,168.0,179.0,192.0,206.0,0.0
+Of course ot,EXPRESS,site_0,263.0,273.0,271.0,288.0,0.0
+Of course ot,EXPRESS,site_1,320.0,312.0,308.0,283.0,0.0
+Of course ot,EXPRESS,site_2,259.0,296.0,268.0,301.0,0.0
+Of course ot,EXPRESS,site_3,308.0,284.0,316.0,296.0,0.0
+Of course ot,EXPRESS,site_4,270.0,236.0,288.0,276.0,0.0
+Of course ot,LIBRARY,site_0,197.0,212.0,207.0,210.0,0.0
+Of course ot,LIBRARY,site_1,168.0,168.0,177.0,183.0,0.0
+Of course ot,LIBRARY,site_2,222.0,182.0,208.0,197.0,0.0
+Of course ot,LIBRARY,site_3,239.0,226.0,225.0,220.0,0.0
+Of course ot,LIBRARY,site_4,220.0,230.0,266.0,235.0,0.0
+Of course ot,NEXT DAY,site_0,286.0,273.0,301.0,300.0,0.0
+Of course ot,NEXT DAY,site_1,282.0,301.0,292.0,283.0,0.0
+Of course ot,NEXT DAY,site_2,321.0,287.0,295.0,315.0,0.0
+Of course ot,NEXT DAY,site_3,252.0,272.0,254.0,294.0,0.0
+Of course ot,NEXT DAY,site_4,276.0,259.0,286.0,263.0,0.0
+Of course ot,OVERNIGHT,site_0,232.0,255.0,269.0,216.0,0.0
+Of course ot,OVERNIGHT,site_1,246.0,228.0,226.0,243.0,0.0
+Of course ot,OVERNIGHT,site_2,218.0,196.0,225.0,192.0,0.0
+Of course ot,OVERNIGHT,site_3,186.0,168.0,163.0,194.0,0.0
+Of course ot,OVERNIGHT,site_4,186.0,211.0,200.0,200.0,0.0
+Of course ot,REGULAR,site_0,178.0,175.0,188.0,190.0,0.0
+Of course ot,REGULAR,site_1,192.0,202.0,238.0,209.0,0.0
+Of course ot,REGULAR,site_2,250.0,271.0,217.0,239.0,0.0
+Of course ot,REGULAR,site_3,229.0,216.0,226.0,265.0,0.0
+Of course ot,REGULAR,site_4,226.0,203.0,218.0,186.0,0.0
+Of course ot,TWO DAY,site_0,215.0,233.0,263.0,238.0,0.0
+Of course ot,TWO DAY,site_1,207.0,212.0,198.0,210.0,0.0
+Of course ot,TWO DAY,site_2,165.0,206.0,165.0,163.0,0.0
+Of course ot,TWO DAY,site_3,214.0,204.0,206.0,207.0,0.0
+Of course ot,TWO DAY,site_4,223.0,216.0,223.0,249.0,0.0
+"Social, royal laws m",EXPRESS,site_0,295.0,304.0,298.0,304.0,0.0
+"Social, royal laws m",EXPRESS,site_1,308.0,301.0,312.0,290.0,0.0
+"Social, royal laws m",EXPRESS,site_2,280.0,272.0,270.0,269.0,0.0
+"Social, royal laws m",EXPRESS,site_3,265.0,239.0,261.0,281.0,0.0
+"Social, royal laws m",EXPRESS,site_4,283.0,306.0,308.0,267.0,0.0
+"Social, royal laws m",LIBRARY,site_0,220.0,202.0,229.0,197.0,0.0
+"Social, royal laws m",LIBRARY,site_1,224.0,256.0,221.0,247.0,0.0
+"Social, royal laws m",LIBRARY,site_2,249.0,244.0,252.0,218.0,0.0
+"Social, royal laws m",LIBRARY,site_3,204.0,221.0,206.0,228.0,0.0
+"Social, royal laws m",LIBRARY,site_4,178.0,167.0,171.0,207.0,0.0

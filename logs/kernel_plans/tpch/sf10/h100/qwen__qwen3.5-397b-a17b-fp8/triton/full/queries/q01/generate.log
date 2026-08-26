@@ -1,0 +1,18 @@
+baseline eager=521.457ms compile=296.175ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9072 out=10512
+  at 44:16:
+round 2: status=fail correctness=mismatch_values in=12927 out=2493
+  table: 4 rows x 10 columns: ['l_returnflag', 'l_linestatus', 'sum_qty', 'sum_base_price', 'sum_disc_price', 'sum_charge', 'avg_qty', 'avg_price', 'avg_disc', 'count_order']
+round 3: status=no_speedup correctness=pass in=17038 out=2622
+  compile_ref=296.175ms candidate=474.03ms speedup=0.625x
+round 4: status=fail correctness=error_run_candidate in=19379 out=3021
+  dynamic_func() got multiple values for argument 'N_GROUPS'
+round 5: status=fail correctness=error_run_candidate in=23268 out=3839
+  at 39:14:
+round 6: status=fail correctness=error_run_candidate in=27851 out=2518
+  at 48:8:
+round 7: status=pass correctness=pass in=31978 out=3704
+  compile_ref=296.175ms candidate=167.54ms speedup=1.768x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/q01.py from round 7 (167.540ms, speedup=1.768x, best correct)
+---- q01 ---- finished 2026-05-24 01:33:59 (elapsed 6m 23.0s)
+

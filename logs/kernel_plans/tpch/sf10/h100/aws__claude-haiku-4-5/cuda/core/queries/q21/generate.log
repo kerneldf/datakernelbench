@@ -1,0 +1,18 @@
+baseline eager=127.969ms compile=129.895ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=11044 out=3890
+  Error building extension 'q21_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q21_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q21_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q21_cuda_m7sy80y2/_q21_kernels.cu -o _q21_kernels.cuda.o 
+round 2: status=fail correctness=error_load_candidate in=22199 out=3881
+  /tmp/q21_cuda_kz5i4e93/build/q21_cuda_ext_v1.so: undefined symbol: _ZNK2at10TensorBase8data_ptrIyEEPT_v
+round 3: status=fail correctness=error_run_candidate in=26965 out=3892
+  'torch.device' object is not callable
+round 4: status=no_speedup correctness=pass in=31606 out=3891
+  compile_ref=129.895ms candidate=137.872ms speedup=0.942x
+round 5: status=no_speedup correctness=pass in=35667 out=3518
+  compile_ref=129.895ms candidate=136.329ms speedup=0.953x
+round 6: status=no_speedup correctness=pass in=39355 out=4328
+  compile_ref=129.895ms candidate=196.605ms speedup=0.661x
+round 7: status=pass correctness=pass in=43853 out=1923
+  compile_ref=129.895ms candidate=119.32ms speedup=1.089x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-haiku-4-5/cuda/core/q21.py from round 7 (119.320ms, speedup=1.089x, best correct)
+---- q21 ---- finished 2026-05-24 11:51:06 (elapsed 6m 38.3s)
+

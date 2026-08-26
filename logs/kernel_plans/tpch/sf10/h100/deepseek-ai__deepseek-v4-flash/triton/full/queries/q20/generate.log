@@ -1,0 +1,24 @@
+baseline eager=60.342ms compile=59.821ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9592 out=2445
+  'out_ptr'
+round 2: status=fail correctness=error_run_candidate in=13166 out=2151
+  at 22:40:
+round 3: status=fail correctness=error_run_candidate in=17374 out=2161
+  at 32:21:
+round 4: status=fail correctness=error_run_candidate in=21741 out=2142
+  run_query exceeded correctness timeout: 65000.3ms > max(1min, 20×59.8ms)=60000.0ms (baseline_compile=59.8ms)
+round 5: status=fail correctness=error_run_candidate in=24031 out=1968
+  unhashable type: 'ndarray'
+round 6: status=fail correctness=error_run_candidate in=26487 out=1859
+  run_query exceeded correctness timeout: 65000.3ms > max(1min, 20×59.8ms)=60000.0ms (baseline_compile=59.8ms)
+round 7: status=fail correctness=error_run_candidate in=28494 out=2193
+  at 20:15:
+round 8: status=no_speedup correctness=pass in=32780 out=1827
+  compile_ref=59.821ms candidate=61.752ms speedup=0.969x
+round 9: status=fail correctness=error_run_candidate in=34768 out=1868
+  dynamic_func() missing 1 required positional argument: 'BLOCK_SIZE'
+round 10: status=fail correctness=error_run_candidate in=37398 out=1874
+  at 20:15:
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/q20.py from round 8 (61.752ms, speedup=0.969x, best correct)
+---- q20 ---- finished 2026-05-24 02:14:01 (elapsed 5m 47.4s)
+

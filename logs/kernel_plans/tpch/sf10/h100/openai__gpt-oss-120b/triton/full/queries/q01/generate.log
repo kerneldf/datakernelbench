@@ -1,0 +1,16 @@
+baseline eager=521.457ms compile=296.175ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8424 out=4684
+  name 'triton' is not defined
+round 2: status=fail correctness=error_run_candidate in=12601 out=3561
+  at 42:37:
+round 3: status=fail correctness=error_run_candidate in=17168 out=3293
+  at 33:26:
+round 4: status=fail correctness=mismatch_values in=21792 out=3503
+  table: 4 rows x 10 columns: ['l_returnflag', 'l_linestatus', 'sum_qty', 'sum_base_price', 'sum_disc_price', 'sum_charge', 'avg_qty', 'avg_price', 'avg_disc', 'count_order']
+round 5: status=fail correctness=error_run_candidate in=24961 out=4125
+  at 44:25:
+round 6: status=pass correctness=pass in=29503 out=3270
+  compile_ref=296.175ms candidate=227.08ms speedup=1.304x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/triton/full/q01.py from round 6 (227.080ms, speedup=1.304x, best correct)
+---- q01 ---- finished 2026-05-24 01:30:06 (elapsed 2m 43.7s)
+

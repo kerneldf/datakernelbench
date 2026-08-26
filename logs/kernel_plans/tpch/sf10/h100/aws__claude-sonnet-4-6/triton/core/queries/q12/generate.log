@@ -1,0 +1,6 @@
+baseline eager=98.891ms compile=99.832ms (from results/, reference for all rounds)
+round 1: status=pass correctness=pass in=10448 out=3369
+  compile_ref=99.832ms candidate=88.156ms speedup=1.132x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/core/q12.py from round 1 (88.156ms, speedup=1.132x, best correct)
+---- q12 ---- finished 2026-05-24 11:13:22 (elapsed 59.9s)
+

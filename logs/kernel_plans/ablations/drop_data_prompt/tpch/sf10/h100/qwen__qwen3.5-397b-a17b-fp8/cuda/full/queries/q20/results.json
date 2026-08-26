@@ -1,0 +1,56 @@
+{
+  "query": "q20",
+  "passed": false,
+  "correct": false,
+  "output_source": "latest",
+  "output_round": 1,
+  "final_status": "fail",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/q20.py",
+  "baseline": {
+    "baseline_eager_ms": 60.342,
+    "baseline_eager_spread_ms": 0.378,
+    "baseline_compile_ms": 59.821,
+    "baseline_compile_spread_ms": 2.584,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_load_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 8830,
+        "output_tokens": 12435,
+        "total_tokens": 21265
+      },
+      "timing": null,
+      "message": "Error building extension 'q20_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q20_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q20_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q20_cuda_dsjo7a69/_q20_kernels.cu -o _q20_kernels.cuda.o \nFAILED: [code=2] _q20_kernels.cuda.o \n/usr/local/cuda/bin/nvcc -MD -MF _q20_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q20_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q20_cuda_dsjo7a69/_q20_kernels.cu -o _q20_kernels.cuda.o \n/tmp/q20_cuda_dsjo7a69/_q20_kernels.cu(196): error: namespace \"torch\" has no member \"unique\"\n      auto unique_qual_supp = torch::unique(qualifying_suppkeys);\n                                     ^\n\n1 error detected in the compilation of \"/tmp/q20_cuda_dsjo7a69/_q20_kernels.cu\".\nninja: build stopped: subcommand failed.\n",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2782, in _run_ninja_build\n    subprocess.run(\n    ~~~~~~~~~~~~~~^\n        command,\n        ^^^^^^^^\n    ...<4 lines>...\n        check=True,\n        ^^^^^^^^^^^\n        env=env)\n        ^^^^^^^^\n  File \"/u/gok/miniconda3/lib/python3.13/subprocess.py\", line 577, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['ninja', '-v']' returned non-zero exit status 2.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 690, in benchmark_candidate\n    candidate_mod = load_module_from_source(candidate_source, filename=f\"{query}.py\")\n  File \"/u/gok/code/DataKernelBench/kernel_plans/utils.py\", line 429, in load_module_from_source\n    spec.loader.exec_module(mod)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 1023, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/dkb_kernel_plan_exhy6zgs/q20.py\", line 234, in <module>\n    _EXT = _load_cuda()\n  File \"/tmp/dkb_kernel_plan_exhy6zgs/q20.py\", line 225, in _load_cuda\n    return load(\n        name=\"q20_cuda_ext\",\n    ...<4 lines>...\n        build_directory=build_dir,\n    )\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 1818, in load\n    return _jit_compile(\n        name,\n    ...<11 lines>...\n        is_standalone,\n        keep_intermediates=keep_intermediates)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2271, in _jit_compile\n    _write_ninja_file_and_build_library(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        name=name,\n        ^^^^^^^^^^\n    ...<9 lines>...\n        with_sycl=with_sycl,\n        ^^^^^^^^^^^^^^^^^^^^\n        is_standalone=is_standalone)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2432, in _write_ninja_file_and_build_library\n    _run_ninja_build(\n    ~~~~~~~~~~~~~~~~^\n        build_directory,\n        ^^^^^^^^^^^^^^^^\n        verbose,\n        ^^^^^^^^\n        error_prefix=f\"Error building extension '{name}'\")\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2799, in _run_ninja_build\n    raise RuntimeError(message) from e\nRuntimeError: Error building extension 'q20_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q20_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q20_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q20_cuda_dsjo7a69/_q20_kernels.cu -o _q20_kernels.cuda.o \nFAILED: [code=2] _q20_kernels.cuda.o \n/usr/local/cuda/bin/nvcc -MD -MF _q20_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q20_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q20_cuda_dsjo7a69/_q20_kernels.cu -o _q20_kernels.cuda.o \n/tmp/q20_cuda_dsjo7a69/_q20_kernels.cu(196): error: namespace \"torch\" has no member \"unique\"\n      auto unique_qual_supp = torch::unique(qualifying_suppkeys);\n                                     ^\n\n1 error detected in the compilation of \"/tmp/q20_cuda_dsjo7a69/_q20_kernels.cu\".\nninja: build stopped: subcommand failed.\n\n"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 1,
+    "total_input_tokens": 8830,
+    "total_output_tokens": 12435,
+    "total_tokens": 21265,
+    "last_round": {
+      "round": 1,
+      "status": "fail",
+      "input_tokens": 8830,
+      "output_tokens": 12435,
+      "total_tokens": 21265
+    },
+    "max_speedup": {
+      "value": null,
+      "round": null
+    },
+    "best_correct_ms": {
+      "value": null,
+      "round": null,
+      "speedup_vs_compile": null
+    }
+  },
+  "incomplete": true
+}

@@ -1,0 +1,10 @@
+baseline eager=45.245ms compile=45.512ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=9846 out=3754
+  unterminated triple-quoted string literal (detected at line 277) (q02.py, line 89)
+round 2: status=fail correctness=error_load_candidate in=13990 out=1888
+  invalid syntax (_kernels.py, line 29)
+round 3: status=pass correctness=pass in=16393 out=1885
+  compile_ref=45.512ms candidate=35.012ms speedup=1.3x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/full/q02.py from round 3 (35.012ms, speedup=1.300x, best correct)
+---- q02 ---- finished 2026-05-24 06:48:12 (elapsed 2m 21.3s)
+

@@ -1,0 +1,23 @@
+baseline eager=20.921ms compile=21.181ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8059 out=12260
+  at 18:4:
+round 2: status=no_speedup correctness=pass in=11616 out=2811
+  compile_ref=21.181ms candidate=28.358ms speedup=0.747x
+round 3: status=no_speedup correctness=pass in=13775 out=2720
+  compile_ref=21.181ms candidate=26.912ms speedup=0.787x
+round 4: status=fail correctness=error_run_candidate in=16032 out=2675
+  dynamic_func() got multiple values for argument 'BLOCK_SIZE'
+round 5: status=fail correctness=error_run_candidate in=19113 out=2275
+round 6: status=fail correctness=error_run_candidate in=22481 out=2590
+  dynamic_func() got multiple values for argument 'BLOCK_SIZE'
+round 7: status=fail correctness=error_run_candidate in=25620 out=2168
+  at 22:8:
+round 8: status=fail correctness=error_run_candidate in=29237 out=2282
+  run_query exceeded correctness timeout: 65000.3ms > max(1min, 20×21.2ms)=60000.0ms (baseline_compile=21.2ms)
+round 9: status=no_speedup correctness=pass in=31323 out=1869
+  compile_ref=21.181ms candidate=22.959ms speedup=0.923x
+round 10: status=fail correctness=mismatch_values in=32851 out=2450
+  table: 100 rows x 6 columns: ['c_name', 'c_custkey', 'o_orderkey', 'o_orderdate', 'o_totalprice', 'sum(l_quantity)']
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/triton/core/q18.py from round 9 (22.959ms, speedup=0.923x, best correct)
+---- q18 ---- finished 2026-05-24 12:59:32 (elapsed 11m 41.3s)
+

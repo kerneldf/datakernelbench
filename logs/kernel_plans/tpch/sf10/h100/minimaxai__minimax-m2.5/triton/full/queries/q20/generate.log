@@ -1,0 +1,8 @@
+baseline eager=60.342ms compile=59.821ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8900 out=4042
+  module 'cudf.core.column' has no attribute 'arange'
+round 2: status=pass correctness=pass in=12573 out=3361
+  compile_ref=59.821ms candidate=51.866ms speedup=1.153x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/triton/full/q20.py from round 2 (51.866ms, speedup=1.153x, best correct)
+---- q20 ---- finished 2026-05-24 03:15:16 (elapsed 2m 55.1s)
+

@@ -1,0 +1,10 @@
+baseline eager=13.262ms compile=12.966ms (from results/, reference for all rounds)
+round 1: status=fail correctness=mismatch_values in=13812 out=3405
+  table: 1 rows x 5 columns: ['s_suppkey', 's_name', 's_address', 's_phone', 'total_revenue']
+round 2: status=fail correctness=mismatch_values in=17508 out=2736
+  table: 1 rows x 5 columns: ['s_suppkey', 's_name', 's_address', 's_phone', 'total_revenue']
+round 3: status=pass correctness=pass in=20535 out=2826
+  compile_ref=12.966ms candidate=9.284ms speedup=1.397x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/full/q15.py from round 3 (9.284ms, speedup=1.397x, best correct)
+---- q15 ---- finished 2026-05-24 01:30:44 (elapsed 1m 30.4s)
+

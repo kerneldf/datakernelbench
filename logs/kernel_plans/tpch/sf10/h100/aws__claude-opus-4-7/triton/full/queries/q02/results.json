@@ -1,0 +1,98 @@
+{
+  "query": "q02",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 3,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/full/q02.py",
+  "baseline": {
+    "baseline_eager_ms": 45.245,
+    "baseline_eager_spread_ms": 0.604,
+    "baseline_compile_ms": 45.512,
+    "baseline_compile_spread_ms": 1.851,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 15217,
+        "output_tokens": 5325,
+        "total_tokens": 20542
+      },
+      "timing": null,
+      "message": "'r_regionkey'",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_zh5y0ytn/q02.py\", line 159, in run_query\n    nation_eu = df_nation.merge(\n                ~~~~~~~~~~~~~~~^\n        cudf.DataFrame({\"r_regionkey\": eu_region_keys}).reset_index(drop=True),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        on=\"r_regionkey\",\n        ^^^^^^^^^^^^^^^^^\n        how=\"inner\",\n        ^^^^^^^^^^^^\n    )[[\"n_nationkey\", \"n_name\"]].reset_index(drop=True)\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/dataframe.py\", line 4585, in merge\n    ).perform_merge()\n      ~~~~~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/join/join.py\", line 308, in perform_merge\n    lcol = left_key.get(self.lhs)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/join/_join_helpers.py\", line 58, in get\n    return obj.index._data[self.name]\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/column_accessor.py\", line 161, in __getitem__\n    return self._data[key]\n           ~~~~~~~~~~^^^^^\nKeyError: 'r_regionkey'\n"
+    },
+    {
+      "round": 2,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 21965,
+        "output_tokens": 5155,
+        "total_tokens": 27120
+      },
+      "timing": null,
+      "message": "run_query exceeded timed timeout: 201.7ms > 3\u00d745.5ms=136.5ms (baseline_compile=45.5ms)",
+      "py_file": "round_02.py"
+    },
+    {
+      "round": 3,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 27329,
+        "output_tokens": 4856,
+        "total_tokens": 32185
+      },
+      "timing": {
+        "baseline_eager_ms": 45.245,
+        "baseline_eager_spread_ms": 0.604,
+        "baseline_compile_ms": 45.512,
+        "baseline_compile_spread_ms": 1.851,
+        "candidate_ms": 21.862,
+        "candidate_spread_ms": 0.179,
+        "speedup_vs_eager": 2.07,
+        "speedup_vs_compile": 2.082,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_03.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 3,
+    "total_input_tokens": 64511,
+    "total_output_tokens": 15336,
+    "total_tokens": 79847,
+    "last_round": {
+      "round": 3,
+      "status": "pass",
+      "input_tokens": 27329,
+      "output_tokens": 4856,
+      "total_tokens": 32185
+    },
+    "max_speedup": {
+      "value": 2.082,
+      "round": 3
+    },
+    "best_correct_ms": {
+      "value": 21.862,
+      "round": 3,
+      "speedup_vs_compile": 2.082
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 01:14:19",
+    "finished_at": "2026-05-24 01:16:32",
+    "elapsed_seconds": 133.227
+  }
+}

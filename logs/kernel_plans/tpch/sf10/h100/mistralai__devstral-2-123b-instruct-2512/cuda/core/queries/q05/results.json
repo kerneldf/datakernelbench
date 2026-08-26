@@ -1,0 +1,197 @@
+{
+  "query": "q05",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 10,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/cuda/core/q05.py",
+  "baseline": {
+    "baseline_eager_ms": 74.967,
+    "baseline_eager_spread_ms": 1.598,
+    "baseline_compile_ms": 79.207,
+    "baseline_compile_spread_ms": 5.05,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_load_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 9162,
+        "output_tokens": 2373,
+        "total_tokens": 11535
+      },
+      "timing": null,
+      "message": "Error building extension 'q5_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q5_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q5_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q5_cuda_crea2bsz/_q5_kernels.cu -o _q5_kernels.cuda.o \nFAILED: [code=2] _q5_kernels.cuda.o \n/usr/local/cuda/bin/nvcc -MD -MF _q5_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q5_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q5_cuda_crea2bsz/_q5_kernels.cu -o _q5_kernels.cuda.o \n/tmp/q5_cuda_crea2bsz/_q5_kernels.cu(39): error: identifier \"nation_id\" is undefined\n          atomicAdd(&revenue_ptr[nation_id], block_revenue[0]);\n                                 ^\n\n1 error detected in the compilation of \"/tmp/q5_cuda_crea2bsz/_q5_kernels.cu\".\nninja: build stopped: subcommand failed.\n",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2782, in _run_ninja_build\n    subprocess.run(\n    ~~~~~~~~~~~~~~^\n        command,\n        ^^^^^^^^\n    ...<4 lines>...\n        check=True,\n        ^^^^^^^^^^^\n        env=env)\n        ^^^^^^^^\n  File \"/u/gok/miniconda3/lib/python3.13/subprocess.py\", line 577, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['ninja', '-v']' returned non-zero exit status 2.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 690, in benchmark_candidate\n    candidate_mod = load_module_from_source(candidate_source, filename=f\"{query}.py\")\n  File \"/u/gok/code/DataKernelBench/kernel_plans/utils.py\", line 429, in load_module_from_source\n    spec.loader.exec_module(mod)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 1023, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/dkb_kernel_plan_oe_g0jof/q05.py\", line 108, in <module>\n    _EXT = _load_cuda()\n  File \"/tmp/dkb_kernel_plan_oe_g0jof/q05.py\", line 99, in _load_cuda\n    return load(\n        name=\"q5_cuda_ext\",\n    ...<4 lines>...\n        build_directory=build_dir,\n    )\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 1818, in load\n    return _jit_compile(\n        name,\n    ...<11 lines>...\n        is_standalone,\n        keep_intermediates=keep_intermediates)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2271, in _jit_compile\n    _write_ninja_file_and_build_library(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        name=name,\n        ^^^^^^^^^^\n    ...<9 lines>...\n        with_sycl=with_sycl,\n        ^^^^^^^^^^^^^^^^^^^^\n        is_standalone=is_standalone)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2432, in _write_ninja_file_and_build_library\n    _run_ninja_build(\n    ~~~~~~~~~~~~~~~~^\n        build_directory,\n        ^^^^^^^^^^^^^^^^\n        verbose,\n        ^^^^^^^^\n        error_prefix=f\"Error building extension '{name}'\")\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2799, in _run_ninja_build\n    raise RuntimeError(message) from e\nRuntimeError: Error building extension 'q5_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q5_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q5_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q5_cuda_crea2bsz/_q5_kernels.cu -o _q5_kernels.cuda.o \nFAILED: [code=2] _q5_kernels.cuda.o \n/usr/local/cuda/bin/nvcc -MD -MF _q5_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q5_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q5_cuda_crea2bsz/_q5_kernels.cu -o _q5_kernels.cuda.o \n/tmp/q5_cuda_crea2bsz/_q5_kernels.cu(39): error: identifier \"nation_id\" is undefined\n          atomicAdd(&revenue_ptr[nation_id], block_revenue[0]);\n                                 ^\n\n1 error detected in the compilation of \"/tmp/q5_cuda_crea2bsz/_q5_kernels.cu\".\nninja: build stopped: subcommand failed.\n\n"
+    },
+    {
+      "round": 2,
+      "status": "fail",
+      "correctness": "error_load_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 14010,
+        "output_tokens": 2253,
+        "total_tokens": 16263
+      },
+      "timing": null,
+      "message": "Error building extension 'q5_cuda_ext_v1': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q5_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q5_cuda_ext_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q5_cuda_qjjjxd5t/_q5_kernels.cu -o _q5_kernels.cuda.o \nFAILED: [code=2] _q5_kernels.cuda.o \n/usr/local/cuda/bin/nvcc -MD -MF _q5_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q5_cuda_ext_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q5_cuda_qjjjxd5t/_q5_kernels.cu -o _q5_kernels.cuda.o \n/tmp/q5_cuda_qjjjxd5t/_q5_kernels.cu(31): error: more than one instance of overloaded function \"min\" matches the argument list:\n            function \"min(unsigned int, unsigned int)\" (declared at line 894 of /usr/local/cuda/include/crt/math_functions.hpp)\n            function \"min(unsigned int, int)\" (declared at line 904 of /usr/local/cuda/include/crt/math_functions.hpp)\n            function \"min(long, long)\" (declared at line 909 of /usr/local/cuda/include/crt/math_functions.hpp)\n            function \"min(unsigned long, long)\" (declared at line 965 of /usr/local/cuda/include/crt/math_functions.hpp)\n            argument types are: (unsigned int, int64_t)\n          for (int64_t bid = blockIdx.x * blockDim.x; bid < min((blockIdx.x + 1) * blockDim.x, n_elements); bid++) {\n                                                            ^\n\n1 error detected in the compilation of \"/tmp/q5_cuda_qjjjxd5t/_q5_kernels.cu\".\nninja: build stopped: subcommand failed.\n",
+      "py_file": "round_02.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2782, in _run_ninja_build\n    subprocess.run(\n    ~~~~~~~~~~~~~~^\n        command,\n        ^^^^^^^^\n    ...<4 lines>...\n        check=True,\n        ^^^^^^^^^^^\n        env=env)\n        ^^^^^^^^\n  File \"/u/gok/miniconda3/lib/python3.13/subprocess.py\", line 577, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['ninja', '-v']' returned non-zero exit status 2.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 690, in benchmark_candidate\n    candidate_mod = load_module_from_source(candidate_source, filename=f\"{query}.py\")\n  File \"/u/gok/code/DataKernelBench/kernel_plans/utils.py\", line 429, in load_module_from_source\n    spec.loader.exec_module(mod)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 1023, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/dkb_kernel_plan_h0mtpwv4/q05.py\", line 97, in <module>\n    _EXT = _load_cuda()\n  File \"/tmp/dkb_kernel_plan_h0mtpwv4/q05.py\", line 88, in _load_cuda\n    return load(\n        name=\"q5_cuda_ext\",\n    ...<4 lines>...\n        build_directory=build_dir,\n    )\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 1818, in load\n    return _jit_compile(\n        name,\n    ...<11 lines>...\n        is_standalone,\n        keep_intermediates=keep_intermediates)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2271, in _jit_compile\n    _write_ninja_file_and_build_library(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        name=name,\n        ^^^^^^^^^^\n    ...<9 lines>...\n        with_sycl=with_sycl,\n        ^^^^^^^^^^^^^^^^^^^^\n        is_standalone=is_standalone)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2432, in _write_ninja_file_and_build_library\n    _run_ninja_build(\n    ~~~~~~~~~~~~~~~~^\n        build_directory,\n        ^^^^^^^^^^^^^^^^\n        verbose,\n        ^^^^^^^^\n        error_prefix=f\"Error building extension '{name}'\")\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2799, in _run_ninja_build\n    raise RuntimeError(message) from e\nRuntimeError: Error building extension 'q5_cuda_ext_v1': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q5_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q5_cuda_ext_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q5_cuda_qjjjxd5t/_q5_kernels.cu -o _q5_kernels.cuda.o \nFAILED: [code=2] _q5_kernels.cuda.o \n/usr/local/cuda/bin/nvcc -MD -MF _q5_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q5_cuda_ext_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q5_cuda_qjjjxd5t/_q5_kernels.cu -o _q5_kernels.cuda.o \n/tmp/q5_cuda_qjjjxd5t/_q5_kernels.cu(31): error: more than one instance of overloaded function \"min\" matches the argument list:\n            function \"min(unsigned int, unsigned int)\" (declared at line 894 of /usr/local/cuda/include/crt/math_functions.hpp)\n            function \"min(unsigned int, int)\" (declared at line 904 of /usr/local/cuda/include/crt/math_functions.hpp)\n            function \"min(long, long)\" (declared at line 909 of /usr/local/cuda/include/crt/math_functions.hpp)\n            function \"min(unsigned long, long)\" (declared at line 965 of /usr/local/cuda/include/crt/math_functions.hpp)\n            argument types are: (unsigned int, int64_t)\n          for (int64_t bid = blockIdx.x * blockDim.x; bid < min((blockIdx.x + 1) * blockDim.x, n_elements); bid++) {\n                                                            ^\n\n1 error detected in the compilation of \"/tmp/q5_cuda_qjjjxd5t/_q5_kernels.cu\".\nninja: build stopped: subcommand failed.\n\n"
+    },
+    {
+      "round": 3,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 19093,
+        "output_tokens": 2198,
+        "total_tokens": 21291
+      },
+      "timing": null,
+      "message": "table: 5 rows x 2 columns: ['n_name', 'revenue']\nmismatched: 5/10 cells (50.0%) across 1/2 columns\n  revenue: 5/5 rows\n    row 0: baseline=np.float64(535350829.9282001)  candidate=np.float64(517571522.6479)\n    row 1: baseline=np.float64(536862587.9995015)  candidate=np.float64(421705144.9874)\n    row 2: baseline=np.float64(523176852.3188996)  candidate=np.float64(670554582.5075)\n    row 3: baseline=np.float64(526766837.1444023)  candidate=np.float64(411422387.12329996)\n    row 4: baseline=np.float64(532269388.7175998)  candidate=np.float64(633172858.8425)",
+      "py_file": "round_03.py"
+    },
+    {
+      "round": 4,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 21697,
+        "output_tokens": 2245,
+        "total_tokens": 23942
+      },
+      "timing": null,
+      "message": "table: 5 rows x 2 columns: ['n_name', 'revenue']\nmismatched: 5/10 cells (50.0%) across 1/2 columns\n  revenue: 5/5 rows\n    row 0: baseline=np.float64(535350829.9282001)  candidate=np.float64(603102254.6464)\n    row 1: baseline=np.float64(536862587.9995015)  candidate=np.float64(520814372.503)\n    row 2: baseline=np.float64(523176852.3188996)  candidate=np.float64(594873981.4892)\n    row 3: baseline=np.float64(526766837.1444023)  candidate=np.float64(446844003.0881)\n    row 4: baseline=np.float64(532269388.7175998)  candidate=np.float64(488791884.38189995)",
+      "py_file": "round_04.py"
+    },
+    {
+      "round": 5,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 24347,
+        "output_tokens": 2292,
+        "total_tokens": 26639
+      },
+      "timing": null,
+      "message": "table: 5 rows x 2 columns: ['n_name', 'revenue']\nmismatched: 5/10 cells (50.0%) across 1/2 columns\n  revenue: 5/5 rows\n    row 0: baseline=np.float64(535350829.9282001)  candidate=np.float64(668177076.9569)\n    row 1: baseline=np.float64(536862587.9995015)  candidate=np.float64(334644851.7571)\n    row 2: baseline=np.float64(523176852.3188996)  candidate=np.float64(683115187.9970999)\n    row 3: baseline=np.float64(526766837.1444023)  candidate=np.float64(445247341.8159)\n    row 4: baseline=np.float64(532269388.7175998)  candidate=np.float64(523242037.5816)",
+      "py_file": "round_05.py"
+    },
+    {
+      "round": 6,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 27044,
+        "output_tokens": 2231,
+        "total_tokens": 29275
+      },
+      "timing": null,
+      "message": "table: 5 rows x 2 columns: ['n_name', 'revenue']\nmismatched: 5/10 cells (50.0%) across 1/2 columns\n  revenue: 5/5 rows\n    row 0: baseline=np.float64(535350829.9282001)  candidate=np.float64(417993849.83939993)\n    row 1: baseline=np.float64(536862587.9995015)  candidate=np.float64(595094293.3314002)\n    row 2: baseline=np.float64(523176852.3188996)  candidate=np.float64(750397068.9597001)\n    row 3: baseline=np.float64(526766837.1444023)  candidate=np.float64(408422540.35129994)\n    row 4: baseline=np.float64(532269388.7175998)  candidate=np.float64(482518743.62679994)",
+      "py_file": "round_06.py"
+    },
+    {
+      "round": 7,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 29695,
+        "output_tokens": 2254,
+        "total_tokens": 31949
+      },
+      "timing": null,
+      "message": "table: 5 rows x 2 columns: ['n_name', 'revenue']\nmismatched: 5/10 cells (50.0%) across 1/2 columns\n  revenue: 5/5 rows\n    row 0: baseline=np.float64(535350829.9282001)  candidate=np.float64(446798521.33290005)\n    row 1: baseline=np.float64(536862587.9995015)  candidate=np.float64(596204743.8559)\n    row 2: baseline=np.float64(523176852.3188996)  candidate=np.float64(561940396.4775001)\n    row 3: baseline=np.float64(526766837.1444023)  candidate=np.float64(638525923.4463)\n    row 4: baseline=np.float64(532269388.7175998)  candidate=np.float64(410956910.99599993)",
+      "py_file": "round_07.py"
+    },
+    {
+      "round": 8,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 32362,
+        "output_tokens": 2282,
+        "total_tokens": 34644
+      },
+      "timing": null,
+      "message": "table: 5 rows x 2 columns: ['n_name', 'revenue']\nmismatched: 5/10 cells (50.0%) across 1/2 columns\n  revenue: 5/5 rows\n    row 0: baseline=np.float64(535350829.9282001)  candidate=np.float64(782436807.8681)\n    row 1: baseline=np.float64(536862587.9995015)  candidate=np.float64(297872326.9264)\n    row 2: baseline=np.float64(523176852.3188996)  candidate=np.float64(335275058.3583)\n    row 3: baseline=np.float64(526766837.1444023)  candidate=np.float64(644646072.4355)\n    row 4: baseline=np.float64(532269388.7175998)  candidate=np.float64(594196230.5202999)",
+      "py_file": "round_08.py"
+    },
+    {
+      "round": 9,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 35049,
+        "output_tokens": 2254,
+        "total_tokens": 37303
+      },
+      "timing": null,
+      "message": "table: 5 rows x 2 columns: ['n_name', 'revenue']\nmismatched: 5/10 cells (50.0%) across 1/2 columns\n  revenue: 5/5 rows\n    row 0: baseline=np.float64(535350829.9282001)  candidate=np.float64(224157452.25779998)\n    row 1: baseline=np.float64(536862587.9995015)  candidate=np.float64(446698915.1267)\n    row 2: baseline=np.float64(523176852.3188996)  candidate=np.float64(643930331.8083999)\n    row 3: baseline=np.float64(526766837.1444023)  candidate=np.float64(709164237.5056999)\n    row 4: baseline=np.float64(532269388.7175998)  candidate=np.float64(630475559.41)",
+      "py_file": "round_09.py"
+    },
+    {
+      "round": 10,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 37713,
+        "output_tokens": 2158,
+        "total_tokens": 39871
+      },
+      "timing": {
+        "baseline_eager_ms": 74.967,
+        "baseline_eager_spread_ms": 1.598,
+        "baseline_compile_ms": 79.207,
+        "baseline_compile_spread_ms": 5.05,
+        "candidate_ms": 63.51,
+        "candidate_spread_ms": 0.957,
+        "speedup_vs_eager": 1.18,
+        "speedup_vs_compile": 1.247,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_10.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 10,
+    "total_input_tokens": 250172,
+    "total_output_tokens": 22540,
+    "total_tokens": 272712,
+    "last_round": {
+      "round": 10,
+      "status": "pass",
+      "input_tokens": 37713,
+      "output_tokens": 2158,
+      "total_tokens": 39871
+    },
+    "max_speedup": {
+      "value": 1.247,
+      "round": 10
+    },
+    "best_correct_ms": {
+      "value": 63.51,
+      "round": 10,
+      "speedup_vs_compile": 1.247
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 15:41:59",
+    "finished_at": "2026-05-24 15:55:22",
+    "elapsed_seconds": 803.4
+  }
+}

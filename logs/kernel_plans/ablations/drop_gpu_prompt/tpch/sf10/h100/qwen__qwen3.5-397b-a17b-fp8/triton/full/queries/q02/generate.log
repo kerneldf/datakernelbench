@@ -1,0 +1,12 @@
+baseline eager=45.245ms compile=45.512ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9247 out=12441
+  at 22:4:
+round 2: status=fail correctness=error_run_candidate in=13409 out=2932
+  'p_partkey'
+round 3: status=fail correctness=error_run_candidate in=16959 out=3043
+  'n_nationkey'
+round 4: status=pass correctness=pass in=20511 out=3095
+  compile_ref=45.512ms candidate=24.698ms speedup=1.843x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/q02.py from round 4 (24.698ms, speedup=1.843x, best correct)
+---- q02 ---- finished 2026-05-24 06:35:34 (elapsed 3m 54.2s)
+

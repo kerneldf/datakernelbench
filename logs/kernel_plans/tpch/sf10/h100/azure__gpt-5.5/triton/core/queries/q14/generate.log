@@ -1,0 +1,12 @@
+baseline eager=87.082ms compile=87.850ms (from results/, reference for all rounds)
+round 1: status=no_speedup correctness=pass in=7764 out=5078
+  compile_ref=87.85ms candidate=84.194ms speedup=1.043x
+round 2: status=no_speedup correctness=pass in=9739 out=4395
+  compile_ref=87.85ms candidate=85.684ms speedup=1.025x
+round 3: status=fail correctness=error_run_candidate in=11698 out=5762
+  run_query exceeded timed timeout: 350.2ms > 3×87.8ms=263.5ms (baseline_compile=87.8ms)
+round 4: status=pass correctness=pass in=13815 out=5294
+  compile_ref=87.85ms candidate=83.652ms speedup=1.05x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/azure__gpt-5.5/triton/core/q14.py from round 4 (83.652ms, speedup=1.050x, best correct)
+---- q14 ---- finished 2026-05-24 11:32:41 (elapsed 6m 10.4s)
+

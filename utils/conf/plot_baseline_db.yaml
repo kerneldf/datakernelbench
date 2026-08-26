@@ -1,0 +1,20 @@
+defaults:
+  - _self_
+  - override hydra/job_logging: none
+  - override hydra/hydra_logging: none
+
+benchmark: tpch
+scale_factor: 10
+gpu: h100
+results_dir: results
+sql_queries_dir: benchmarks/tpch/sql_queries
+input_csv: ${results_dir}/baseline_db/baseline_db_${benchmark}_${gpu}_sf${scale_factor}.csv
+output_figure: ${results_dir}/figures/tpch_runtime_${gpu}_sf${scale_factor}.png
+output_figure_with_tables: ${results_dir}/figures/tpch_runtime_${gpu}_sf${scale_factor}_tables.png
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .
+  job:
+    chdir: false

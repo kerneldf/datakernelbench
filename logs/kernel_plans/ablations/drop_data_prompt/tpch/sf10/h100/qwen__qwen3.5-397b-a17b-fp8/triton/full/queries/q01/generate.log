@@ -1,0 +1,24 @@
+baseline eager=521.457ms compile=296.175ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8409 out=11172
+  at 34:16:
+round 2: status=fail correctness=error_run_candidate in=12739 out=3243
+  at 37:11:
+round 3: status=no_speedup correctness=pass in=17010 out=2717
+  compile_ref=296.175ms candidate=465.679ms speedup=0.636x
+round 4: status=fail correctness=error_run_candidate in=19760 out=3486
+  run_query exceeded correctness timeout: 65000.3ms > max(1min, 20×296.2ms)=60000.0ms (baseline_compile=296.2ms)
+round 5: status=no_speedup correctness=pass in=23008 out=2651
+  compile_ref=296.175ms candidate=493.85ms speedup=0.6x
+round 6: status=no_speedup correctness=pass in=25405 out=2970
+  compile_ref=296.175ms candidate=472.15ms speedup=0.627x
+round 7: status=fail correctness=error_run_candidate in=28287 out=3051
+  indices should be either on cpu or on the same device as the indexed tensor (cpu)
+round 8: status=fail correctness=error_run_candidate in=31338 out=3162
+  dynamic_func() got multiple values for argument 'BLOCK_SIZE'
+round 9: status=no_speedup correctness=pass in=35076 out=2726
+  compile_ref=296.175ms candidate=488.869ms speedup=0.606x
+round 10: status=fail correctness=error_run_candidate in=37815 out=3359
+  at 50:4:
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/q01.py from round 3 (465.679ms, speedup=0.636x, best correct)
+---- q01 ---- finished 2026-05-24 06:36:58 (elapsed 9m 36.3s)
+

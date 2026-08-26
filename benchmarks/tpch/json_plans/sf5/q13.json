@@ -1,0 +1,121 @@
+[
+    {
+        "name": "ORDER_BY",
+        "children": [
+            {
+                "name": "HASH_GROUP_BY",
+                "children": [
+                    {
+                        "name": "PROJECTION",
+                        "children": [
+                            {
+                                "name": "PROJECTION",
+                                "children": [
+                                    {
+                                        "name": "PROJECTION",
+                                        "children": [
+                                            {
+                                                "name": "HASH_GROUP_BY",
+                                                "children": [
+                                                    {
+                                                        "name": "PROJECTION",
+                                                        "children": [
+                                                            {
+                                                                "name": "PROJECTION",
+                                                                "children": [
+                                                                    {
+                                                                        "name": "HASH_JOIN",
+                                                                        "children": [
+                                                                            {
+                                                                                "name": "SEQ_SCAN",
+                                                                                "children": [],
+                                                                                "extra_info": {
+                                                                                    "Table": "memory.main.orders",
+                                                                                    "Type": "Sequential Scan",
+                                                                                    "Projections": [
+                                                                                        "o_custkey",
+                                                                                        "o_orderkey"
+                                                                                    ],
+                                                                                    "Filters": "(o_comment !~~ '%special%requests%')",
+                                                                                    "Estimated Cardinality": "1500000"
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "name": "SEQ_SCAN",
+                                                                                "children": [],
+                                                                                "extra_info": {
+                                                                                    "Table": "memory.main.customer",
+                                                                                    "Type": "Sequential Scan",
+                                                                                    "Projections": "c_custkey",
+                                                                                    "Estimated Cardinality": "750000"
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "extra_info": {
+                                                                            "Join Type": "RIGHT",
+                                                                            "Conditions": "o_custkey = c_custkey",
+                                                                            "Estimated Cardinality": "1500000"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "extra_info": {
+                                                                    "Projections": [
+                                                                        "#0",
+                                                                        "__internal_compress_integral_uinteger(#1, 1)"
+                                                                    ],
+                                                                    "Estimated Cardinality": "1500000"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "extra_info": {
+                                                            "Projections": [
+                                                                "c_custkey",
+                                                                "o_orderkey"
+                                                            ],
+                                                            "Estimated Cardinality": "1500000"
+                                                        }
+                                                    }
+                                                ],
+                                                "extra_info": {
+                                                    "Groups": "#0",
+                                                    "Aggregates": "count(#1)",
+                                                    "Estimated Cardinality": "644564"
+                                                }
+                                            }
+                                        ],
+                                        "extra_info": {
+                                            "Projections": [
+                                                "__internal_decompress_integral_bigint(#0, 1)",
+                                                "#1"
+                                            ],
+                                            "Estimated Cardinality": "644564"
+                                        }
+                                    }
+                                ],
+                                "extra_info": {
+                                    "Projections": "count(o_orderkey)",
+                                    "Estimated Cardinality": "644564"
+                                }
+                            }
+                        ],
+                        "extra_info": {
+                            "Projections": "c_count",
+                            "Estimated Cardinality": "644564"
+                        }
+                    }
+                ],
+                "extra_info": {
+                    "Groups": "#0",
+                    "Aggregates": "count_star()",
+                    "Estimated Cardinality": "431031"
+                }
+            }
+        ],
+        "extra_info": {
+            "Order By": [
+                "count_star() DESC",
+                "c_orders.c_count DESC"
+            ]
+        }
+    }
+]

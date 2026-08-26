@@ -1,0 +1,8 @@
+baseline eager=69.059ms compile=68.594ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9369 out=2237
+  run_query exceeded timed timeout: 227.9ms > 3×68.6ms=205.8ms (baseline_compile=68.6ms)
+round 2: status=pass correctness=pass in=11747 out=2081
+  compile_ref=68.594ms candidate=47.064ms speedup=1.457x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/q19.py from round 2 (47.064ms, speedup=1.457x, best correct)
+---- q19 ---- finished 2026-05-24 02:07:55 (elapsed 1m 5.1s)
+

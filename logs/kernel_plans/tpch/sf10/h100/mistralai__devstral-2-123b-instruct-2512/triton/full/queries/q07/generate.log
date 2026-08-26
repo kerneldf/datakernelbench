@@ -1,0 +1,24 @@
+baseline eager=46.062ms compile=46.615ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=10116 out=2975
+  at 54:8:
+round 2: status=fail correctness=error_run_candidate in=15082 out=2856
+  at 48:8:
+round 3: status=fail correctness=error_load_candidate in=19943 out=2873
+  closing parenthesis ')' does not match opening parenthesis '[' (q07.py, line 202)
+round 4: status=fail correctness=error_run_candidate in=23230 out=2871
+  at 49:8:
+round 5: status=fail correctness=mismatch_rows in=27931 out=2869
+  table: 4 rows x 4 columns: ['supp_nation', 'cust_nation', 'l_year', 'revenue']
+round 6: status=fail correctness=mismatch_values in=30938 out=2667
+  table: 4 rows x 4 columns: ['supp_nation', 'cust_nation', 'l_year', 'revenue']
+round 7: status=fail correctness=error_run_candidate in=33928 out=3254
+  at 46:23:
+round 8: status=fail correctness=error_run_candidate in=39315 out=2573
+  at 38:8:
+round 9: status=fail correctness=mismatch_values in=43797 out=2534
+  table: 4 rows x 4 columns: ['supp_nation', 'cust_nation', 'l_year', 'revenue']
+round 10: status=fail correctness=mismatch_rows in=46705 out=892
+  table: 4 rows x 4 columns: ['supp_nation', 'cust_nation', 'l_year', 'revenue']
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/full/q07.py from round 10 (latest, no correct output)
+---- q07 ---- finished 2026-05-24 07:07:30 (elapsed 8m 27.8s)
+

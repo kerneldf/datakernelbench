@@ -1,0 +1,24 @@
+baseline eager=61.622ms compile=61.660ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=7736 out=3569
+  run_query exceeded correctness timeout: 65000.4ms > max(1min, 20×61.7ms)=60000.0ms (baseline_compile=61.7ms)
+round 2: status=fail correctness=error_run_candidate in=10492 out=4921
+  run_query exceeded correctness timeout: 65000.8ms > max(1min, 20×61.7ms)=60000.0ms (baseline_compile=61.7ms)
+round 3: status=no_speedup correctness=pass in=12955 out=2548
+  compile_ref=61.66ms candidate=60.372ms speedup=1.021x
+round 4: status=fail correctness=error_run_candidate in=15206 out=2938
+  run_query exceeded timed timeout: 259.9ms > 3×61.7ms=185.0ms (baseline_compile=61.7ms)
+round 5: status=no_speedup correctness=pass in=17797 out=2342
+  compile_ref=61.66ms candidate=59.576ms speedup=1.035x
+round 6: status=no_speedup correctness=pass in=19749 out=2732
+  compile_ref=61.66ms candidate=61.549ms speedup=1.002x
+round 7: status=no_speedup correctness=pass in=21971 out=2639
+  compile_ref=61.66ms candidate=61.966ms speedup=0.995x
+round 8: status=fail correctness=error_run_candidate in=24120 out=2602
+  at 26:4:
+round 9: status=no_speedup correctness=pass in=27493 out=2289
+  compile_ref=61.66ms candidate=59.858ms speedup=1.03x
+round 10: status=no_speedup correctness=pass in=29497 out=2400
+  compile_ref=61.66ms candidate=60.733ms speedup=1.015x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/q13.py from round 5 (59.576ms, speedup=1.035x, best correct)
+---- q13 ---- finished 2026-05-24 07:10:20 (elapsed 7m 33.0s)
+

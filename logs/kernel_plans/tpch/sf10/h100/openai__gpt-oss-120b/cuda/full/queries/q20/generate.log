@@ -1,0 +1,18 @@
+baseline eager=60.342ms compile=59.821ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=8873 out=8370
+  Error building extension 'q20_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF q20_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q20_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q20_cuda_h8gsq1xi/q20_kernels.cu -o q20_kernels.cuda.o 
+round 2: status=fail correctness=error_load_candidate in=14674 out=3720
+  Error building extension 'q20_cuda_ext_v1': [1/2] /usr/local/cuda/bin/nvcc -MD -MF q20_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q20_cuda_ext_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 --expt-relaxed-constexpr --extended-lambda -std=c++20 -c /tmp/q20_cuda_qbso9191/q20_kernels.cu -o q20_kernels.cuda.o 
+round 3: status=fail correctness=error_load_candidate in=20100 out=3561
+  /tmp/q20_cuda_pwcqi38u/build/q20_cuda_ext_v2.so: undefined symbol: _ZNK2at10TensorBase8data_ptrIyEEPT_v
+round 4: status=fail correctness=error_run_candidate in=23983 out=3780
+  "lshift_cuda" not implemented for 'UInt64'
+round 5: status=fail correctness=error_run_candidate in=27775 out=3632
+  expected scalar type Byte but found Bool
+round 6: status=fail correctness=error_run_candidate in=31573 out=3848
+  run_query exceeded timed timeout: 248.9ms > 3×59.8ms=179.5ms (baseline_compile=59.8ms)
+round 7: status=pass correctness=pass in=34986 out=3081
+  compile_ref=59.821ms candidate=42.639ms speedup=1.403x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/full/q20.py from round 7 (42.639ms, speedup=1.403x, best correct)
+---- q20 ---- finished 2026-05-24 02:39:01 (elapsed 8m 14.0s)
+

@@ -1,0 +1,24 @@
+baseline eager=20.921ms compile=21.181ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=7968 out=14478
+  Error building extension 'q18_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q18_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q18_cuda_mzwzjhfq/_kernels.cu -o _kernels.cuda.o 
+round 2: status=fail correctness=error_run_candidate in=13775 out=2507
+  Invalid PyCapsule object
+round 3: status=fail correctness=error_run_candidate in=16546 out=2488
+  A DLPack tensor object cannot be consumed multiple times (or object was not a DLPack capsule). Got: tensor([    6882,    29158,   502886,   551136,   565574,   735366,   857959,
+round 4: status=fail correctness=error_run_candidate in=32164 out=2746
+  Invalid PyCapsule object
+round 5: status=fail correctness=error_run_candidate in=34946 out=3270
+  CuPy is built against CUDA, different from the backend that backs the incoming DLPack tensor
+round 6: status=no_speedup correctness=pass in=37772 out=2462
+  compile_ref=21.181ms candidate=22.214ms speedup=0.953x
+round 7: status=fail correctness=error_load_candidate in=40064 out=2780
+  Error building extension 'q18_cuda_ext_v6': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q18_cuda_ext_v6 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q18_cuda_q8lcfm2f/_kernels.cu -o _kernels.cuda.o 
+round 8: status=fail correctness=error_run_candidate in=47512 out=2655
+  run_query exceeded timed timeout: 235.8ms > 3×21.2ms=63.5ms (baseline_compile=21.2ms)
+round 9: status=fail correctness=error_run_candidate in=49818 out=2784
+  CPU arrays cannot be directly imported to CuPy. Use `cupy.array(numpy.from_dlpack(input))` instead.
+round 10: status=fail correctness=error_load_candidate in=52502 out=3313
+  Error building extension 'q18_cuda_ext_v9': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q18_cuda_ext_v9 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 --extended-lambda -std=c++20 -c /tmp/q18_cuda_z1pso1ct/_kernels.cu -o _kernels.cuda.o 
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/q18.py from round 6 (22.214ms, speedup=0.953x, best correct)
+---- q18 ---- finished 2026-05-24 07:56:37 (elapsed 13m 55.2s)
+

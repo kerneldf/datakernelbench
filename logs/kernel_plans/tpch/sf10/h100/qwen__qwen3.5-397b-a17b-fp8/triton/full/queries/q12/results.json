@@ -1,0 +1,99 @@
+{
+  "query": "q12",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 3,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/q12.py",
+  "baseline": {
+    "baseline_eager_ms": 98.891,
+    "baseline_eager_spread_ms": 62.415,
+    "baseline_compile_ms": 99.832,
+    "baseline_compile_spread_ms": 0.94,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 8876,
+        "output_tokens": 16147,
+        "total_tokens": 25023
+      },
+      "timing": null,
+      "message": "at 43:4:\n    shipmode = tl.load(shipmode_ptr + offs, mask=mask, other=0)\n    priority = tl.load(priority_ptr + offs, mask=mask, other=0)\n\n    # Compute output index\n    # Output layout: [high_mail, high_ship, low_mail, low_ship]\n    # idx = shipmode + (1 - priority) * 2\n    # If priority=1 (High): idx = shipmode (0 or 1)\n    # If priority=0 (Low): idx = shipmode + 2 (2 or 3)\n    idx = shipmode + (1 - priority) * 2\n\n    # Atomic add 1 to out_ptr[idx] where keep is true\n    tl.atomic_add(out_ptr, idx, 1, mask=keep)\n    ^\natomic_add() got multiple values for argument 'mask'",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/core.py\", line 43, in wrapper\n    return fn(*args, **kwargs)\nTypeError: atomic_add() got multiple values for argument 'mask'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_qfuhh6rs/q12.py\", line 166, in run_query\n    group_ids, high_counts, low_counts = _query_core(\n                                         ~~~~~~~~~~~^\n        shipmode_t,\n        ^^^^^^^^^^^\n    ...<5 lines>...\n        receipt_hi_days,\n        ^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan_qfuhh6rs/q12.py\", line 99, in _query_core\n    _K._q12_kernel[grid](\n    ~~~~~~~~~~~~~~~~~~~~^\n        l_shipmode_code, o_orderpriority_high,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<2 lines>...\n        out, n,\n        ^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 164, in _bench\n    return self.do_bench(kernel_call, quantiles=(0.5, 0.2, 0.8))\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/testing.py\", line 149, in do_bench\n    fn()\n    ~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 150, in kernel_call\n    self.fn.run(\n    ~~~~~~~~~~~^\n        *args,\n        ^^^^^^\n        **current,\n        ^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 739, in run\n    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 884, in _do_compile\n    kernel = self.compile(src, target=target, options=options.__dict__)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 307, in compile\n    module = src.make_ir(target, options, codegen_fns, module_map, context)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 80, in make_ir\n    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,\n                       module_map=module_map)\ntriton.compiler.errors.CompilationError: at 43:4:\n    shipmode = tl.load(shipmode_ptr + offs, mask=mask, other=0)\n    priority = tl.load(priority_ptr + offs, mask=mask, other=0)\n\n    # Compute output index\n    # Output layout: [high_mail, high_ship, low_mail, low_ship]\n    # idx = shipmode + (1 - priority) * 2\n    # If priority=1 (High): idx = shipmode (0 or 1)\n    # If priority=0 (Low): idx = shipmode + 2 (2 or 3)\n    idx = shipmode + (1 - priority) * 2\n\n    # Atomic add 1 to out_ptr[idx] where keep is true\n    tl.atomic_add(out_ptr, idx, 1, mask=keep)\n    ^\natomic_add() got multiple values for argument 'mask'\n"
+    },
+    {
+      "round": 2,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 12820,
+        "output_tokens": 3117,
+        "total_tokens": 15937
+      },
+      "timing": null,
+      "message": "at 51:31:\n    idx = shipmode + (1 - priority) * 2\n\n    # Per-block accumulation for 4 buckets\n    # counts[0]=high_mail, counts[1]=high_ship, counts[2]=low_mail, counts[3]=low_ship\n    counts = tl.zeros([4], dtype=tl.int32)\n    counts = counts + tl.sum(tl.where((idx == 0) & keep, 1, 0))\n    counts = counts + tl.sum(tl.where((idx == 1) & keep, 1, 0))\n    counts = counts + tl.sum(tl.where((idx == 2) & keep, 1, 0))\n    counts = counts + tl.sum(tl.where((idx == 3) & keep, 1, 0))\n\n    # Atomic add block counts to global output\n    tl.atomic_add(out_ptr + 0, counts[0])\n                               ^\nunsupported tensor index: constexpr[0]",
+      "py_file": "round_02.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/core.py\", line 43, in wrapper\n    return fn(*args, **kwargs)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/core.py\", line 1111, in __getitem__\n    raise ValueError(f\"unsupported tensor index: {sl}\")\nValueError: unsupported tensor index: constexpr[0]\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan__3uq29i_/q12.py\", line 177, in run_query\n    group_ids, high_counts, low_counts = _query_core(\n                                         ~~~~~~~~~~~^\n        shipmode_t,\n        ^^^^^^^^^^^\n    ...<5 lines>...\n        receipt_hi_days,\n        ^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan__3uq29i_/q12.py\", line 110, in _query_core\n    _K._q12_kernel[grid](\n    ~~~~~~~~~~~~~~~~~~~~^\n        l_shipmode_code, o_orderpriority_high,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<2 lines>...\n        out, n,\n        ^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 164, in _bench\n    return self.do_bench(kernel_call, quantiles=(0.5, 0.2, 0.8))\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/testing.py\", line 149, in do_bench\n    fn()\n    ~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 150, in kernel_call\n    self.fn.run(\n    ~~~~~~~~~~~^\n        *args,\n        ^^^^^^\n        **current,\n        ^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 739, in run\n    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 884, in _do_compile\n    kernel = self.compile(src, target=target, options=options.__dict__)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 307, in compile\n    module = src.make_ir(target, options, codegen_fns, module_map, context)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 80, in make_ir\n    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,\n                       module_map=module_map)\ntriton.compiler.errors.CompilationError: at 51:31:\n    idx = shipmode + (1 - priority) * 2\n\n    # Per-block accumulation for 4 buckets\n    # counts[0]=high_mail, counts[1]=high_ship, counts[2]=low_mail, counts[3]=low_ship\n    counts = tl.zeros([4], dtype=tl.int32)\n    counts = counts + tl.sum(tl.where((idx == 0) & keep, 1, 0))\n    counts = counts + tl.sum(tl.where((idx == 1) & keep, 1, 0))\n    counts = counts + tl.sum(tl.where((idx == 2) & keep, 1, 0))\n    counts = counts + tl.sum(tl.where((idx == 3) & keep, 1, 0))\n\n    # Atomic add block counts to global output\n    tl.atomic_add(out_ptr + 0, counts[0])\n                               ^\nunsupported tensor index: constexpr[0]\n"
+    },
+    {
+      "round": 3,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 17083,
+        "output_tokens": 2907,
+        "total_tokens": 19990
+      },
+      "timing": {
+        "baseline_eager_ms": 98.891,
+        "baseline_eager_spread_ms": 62.415,
+        "baseline_compile_ms": 99.832,
+        "baseline_compile_spread_ms": 0.94,
+        "candidate_ms": 88.336,
+        "candidate_spread_ms": 50.551,
+        "speedup_vs_eager": 1.119,
+        "speedup_vs_compile": 1.13,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_03.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 3,
+    "total_input_tokens": 38779,
+    "total_output_tokens": 22171,
+    "total_tokens": 60950,
+    "last_round": {
+      "round": 3,
+      "status": "pass",
+      "input_tokens": 17083,
+      "output_tokens": 2907,
+      "total_tokens": 19990
+    },
+    "max_speedup": {
+      "value": 1.13,
+      "round": 3
+    },
+    "best_correct_ms": {
+      "value": 88.336,
+      "round": 3,
+      "speedup_vs_compile": 1.13
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 02:05:45",
+    "finished_at": "2026-05-24 02:09:30",
+    "elapsed_seconds": 224.685
+  }
+}

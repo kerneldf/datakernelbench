@@ -1,0 +1,10 @@
+baseline eager=20.644ms compile=22.816ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=8466 out=7177
+  Error building extension 'q22_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q22_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q22_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q22_cuda_pfv5skbu/_q22_kernels.cu -o _q22_kernels.cuda.o 
+round 2: status=fail correctness=mismatch_values in=17741 out=5215
+  table: 7 rows x 3 columns: ['cntrycode', 'numcust', 'totacctbal']
+round 3: status=pass correctness=pass in=21409 out=3982
+  compile_ref=22.816ms candidate=14.852ms speedup=1.536x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/core/q22.py from round 3 (14.852ms, speedup=1.536x, best correct)
+---- q22 ---- finished 2026-05-24 11:39:07 (elapsed 3m 38.2s)
+

@@ -1,0 +1,156 @@
+{
+  "query": "q21",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 5,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/full/q21.py",
+  "baseline": {
+    "baseline_eager_ms": 127.969,
+    "baseline_eager_spread_ms": 67.37,
+    "baseline_compile_ms": 129.895,
+    "baseline_compile_spread_ms": 2.166,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 8782,
+        "output_tokens": 6204,
+        "total_tokens": 14986
+      },
+      "timing": null,
+      "message": "expected scalar type Int but found Long",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan__ikj7m5r/q21.py\", line 316, in run_query\n    supp_idx_t, counts_t = _query_core(\n                           ~~~~~~~~~~~^\n        l1_orderkey_t,\n        ^^^^^^^^^^^^^^\n    ...<6 lines>...\n        num_suppliers,\n        ^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan__ikj7m5r/q21.py\", line 199, in _query_core\n    counts = _EXT.q21_launcher(\n        orderkey,\n    ...<5 lines>...\n        num_suppliers,\n    )\nRuntimeError: expected scalar type Int but found Long\n"
+    },
+    {
+      "round": 2,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 12692,
+        "output_tokens": 3684,
+        "total_tokens": 16376
+      },
+      "timing": {
+        "baseline_eager_ms": 127.969,
+        "baseline_eager_spread_ms": 67.37,
+        "baseline_compile_ms": 129.895,
+        "baseline_compile_spread_ms": 2.166,
+        "candidate_ms": 187.503,
+        "candidate_spread_ms": 135.81,
+        "speedup_vs_eager": 0.682,
+        "speedup_vs_compile": 0.693,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_02.py"
+    },
+    {
+      "round": 3,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 16221,
+        "output_tokens": 3671,
+        "total_tokens": 19892
+      },
+      "timing": {
+        "baseline_eager_ms": 127.969,
+        "baseline_eager_spread_ms": 67.37,
+        "baseline_compile_ms": 129.895,
+        "baseline_compile_spread_ms": 2.166,
+        "candidate_ms": 128.519,
+        "candidate_spread_ms": 52.474,
+        "speedup_vs_eager": 0.996,
+        "speedup_vs_compile": 1.011,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_03.py"
+    },
+    {
+      "round": 4,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 19207,
+        "output_tokens": 3789,
+        "total_tokens": 22996
+      },
+      "timing": {
+        "baseline_eager_ms": 127.969,
+        "baseline_eager_spread_ms": 67.37,
+        "baseline_compile_ms": 129.895,
+        "baseline_compile_spread_ms": 2.166,
+        "candidate_ms": 130.092,
+        "candidate_spread_ms": 1.846,
+        "speedup_vs_eager": 0.984,
+        "speedup_vs_compile": 0.998,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_04.py"
+    },
+    {
+      "round": 5,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 22208,
+        "output_tokens": 5445,
+        "total_tokens": 27653
+      },
+      "timing": {
+        "baseline_eager_ms": 127.969,
+        "baseline_eager_spread_ms": 67.37,
+        "baseline_compile_ms": 129.895,
+        "baseline_compile_spread_ms": 2.166,
+        "candidate_ms": 120.373,
+        "candidate_spread_ms": 0.6,
+        "speedup_vs_eager": 1.063,
+        "speedup_vs_compile": 1.079,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_05.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 5,
+    "total_input_tokens": 79110,
+    "total_output_tokens": 22793,
+    "total_tokens": 101903,
+    "last_round": {
+      "round": 5,
+      "status": "pass",
+      "input_tokens": 22208,
+      "output_tokens": 5445,
+      "total_tokens": 27653
+    },
+    "max_speedup": {
+      "value": 1.079,
+      "round": 5
+    },
+    "best_correct_ms": {
+      "value": 120.373,
+      "round": 5,
+      "speedup_vs_compile": 1.079
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 02:39:22",
+    "finished_at": "2026-05-24 02:45:38",
+    "elapsed_seconds": 375.412
+  }
+}

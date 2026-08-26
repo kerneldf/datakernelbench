@@ -1,0 +1,8 @@
+baseline eager=101.279ms compile=105.868ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=7936 out=11329
+  type object 'DataFrame' has no attribute 'from_pandas'
+round 2: status=pass correctness=pass in=12538 out=4335
+  compile_ref=105.868ms candidate=40.907ms speedup=2.588x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/azure__gpt-5.5/cuda/full/q09.py from round 2 (40.907ms, speedup=2.588x, best correct)
+---- q09 ---- finished 2026-05-24 01:40:39 (elapsed 5m 57.3s)
+

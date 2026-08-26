@@ -1,0 +1,81 @@
+benchmark=tpch scale_factor=1.0 gpu=h100 model=baseline_torch_eager
+max_diffs=5 limit=None
+results_dir=/u/gok/code/DataKernelBench/results/tpch/sf1/h100/baseline_torch_eager
+
+---- per-query ----
+
+---- q01 ----
+PASS
+
+---- q02 ----
+PASS
+
+---- q03 ----
+PASS
+
+---- q04 ----
+PASS
+
+---- q05 ----
+PASS
+
+---- q06 ----
+PASS
+
+---- q07 ----
+PASS
+
+---- q08 ----
+PASS
+
+---- q09 ----
+PASS
+
+---- q10 ----
+PASS
+
+---- q11 ----
+PASS
+
+---- q12 ----
+PASS
+
+---- q13 ----
+PASS
+
+---- q14 ----
+PASS
+
+---- q15 ----
+PASS
+
+---- q16 ----
+PASS
+
+---- q17 ----
+PASS
+
+---- q18 ----
+PASS
+
+---- q19 ----
+PASS
+
+---- q20 ----
+PASS
+
+---- q21 ----
+PASS
+
+---- q22 ----
+PASS
+
+---- summary ----
+queries total: 22
+passed: 22/22 (100.0%) — q01, q02, q03, q04, q05, q06, q07, q08, q09, q10, q11, q12, q13, q14, q15, q16, q17, q18, q19, q20, q21, q22
+failed: 0/22 (0.0%)
+
+failures by category:
+  (none)
+validation: /u/gok/code/DataKernelBench/results/tpch/sf1/h100/baseline_torch_eager/validation.csv
+log: /u/gok/code/DataKernelBench/logs/baseline/tpch/sf1/h100/baseline_torch_eager/validate_torch_plans.log

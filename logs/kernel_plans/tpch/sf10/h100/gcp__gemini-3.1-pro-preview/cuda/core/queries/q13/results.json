@@ -1,0 +1,107 @@
+{
+  "query": "q13",
+  "passed": false,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 1,
+  "final_status": "error_llm",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/gcp__gemini-3.1-pro-preview/cuda/core/q13.py",
+  "baseline": {
+    "baseline_eager_ms": 61.622,
+    "baseline_eager_spread_ms": 0.697,
+    "baseline_compile_ms": 61.66,
+    "baseline_compile_spread_ms": 1.085,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 9399,
+        "output_tokens": 15262,
+        "total_tokens": 24661
+      },
+      "timing": {
+        "baseline_eager_ms": 61.622,
+        "baseline_eager_spread_ms": 0.697,
+        "baseline_compile_ms": 61.66,
+        "baseline_compile_spread_ms": 1.085,
+        "candidate_ms": 59.347,
+        "candidate_spread_ms": 0.819,
+        "speedup_vs_eager": 1.038,
+        "speedup_vs_compile": 1.039,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_01.py"
+    },
+    {
+      "round": 2,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 11871,
+        "output_tokens": 15586,
+        "total_tokens": 27457
+      },
+      "timing": {
+        "baseline_eager_ms": 61.622,
+        "baseline_eager_spread_ms": 0.697,
+        "baseline_compile_ms": 61.66,
+        "baseline_compile_spread_ms": 1.085,
+        "candidate_ms": 59.847,
+        "candidate_spread_ms": 1.166,
+        "speedup_vs_eager": 1.03,
+        "speedup_vs_compile": 1.03,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_02.py"
+    },
+    {
+      "round": 3,
+      "status": "error_llm",
+      "correctness": null,
+      "extract_ok": false,
+      "tokens": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null
+      },
+      "timing": null,
+      "message": "TypeError: sequence item 0: expected str instance, NoneType found",
+      "py_file": null
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 3,
+    "total_input_tokens": 21270,
+    "total_output_tokens": 30848,
+    "total_tokens": 52118,
+    "last_round": {
+      "round": 3,
+      "status": "error_llm",
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null
+    },
+    "max_speedup": {
+      "value": 1.039,
+      "round": 1
+    },
+    "best_correct_ms": {
+      "value": 59.347,
+      "round": 1,
+      "speedup_vs_compile": 1.039
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 15:27:30",
+    "finished_at": "2026-05-24 15:36:41",
+    "elapsed_seconds": 550.962
+  }
+}

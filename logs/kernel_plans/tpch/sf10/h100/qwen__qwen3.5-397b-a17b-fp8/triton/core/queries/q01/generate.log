@@ -1,0 +1,24 @@
+baseline eager=521.457ms compile=296.175ms (from results/, reference for all rounds)
+round 1: status=no_speedup correctness=pass in=9226 out=13427
+  compile_ref=296.175ms candidate=407.033ms speedup=0.728x
+round 2: status=fail correctness=error_run_candidate in=12204 out=3845
+  at 50:18:
+round 3: status=no_speedup correctness=pass in=17297 out=3203
+  compile_ref=296.175ms candidate=403.254ms speedup=0.734x
+round 4: status=fail correctness=error_run_candidate in=20257 out=4263
+  at 56:18:
+round 5: status=fail correctness=error_run_candidate in=25448 out=4745
+  run_query exceeded correctness timeout: 63603.7ms > max(1min, 20×296.2ms)=60000.0ms (baseline_compile=296.2ms)
+round 6: status=no_speedup correctness=pass in=29739 out=3243
+  compile_ref=296.175ms candidate=423.597ms speedup=0.699x
+round 7: status=fail correctness=mismatch_rows in=32636 out=4149
+  table: 4 rows x 10 columns: ['l_returnflag', 'l_linestatus', 'sum_qty', 'sum_base_price', 'sum_disc_price', 'sum_charge', 'avg_qty', 'avg_price', 'avg_disc', 'count_order']
+round 8: status=fail correctness=mismatch_rows in=36380 out=4095
+  table: 4 rows x 10 columns: ['l_returnflag', 'l_linestatus', 'sum_qty', 'sum_base_price', 'sum_disc_price', 'sum_charge', 'avg_qty', 'avg_price', 'avg_disc', 'count_order']
+round 9: status=fail correctness=mismatch_rows in=40403 out=4462
+  table: 4 rows x 10 columns: ['l_returnflag', 'l_linestatus', 'sum_qty', 'sum_base_price', 'sum_disc_price', 'sum_charge', 'avg_qty', 'avg_price', 'avg_disc', 'count_order']
+round 10: status=no_speedup correctness=pass in=44733 out=4038
+  compile_ref=296.175ms candidate=430.395ms speedup=0.688x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/core/q01.py from round 3 (403.254ms, speedup=0.734x, best correct)
+---- q01 ---- finished 2026-05-24 11:14:41 (elapsed 13m 23.6s)
+

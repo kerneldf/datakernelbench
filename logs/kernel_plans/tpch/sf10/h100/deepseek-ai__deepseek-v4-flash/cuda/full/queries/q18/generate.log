@@ -1,0 +1,24 @@
+baseline eager=20.921ms compile=21.181ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=8604 out=3339
+  Error building extension 'q18_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q18_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q18_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q18_cuda_e3fi0ica/_q18_kernels.cu -o _q18_kernels.cuda.o 
+round 2: status=fail correctness=error_load_candidate in=19015 out=3356
+  Error building extension 'q18_cuda_ext_q6': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q18_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q18_cuda_ext_q6 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 --expt-relaxed-constexpr -std=c++20 -c /tmp/q18_cuda_isjao3ft/_q18_kernels.cu -o _q18_kernels.cuda.o 
+round 3: status=error_extract correctness=None in=32609 out=1439
+  No ```python ... ``` code block in the response.
+round 4: status=fail correctness=mismatch_rows in=34164 out=3287
+  table: 100 rows x 6 columns: ['c_name', 'c_custkey', 'o_orderkey', 'o_orderdate', 'o_totalprice', 'sum(l_quantity)']
+round 5: status=fail correctness=mismatch_rows in=37609 out=3474
+  table: 100 rows x 6 columns: ['c_name', 'c_custkey', 'o_orderkey', 'o_orderdate', 'o_totalprice', 'sum(l_quantity)']
+round 6: status=fail correctness=mismatch_rows in=41241 out=2664
+  table: 100 rows x 6 columns: ['c_name', 'c_custkey', 'o_orderkey', 'o_orderdate', 'o_totalprice', 'sum(l_quantity)']
+round 7: status=fail correctness=mismatch_rows in=44063 out=2205
+  table: 100 rows x 6 columns: ['c_name', 'c_custkey', 'o_orderkey', 'o_orderdate', 'o_totalprice', 'sum(l_quantity)']
+round 8: status=fail correctness=error_load_candidate in=46426 out=1612
+  Error building extension 'q18_cuda_ext_v7': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q18_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q18_cuda_ext_v7 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q18_cuda_4e0n88po/_q18_kernels.cu -o _q18_kernels.cuda.o 
+round 9: status=no_speedup correctness=pass in=50760 out=1367
+  compile_ref=21.181ms candidate=23.438ms speedup=0.904x
+round 10: status=fail correctness=error_run_candidate in=52288 out=1919
+  run_query exceeded timed timeout: 938.2ms > 3×21.2ms=63.5ms (baseline_compile=21.2ms)
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/cuda/full/q18.py from round 9 (23.438ms, speedup=0.904x, best correct)
+---- q18 ---- finished 2026-05-24 02:59:44 (elapsed 9m 32.0s)
+

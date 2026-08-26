@@ -1,0 +1,189 @@
+[
+    {
+        "name": "PROJECTION",
+        "children": [
+            {
+                "name": "ORDER_BY",
+                "children": [
+                    {
+                        "name": "PROJECTION",
+                        "children": [
+                            {
+                                "name": "PROJECTION",
+                                "children": [
+                                    {
+                                        "name": "HASH_GROUP_BY",
+                                        "children": [
+                                            {
+                                                "name": "PROJECTION",
+                                                "children": [
+                                                    {
+                                                        "name": "PROJECTION",
+                                                        "children": [
+                                                            {
+                                                                "name": "PROJECTION",
+                                                                "children": [
+                                                                    {
+                                                                        "name": "HASH_JOIN",
+                                                                        "children": [
+                                                                            {
+                                                                                "name": "PROJECTION",
+                                                                                "children": [
+                                                                                    {
+                                                                                        "name": "SEQ_SCAN",
+                                                                                        "children": [],
+                                                                                        "extra_info": {
+                                                                                            "Table": "memory.main.orders",
+                                                                                            "Type": "Sequential Scan",
+                                                                                            "Projections": [
+                                                                                                "o_orderkey",
+                                                                                                "o_orderpriority"
+                                                                                            ],
+                                                                                            "Estimated Cardinality": "15000000"
+                                                                                        }
+                                                                                    }
+                                                                                ],
+                                                                                "extra_info": {
+                                                                                    "Projections": [
+                                                                                        "__internal_compress_integral_uinteger(#0, 1)",
+                                                                                        "#1"
+                                                                                    ],
+                                                                                    "Estimated Cardinality": "15000000"
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "name": "PROJECTION",
+                                                                                "children": [
+                                                                                    {
+                                                                                        "name": "PROJECTION",
+                                                                                        "children": [
+                                                                                            {
+                                                                                                "name": "FILTER",
+                                                                                                "children": [
+                                                                                                    {
+                                                                                                        "name": "SEQ_SCAN",
+                                                                                                        "children": [],
+                                                                                                        "extra_info": {
+                                                                                                            "Table": "memory.main.lineitem",
+                                                                                                            "Type": "Sequential Scan",
+                                                                                                            "Projections": [
+                                                                                                                "l_orderkey",
+                                                                                                                "l_shipmode",
+                                                                                                                "l_commitdate",
+                                                                                                                "l_receiptdate",
+                                                                                                                "l_shipdate"
+                                                                                                            ],
+                                                                                                            "Filters": [
+                                                                                                                "optional: l_shipmode IN ('MAIL', 'SHIP')",
+                                                                                                                "l_commitdate<'1995-01-01'::DATE",
+                                                                                                                "l_receiptdate>='1994-01-01'::DATE AND l_receiptdate<'1995-01-01'::DATE",
+                                                                                                                "l_shipdate<'1995-01-01'::DATE"
+                                                                                                            ],
+                                                                                                            "Estimated Cardinality": "11997210"
+                                                                                                        }
+                                                                                                    }
+                                                                                                ],
+                                                                                                "extra_info": {
+                                                                                                    "Expression": "((l_commitdate < l_receiptdate) AND (l_shipdate < l_commitdate) AND ((l_shipmode = 'MAIL') OR (l_shipmode = 'SHIP')))",
+                                                                                                    "Estimated Cardinality": "2399442"
+                                                                                                }
+                                                                                            }
+                                                                                        ],
+                                                                                        "extra_info": {
+                                                                                            "Projections": [
+                                                                                                "#0",
+                                                                                                "#1"
+                                                                                            ],
+                                                                                            "Estimated Cardinality": "2399442"
+                                                                                        }
+                                                                                    }
+                                                                                ],
+                                                                                "extra_info": {
+                                                                                    "Projections": [
+                                                                                        "__internal_compress_integral_uinteger(#0, 1)",
+                                                                                        "__internal_compress_string_ubigint(#1)"
+                                                                                    ],
+                                                                                    "Estimated Cardinality": "2399442"
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "extra_info": {
+                                                                            "Join Type": "INNER",
+                                                                            "Conditions": "o_orderkey = l_orderkey",
+                                                                            "Estimated Cardinality": "2419187"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "extra_info": {
+                                                                    "Projections": [
+                                                                        "#0",
+                                                                        "__internal_decompress_string(#1)"
+                                                                    ],
+                                                                    "Estimated Cardinality": "2419187"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "extra_info": {
+                                                            "Projections": [
+                                                                "#0",
+                                                                "__internal_compress_string_ubigint(#1)"
+                                                            ],
+                                                            "Estimated Cardinality": "2419187"
+                                                        }
+                                                    }
+                                                ],
+                                                "extra_info": {
+                                                    "Projections": [
+                                                        "l_shipmode",
+                                                        "CASE  WHEN (((o_orderpriority = '1-URGENT') OR (o_orderpriority = '2-HIGH'))) THEN (1) ELSE 0 END",
+                                                        "CASE  WHEN (((o_orderpriority != '1-URGENT') AND (o_orderpriority != '2-HIGH'))) THEN (1) ELSE 0 END"
+                                                    ],
+                                                    "Estimated Cardinality": "2419187"
+                                                }
+                                            }
+                                        ],
+                                        "extra_info": {
+                                            "Groups": "#0",
+                                            "Aggregates": [
+                                                "sum(#1)",
+                                                "sum(#2)"
+                                            ],
+                                            "Estimated Cardinality": "5"
+                                        }
+                                    }
+                                ],
+                                "extra_info": {
+                                    "Projections": [
+                                        "__internal_decompress_string(#0)",
+                                        "#1",
+                                        "#2"
+                                    ],
+                                    "Estimated Cardinality": "5"
+                                }
+                            }
+                        ],
+                        "extra_info": {
+                            "Projections": [
+                                "__internal_compress_string_ubigint(#0)",
+                                "#1",
+                                "#2"
+                            ],
+                            "Estimated Cardinality": "5"
+                        }
+                    }
+                ],
+                "extra_info": {
+                    "Order By": "memory.main.lineitem.l_shipmode ASC"
+                }
+            }
+        ],
+        "extra_info": {
+            "Projections": [
+                "__internal_decompress_string(#0)",
+                "#1",
+                "#2"
+            ],
+            "Estimated Cardinality": "0"
+        }
+    }
+]

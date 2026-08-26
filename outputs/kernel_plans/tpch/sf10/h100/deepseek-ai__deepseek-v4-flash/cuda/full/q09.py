@@ -1,0 +1,155 @@
+import os
+import tempfile
+import torch
+import cudf
+import pandas as pd
+import numpy as np
+from torch.utils.cpp_extension import load
+
+_CUDA_SOURCE = r'''
+#include <torch/extension.h>
+#include <cuda_runtime.h>
+
+#define BLOCK_SIZE 256
+
+__global__ void q9_amount_kernel(
+    const double* __restrict__ extendedprice,
+    const double* __restrict__ discount,
+    const double* __restrict__ supplycost,
+    const double* __restrict__ quantity,
+    double* __restrict__ out_amount,
+    int64_t n_elements
+) {
+    int64_t idx = blockIdx.x * blockDim.x + threadIdx.x;
+    if (idx < n_elements) {
+        double ep = extendedprice[idx];
+        double disc = discount[idx];
+        double sc = supplycost[idx];
+        double qty = quantity[idx];
+        out_amount[idx] = ep * (1.0 - disc) - sc * qty;
+    }
+}
+
+void q9_amount_launcher(
+    torch::Tensor extendedprice,
+    torch::Tensor discount,
+    torch::Tensor supplycost,
+    torch::Tensor quantity,
+    torch::Tensor out_amount
+) {
+    TORCH_CHECK(extendedprice.scalar_type() == torch::kFloat64);
+    TORCH_CHECK(discount.scalar_type() == torch::kFloat64);
+    TORCH_CHECK(supplycost.scalar_type() == torch::kFloat64);
+    TORCH_CHECK(quantity.scalar_type() == torch::kFloat64);
+    TORCH_CHECK(out_amount.scalar_type() == torch::kFloat64);
+    
+    int64_t n = extendedprice.numel();
+    
+    extendedprice = extendedprice.contiguous();
+    discount = discount.contiguous();
+    supplycost = supplycost.contiguous();
+    quantity = quantity.contiguous();
+    out_amount = out_amount.contiguous();
+    
+    int blocks = (n + BLOCK_SIZE - 1) / BLOCK_SIZE;
+    q9_amount_kernel<<<blocks, BLOCK_SIZE>>>(
+        extendedprice.data_ptr<double>(),
+        discount.data_ptr<double>(),
+        supplycost.data_ptr<double>(),
+        quantity.data_ptr<double>(),
+        out_amount.data_ptr<double>(),
+        n
+    );
+}
+
+PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
+    m.def("q9_amount_launcher", &q9_amount_launcher, "TPC-H Q9 per-row profit amount (CUDA)");
+}
+'''
+
+def _load_cuda():
+    tmpdir = tempfile.mkdtemp(prefix="q9_cuda_")
+    cu_path = os.path.join(tmpdir, "_q9_kernels.cu")
+    build_dir = os.path.join(tmpdir, "build")
+    os.makedirs(build_dir, exist_ok=True)
+    with open(cu_path, "w") as f:
+        f.write(_CUDA_SOURCE)
+    return load(
+        name="q9_cuda_ext",
+        sources=[cu_path],
+        extra_cflags=["-O3"],
+        extra_cuda_cflags=["-O3", "-arch=sm_90"],
+        with_cuda=True,
+        build_directory=build_dir,
+    )
+
+_EXT = _load_cuda()
+
+def run_query(tables: dict[str, cudf.DataFrame], name_pattern: str = "green") -> cudf.DataFrame:
+    """
+    SQL: SELECT nation, o_year, sum(amount) AS sum_profit FROM (SELECT n_name AS nation, extract(year FROM o_orderdate) AS o_year, l_extendedprice * (1 - l_discount) - ps_supplycost * l_quantity AS amount FROM part, supplier, lineitem, partsupp, orders, nation WHERE s_suppkey = l_suppkey AND ps_suppkey = l_suppkey AND ps_partkey = l_partkey AND p_partkey = l_partkey AND o_orderkey = l_orderkey AND s_nationkey = n_nationkey AND p_name LIKE '%green%') AS profit GROUP BY nation, o_year ORDER BY nation, o_year DESC;
+    
+    Description: TPC-H Q9 - Product Type Profit Measure. Computes profit by nation and year for parts whose name matches a pattern.
+    
+    Params: name_pattern (str): substring to filter part names (without % wildcards).
+    """
+    df_part = tables["part"]
+    df_supplier = tables["supplier"]
+    df_lineitem = tables["lineitem"]
+    df_partsupp = tables["partsupp"]
+    df_orders = tables["orders"]
+    df_nation = tables["nation"]
+
+    pat = name_pattern.replace("%", "")
+    parts_filtered = df_part[df_part["p_name"].str.contains(pat)][["p_partkey"]]
+
+    li_parts = df_lineitem.merge(parts_filtered, left_on="l_partkey", right_on="p_partkey")
+
+    li_ps = li_parts.merge(
+        df_partsupp[["ps_partkey", "ps_suppkey", "ps_supplycost"]],
+        left_on=["l_partkey", "l_suppkey"],
+        right_on=["ps_partkey", "ps_suppkey"],
+    )
+
+    li_ps_s = li_ps.merge(
+        df_supplier[["s_suppkey", "s_nationkey"]],
+        left_on="l_suppkey",
+        right_on="s_suppkey",
+    )
+
+    li_ps_s_o = li_ps_s.merge(
+        df_orders[["o_orderkey", "o_orderdate"]],
+        left_on="l_orderkey",
+        right_on="o_orderkey",
+    )
+
+    joined = li_ps_s_o.merge(
+        df_nation[["n_nationkey", "n_name"]],
+        left_on="s_nationkey",
+        right_on="n_nationkey",
+    )
+
+    # Extract year from o_orderdate as int32
+    year_series = joined["o_orderdate"].dt.year.astype("int32")
+
+    # Compute amount efficiently using cuDF directly (avoids GPU transfer overhead)
+    joined["amount"] = joined["l_extendedprice"] * (1.0 - joined["l_discount"]) - joined["ps_supplycost"] * joined["l_quantity"]
+
+    profit_df = cudf.DataFrame({
+        "nation": joined["n_name"].reset_index(drop=True),
+        "o_year": year_series.reset_index(drop=True),
+        "amount": joined["amount"].reset_index(drop=True),
+    })
+
+    # Group by nation, o_year and sum
+    grouped = profit_df.groupby(["nation", "o_year"], as_index=False).agg({"amount": "sum"})
+    grouped = grouped.rename(columns={"amount": "sum_profit"})
+
+    # Order by nation ASC, o_year DESC
+    grouped = grouped.sort_values(["nation", "o_year"], ascending=[True, False]).reset_index(drop=True)
+
+    return cudf.DataFrame({
+        "nation": grouped["nation"],
+        "o_year": grouped["o_year"],
+        "sum_profit": grouped["sum_profit"],
+    })

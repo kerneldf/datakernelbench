@@ -1,0 +1,414 @@
+[
+    {
+        "name": "PROJECTION",
+        "children": [
+            {
+                "name": "STREAMING_LIMIT",
+                "children": [
+                    {
+                        "name": "CROSS_PRODUCT",
+                        "children": [
+                            {
+                                "name": "CROSS_PRODUCT",
+                                "children": [
+                                    {
+                                        "name": "CROSS_PRODUCT",
+                                        "children": [
+                                            {
+                                                "name": "CROSS_PRODUCT",
+                                                "children": [
+                                                    {
+                                                        "name": "CROSS_PRODUCT",
+                                                        "children": [
+                                                            {
+                                                                "name": "UNGROUPED_AGGREGATE",
+                                                                "children": [
+                                                                    {
+                                                                        "name": "PROJECTION",
+                                                                        "children": [
+                                                                            {
+                                                                                "name": "PROJECTION",
+                                                                                "children": [
+                                                                                    {
+                                                                                        "name": "FILTER",
+                                                                                        "children": [
+                                                                                            {
+                                                                                                "name": "SEQ_SCAN",
+                                                                                                "children": [],
+                                                                                                "extra_info": {
+                                                                                                    "Table": "memory.main.store_sales",
+                                                                                                    "Type": "Sequential Scan",
+                                                                                                    "Projections": [
+                                                                                                        "ss_list_price",
+                                                                                                        "ss_coupon_amt",
+                                                                                                        "ss_wholesale_cost"
+                                                                                                    ],
+                                                                                                    "Filters": "ss_quantity>=21 AND ss_quantity<=25",
+                                                                                                    "Estimated Cardinality": "576080"
+                                                                                                }
+                                                                                            }
+                                                                                        ],
+                                                                                        "extra_info": {
+                                                                                            "Expression": "(((ss_list_price >= 122.00) AND (ss_list_price <= 132.00)) OR ((ss_coupon_amt >= 836.00) AND (ss_coupon_amt <= 1836.00)) OR ((ss_wholesale_cost >= 17.00) AND (ss_wholesale_cost <= 37.00)))",
+                                                                                            "Estimated Cardinality": "115216"
+                                                                                        }
+                                                                                    }
+                                                                                ],
+                                                                                "extra_info": {
+                                                                                    "Projections": "#0",
+                                                                                    "Estimated Cardinality": "115216"
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "extra_info": {
+                                                                            "Projections": [
+                                                                                "ss_list_price",
+                                                                                "ss_list_price",
+                                                                                "ss_list_price"
+                                                                            ],
+                                                                            "Estimated Cardinality": "115216"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "extra_info": {
+                                                                    "Aggregates": [
+                                                                        "avg(#0)",
+                                                                        "count(#1)",
+                                                                        "count(DISTINCT #2)"
+                                                                    ]
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "UNGROUPED_AGGREGATE",
+                                                                "children": [
+                                                                    {
+                                                                        "name": "PROJECTION",
+                                                                        "children": [
+                                                                            {
+                                                                                "name": "PROJECTION",
+                                                                                "children": [
+                                                                                    {
+                                                                                        "name": "FILTER",
+                                                                                        "children": [
+                                                                                            {
+                                                                                                "name": "SEQ_SCAN",
+                                                                                                "children": [],
+                                                                                                "extra_info": {
+                                                                                                    "Table": "memory.main.store_sales",
+                                                                                                    "Type": "Sequential Scan",
+                                                                                                    "Projections": [
+                                                                                                        "ss_list_price",
+                                                                                                        "ss_coupon_amt",
+                                                                                                        "ss_wholesale_cost"
+                                                                                                    ],
+                                                                                                    "Filters": "ss_quantity>=26 AND ss_quantity<=30",
+                                                                                                    "Estimated Cardinality": "576080"
+                                                                                                }
+                                                                                            }
+                                                                                        ],
+                                                                                        "extra_info": {
+                                                                                            "Expression": "(((ss_list_price >= 154.00) AND (ss_list_price <= 164.00)) OR ((ss_coupon_amt >= 7326.00) AND (ss_coupon_amt <= 8326.00)) OR ((ss_wholesale_cost >= 7.00) AND (ss_wholesale_cost <= 27.00)))",
+                                                                                            "Estimated Cardinality": "115216"
+                                                                                        }
+                                                                                    }
+                                                                                ],
+                                                                                "extra_info": {
+                                                                                    "Projections": "#0",
+                                                                                    "Estimated Cardinality": "115216"
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "extra_info": {
+                                                                            "Projections": [
+                                                                                "ss_list_price",
+                                                                                "ss_list_price",
+                                                                                "ss_list_price"
+                                                                            ],
+                                                                            "Estimated Cardinality": "115216"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "extra_info": {
+                                                                    "Aggregates": [
+                                                                        "avg(#0)",
+                                                                        "count(#1)",
+                                                                        "count(DISTINCT #2)"
+                                                                    ]
+                                                                }
+                                                            }
+                                                        ],
+                                                        "extra_info": {}
+                                                    },
+                                                    {
+                                                        "name": "UNGROUPED_AGGREGATE",
+                                                        "children": [
+                                                            {
+                                                                "name": "PROJECTION",
+                                                                "children": [
+                                                                    {
+                                                                        "name": "PROJECTION",
+                                                                        "children": [
+                                                                            {
+                                                                                "name": "FILTER",
+                                                                                "children": [
+                                                                                    {
+                                                                                        "name": "SEQ_SCAN",
+                                                                                        "children": [],
+                                                                                        "extra_info": {
+                                                                                            "Table": "memory.main.store_sales",
+                                                                                            "Type": "Sequential Scan",
+                                                                                            "Projections": [
+                                                                                                "ss_list_price",
+                                                                                                "ss_coupon_amt",
+                                                                                                "ss_wholesale_cost"
+                                                                                            ],
+                                                                                            "Filters": "ss_quantity>=16 AND ss_quantity<=20",
+                                                                                            "Estimated Cardinality": "576080"
+                                                                                        }
+                                                                                    }
+                                                                                ],
+                                                                                "extra_info": {
+                                                                                    "Expression": "(((ss_list_price >= 135.00) AND (ss_list_price <= 145.00)) OR ((ss_coupon_amt >= 6071.00) AND (ss_coupon_amt <= 7071.00)) OR ((ss_wholesale_cost >= 38.00) AND (ss_wholesale_cost <= 58.00)))",
+                                                                                    "Estimated Cardinality": "115216"
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "extra_info": {
+                                                                            "Projections": "#0",
+                                                                            "Estimated Cardinality": "115216"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "extra_info": {
+                                                                    "Projections": [
+                                                                        "ss_list_price",
+                                                                        "ss_list_price",
+                                                                        "ss_list_price"
+                                                                    ],
+                                                                    "Estimated Cardinality": "115216"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "extra_info": {
+                                                            "Aggregates": [
+                                                                "avg(#0)",
+                                                                "count(#1)",
+                                                                "count(DISTINCT #2)"
+                                                            ]
+                                                        }
+                                                    }
+                                                ],
+                                                "extra_info": {}
+                                            },
+                                            {
+                                                "name": "UNGROUPED_AGGREGATE",
+                                                "children": [
+                                                    {
+                                                        "name": "PROJECTION",
+                                                        "children": [
+                                                            {
+                                                                "name": "PROJECTION",
+                                                                "children": [
+                                                                    {
+                                                                        "name": "FILTER",
+                                                                        "children": [
+                                                                            {
+                                                                                "name": "SEQ_SCAN",
+                                                                                "children": [],
+                                                                                "extra_info": {
+                                                                                    "Table": "memory.main.store_sales",
+                                                                                    "Type": "Sequential Scan",
+                                                                                    "Projections": [
+                                                                                        "ss_list_price",
+                                                                                        "ss_coupon_amt",
+                                                                                        "ss_wholesale_cost"
+                                                                                    ],
+                                                                                    "Filters": "ss_quantity>=11 AND ss_quantity<=15",
+                                                                                    "Estimated Cardinality": "576080"
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "extra_info": {
+                                                                            "Expression": "(((ss_list_price >= 142.00) AND (ss_list_price <= 152.00)) OR ((ss_coupon_amt >= 12214.00) AND (ss_coupon_amt <= 13214.00)) OR ((ss_wholesale_cost >= 79.00) AND (ss_wholesale_cost <= 99.00)))",
+                                                                            "Estimated Cardinality": "115216"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "extra_info": {
+                                                                    "Projections": "#0",
+                                                                    "Estimated Cardinality": "115216"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "extra_info": {
+                                                            "Projections": [
+                                                                "ss_list_price",
+                                                                "ss_list_price",
+                                                                "ss_list_price"
+                                                            ],
+                                                            "Estimated Cardinality": "115216"
+                                                        }
+                                                    }
+                                                ],
+                                                "extra_info": {
+                                                    "Aggregates": [
+                                                        "avg(#0)",
+                                                        "count(#1)",
+                                                        "count(DISTINCT #2)"
+                                                    ]
+                                                }
+                                            }
+                                        ],
+                                        "extra_info": {}
+                                    },
+                                    {
+                                        "name": "UNGROUPED_AGGREGATE",
+                                        "children": [
+                                            {
+                                                "name": "PROJECTION",
+                                                "children": [
+                                                    {
+                                                        "name": "PROJECTION",
+                                                        "children": [
+                                                            {
+                                                                "name": "FILTER",
+                                                                "children": [
+                                                                    {
+                                                                        "name": "SEQ_SCAN",
+                                                                        "children": [],
+                                                                        "extra_info": {
+                                                                            "Table": "memory.main.store_sales",
+                                                                            "Type": "Sequential Scan",
+                                                                            "Projections": [
+                                                                                "ss_list_price",
+                                                                                "ss_coupon_amt",
+                                                                                "ss_wholesale_cost"
+                                                                            ],
+                                                                            "Filters": "ss_quantity>=6 AND ss_quantity<=10",
+                                                                            "Estimated Cardinality": "576080"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "extra_info": {
+                                                                    "Expression": "(((ss_list_price >= 90.00) AND (ss_list_price <= 100.00)) OR ((ss_coupon_amt >= 2323.00) AND (ss_coupon_amt <= 3323.00)) OR ((ss_wholesale_cost >= 31.00) AND (ss_wholesale_cost <= 51.00)))",
+                                                                    "Estimated Cardinality": "115216"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "extra_info": {
+                                                            "Projections": "#0",
+                                                            "Estimated Cardinality": "115216"
+                                                        }
+                                                    }
+                                                ],
+                                                "extra_info": {
+                                                    "Projections": [
+                                                        "ss_list_price",
+                                                        "ss_list_price",
+                                                        "ss_list_price"
+                                                    ],
+                                                    "Estimated Cardinality": "115216"
+                                                }
+                                            }
+                                        ],
+                                        "extra_info": {
+                                            "Aggregates": [
+                                                "avg(#0)",
+                                                "count(#1)",
+                                                "count(DISTINCT #2)"
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "extra_info": {}
+                            },
+                            {
+                                "name": "UNGROUPED_AGGREGATE",
+                                "children": [
+                                    {
+                                        "name": "PROJECTION",
+                                        "children": [
+                                            {
+                                                "name": "PROJECTION",
+                                                "children": [
+                                                    {
+                                                        "name": "FILTER",
+                                                        "children": [
+                                                            {
+                                                                "name": "SEQ_SCAN",
+                                                                "children": [],
+                                                                "extra_info": {
+                                                                    "Table": "memory.main.store_sales",
+                                                                    "Type": "Sequential Scan",
+                                                                    "Projections": [
+                                                                        "ss_list_price",
+                                                                        "ss_coupon_amt",
+                                                                        "ss_wholesale_cost"
+                                                                    ],
+                                                                    "Filters": "ss_quantity>=0 AND ss_quantity<=5",
+                                                                    "Estimated Cardinality": "576080"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "extra_info": {
+                                                            "Expression": "(((ss_list_price >= 8.00) AND (ss_list_price <= 18.00)) OR ((ss_coupon_amt >= 459.00) AND (ss_coupon_amt <= 1459.00)) OR ((ss_wholesale_cost >= 57.00) AND (ss_wholesale_cost <= 77.00)))",
+                                                            "Estimated Cardinality": "115216"
+                                                        }
+                                                    }
+                                                ],
+                                                "extra_info": {
+                                                    "Projections": "#0",
+                                                    "Estimated Cardinality": "115216"
+                                                }
+                                            }
+                                        ],
+                                        "extra_info": {
+                                            "Projections": [
+                                                "ss_list_price",
+                                                "ss_list_price",
+                                                "ss_list_price"
+                                            ],
+                                            "Estimated Cardinality": "115216"
+                                        }
+                                    }
+                                ],
+                                "extra_info": {
+                                    "Aggregates": [
+                                        "avg(#0)",
+                                        "count(#1)",
+                                        "count(DISTINCT #2)"
+                                    ]
+                                }
+                            }
+                        ],
+                        "extra_info": {}
+                    }
+                ],
+                "extra_info": {}
+            }
+        ],
+        "extra_info": {
+            "Projections": [
+                "B1_LP",
+                "B1_CNT",
+                "B1_CNTD",
+                "B2_LP",
+                "B2_CNT",
+                "B2_CNTD",
+                "B3_LP",
+                "B3_CNT",
+                "B3_CNTD",
+                "B4_LP",
+                "B4_CNT",
+                "B4_CNTD",
+                "B5_LP",
+                "B5_CNT",
+                "B5_CNTD",
+                "B6_LP",
+                "B6_CNT",
+                "B6_CNTD"
+            ],
+            "Estimated Cardinality": "0"
+        }
+    }
+]

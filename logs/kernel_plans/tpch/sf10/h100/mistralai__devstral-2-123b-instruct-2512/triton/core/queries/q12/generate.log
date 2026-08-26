@@ -1,0 +1,14 @@
+baseline eager=98.891ms compile=99.832ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9096 out=2452
+  at 35:20:
+round 2: status=fail correctness=error_run_candidate in=13833 out=1958
+  at 30:11:
+round 3: status=fail correctness=error_run_candidate in=18072 out=2035
+  at 25:30:
+round 4: status=fail correctness=error_run_candidate in=22486 out=2004
+  name 'triton' is not defined
+round 5: status=pass correctness=pass in=26002 out=2008
+  compile_ref=99.832ms candidate=87.734ms speedup=1.138x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/core/q12.py from round 5 (87.734ms, speedup=1.138x, best correct)
+---- q12 ---- finished 2026-05-24 15:54:43 (elapsed 3m 16.5s)
+

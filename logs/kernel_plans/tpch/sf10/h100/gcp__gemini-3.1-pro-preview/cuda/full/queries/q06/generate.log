@@ -1,0 +1,6 @@
+baseline eager=10.150ms compile=9.674ms (from results/, reference for all rounds)
+round 1: status=pass correctness=pass in=9137 out=10784
+  compile_ref=9.674ms candidate=5.496ms speedup=1.76x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/gcp__gemini-3.1-pro-preview/cuda/full/q06.py from round 1 (5.496ms, speedup=1.760x, best correct)
+---- q06 ---- finished 2026-05-24 06:56:01 (elapsed 2m 11.0s)
+

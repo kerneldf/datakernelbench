@@ -1,0 +1,15 @@
+baseline eager=20.921ms compile=21.181ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=7888 out=4381
+  at 20:12:
+round 2: status=fail correctness=error_run_candidate in=11656 out=2609
+  at 31:11:
+round 3: status=fail correctness=error_run_candidate in=15362 out=2726
+  at 26:12:
+round 4: status=fail correctness=error_run_candidate in=19124 out=2548
+  at 32:19:
+round 5: status=fail correctness=error_run_candidate in=22963 out=2565
+  std::bad_alloc: out_of_memory: CUDA error (failed to allocate 1589702202 bytes) at: /tmp/pip-build-env-2ukpgnrr/normal/lib/python3.11/site-packages/librmm/include/rmm/mr/cuda_memory_resource.hpp:51: cudaErrorMemoryAllocation out of memory
+CUDA illegal access in round 5 — stopping repair loop for q18
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/triton/full/q18.py from round 5 (latest, no correct output)
+---- q18 ---- finished 2026-05-24 01:58:41 (elapsed 1m 30.0s)
+

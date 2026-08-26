@@ -1,0 +1,10 @@
+baseline eager=87.082ms compile=87.850ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=7718 out=3956
+  [Errno 2] No such file or directory: '/tmp/tpch_q19_cuda_ir8cnns9/build/lock'
+round 2: status=no_speedup correctness=pass in=10801 out=2994
+  compile_ref=87.85ms candidate=84.003ms speedup=1.046x
+round 3: status=pass correctness=pass in=13332 out=3856
+  compile_ref=87.85ms candidate=25.397ms speedup=3.459x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/full/q14.py from round 3 (25.397ms, speedup=3.459x, best correct)
+---- q14 ---- finished 2026-05-24 02:21:26 (elapsed 2m 39.4s)
+

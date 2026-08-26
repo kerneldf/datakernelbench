@@ -1,0 +1,10 @@
+baseline eager=87.082ms compile=87.850ms (from results/, reference for all rounds)
+round 1: status=no_speedup correctness=pass in=7825 out=4053
+  compile_ref=87.85ms candidate=84.354ms speedup=1.041x
+round 2: status=fail correctness=error_run_candidate in=9610 out=4054
+  run_query exceeded timed timeout: 338.4ms > 3×87.8ms=263.5ms (baseline_compile=87.8ms)
+round 3: status=pass correctness=pass in=11434 out=2533
+  compile_ref=87.85ms candidate=83.379ms speedup=1.054x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/triton/core/q14.py from round 3 (83.379ms, speedup=1.054x, best correct)
+---- q14 ---- finished 2026-05-24 11:29:34 (elapsed 1m 24.5s)
+

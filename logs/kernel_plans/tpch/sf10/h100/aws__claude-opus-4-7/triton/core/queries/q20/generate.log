@@ -1,0 +1,14 @@
+baseline eager=60.342ms compile=59.821ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=14966 out=6285
+  error encountered during parsing
+round 2: status=fail correctness=error_run_candidate in=22969 out=6054
+  error encountered during parsing
+round 3: status=fail correctness=error_run_candidate in=30692 out=6132
+  error encountered during parsing
+round 4: status=fail correctness=error_run_candidate in=38495 out=7237
+  error encountered during parsing
+round 5: status=pass correctness=pass in=47409 out=3943
+  compile_ref=59.821ms candidate=50.575ms speedup=1.183x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/q20.py from round 5 (50.575ms, speedup=1.183x, best correct)
+---- q20 ---- finished 2026-05-24 11:27:02 (elapsed 4m 11.8s)
+

@@ -1,0 +1,113 @@
+{
+  "query": "q11",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 4,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/triton/full/q11.py",
+  "baseline": {
+    "baseline_eager_ms": 26.288,
+    "baseline_eager_spread_ms": 0.289,
+    "baseline_compile_ms": 26.46,
+    "baseline_compile_spread_ms": 10.939,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 7821,
+        "output_tokens": 2680,
+        "total_tokens": 10501
+      },
+      "timing": null,
+      "message": "at 21:8:\n    # Load data - use max_partkey as safe fallback for out-of-bounds\n    partkey = tl.load(partkey_ptr + offs, mask=mask, other=max_partkey)\n    supplycost = tl.load(supplycost_ptr + offs, mask=mask, other=0.0)\n    availqty = tl.load(availqty_ptr + offs, mask=mask, other=0.0)\n\n    # Compute value = supplycost * availqty\n    value = supplycost * availqty\n\n    # Accumulate into output using atomic_add\n    # Each unique partkey gets its sum accumulated\n    for i in range(BLOCK_SIZE):\n        if mask and i < BLOCK_SIZE:\n        ^\nBoolean value of Tensor with more than one value is ambiguous",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_us0y9ok_/q11.py\", line 234, in run_query\n    keys_t, values_t = _query_core(\n                       ~~~~~~~~~~~^\n        ps_partkey_t, ps_supplycost_t, ps_availqty_t, threshold_fraction\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan_us0y9ok_/q11.py\", line 174, in _query_core\n    return _launch_q11_aggregate(\n        ps_partkey, ps_supplycost, ps_availqty,\n        threshold.item(), total.item()\n    )\n  File \"/tmp/dkb_kernel_plan_us0y9ok_/q11.py\", line 132, in _launch_q11_aggregate\n    _K._q11_compute_aggregate_kernel[grid](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        ps_partkey, ps_supplycost, ps_availqty,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        agg_array, n, max_partkey,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 164, in _bench\n    return self.do_bench(kernel_call, quantiles=(0.5, 0.2, 0.8))\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/testing.py\", line 149, in do_bench\n    fn()\n    ~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 150, in kernel_call\n    self.fn.run(\n    ~~~~~~~~~~~^\n        *args,\n        ^^^^^^\n        **current,\n        ^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 739, in run\n    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 884, in _do_compile\n    kernel = self.compile(src, target=target, options=options.__dict__)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 307, in compile\n    module = src.make_ir(target, options, codegen_fns, module_map, context)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 80, in make_ir\n    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,\n                       module_map=module_map)\ntriton.compiler.errors.UnsupportedLanguageConstruct: at 21:8:\n    # Load data - use max_partkey as safe fallback for out-of-bounds\n    partkey = tl.load(partkey_ptr + offs, mask=mask, other=max_partkey)\n    supplycost = tl.load(supplycost_ptr + offs, mask=mask, other=0.0)\n    availqty = tl.load(availqty_ptr + offs, mask=mask, other=0.0)\n\n    # Compute value = supplycost * availqty\n    value = supplycost * availqty\n\n    # Accumulate into output using atomic_add\n    # Each unique partkey gets its sum accumulated\n    for i in range(BLOCK_SIZE):\n        if mask and i < BLOCK_SIZE:\n        ^\nBoolean value of Tensor with more than one value is ambiguous\n"
+    },
+    {
+      "round": 2,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 11658,
+        "output_tokens": 2406,
+        "total_tokens": 14064
+      },
+      "timing": null,
+      "message": "at 23:8:\n    supplycost = tl.load(supplycost_ptr + offs, mask=mask, other=0.0)\n    availqty = tl.load(availqty_ptr + offs, mask=mask, other=0.0)\n\n    # Compute value = supplycost * availqty\n    value = supplycost * availqty\n\n    # Use static loop to do atomic_add per lane\n    # This is the correct Triton pattern for per-element atomic ops\n    for i in tl.static_range(BLOCK_SIZE):\n        lane_offs = offs + i\n        lane_mask = (lane_offs < n_elements) & mask\n        if lane_mask:\n        ^\nBoolean value of Tensor with more than one value is ambiguous",
+      "py_file": "round_02.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_qrfzub_1/q11.py\", line 205, in run_query\n    keys_t, values_t = _query_core(\n                       ~~~~~~~~~~~^\n        ps_partkey_t, ps_supplycost_t, ps_availqty_t, threshold_fraction\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan_qrfzub_1/q11.py\", line 145, in _query_core\n    return _launch_q11_aggregate(\n        ps_partkey, ps_supplycost, ps_availqty,\n        threshold.item(), total.item()\n    )\n  File \"/tmp/dkb_kernel_plan_qrfzub_1/q11.py\", line 103, in _launch_q11_aggregate\n    _K._q11_compute_aggregate_kernel[grid](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        ps_partkey, ps_supplycost, ps_availqty,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        agg_array, n, max_partkey,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 164, in _bench\n    return self.do_bench(kernel_call, quantiles=(0.5, 0.2, 0.8))\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/testing.py\", line 149, in do_bench\n    fn()\n    ~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 150, in kernel_call\n    self.fn.run(\n    ~~~~~~~~~~~^\n        *args,\n        ^^^^^^\n        **current,\n        ^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 739, in run\n    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 884, in _do_compile\n    kernel = self.compile(src, target=target, options=options.__dict__)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 307, in compile\n    module = src.make_ir(target, options, codegen_fns, module_map, context)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 80, in make_ir\n    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,\n                       module_map=module_map)\ntriton.compiler.errors.UnsupportedLanguageConstruct: at 23:8:\n    supplycost = tl.load(supplycost_ptr + offs, mask=mask, other=0.0)\n    availqty = tl.load(availqty_ptr + offs, mask=mask, other=0.0)\n\n    # Compute value = supplycost * availqty\n    value = supplycost * availqty\n\n    # Use static loop to do atomic_add per lane\n    # This is the correct Triton pattern for per-element atomic ops\n    for i in tl.static_range(BLOCK_SIZE):\n        lane_offs = offs + i\n        lane_mask = (lane_offs < n_elements) & mask\n        if lane_mask:\n        ^\nBoolean value of Tensor with more than one value is ambiguous\n"
+    },
+    {
+      "round": 3,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 15232,
+        "output_tokens": 2114,
+        "total_tokens": 17346
+      },
+      "timing": null,
+      "message": "run_query exceeded timed timeout: 206.4ms > 3\u00d726.5ms=79.4ms (baseline_compile=26.5ms)",
+      "py_file": "round_03.py"
+    },
+    {
+      "round": 4,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 17248,
+        "output_tokens": 2413,
+        "total_tokens": 19661
+      },
+      "timing": {
+        "baseline_eager_ms": 26.288,
+        "baseline_eager_spread_ms": 0.289,
+        "baseline_compile_ms": 26.46,
+        "baseline_compile_spread_ms": 10.939,
+        "candidate_ms": 12.908,
+        "candidate_spread_ms": 0.083,
+        "speedup_vs_eager": 2.037,
+        "speedup_vs_compile": 2.05,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_04.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 4,
+    "total_input_tokens": 51959,
+    "total_output_tokens": 9613,
+    "total_tokens": 61572,
+    "last_round": {
+      "round": 4,
+      "status": "pass",
+      "input_tokens": 17248,
+      "output_tokens": 2413,
+      "total_tokens": 19661
+    },
+    "max_speedup": {
+      "value": 2.05,
+      "round": 4
+    },
+    "best_correct_ms": {
+      "value": 12.908,
+      "round": 4,
+      "speedup_vs_compile": 2.05
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 02:19:54",
+    "finished_at": "2026-05-24 02:22:41",
+    "elapsed_seconds": 166.433
+  }
+}

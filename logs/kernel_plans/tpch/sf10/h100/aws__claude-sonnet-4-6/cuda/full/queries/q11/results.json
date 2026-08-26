@@ -1,0 +1,98 @@
+{
+  "query": "q11",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 3,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/q11.py",
+  "baseline": {
+    "baseline_eager_ms": 26.288,
+    "baseline_eager_spread_ms": 0.289,
+    "baseline_compile_ms": 26.46,
+    "baseline_compile_spread_ms": 10.939,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 9657,
+        "output_tokens": 4129,
+        "total_tokens": 13786
+      },
+      "timing": null,
+      "message": "'ndarray' object has no attribute 'to_cupy'",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_t09u3k67/q11.py\", line 336, in run_query\n    orig_keys_t = torch.as_tensor(unique_keys_cudf.to_cupy(), dtype=torch.int64)\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'ndarray' object has no attribute 'to_cupy'\n"
+    },
+    {
+      "round": 2,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 14373,
+        "output_tokens": 3877,
+        "total_tokens": 18250
+      },
+      "timing": null,
+      "message": "run_query exceeded timed timeout: 81.8ms > 3\u00d726.5ms=79.4ms (baseline_compile=26.5ms)",
+      "py_file": "round_02.py"
+    },
+    {
+      "round": 3,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 18398,
+        "output_tokens": 3571,
+        "total_tokens": 21969
+      },
+      "timing": {
+        "baseline_eager_ms": 26.288,
+        "baseline_eager_spread_ms": 0.289,
+        "baseline_compile_ms": 26.46,
+        "baseline_compile_spread_ms": 10.939,
+        "candidate_ms": 12.203,
+        "candidate_spread_ms": 0.386,
+        "speedup_vs_eager": 2.154,
+        "speedup_vs_compile": 2.168,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_03.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 3,
+    "total_input_tokens": 42428,
+    "total_output_tokens": 11577,
+    "total_tokens": 54005,
+    "last_round": {
+      "round": 3,
+      "status": "pass",
+      "input_tokens": 18398,
+      "output_tokens": 3571,
+      "total_tokens": 21969
+    },
+    "max_speedup": {
+      "value": 2.168,
+      "round": 3
+    },
+    "best_correct_ms": {
+      "value": 12.203,
+      "round": 3,
+      "speedup_vs_compile": 2.168
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 01:39:02",
+    "finished_at": "2026-05-24 01:43:45",
+    "elapsed_seconds": 282.322
+  }
+}

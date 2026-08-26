@@ -1,0 +1,21 @@
+baseline eager=60.342ms compile=59.821ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=9690 out=4466
+  name 'torch' is not defined
+round 2: status=fail correctness=error_load_candidate in=14636 out=2832
+  unmatched ')' (_q20_kernel.py, line 64)
+round 3: status=fail correctness=mismatch_rows in=18017 out=2568
+  table: 1804 rows x 2 columns: ['s_name', 's_address']
+round 4: status=fail correctness=error_run_candidate in=20718 out=2525
+  at 16:57:
+round 5: status=fail correctness=mismatch_rows in=25312 out=2612
+  table: 1804 rows x 2 columns: ['s_name', 's_address']
+round 6: status=fail correctness=error_run_candidate in=28057 out=2721
+  CUDA out of memory. Tried to allocate 1490.13 GiB. GPU 0 has a total capacity of 79.18 GiB of which 53.25 GiB is free. Including non-PyTorch memory, this process has 25.92 GiB memory in use. Of the allocated memory 15.92 MiB is allocated by PyTorch, and 6.08 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+round 7: status=fail correctness=error_run_candidate in=31708 out=2477
+  Conflicting meta-parameters: BLOCK_SIZE. Make sure that you don't re-define auto-tuned symbols.
+round 8: status=fail correctness=error_run_candidate in=35263 out=2483
+  CUDA error: operation not supported on global/shared address space
+CUDA illegal access in round 8 — stopping repair loop for q20
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/core/q20.py from round 8 (latest, no correct output)
+---- q20 ---- finished 2026-05-24 16:31:51 (elapsed 6m 57.8s)
+

@@ -1,0 +1,121 @@
+{
+  "query": "q13",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 4,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/gcp__gemini-3.1-pro-preview/cuda/full/q13.py",
+  "baseline": {
+    "baseline_eager_ms": 61.622,
+    "baseline_eager_spread_ms": 0.697,
+    "baseline_compile_ms": 61.66,
+    "baseline_compile_spread_ms": 1.085,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "error_extract",
+      "correctness": null,
+      "extract_ok": false,
+      "tokens": {
+        "input_tokens": 9227,
+        "output_tokens": 16380,
+        "total_tokens": 25607
+      },
+      "timing": null,
+      "message": "No ```python ... ``` code block in the response.",
+      "py_file": null
+    },
+    {
+      "round": 2,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 9991,
+        "output_tokens": 7067,
+        "total_tokens": 17058
+      },
+      "timing": null,
+      "message": "run_query exceeded timed timeout: 197.1ms > 3\u00d761.7ms=185.0ms (baseline_compile=61.7ms)",
+      "py_file": "round_02.py"
+    },
+    {
+      "round": 3,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 12065,
+        "output_tokens": 11637,
+        "total_tokens": 23702
+      },
+      "timing": {
+        "baseline_eager_ms": 61.622,
+        "baseline_eager_spread_ms": 0.697,
+        "baseline_compile_ms": 61.66,
+        "baseline_compile_spread_ms": 1.085,
+        "candidate_ms": 58.859,
+        "candidate_spread_ms": 1.149,
+        "speedup_vs_eager": 1.047,
+        "speedup_vs_compile": 1.048,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_03.py"
+    },
+    {
+      "round": 4,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 14545,
+        "output_tokens": 11081,
+        "total_tokens": 25626
+      },
+      "timing": {
+        "baseline_eager_ms": 61.622,
+        "baseline_eager_spread_ms": 0.697,
+        "baseline_compile_ms": 61.66,
+        "baseline_compile_spread_ms": 1.085,
+        "candidate_ms": 34.996,
+        "candidate_spread_ms": 0.263,
+        "speedup_vs_eager": 1.761,
+        "speedup_vs_compile": 1.762,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_04.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 4,
+    "total_input_tokens": 45828,
+    "total_output_tokens": 46165,
+    "total_tokens": 91993,
+    "last_round": {
+      "round": 4,
+      "status": "pass",
+      "input_tokens": 14545,
+      "output_tokens": 11081,
+      "total_tokens": 25626
+    },
+    "max_speedup": {
+      "value": 1.762,
+      "round": 4
+    },
+    "best_correct_ms": {
+      "value": 34.996,
+      "round": 4,
+      "speedup_vs_compile": 1.762
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 07:19:33",
+    "finished_at": "2026-05-24 07:28:16",
+    "elapsed_seconds": 522.865
+  }
+}

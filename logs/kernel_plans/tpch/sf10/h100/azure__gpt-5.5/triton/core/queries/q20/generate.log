@@ -1,0 +1,8 @@
+baseline eager=60.342ms compile=59.821ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8919 out=10903
+  error encountered during parsing
+round 2: status=pass correctness=pass in=13777 out=4837
+  compile_ref=59.821ms candidate=39.839ms speedup=1.502x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/azure__gpt-5.5/triton/core/q20.py from round 2 (39.839ms, speedup=1.502x, best correct)
+---- q20 ---- finished 2026-05-24 11:47:50 (elapsed 5m 19.1s)
+

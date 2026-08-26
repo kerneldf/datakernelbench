@@ -1,0 +1,83 @@
+{
+  "query": "q18",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 2,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/gcp__gemini-3.1-pro-preview/triton/core/q18.py",
+  "baseline": {
+    "baseline_eager_ms": 20.921,
+    "baseline_eager_spread_ms": 0.1,
+    "baseline_compile_ms": 21.181,
+    "baseline_compile_spread_ms": 0.072,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 9534,
+        "output_tokens": 12467,
+        "total_tokens": 22001
+      },
+      "timing": null,
+      "message": "table: 100 rows x 6 columns: ['c_name', 'c_custkey', 'o_orderkey', 'o_orderdate', 'o_totalprice', 'sum(l_quantity)']\nmismatched: 575/600 cells (95.8%) across 6/6 columns\n  sum(l_quantity): 100/100 rows\n    row 0: baseline=np.float64(322.0)  candidate=np.float64(136528.0)\n    row 1: baseline=np.float64(312.0)  candidate=np.float64(128472.0)\n    row 2: baseline=np.float64(306.0)  candidate=np.float64(126352.0)\n    row 3: baseline=np.float64(303.0)  candidate=np.float64(133136.0)\n    row 4: baseline=np.float64(309.0)  candidate=np.float64(123808.0)\n    ... showing 5/100 rows\n  c_name: 95/100 rows\n    row 1: baseline='Customer#000015127'  candidate='Customer#000024484'\n    row 2: baseline='Customer#000018472'  candidate='Customer#000057481'\n    row 3: baseline='Customer#000024484'  candidate='Customer#000061768'\n    row 4: baseline='Customer#000027808'  candidate='Customer#000094864'\n    row 5: baseline='Customer#000035656'  candidate='Customer#000097552'\n    ... showing 5/95 rows\n  c_custkey: 95/100 rows\n    row 1: baseline=np.int64(15127)  candidate=np.int64(24484)\n    row 2: baseline=np.int64(18472)  candidate=np.int64(57481)\n    row 3: baseline=np.int64(24484)  candidate=np.int64(61768)\n    row 4: baseline=np.int64(27808)  candidate=np.int64(94864)\n    row 5: baseline=np.int64(35656)  candidate=np.int64(97552)\n    ... showing 5/95 rows\n  o_orderkey: 95/100 rows\n    row 1: baseline=np.int64(34551296)  candidate=np.int64(41588929)\n    row 2: baseline=np.int64(22291718)  candidate=np.int64(19620866)\n    row 3: baseline=np.int64(41588929)  candidate=np.int64(46486080)\n    row 4: baseline=np.int64(32161635)  candidate=np.int64(34821959)\n    row 5: baseline=np.int64(2329187)  candidate=np.int64(8530466)\n    ... showing 5/95 rows\n  o_orderdate: 95/100 rows\n    row 1: baseline=np.datetime64('1998-04-12T00:00:00')  candidate=np.datetime64('1998-03-28T00:00:00')\n    row 2: baseline=np.datetime64('1992-09-03T00:00:00')  candidate=np.datetime64('1996-02-08T00:00:00')\n    row 3: baseline=np.datetime64('1998-03-28T00:00:00')  candidate=np.datetime64('1997-05-02T00:00:00')\n    row 4: baseline=np.datetime64('1992-08-06T00:00:00')  candidate=np.datetime64('1995-07-02T00:00:00')\n    row 5: baseline=np.datetime64('1998-01-04T00:00:00')  candidate=np.datetime64('1996-08-04T00:00:00')\n    ... showing 5/95 rows\n  o_totalprice: 95/100 rows\n    row 1: baseline=np.float64(508442.04)  candidate=np.float64(509719.48000000004)\n    row 2: baseline=np.float64(500694.69)  candidate=np.float64(512164.14999999997)\n    row 3: baseline=np.float64(509719.48000000004)  candidate=np.float64(517881.33999999997)\n    row 4: baseline=np.float64(496173.99000000005)  candidate=np.float64(509003.25)\n    row 5: baseline=np.float64(497858.67)  candidate=np.float64(528675.39)\n    ... showing 5/95 rows",
+      "py_file": "round_01.py"
+    },
+    {
+      "round": 2,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 13123,
+        "output_tokens": 9322,
+        "total_tokens": 22445
+      },
+      "timing": {
+        "baseline_eager_ms": 20.921,
+        "baseline_eager_spread_ms": 0.1,
+        "baseline_compile_ms": 21.181,
+        "baseline_compile_spread_ms": 0.072,
+        "candidate_ms": 13.103,
+        "candidate_spread_ms": 1.533,
+        "speedup_vs_eager": 1.597,
+        "speedup_vs_compile": 1.616,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_02.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 2,
+    "total_input_tokens": 22657,
+    "total_output_tokens": 21789,
+    "total_tokens": 44446,
+    "last_round": {
+      "round": 2,
+      "status": "pass",
+      "input_tokens": 13123,
+      "output_tokens": 9322,
+      "total_tokens": 22445
+    },
+    "max_speedup": {
+      "value": 1.616,
+      "round": 2
+    },
+    "best_correct_ms": {
+      "value": 13.103,
+      "round": 2,
+      "speedup_vs_compile": 1.616
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 16:02:28",
+    "finished_at": "2026-05-24 16:06:01",
+    "elapsed_seconds": 212.651
+  }
+}

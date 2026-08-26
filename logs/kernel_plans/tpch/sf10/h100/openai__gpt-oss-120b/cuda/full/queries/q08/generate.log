@@ -1,0 +1,10 @@
+baseline eager=62.009ms compile=64.430ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=8621 out=5917
+  Error building extension 'q8_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF q8_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q8_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q8_cuda_oc0karj6/q8_kernels.cu -o q8_kernels.cuda.o 
+round 2: status=fail correctness=error_run_candidate in=14071 out=3666
+  is_brazil must be uint8 (torch.kByte)
+round 3: status=pass correctness=pass in=17841 out=3475
+  compile_ref=64.43ms candidate=52.248ms speedup=1.233x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/full/q08.py from round 3 (52.248ms, speedup=1.233x, best correct)
+---- q08 ---- finished 2026-05-24 02:00:01 (elapsed 3m 6.2s)
+

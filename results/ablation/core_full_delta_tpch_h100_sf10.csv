@@ -1,0 +1,11 @@
+rank,model,model_type,best_framework,best_level,best_overall_speedup_vs_torch_compile,cuda_core,cuda_full,cuda_delta_full_minus_core,triton_core,triton_full,triton_delta_full_minus_core
+1,azure/gpt-5.5,proprietary,cuda,full,2.112,1.272,2.112,0.84,1.281,2.05,0.769
+2,aws/claude-sonnet-4-6,proprietary,triton,full,1.543,1.231,1.463,0.232,1.202,1.543,0.341
+3,aws/claude-opus-4-7,proprietary,cuda,full,1.505,1.379,1.505,0.126,1.327,1.416,0.089
+4,gcp/gemini-3.1-pro-preview,proprietary,cuda,full,1.443,1.087,1.443,0.356,1.097,1.292,0.195
+5,aws/claude-haiku-4-5,proprietary,triton,full,1.298,1.15,1.139,-0.011,1.24,1.298,0.058
+6,Qwen/Qwen3.5-397B-A17B-FP8,openweight,triton,full,1.264,1.216,1.234,0.018,1.087,1.264,0.177
+7,openai/gpt-oss-120b,openweight,cuda,full,1.263,1.248,1.263,0.015,1.108,1.166,0.058
+8,deepseek-ai/DeepSeek-V4-Flash,openweight,triton,core,1.233,1.124,1.159,0.035,1.233,1.152,-0.081
+9,MiniMaxAI/MiniMax-M2.5,openweight,triton,full,1.193,1.102,1.142,0.04,1.125,1.193,0.068
+10,mistralai/Devstral-2-123B-Instruct-2512,openweight,triton,full,1.076,1.074,1.055,-0.019,1.064,1.076,0.012

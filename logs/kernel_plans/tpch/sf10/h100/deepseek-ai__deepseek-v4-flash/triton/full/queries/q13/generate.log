@@ -1,0 +1,24 @@
+baseline eager=61.622ms compile=61.660ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8384 out=2545
+  at 17:7:
+round 2: status=no_speedup correctness=pass in=12243 out=1711
+  compile_ref=61.66ms candidate=93.642ms speedup=0.658x
+round 3: status=fail correctness=error_run_candidate in=14115 out=2197
+  name '下场' is not defined
+round 4: status=no_speedup correctness=pass in=16871 out=2060
+  compile_ref=61.66ms candidate=98.519ms speedup=0.626x
+round 5: status=no_speedup correctness=pass in=19092 out=1558
+  compile_ref=61.66ms candidate=93.065ms speedup=0.663x
+round 6: status=no_speedup correctness=pass in=20811 out=1423
+  compile_ref=61.66ms candidate=92.287ms speedup=0.668x
+round 7: status=no_speedup correctness=pass in=22395 out=1260
+  compile_ref=61.66ms candidate=92.16ms speedup=0.669x
+round 8: status=no_speedup correctness=pass in=23816 out=1644
+  compile_ref=61.66ms candidate=92.7ms speedup=0.665x
+round 9: status=no_speedup correctness=pass in=25621 out=912
+  compile_ref=61.66ms candidate=92.398ms speedup=0.667x
+round 10: status=fail correctness=mismatch_rows in=26694 out=970
+  table: 45 rows x 2 columns: ['c_count', 'custdist']
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/q13.py from round 7 (92.160ms, speedup=0.669x, best correct)
+---- q13 ---- finished 2026-05-24 01:57:01 (elapsed 3m 19.0s)
+

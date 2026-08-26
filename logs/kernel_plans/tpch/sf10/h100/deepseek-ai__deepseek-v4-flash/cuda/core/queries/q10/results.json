@@ -1,0 +1,84 @@
+{
+  "query": "q10",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 2,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/cuda/core/q10.py",
+  "baseline": {
+    "baseline_eager_ms": 71.267,
+    "baseline_eager_spread_ms": 0.17,
+    "baseline_compile_ms": 72.337,
+    "baseline_compile_spread_ms": 6.534,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 9156,
+        "output_tokens": 2330,
+        "total_tokens": 11486
+      },
+      "timing": null,
+      "message": "expected scalar type Double but found Long",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_jehvtev2/q10.py\", line 185, in run_query\n    custkey_t, revenue_t = _query_core(\n                           ~~~~~~~~~~~^\n        torch.as_tensor(loc[\"c_custkey\"].to_cupy(), dtype=torch.int64),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        torch.as_tensor(loc[\"l_extendedprice\"].to_cupy(), dtype=torch.float64),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        torch.as_tensor(loc[\"l_discount\"].to_cupy(), dtype=torch.float64),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan_jehvtev2/q10.py\", line 129, in _query_core\n    out_keys, out_vals = _EXT.query_core_launcher(c_custkey, l_extendedprice, l_discount)\n                         ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: expected scalar type Double but found Long\n"
+    },
+    {
+      "round": 2,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 12158,
+        "output_tokens": 2247,
+        "total_tokens": 14405
+      },
+      "timing": {
+        "baseline_eager_ms": 71.267,
+        "baseline_eager_spread_ms": 0.17,
+        "baseline_compile_ms": 72.337,
+        "baseline_compile_spread_ms": 6.534,
+        "candidate_ms": 58.148,
+        "candidate_spread_ms": 0.848,
+        "speedup_vs_eager": 1.226,
+        "speedup_vs_compile": 1.244,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_02.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 2,
+    "total_input_tokens": 21314,
+    "total_output_tokens": 4577,
+    "total_tokens": 25891,
+    "last_round": {
+      "round": 2,
+      "status": "pass",
+      "input_tokens": 12158,
+      "output_tokens": 2247,
+      "total_tokens": 14405
+    },
+    "max_speedup": {
+      "value": 1.244,
+      "round": 2
+    },
+    "best_correct_ms": {
+      "value": 58.148,
+      "round": 2,
+      "speedup_vs_compile": 1.244
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 11:32:31",
+    "finished_at": "2026-05-24 11:34:58",
+    "elapsed_seconds": 146.157
+  }
+}

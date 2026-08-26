@@ -1,0 +1,6 @@
+baseline eager=60.342ms compile=59.821ms (from results/, reference for all rounds)
+round 1: status=pass correctness=pass in=9770 out=2831
+  compile_ref=59.821ms candidate=51.714ms speedup=1.157x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/core/q20.py from round 1 (51.714ms, speedup=1.157x, best correct)
+---- q20 ---- finished 2026-05-24 11:50:37 (elapsed 33.4s)
+

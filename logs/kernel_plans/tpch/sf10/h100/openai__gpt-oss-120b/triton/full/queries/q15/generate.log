@@ -1,0 +1,16 @@
+baseline eager=13.262ms compile=12.966ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8273 out=6607
+  run_query exceeded timed timeout: 111.0ms > 3×13.0ms=38.9ms (baseline_compile=13.0ms)
+round 2: status=fail correctness=error_run_candidate in=10342 out=2651
+  run_query exceeded timed timeout: 112.7ms > 3×13.0ms=38.9ms (baseline_compile=13.0ms)
+round 3: status=fail correctness=error_run_candidate in=12428 out=2745
+  run_query exceeded timed timeout: 112.5ms > 3×13.0ms=38.9ms (baseline_compile=13.0ms)
+round 4: status=fail correctness=error_run_candidate in=14532 out=3923
+  object of type 'int' has no len()
+round 5: status=fail correctness=error_run_candidate in=16813 out=2864
+  run_query exceeded timed timeout: 110.1ms > 3×13.0ms=38.9ms (baseline_compile=13.0ms)
+round 6: status=pass correctness=pass in=18892 out=2564
+  compile_ref=12.966ms candidate=10.854ms speedup=1.195x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/triton/full/q15.py from round 6 (10.854ms, speedup=1.195x, best correct)
+---- q15 ---- finished 2026-05-24 01:53:57 (elapsed 2m 36.3s)
+

@@ -1,0 +1,15 @@
+__pycache__/
+.build/
+.env
+output_open_evolve/
+# Ignore generated table CSVs per scale factor; track sql_queries, json_plans, meta_data
+benchmarks/*/data/
+cufile.log
+log/
+baseline_db/sirius/sirius.env
+
+*.debug.txt
+dist/
+
+artifacts/data/
+artifacts-dask/data/

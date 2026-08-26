@@ -1,0 +1,34 @@
+defaults:
+  - _self_
+  - override hydra/job_logging: none
+  - override hydra/hydra_logging: none
+
+query: null  # set by parent when isolate_queries spawns a per-query worker
+
+# Run dimensions
+framework: cuda
+level: full
+benchmark: tpch
+scale_factor: 10
+gpu: null  # auto-detect H100/A100/V100 when null
+
+# Benchmarking
+model: azure/gpt-5.5 # must match the generate run that produced outputs/
+min_speedup: 1.05
+warmup: 2
+runs: 5
+load_baseline_timing: true
+warmup_timeout_coef: 20
+warmup_timeout_floor_min: 1
+run_timeout_coef: 3
+max_diffs: 5
+limit: null
+debug: false
+isolate_queries: true  # one subprocess per query → fresh CUDA context after bad kernels
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .
+  job:
+    chdir: false

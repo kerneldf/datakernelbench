@@ -1,0 +1,63 @@
+baseline eager=101.279ms compile=105.868ms (from results/, reference for all rounds)
+round 1: status=error_extract correctness=None in=9423 out=16380
+  No ```python ... ``` code block in the response.
+LLM call failed for q09 round 2
+Traceback (most recent call last):
+
+  File "/u/gok/code/DataKernelBench/kernel_plans/generate_kernel_plans.py", line 1608, in <module>
+    main()
+    └ <function main at 0x14af55c9b740>
+
+  File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/hydra/main.py", line 94, in decorated_main
+    _run_hydra(
+    └ <function _run_hydra at 0x14b0e8b73f60>
+  File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/hydra/_internal/utils.py", line 394, in _run_hydra
+    _run_app(
+    └ <function _run_app at 0x14b0e8bac040>
+  File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/hydra/_internal/utils.py", line 457, in _run_app
+    run_and_report(
+    └ <function run_and_report at 0x14b0e8b73ec0>
+  File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/hydra/_internal/utils.py", line 220, in run_and_report
+    return func()
+           └ <function _run_app.<locals>.<lambda> at 0x14af55cabec0>
+  File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/hydra/_internal/utils.py", line 458, in <lambda>
+    lambda: hydra.run(
+            │     └ <function Hydra.run at 0x14b0e8a96980>
+            └ <hydra._internal.hydra.Hydra object at 0x14af55ca2270>
+  File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/hydra/_internal/hydra.py", line 119, in run
+    ret = run_job(
+          └ <function run_job at 0x14b0e8b72e80>
+  File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/hydra/core/utils.py", line 186, in run_job
+    ret.return_value = task_function(task_cfg)
+    │   │              │             └ {'query': 'q09', 'framework': 'triton', 'level': 'full', 'benchmark': 'tpch', 'scale_factor': 10, 'gpu': 'h100', 'llm_provide...
+    │   │              └ <function main at 0x14af55c9b6a0>
+    │   └ <property object at 0x14b0e8b2c8b0>
+    └ JobReturn(overrides=['query=q09', 'gpu=h100', 'framework=triton', 'level=full', 'benchmark=tpch', 'scale_factor=10', 'llm_pro...
+
+  File "/u/gok/code/DataKernelBench/kernel_plans/generate_kernel_plans.py", line 1551, in main
+    generate_single_query(
+    └ <function generate_single_query at 0x14af55c9b240>
+
+  File "/u/gok/code/DataKernelBench/kernel_plans/generate_kernel_plans.py", line 975, in generate_single_query
+    best_code, summary = generate_one(
+                         └ <function generate_one at 0x14af55c9af20>
+
+> File "/u/gok/code/DataKernelBench/kernel_plans/generate_kernel_plans.py", line 585, in generate_one
+    raw = llm_output(resp)
+          │          └ Response(id='resp_ay172mrfF-g2Ivf6FlDx2VdeCDcB5wR4ZgIlNd3OqVNqofD-iN9N-8n4F1KNvhTq5mPKfF4wWDNDOQQwWq1K0VJrZp9Pa_PQtDxwNagFLcg...
+          └ <function llm_output at 0x14af55c877e0>
+
+  File "/u/gok/code/DataKernelBench/kernel_plans/utils.py", line 582, in llm_output
+    out = getattr(resp, "output_text", None)
+                  └ Response(id='resp_ay172mrfF-g2Ivf6FlDx2VdeCDcB5wR4ZgIlNd3OqVNqofD-iN9N-8n4F1KNvhTq5mPKfF4wWDNDOQQwWq1K0VJrZp9Pa_PQtDxwNagFLcg...
+
+  File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/openai/types/responses/response.py", line 322, in output_text
+    return "".join(texts)
+                   └ [None]
+
+TypeError: sequence item 0: expected str instance, NoneType found
+round 2: status=error_llm correctness=None in=None out=None
+  TypeError: sequence item 0: expected str instance, NoneType found
+wrote empty /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/gcp__gemini-3.1-pro-preview/triton/full/q09.py
+---- q09 ---- finished 2026-05-24 07:05:48 (elapsed 4m 39.9s)
+

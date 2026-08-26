@@ -1,0 +1,19 @@
+baseline eager=127.969ms compile=129.895ms (from results/, reference for all rounds)
+round 1: status=fail correctness=mismatch_values in=9589 out=2450
+  table: 100 rows x 2 columns: ['s_name', 'numwait']
+round 2: status=fail correctness=error_run_candidate in=12523 out=2447
+  expected scalar type Int but found Long
+round 3: status=fail correctness=error_run_candidate in=15732 out=2386
+  run_query exceeded timed timeout: 2545.5ms > 3×129.9ms=389.7ms (baseline_compile=129.9ms)
+round 4: status=fail correctness=error_run_candidate in=18261 out=2558
+  name 'BLOCK_SIZE' is not defined
+round 5: status=fail correctness=mismatch_rows in=21432 out=2509
+  table: 100 rows x 2 columns: ['s_name', 'numwait']
+round 6: status=fail correctness=error_load_candidate in=24073 out=2331
+  Error building extension 'q21_cuda_ext_v5': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q21_cuda_ext_v5 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q21_cuda_k2mzya14/_kernels.cu -o _kernels.cuda.o 
+round 7: status=fail correctness=error_run_candidate in=30731 out=2340
+  run_query exceeded timed timeout: 2570.7ms > 3×129.9ms=389.7ms (baseline_compile=129.9ms)
+round 8: status=fail correctness=mismatch_rows in=33214 out=2456
+  table: 100 rows x 2 columns: ['s_name', 'numwait']
+round 9: status=fail correctness=error_run_candidate in=35801 out=2297
+  run_query exceeded timed timeout: 2534.3ms > 3×129.9ms=389.7ms (baseline_compile=129.9ms)

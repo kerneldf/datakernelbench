@@ -1,0 +1,24 @@
+baseline eager=20.921ms compile=21.181ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=8782 out=4306
+  Error building extension 'q18_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q18_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q18_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q18_cuda_k0wv3d7w/_q18_kernels.cu -o _q18_kernels.cuda.o 
+round 2: status=no_speedup correctness=pass in=21018 out=1940
+  compile_ref=21.181ms candidate=25.9ms speedup=0.818x
+round 3: status=no_speedup correctness=pass in=23119 out=1843
+  compile_ref=21.181ms candidate=25.865ms speedup=0.819x
+round 4: status=fail correctness=mismatch_values in=25123 out=2854
+  table: 100 rows x 6 columns: ['c_name', 'c_custkey', 'o_orderkey', 'o_orderdate', 'o_totalprice', 'sum(l_quantity)']
+round 5: status=no_speedup correctness=pass in=29074 out=1948
+  compile_ref=21.181ms candidate=27.352ms speedup=0.774x
+round 6: status=no_speedup correctness=pass in=31183 out=1695
+  compile_ref=21.181ms candidate=24.923ms speedup=0.85x
+round 7: status=no_speedup correctness=pass in=33039 out=1729
+  compile_ref=21.181ms candidate=24.796ms speedup=0.854x
+round 8: status=no_speedup correctness=pass in=34929 out=1712
+  compile_ref=21.181ms candidate=24.81ms speedup=0.854x
+round 9: status=no_speedup correctness=pass in=36802 out=1580
+  compile_ref=21.181ms candidate=25.545ms speedup=0.829x
+round 10: status=no_speedup correctness=pass in=38543 out=1562
+  compile_ref=21.181ms candidate=27.603ms speedup=0.767x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/cuda/core/q18.py from round 7 (24.796ms, speedup=0.854x, best correct)
+---- q18 ---- finished 2026-05-24 12:24:08 (elapsed 10m 56.5s)
+

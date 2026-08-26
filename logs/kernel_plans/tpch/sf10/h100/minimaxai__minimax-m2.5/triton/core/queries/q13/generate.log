@@ -1,0 +1,24 @@
+baseline eager=61.622ms compile=61.660ms (from results/, reference for all rounds)
+round 1: status=no_speedup correctness=pass in=7922 out=5955
+  compile_ref=61.66ms candidate=59.852ms speedup=1.03x
+round 2: status=error_extract correctness=None in=9485 out=16384
+  Response hit max_output_tokens=16384 before a complete ```python ... ``` block (output truncated).
+round 3: status=fail correctness=mismatch_values in=9877 out=2500
+  table: 45 rows x 2 columns: ['c_count', 'custdist']
+round 4: status=fail correctness=error_run_candidate in=11381 out=1677
+  run_query exceeded timed timeout: 330.7ms > 3×61.7ms=185.0ms (baseline_compile=61.7ms)
+round 5: status=fail correctness=mismatch_values in=12731 out=1769
+  table: 45 rows x 2 columns: ['c_count', 'custdist']
+round 6: status=no_speedup correctness=pass in=14161 out=1979
+  compile_ref=61.66ms candidate=59.298ms speedup=1.04x
+round 7: status=fail correctness=mismatch_rows in=15531 out=1875
+  table: 45 rows x 2 columns: ['c_count', 'custdist']
+round 8: status=no_speedup correctness=pass in=17088 out=1395
+  compile_ref=61.66ms candidate=59.424ms speedup=1.038x
+round 9: status=fail correctness=error_run_candidate in=18487 out=1754
+  at 15:17:
+round 10: status=no_speedup correctness=pass in=21819 out=1231
+  compile_ref=61.66ms candidate=61.403ms speedup=1.004x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/triton/core/q13.py from round 6 (59.298ms, speedup=1.040x, best correct)
+---- q13 ---- finished 2026-05-24 12:17:20 (elapsed 12m 43.3s)
+

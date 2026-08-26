@@ -1,0 +1,7 @@
+s_store_name,s_company_id,s_street_number,s_street_name,s_street_type,s_suite_number,s_city,s_county,s_state,s_zip,30 days,31-60 days,61-90 days,91-120 days,>120 days
+able,1,255,Sycamore ,Dr.,Suite 410,Midway,Williamson County,TN,31904,64.0,61.0,58.0,56.0,108.0
+ation,1,811,Lee ,Circle,Suite T,Midway,Williamson County,TN,31904,75.0,57.0,55.0,41.0,99.0
+bar,1,175,4th ,Court,Suite C,Midway,Williamson County,TN,31904,73.0,51.0,46.0,55.0,108.0
+eing,1,226,12th ,Lane,Suite D,Fairview,Williamson County,TN,35709,81.0,46.0,44.0,50.0,113.0
+ese,1,27,Lake ,Ln,Suite 260,Midway,Williamson County,TN,31904,73.0,42.0,44.0,41.0,108.0
+ought,1,767,Spring ,Wy,Suite 250,Midway,Williamson County,TN,31904,69.0,65.0,55.0,56.0,100.0

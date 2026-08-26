@@ -1,0 +1,10 @@
+column_name,column_type,min,max,approx_unique,avg,std,q25,q50,q75,count,null_percentage
+o_orderkey,BIGINT,1,30000000,5641841,14999991.5,8660254.615194961,7499098,15045199,22427220,7500000,0.0
+o_custkey,BIGINT,1,749999,455545,374960.8876388,216506.4443152195,187568,374952,562452,7500000,0.0
+o_orderstatus,VARCHAR,F,P,2,,,,,,7500000,0.0
+o_totalprice,"DECIMAL(15,2)",836.28,569370.40,6677527,151125.2286995,88541.59272251089,78000,144319,215274,7500000,0.0
+o_orderdate,DATE,1992-01-01,1998-08-02,2321,1995-04-17 14:29:19.57632,,1993-08-24,1995-04-17,1996-12-09,7500000,0.0
+o_orderpriority,VARCHAR,1-URGENT,5-LOW,5,,,,,,7500000,0.0
+o_clerk,VARCHAR,Clerk#000000001,Clerk#000005000,4907,,,,,,7500000,0.0
+o_shippriority,INTEGER,0,0,1,0.0,0.0,0,0,0,7500000,0.0
+o_comment,VARCHAR, Tiresias about the blithely ironic packages poach furiously final r,zzle? furiously ironic packages are sil,5899860,,,,,,7500000,0.0

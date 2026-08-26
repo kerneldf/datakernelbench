@@ -1,0 +1,10 @@
+baseline eager=77.306ms compile=81.628ms (from results/, reference for all rounds)
+round 1: status=error_extract correctness=None in=8637 out=16384
+  Response hit max_output_tokens=16384 before a complete ```python ... ``` block (output truncated).
+round 2: status=fail correctness=error_run_candidate in=8759 out=3896
+  dynamic_func() missing 1 required positional argument: 'BLOCK_SIZE'
+round 3: status=pass correctness=pass in=12930 out=2229
+  compile_ref=81.628ms candidate=67.436ms speedup=1.21x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/triton/core/q03.py from round 3 (67.436ms, speedup=1.210x, best correct)
+---- q03 ---- finished 2026-05-24 11:21:00 (elapsed 7m 4.2s)
+

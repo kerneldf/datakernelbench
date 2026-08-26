@@ -1,0 +1,24 @@
+baseline eager=71.267ms compile=72.337ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=8941 out=2398
+  Error building extension 'q10_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q10_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q10_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q10_cuda_sint2g5k/_q10_kernels.cu -o _q10_kernels.cuda.o 
+round 2: status=fail correctness=error_load_candidate in=15185 out=2186
+  /tmp/q10_cuda_t8074afh/build/q10_cuda_ext_v1.so: undefined symbol: _ZNK2at10TensorBase8data_ptrIcEEPT_v
+round 3: status=fail correctness=error_load_candidate in=18146 out=1768
+  Error building extension 'q10_cuda_ext_v2': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q10_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q10_cuda_ext_v2 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++17 -c /tmp/q10_cuda_5s6llomy/_q10_kernels.cu -o _q10_kernels.cuda.o 
+round 4: status=fail correctness=error_run_candidate in=22674 out=1754
+  'Series' object has no attribute 'view'
+round 5: status=fail correctness=error_run_candidate in=24935 out=1785
+  cupy does not support object
+round 6: status=fail correctness=error_run_candidate in=27362 out=1884
+  len() of unsized object
+round 7: status=fail correctness=error_load_candidate in=29767 out=1902
+  Error building extension 'q10_cuda_ext_v6': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q10_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q10_cuda_ext_v6 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++17 -c /tmp/q10_cuda_ydnsk_mr/_q10_kernels.cu -o _q10_kernels.cuda.o 
+round 8: status=fail correctness=mismatch_values in=35990 out=1849
+  table: 20 rows x 8 columns: ['c_custkey', 'c_name', 'revenue', 'c_acctbal', 'n_name', 'c_address', 'c_phone', 'c_comment']
+round 9: status=fail correctness=mismatch_values in=39751 out=1848
+  table: 20 rows x 8 columns: ['c_custkey', 'c_name', 'revenue', 'c_acctbal', 'n_name', 'c_address', 'c_phone', 'c_comment']
+round 10: status=pass correctness=pass in=43481 out=1832
+  compile_ref=72.337ms candidate=58.089ms speedup=1.245x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/cuda/full/q10.py from round 10 (58.089ms, speedup=1.245x, best correct)
+---- q10 ---- finished 2026-05-24 08:00:39 (elapsed 11m 32.9s)
+

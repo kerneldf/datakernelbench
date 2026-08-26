@@ -1,0 +1,62 @@
+gpu=h100 framework=cuda level=full benchmark=tpch scale_factor=10.0 model=azure/gpt-5.5
+datasets=['sf1', 'sf10_s42']
+plans=/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/azure__gpt-5.5/cuda/full
+generate_json=/u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/azure__gpt-5.5/cuda/full/generate_kernel_plans.json
+queries_total=22  originally_correct=22 — q01, q02, q03, q04, q05, q06, q07, q08, q09, q10, q11, q12, q13, q14, q15, q16, q17, q18, q19, q20, q21, q22
+max_diffs=5 limit=None
+
+---- dataset sf1 ----
+q01 @ sf1: PASS
+q02 @ sf1: PASS
+q03 @ sf1: PASS
+q04 @ sf1: PASS
+q05 @ sf1: PASS
+q06 @ sf1: PASS
+q07 @ sf1: PASS
+q08 @ sf1: PASS
+q09 @ sf1: PASS
+q10 @ sf1: PASS
+q11 @ sf1: PASS
+q12 @ sf1: PASS
+q13 @ sf1: PASS
+q14 @ sf1: PASS
+q15 @ sf1: PASS
+q16 @ sf1: PASS
+q17 @ sf1: PASS
+q18 @ sf1: PASS
+q19 @ sf1: PASS
+q20 @ sf1: PASS
+q21 @ sf1: PASS
+q22 @ sf1: PASS
+
+---- dataset sf10_s42 ----
+q01 @ sf10_s42: PASS
+q02 @ sf10_s42: PASS
+q03 @ sf10_s42: PASS
+q04 @ sf10_s42: PASS
+q05 @ sf10_s42: PASS
+q06 @ sf10_s42: PASS
+q07 @ sf10_s42: PASS
+q08 @ sf10_s42: PASS
+q09 @ sf10_s42: PASS
+q10 @ sf10_s42: PASS
+q11 @ sf10_s42: PASS
+q12 @ sf10_s42: PASS
+q13 @ sf10_s42: PASS
+q14 @ sf10_s42: PASS
+q15 @ sf10_s42: PASS
+q16 @ sf10_s42: PASS
+q17 @ sf10_s42: PASS
+q18 @ sf10_s42: PASS
+q19 @ sf10_s42: PASS
+q20 @ sf10_s42: PASS
+q21 @ sf10_s42: PASS
+q22 @ sf10_s42: PASS
+
+---- summary ----
+queries_total: 22
+originally_passed: 22 — q01, q02, q03, q04, q05, q06, q07, q08, q09, q10, q11, q12, q13, q14, q15, q16, q17, q18, q19, q20, q21, q22
+matching: 22 (100.0%) — q01, q02, q03, q04, q05, q06, q07, q08, q09, q10, q11, q12, q13, q14, q15, q16, q17, q18, q19, q20, q21, q22
+conflicting: 0 (0.0%) — (none)
+json: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/azure__gpt-5.5/cuda/full/validate_kernel_plans.json
+log: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/azure__gpt-5.5/cuda/full/validate_kernel_plans.log

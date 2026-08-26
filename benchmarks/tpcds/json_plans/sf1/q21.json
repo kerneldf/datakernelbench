@@ -1,0 +1,148 @@
+[
+    {
+        "name": "TOP_N",
+        "children": [
+            {
+                "name": "FILTER",
+                "children": [
+                    {
+                        "name": "HASH_GROUP_BY",
+                        "children": [
+                            {
+                                "name": "PROJECTION",
+                                "children": [
+                                    {
+                                        "name": "HASH_JOIN",
+                                        "children": [
+                                            {
+                                                "name": "HASH_JOIN",
+                                                "children": [
+                                                    {
+                                                        "name": "HASH_JOIN",
+                                                        "children": [
+                                                            {
+                                                                "name": "SEQ_SCAN",
+                                                                "children": [],
+                                                                "extra_info": {
+                                                                    "Table": "memory.main.inventory",
+                                                                    "Type": "Sequential Scan",
+                                                                    "Projections": [
+                                                                        "inv_item_sk",
+                                                                        "inv_warehouse_sk",
+                                                                        "inv_date_sk",
+                                                                        "inv_quantity_on_hand"
+                                                                    ],
+                                                                    "Estimated Cardinality": "11745000"
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "FILTER",
+                                                                "children": [
+                                                                    {
+                                                                        "name": "SEQ_SCAN",
+                                                                        "children": [],
+                                                                        "extra_info": {
+                                                                            "Table": "memory.main.date_dim",
+                                                                            "Type": "Sequential Scan",
+                                                                            "Projections": [
+                                                                                "d_date_sk",
+                                                                                "d_date"
+                                                                            ],
+                                                                            "Filters": "d_date>='2000-02-10'::DATE AND d_date<='2000-04-10'::DATE",
+                                                                            "Estimated Cardinality": "14609"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "extra_info": {
+                                                                    "Expression": "(d_date_sk BETWEEN 2450815 AND 2452635)",
+                                                                    "Estimated Cardinality": "14609"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "extra_info": {
+                                                            "Join Type": "INNER",
+                                                            "Conditions": "inv_date_sk = d_date_sk",
+                                                            "Estimated Cardinality": "2348871"
+                                                        }
+                                                    },
+                                                    {
+                                                        "name": "SEQ_SCAN",
+                                                        "children": [],
+                                                        "extra_info": {
+                                                            "Table": "memory.main.item",
+                                                            "Type": "Sequential Scan",
+                                                            "Projections": [
+                                                                "i_item_sk",
+                                                                "i_item_id"
+                                                            ],
+                                                            "Filters": "i_current_price>=0.99 AND i_current_price<=1.49",
+                                                            "Estimated Cardinality": "3600"
+                                                        }
+                                                    }
+                                                ],
+                                                "extra_info": {
+                                                    "Join Type": "INNER",
+                                                    "Conditions": "inv_item_sk = i_item_sk",
+                                                    "Estimated Cardinality": "499759"
+                                                }
+                                            },
+                                            {
+                                                "name": "SEQ_SCAN",
+                                                "children": [],
+                                                "extra_info": {
+                                                    "Table": "memory.main.warehouse",
+                                                    "Type": "Sequential Scan",
+                                                    "Projections": [
+                                                        "w_warehouse_sk",
+                                                        "w_warehouse_name"
+                                                    ],
+                                                    "Estimated Cardinality": "5"
+                                                }
+                                            }
+                                        ],
+                                        "extra_info": {
+                                            "Join Type": "INNER",
+                                            "Conditions": "inv_warehouse_sk = w_warehouse_sk",
+                                            "Estimated Cardinality": "499759"
+                                        }
+                                    }
+                                ],
+                                "extra_info": {
+                                    "Projections": [
+                                        "w_warehouse_name",
+                                        "i_item_id",
+                                        "CASE  WHEN ((d_date < '2000-03-11'::DATE)) THEN (inv_quantity_on_hand) ELSE 0 END",
+                                        "CASE  WHEN ((d_date >= '2000-03-11'::DATE)) THEN (inv_quantity_on_hand) ELSE 0 END"
+                                    ],
+                                    "Estimated Cardinality": "499759"
+                                }
+                            }
+                        ],
+                        "extra_info": {
+                            "Groups": [
+                                "#0",
+                                "#1"
+                            ],
+                            "Aggregates": [
+                                "sum(#2)",
+                                "sum(#3)"
+                            ],
+                            "Estimated Cardinality": "992"
+                        }
+                    }
+                ],
+                "extra_info": {
+                    "Expression": "(CASE  WHEN ((inv_before > 0)) THEN ((CAST((inv_after * 1.000) AS DOUBLE) / CAST(inv_before AS DOUBLE))) ELSE NULL END BETWEEN 0.6666666666666666 AND 1.5)",
+                    "Estimated Cardinality": "992"
+                }
+            }
+        ],
+        "extra_info": {
+            "Top": "100",
+            "Order By": [
+                "x.w_warehouse_name ASC",
+                "x.i_item_id ASC"
+            ]
+        }
+    }
+]

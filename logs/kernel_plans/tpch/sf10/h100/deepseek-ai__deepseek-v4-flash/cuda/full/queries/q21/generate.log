@@ -1,0 +1,22 @@
+baseline eager=127.969ms compile=129.895ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=9496 out=4182
+  Error building extension 'q21_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q21_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q21_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q21_cuda_04ripzhf/_q21_kernels.cu -o _q21_kernels.cuda.o 
+round 2: status=no_speedup correctness=pass in=23416 out=3550
+  compile_ref=129.895ms candidate=130.851ms speedup=0.993x
+round 3: status=no_speedup correctness=pass in=27127 out=3242
+  compile_ref=129.895ms candidate=130.165ms speedup=0.998x
+round 4: status=no_speedup correctness=pass in=30530 out=2788
+  compile_ref=129.895ms candidate=131.272ms speedup=0.99x
+round 5: status=fail correctness=error_run_candidate in=33479 out=2185
+round 6: status=no_speedup correctness=pass in=37589 out=2539
+  compile_ref=129.895ms candidate=131.051ms speedup=0.991x
+round 7: status=fail correctness=error_run_candidate in=40289 out=2131
+round 8: status=no_speedup correctness=pass in=44327 out=2797
+  compile_ref=129.895ms candidate=131.8ms speedup=0.986x
+round 9: status=no_speedup correctness=pass in=47285 out=2609
+  compile_ref=129.895ms candidate=127.302ms speedup=1.02x
+round 10: status=fail correctness=mismatch_values in=50055 out=2510
+  table: 100 rows x 2 columns: ['s_name', 'numwait']
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/cuda/full/q21.py from round 9 (127.302ms, speedup=1.020x, best correct)
+---- q21 ---- finished 2026-05-24 03:28:18 (elapsed 10m 55.0s)
+

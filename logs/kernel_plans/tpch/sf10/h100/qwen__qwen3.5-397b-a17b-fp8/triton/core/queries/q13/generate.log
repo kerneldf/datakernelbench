@@ -1,0 +1,24 @@
+baseline eager=61.622ms compile=61.660ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8431 out=3769
+  run_query exceeded timed timeout: 418.4ms > 3×61.7ms=185.0ms (baseline_compile=61.7ms)
+round 2: status=no_speedup correctness=pass in=10542 out=2464
+  compile_ref=61.66ms candidate=61.73ms speedup=0.999x
+round 3: status=fail correctness=mismatch_values in=12426 out=2693
+  table: 45 rows x 2 columns: ['c_count', 'custdist']
+round 4: status=no_speedup correctness=pass in=14810 out=2917
+  compile_ref=61.66ms candidate=60.541ms speedup=1.018x
+round 5: status=no_speedup correctness=pass in=16583 out=3268
+  compile_ref=61.66ms candidate=60.996ms speedup=1.011x
+round 6: status=no_speedup correctness=pass in=18449 out=2871
+  compile_ref=61.66ms candidate=62.056ms speedup=0.994x
+round 7: status=no_speedup correctness=pass in=20323 out=2114
+  compile_ref=61.66ms candidate=61.208ms speedup=1.007x
+round 8: status=no_speedup correctness=pass in=22143 out=2260
+  compile_ref=61.66ms candidate=61.962ms speedup=0.995x
+round 9: status=no_speedup correctness=pass in=23839 out=2028
+  compile_ref=61.66ms candidate=61.461ms speedup=1.003x
+round 10: status=fail correctness=mismatch_values in=25519 out=2029
+  table: 45 rows x 2 columns: ['c_count', 'custdist']
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/core/q13.py from round 4 (60.541ms, speedup=1.018x, best correct)
+---- q13 ---- finished 2026-05-24 11:46:45 (elapsed 5m 13.8s)
+

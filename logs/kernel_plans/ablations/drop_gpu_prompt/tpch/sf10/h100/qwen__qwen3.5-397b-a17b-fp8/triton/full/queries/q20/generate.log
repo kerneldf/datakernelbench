@@ -1,0 +1,7 @@
+baseline eager=60.342ms compile=59.821ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8892 out=11685
+  CUDA error: device-side assert triggered
+CUDA illegal access in round 1 — stopping repair loop for q20
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/q20.py from round 1 (latest, no correct output)
+---- q20 ---- finished 2026-05-24 07:27:24 (elapsed 2m 6.9s)
+

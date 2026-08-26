@@ -1,0 +1,11 @@
+metric,cuda,triton,delta_triton_minus_cuda
+mean_input_tokens_k,62.885,52.069,-10.816
+median_input_tokens_k,20.557,21.201,0.644
+mean_output_tokens_k,12.62,11.58,-1.039
+median_output_tokens_k,9.082,8.53,-0.552
+mean_total_tokens_k,75.505,63.649,-11.855
+query_count,219,220,1
+p25_input_tokens_k,9.597,9.451,-0.146
+p75_input_tokens_k,64.3,68.239,3.939
+p25_output_tokens_k,4.524,4.125,-0.399
+p75_output_tokens_k,18.826,16.38,-2.446

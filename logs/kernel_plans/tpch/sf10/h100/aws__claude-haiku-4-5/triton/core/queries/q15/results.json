@@ -1,0 +1,97 @@
+{
+  "query": "q15",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 3,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-haiku-4-5/triton/core/q15.py",
+  "baseline": {
+    "baseline_eager_ms": 13.262,
+    "baseline_eager_spread_ms": 0.146,
+    "baseline_compile_ms": 12.966,
+    "baseline_compile_spread_ms": 0.297,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 10470,
+        "output_tokens": 2509,
+        "total_tokens": 12979
+      },
+      "timing": null,
+      "message": "table: 1 rows x 5 columns: ['s_suppkey', 's_name', 's_address', 's_phone', 'total_revenue']\nmismatched: 4/5 cells (80.0%) across 4/5 columns\n  s_suppkey: 1/1 rows\n    row 0: baseline=np.int64(69998)  candidate=np.int64(69999)\n  s_name: 1/1 rows\n    row 0: baseline='Supplier#000069998'  candidate='Supplier#000069999'\n  s_address: 1/1 rows\n    row 0: baseline='117W54YtKASNfzkZRS8P32856BMj0HKf895vdukw'  candidate='tg0H8O4zSrgB1soTA'\n  s_phone: 1/1 rows\n    row 0: baseline='16-386-278-9829'  candidate='16-312-171-7535'",
+      "py_file": "round_01.py"
+    },
+    {
+      "round": 2,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 13338,
+        "output_tokens": 2534,
+        "total_tokens": 15872
+      },
+      "timing": null,
+      "message": "run_query exceeded timed timeout: 2168.5ms > 3\u00d713.0ms=38.9ms (baseline_compile=13.0ms)",
+      "py_file": "round_02.py"
+    },
+    {
+      "round": 3,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 16021,
+        "output_tokens": 2352,
+        "total_tokens": 18373
+      },
+      "timing": {
+        "baseline_eager_ms": 13.262,
+        "baseline_eager_spread_ms": 0.146,
+        "baseline_compile_ms": 12.966,
+        "baseline_compile_spread_ms": 0.297,
+        "candidate_ms": 8.726,
+        "candidate_spread_ms": 1.11,
+        "speedup_vs_eager": 1.52,
+        "speedup_vs_compile": 1.486,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_03.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 3,
+    "total_input_tokens": 39829,
+    "total_output_tokens": 7395,
+    "total_tokens": 47224,
+    "last_round": {
+      "round": 3,
+      "status": "pass",
+      "input_tokens": 16021,
+      "output_tokens": 2352,
+      "total_tokens": 18373
+    },
+    "max_speedup": {
+      "value": 1.486,
+      "round": 3
+    },
+    "best_correct_ms": {
+      "value": 8.726,
+      "round": 3,
+      "speedup_vs_compile": 1.486
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 11:09:23",
+    "finished_at": "2026-05-24 11:10:57",
+    "elapsed_seconds": 94.054
+  }
+}

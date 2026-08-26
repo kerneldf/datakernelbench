@@ -1,0 +1,84 @@
+{
+  "query": "q18",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 2,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/core/q18.py",
+  "baseline": {
+    "baseline_eager_ms": 20.921,
+    "baseline_eager_spread_ms": 0.1,
+    "baseline_compile_ms": 21.181,
+    "baseline_compile_spread_ms": 0.072,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_load_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 8714,
+        "output_tokens": 2438,
+        "total_tokens": 11152
+      },
+      "timing": null,
+      "message": "unexpected indent (q18.py, line 101)",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 690, in benchmark_candidate\n    candidate_mod = load_module_from_source(candidate_source, filename=f\"{query}.py\")\n  File \"/u/gok/code/DataKernelBench/kernel_plans/utils.py\", line 429, in load_module_from_source\n    spec.loader.exec_module(mod)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 1019, in exec_module\n  File \"<frozen importlib._bootstrap_external>\", line 1157, in get_code\n  File \"<frozen importlib._bootstrap_external>\", line 1087, in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/dkb_kernel_plan_uowx051a/q18.py\", line 101\n    keep_mask = keep\nIndentationError: unexpected indent\n"
+    },
+    {
+      "round": 2,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 11518,
+        "output_tokens": 1693,
+        "total_tokens": 13211
+      },
+      "timing": {
+        "baseline_eager_ms": 20.921,
+        "baseline_eager_spread_ms": 0.1,
+        "baseline_compile_ms": 21.181,
+        "baseline_compile_spread_ms": 0.072,
+        "candidate_ms": 19.745,
+        "candidate_spread_ms": 0.061,
+        "speedup_vs_eager": 1.06,
+        "speedup_vs_compile": 1.073,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_02.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 2,
+    "total_input_tokens": 20232,
+    "total_output_tokens": 4131,
+    "total_tokens": 24363,
+    "last_round": {
+      "round": 2,
+      "status": "pass",
+      "input_tokens": 11518,
+      "output_tokens": 1693,
+      "total_tokens": 13211
+    },
+    "max_speedup": {
+      "value": 1.073,
+      "round": 2
+    },
+    "best_correct_ms": {
+      "value": 19.745,
+      "round": 2,
+      "speedup_vs_compile": 1.073
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 11:47:44",
+    "finished_at": "2026-05-24 11:48:30",
+    "elapsed_seconds": 45.934
+  }
+}

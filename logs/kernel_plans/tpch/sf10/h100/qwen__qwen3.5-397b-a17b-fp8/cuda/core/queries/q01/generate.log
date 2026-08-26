@@ -1,0 +1,6 @@
+baseline eager=521.457ms compile=296.175ms (from results/, reference for all rounds)
+round 1: status=pass correctness=pass in=9286 out=14562
+  compile_ref=296.175ms candidate=182.252ms speedup=1.625x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/core/q01.py from round 1 (182.252ms, speedup=1.625x, best correct)
+---- q01 ---- finished 2026-05-24 11:00:00 (elapsed 3m 18.0s)
+

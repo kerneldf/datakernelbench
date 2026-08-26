@@ -1,0 +1,10 @@
+baseline eager=62.009ms compile=64.430ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=14622 out=5512
+  run_query exceeded timed timeout: 199.4ms > 3×64.4ms=193.3ms (baseline_compile=64.4ms)
+round 2: status=fail correctness=mismatch_values in=20343 out=4900
+  table: 2 rows x 2 columns: ['o_year', 'mkt_share']
+round 3: status=pass correctness=pass in=25560 out=4531
+  compile_ref=64.43ms candidate=55.114ms speedup=1.169x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/cuda/core/q08.py from round 3 (55.114ms, speedup=1.169x, best correct)
+---- q08 ---- finished 2026-05-24 11:12:22 (elapsed 4m 26.8s)
+

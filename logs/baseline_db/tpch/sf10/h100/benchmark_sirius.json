@@ -1,0 +1,505 @@
+{
+  "benchmark": "tpch",
+  "scale_factor": 10.0,
+  "cpu_model": "Intel(R) Xeon(R) Platinum 8468",
+  "cpu_slug": "intel_r_xeon_r_platinum_8468",
+  "cpu": {
+    "model_name": "Intel(R) Xeon(R) Platinum 8468",
+    "slug": "intel_r_xeon_r_platinum_8468",
+    "logical_cpus": 96,
+    "sockets": 2,
+    "cores_per_socket": 48,
+    "threads_per_core": 1,
+    "numa_nodes": 2,
+    "l3_cache": "210 MiB (2 instances)",
+    "max_mhz": "3800.0000"
+  },
+  "memory": {
+    "total_bytes": 2158363185152,
+    "available_bytes": 1940567179264,
+    "total_ram": "2010.13 GiB",
+    "available_ram": "1807.29 GiB"
+  },
+  "gpu": "h100",
+  "model": "sirius",
+  "framework": "sirius",
+  "level": "gpu_processing",
+  "run_kind": "baseline",
+  "warmup": 2,
+  "runs": 5,
+  "limit": null,
+  "gpu_cache_size": "30 GB",
+  "gpu_processing_size": "40 GB",
+  "pinned_memory_size": "40 GB",
+  "sirius_root": "/u/gok/code/DataKernelBench/baseline_db/siriusdb/sirius",
+  "duckdb_bin": "/u/gok/code/DataKernelBench/baseline_db/siriusdb/sirius/build/release/duckdb",
+  "database_path": "/u/gok/code/DataKernelBench/baseline_db/siriusdb/sirius/tpch_sf10.duckdb",
+  "allow_unsigned": true,
+  "generated_at_utc": "2026-05-23T21:45:17.644528+00:00",
+  "failures": [],
+  "mean_time_ms": 49.857,
+  "queries": {
+    "q01": {
+      "id": "q01",
+      "median_ms": 90.0,
+      "mean_ms": 90.645,
+      "std_ms": 1.848,
+      "min_ms": 88.761,
+      "max_ms": 93.864,
+      "range_ms": 5.103,
+      "range_pct": 5.67,
+      "warmup_ms": [
+        1833.67,
+        94.073
+      ],
+      "repeat_ms": [
+        91.421,
+        88.761,
+        90.0,
+        89.18,
+        93.864
+      ]
+    },
+    "q02": {
+      "id": "q02",
+      "median_ms": 17.957,
+      "mean_ms": 17.994,
+      "std_ms": 0.168,
+      "min_ms": 17.794,
+      "max_ms": 18.254,
+      "range_ms": 0.46,
+      "range_pct": 2.563,
+      "warmup_ms": [
+        248.383,
+        17.705
+      ],
+      "repeat_ms": [
+        17.794,
+        18.11,
+        18.254,
+        17.957,
+        17.858
+      ]
+    },
+    "q03": {
+      "id": "q03",
+      "median_ms": 16.502,
+      "mean_ms": 16.631,
+      "std_ms": 0.187,
+      "min_ms": 16.438,
+      "max_ms": 16.86,
+      "range_ms": 0.423,
+      "range_pct": 2.561,
+      "warmup_ms": [
+        606.123,
+        17.745
+      ],
+      "repeat_ms": [
+        16.438,
+        16.856,
+        16.497,
+        16.86,
+        16.502
+      ]
+    },
+    "q04": {
+      "id": "q04",
+      "median_ms": 17.698,
+      "mean_ms": 18.294,
+      "std_ms": 1.264,
+      "min_ms": 16.989,
+      "max_ms": 20.234,
+      "range_ms": 3.244,
+      "range_pct": 18.33,
+      "warmup_ms": [
+        784.555,
+        17.61
+      ],
+      "repeat_ms": [
+        20.234,
+        19.317,
+        17.698,
+        16.989,
+        17.232
+      ]
+    },
+    "q05": {
+      "id": "q05",
+      "median_ms": 18.948,
+      "mean_ms": 19.238,
+      "std_ms": 0.566,
+      "min_ms": 18.562,
+      "max_ms": 19.974,
+      "range_ms": 1.412,
+      "range_pct": 7.451,
+      "warmup_ms": [
+        366.552,
+        18.891
+      ],
+      "repeat_ms": [
+        19.974,
+        18.858,
+        18.562,
+        18.948,
+        19.85
+      ]
+    },
+    "q06": {
+      "id": "q06",
+      "median_ms": 29.881,
+      "mean_ms": 29.43,
+      "std_ms": 6.881,
+      "min_ms": 18.498,
+      "max_ms": 40.047,
+      "range_ms": 21.549,
+      "range_pct": 72.116,
+      "warmup_ms": [
+        50.183,
+        16.604
+      ],
+      "repeat_ms": [
+        18.498,
+        29.881,
+        40.047,
+        27.896,
+        30.827
+      ]
+    },
+    "q07": {
+      "id": "q07",
+      "median_ms": 24.866,
+      "mean_ms": 24.986,
+      "std_ms": 0.462,
+      "min_ms": 24.416,
+      "max_ms": 25.555,
+      "range_ms": 1.138,
+      "range_pct": 4.578,
+      "warmup_ms": [
+        38.357,
+        25.016
+      ],
+      "repeat_ms": [
+        24.416,
+        24.601,
+        24.866,
+        25.555,
+        25.494
+      ]
+    },
+    "q08": {
+      "id": "q08",
+      "median_ms": 25.469,
+      "mean_ms": 25.371,
+      "std_ms": 0.687,
+      "min_ms": 24.236,
+      "max_ms": 26.213,
+      "range_ms": 1.977,
+      "range_pct": 7.761,
+      "warmup_ms": [
+        419.527,
+        24.615
+      ],
+      "repeat_ms": [
+        25.056,
+        24.236,
+        25.879,
+        25.469,
+        26.213
+      ]
+    },
+    "q09": {
+      "id": "q09",
+      "median_ms": 35.572,
+      "mean_ms": 36.254,
+      "std_ms": 1.864,
+      "min_ms": 34.654,
+      "max_ms": 39.832,
+      "range_ms": 5.178,
+      "range_pct": 14.556,
+      "warmup_ms": [
+        117.434,
+        34.811
+      ],
+      "repeat_ms": [
+        34.654,
+        35.572,
+        35.007,
+        39.832,
+        36.205
+      ]
+    },
+    "q10": {
+      "id": "q10",
+      "median_ms": 32.916,
+      "mean_ms": 47.894,
+      "std_ms": 30.214,
+      "min_ms": 32.318,
+      "max_ms": 108.32,
+      "range_ms": 76.002,
+      "range_pct": 230.894,
+      "warmup_ms": [
+        268.218,
+        32.118
+      ],
+      "repeat_ms": [
+        32.318,
+        108.32,
+        32.916,
+        32.914,
+        33.003
+      ]
+    },
+    "q11": {
+      "id": "q11",
+      "median_ms": 41.966,
+      "mean_ms": 44.409,
+      "std_ms": 10.141,
+      "min_ms": 34.558,
+      "max_ms": 61.751,
+      "range_ms": 27.193,
+      "range_pct": 64.798,
+      "warmup_ms": [
+        152.264,
+        43.352
+      ],
+      "repeat_ms": [
+        34.893,
+        34.558,
+        48.875,
+        61.751,
+        41.966
+      ]
+    },
+    "q12": {
+      "id": "q12",
+      "median_ms": 23.976,
+      "mean_ms": 24.184,
+      "std_ms": 0.382,
+      "min_ms": 23.942,
+      "max_ms": 24.938,
+      "range_ms": 0.996,
+      "range_pct": 4.156,
+      "warmup_ms": [
+        770.277,
+        24.932
+      ],
+      "repeat_ms": [
+        23.942,
+        23.976,
+        24.938,
+        24.113,
+        23.949
+      ]
+    },
+    "q13": {
+      "id": "q13",
+      "median_ms": 28.522,
+      "mean_ms": 28.298,
+      "std_ms": 0.531,
+      "min_ms": 27.616,
+      "max_ms": 28.957,
+      "range_ms": 1.342,
+      "range_pct": 4.704,
+      "warmup_ms": [
+        1108.764,
+        27.715
+      ],
+      "repeat_ms": [
+        28.667,
+        27.728,
+        27.616,
+        28.522,
+        28.957
+      ]
+    },
+    "q14": {
+      "id": "q14",
+      "median_ms": 97.656,
+      "mean_ms": 100.414,
+      "std_ms": 5.312,
+      "min_ms": 95.26,
+      "max_ms": 109.213,
+      "range_ms": 13.953,
+      "range_pct": 14.287,
+      "warmup_ms": [
+        103.866,
+        61.206
+      ],
+      "repeat_ms": [
+        96.154,
+        97.656,
+        109.213,
+        103.786,
+        95.26
+      ]
+    },
+    "q15": {
+      "id": "q15",
+      "median_ms": 13.342,
+      "mean_ms": 14.247,
+      "std_ms": 1.756,
+      "min_ms": 13.007,
+      "max_ms": 17.702,
+      "range_ms": 4.695,
+      "range_pct": 35.189,
+      "warmup_ms": [
+        117.983,
+        14.093
+      ],
+      "repeat_ms": [
+        17.702,
+        13.007,
+        13.957,
+        13.224,
+        13.342
+      ]
+    },
+    "q16": {
+      "id": "q16",
+      "median_ms": 24.228,
+      "mean_ms": 24.134,
+      "std_ms": 0.626,
+      "min_ms": 22.971,
+      "max_ms": 24.697,
+      "range_ms": 1.726,
+      "range_pct": 7.122,
+      "warmup_ms": [
+        99.941,
+        25.469
+      ],
+      "repeat_ms": [
+        24.228,
+        24.664,
+        22.971,
+        24.108,
+        24.697
+      ]
+    },
+    "q17": {
+      "id": "q17",
+      "median_ms": 203.717,
+      "mean_ms": 201.848,
+      "std_ms": 39.148,
+      "min_ms": 133.175,
+      "max_ms": 252.534,
+      "range_ms": 119.359,
+      "range_pct": 58.591,
+      "warmup_ms": [
+        238.804,
+        187.12
+      ],
+      "repeat_ms": [
+        198.856,
+        203.717,
+        252.534,
+        220.957,
+        133.175
+      ]
+    },
+    "q18": {
+      "id": "q18",
+      "median_ms": 45.213,
+      "mean_ms": 43.394,
+      "std_ms": 8.279,
+      "min_ms": 32.899,
+      "max_ms": 55.536,
+      "range_ms": 22.637,
+      "range_pct": 50.067,
+      "warmup_ms": [
+        164.09,
+        34.219
+      ],
+      "repeat_ms": [
+        55.536,
+        35.505,
+        45.213,
+        47.817,
+        32.899
+      ]
+    },
+    "q19": {
+      "id": "q19",
+      "median_ms": 192.887,
+      "mean_ms": 214.487,
+      "std_ms": 75.638,
+      "min_ms": 132.493,
+      "max_ms": 307.071,
+      "range_ms": 174.577,
+      "range_pct": 90.508,
+      "warmup_ms": [
+        1971.852,
+        203.492
+      ],
+      "repeat_ms": [
+        299.941,
+        140.042,
+        192.887,
+        307.071,
+        132.493
+      ]
+    },
+    "q20": {
+      "id": "q20",
+      "median_ms": 24.388,
+      "mean_ms": 24.538,
+      "std_ms": 0.354,
+      "min_ms": 24.26,
+      "max_ms": 25.237,
+      "range_ms": 0.978,
+      "range_pct": 4.008,
+      "warmup_ms": [
+        55.614,
+        26.136
+      ],
+      "repeat_ms": [
+        25.237,
+        24.388,
+        24.26,
+        24.38,
+        24.424
+      ]
+    },
+    "q21": {
+      "id": "q21",
+      "median_ms": 69.707,
+      "mean_ms": 71.576,
+      "std_ms": 3.375,
+      "min_ms": 68.948,
+      "max_ms": 78.124,
+      "range_ms": 9.176,
+      "range_pct": 13.164,
+      "warmup_ms": [
+        255.114,
+        69.606
+      ],
+      "repeat_ms": [
+        69.707,
+        68.948,
+        71.434,
+        69.669,
+        78.124
+      ]
+    },
+    "q22": {
+      "id": "q22",
+      "median_ms": 21.433,
+      "mean_ms": 21.343,
+      "std_ms": 0.82,
+      "min_ms": 20.213,
+      "max_ms": 22.392,
+      "range_ms": 2.18,
+      "range_pct": 10.171,
+      "warmup_ms": [
+        42.416,
+        21.332
+      ],
+      "repeat_ms": [
+        20.213,
+        22.039,
+        20.64,
+        21.433,
+        22.392
+      ]
+    }
+  }
+}

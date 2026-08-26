@@ -1,0 +1,8 @@
+baseline eager=74.967ms compile=79.207ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8340 out=4878
+  'c_custkey'
+round 2: status=pass correctness=pass in=11801 out=3349
+  compile_ref=79.207ms candidate=63.673ms speedup=1.244x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/full/q05.py from round 2 (63.673ms, speedup=1.244x, best correct)
+---- q05 ---- finished 2026-05-24 01:54:05 (elapsed 2m 28.1s)
+

@@ -1,0 +1,13 @@
+baseline eager=46.062ms compile=46.615ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=10182 out=2963
+  Error building extension 'q7_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q7_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q7_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -U__CUDA_NO_HALF_OPERATORS__ -U__CUDA_NO_HALF_CONVERSIONS__ -U__CUDA_NO_BFLOAT16_CONVERSIONS__ --expt-relaxed-constexpr -std=c++20 -c /tmp/q7_cuda_62f7yuf3/_q7_kernels.cu -o _q7_kernels.cuda.o 
+round 2: status=fail correctness=error_load_candidate in=18835 out=2574
+  Error building extension 'q7_cuda_ext_v1': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q7_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q7_cuda_ext_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q7_cuda_2mgt4657/_q7_kernels.cu -o _q7_kernels.cuda.o 
+round 3: status=fail correctness=error_run_candidate in=39587 out=2302
+  Dimension out of range (expected to be in range of [-1, 0], but got 1)
+round 4: status=fail correctness=error_run_candidate in=42499 out=2899
+  std::bad_alloc: CUDA error (failed to allocate 12000000 bytes) at: /tmp/pip-build-env-2ukpgnrr/normal/lib/python3.11/site-packages/librmm/include/rmm/mr/cuda_memory_resource.hpp:51: cudaErrorIllegalAddress an illegal memory access was encountered
+CUDA illegal access in round 4 — stopping repair loop for q07
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/cuda/full/q07.py from round 4 (latest, no correct output)
+---- q07 ---- finished 2026-05-24 07:29:09 (elapsed 5m 9.0s)
+

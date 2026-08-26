@@ -1,0 +1,16 @@
+baseline eager=101.279ms compile=105.868ms (from results/, reference for all rounds)
+round 1: status=no_speedup correctness=pass in=8511 out=8328
+  compile_ref=105.868ms candidate=130.401ms speedup=0.812x
+round 2: status=fail correctness=mismatch_values in=10838 out=2695
+  table: 175 rows x 3 columns: ['nation', 'o_year', 'sum_profit']
+round 3: status=no_speedup correctness=pass in=13065 out=1932
+  compile_ref=105.868ms candidate=101.123ms speedup=1.047x
+round 4: status=no_speedup correctness=pass in=15018 out=2691
+  compile_ref=105.868ms candidate=132.553ms speedup=0.799x
+round 5: status=no_speedup correctness=pass in=17497 out=2233
+  compile_ref=105.868ms candidate=167.733ms speedup=0.631x
+round 6: status=pass correctness=pass in=19484 out=2411
+  compile_ref=105.868ms candidate=97.826ms speedup=1.082x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/q09.py from round 6 (97.826ms, speedup=1.082x, best correct)
+---- q09 ---- finished 2026-05-24 02:03:17 (elapsed 4m 20.6s)
+

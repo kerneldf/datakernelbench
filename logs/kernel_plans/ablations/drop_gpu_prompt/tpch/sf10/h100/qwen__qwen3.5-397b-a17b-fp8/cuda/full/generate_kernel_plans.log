@@ -1,0 +1,154 @@
+run started: 2026-05-24 06:26:17 resume=False
+gpu=h100 framework=cuda level=full
+benchmark=tpch scale_factor=10
+llm_provider=rits model=Qwen/Qwen3.5-397B-A17B-FP8
+max_rounds=10 max_output_tokens=16384 min_speedup=1.05
+warmup=2 runs=5 max_diffs=5 limit=None load_baseline_timing=True
+baseline timing: using results/ (22 queries)
+baseline validation: using results/ (22 queries, 0 failed references — skip those)
+candidate timeouts: correctness+warmup=20× compile (floor 1min), timed=3× compile (-1=off), query_wall_timeout_min=15
+isolate_queries=True (fresh CUDA subprocess per query)
+ablation=drop_gpu_prompt (outputs/logs under ablations/drop_gpu_prompt/...)
+per-query details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/queries/<q>/generate.log
+
+---- per-query ----
+
+---- q01 ---- started 2026-05-24 06:26:17
+q01 results.json: 5 rounds passed=True incomplete=False
+---- q01 ---- parent waited 8m 42.2s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/queries/q01/generate.log)
+
+---- q02 ---- started 2026-05-24 06:34:59
+q02 results.json: 1 rounds passed=True incomplete=False
+---- q02 ---- parent waited 3m 46.9s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/queries/q02/generate.log)
+
+---- q03 ---- started 2026-05-24 06:38:46
+q03 worker exited with code -11
+q03: no results.json (worker exit -11)
+---- q03 ---- parent waited 2m 42.4s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/queries/q03/generate.log)
+
+---- q04 ---- started 2026-05-24 06:41:29
+q04 results.json: 2 rounds passed=True incomplete=False
+---- q04 ---- parent waited 3m 1.4s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/queries/q04/generate.log)
+
+---- q05 ---- started 2026-05-24 06:44:30
+q05 results.json: 2 rounds passed=True incomplete=False
+---- q05 ---- parent waited 3m 33.4s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/queries/q05/generate.log)
+
+---- q06 ---- started 2026-05-24 06:48:03
+q06 results.json: 1 rounds passed=True incomplete=False
+---- q06 ---- parent waited 2m 14.4s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/queries/q06/generate.log)
+
+---- q07 ---- started 2026-05-24 06:50:18
+q07 results.json: 1 rounds passed=True incomplete=False
+---- q07 ---- parent waited 2m 41.6s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/queries/q07/generate.log)
+
+---- q08 ---- started 2026-05-24 06:52:59
+q08 results.json: 2 rounds passed=True incomplete=False
+---- q08 ---- parent waited 3m 45.7s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/queries/q08/generate.log)
+
+---- q09 ---- started 2026-05-24 06:56:45
+q09 results.json: 3 rounds passed=True incomplete=False
+---- q09 ---- parent waited 5m 51.3s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/queries/q09/generate.log)
+
+---- q10 ---- started 2026-05-24 07:02:36
+q10 results.json: 3 rounds passed=True incomplete=False
+---- q10 ---- parent waited 5m 13.2s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/queries/q10/generate.log)
+
+---- q11 ---- started 2026-05-24 07:07:50
+q11 results.json: 1 rounds passed=True incomplete=False
+---- q11 ---- parent waited 2m 18.1s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/queries/q11/generate.log)
+
+---- q12 ---- started 2026-05-24 07:10:08
+q12 results.json: 2 rounds passed=True incomplete=False
+---- q12 ---- parent waited 3m 38.9s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/queries/q12/generate.log)
+
+---- q13 ---- started 2026-05-24 07:13:47
+q13 worker exited with code 1
+q13 results.json: 10 rounds passed=False incomplete=False
+---- q13 ---- parent waited 11m 49.5s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/queries/q13/generate.log)
+
+---- q14 ---- started 2026-05-24 07:25:36
+q14 results.json: 1 rounds passed=True incomplete=False
+---- q14 ---- parent waited 2m 52.4s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/queries/q14/generate.log)
+
+---- q15 ---- started 2026-05-24 07:28:28
+q15 results.json: 4 rounds passed=True incomplete=False
+---- q15 ---- parent waited 6m 2.0s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/queries/q15/generate.log)
+
+---- q16 ---- started 2026-05-24 07:34:30
+q16 worker exited with code 1
+q16 results.json: 4 rounds passed=False incomplete=False
+---- q16 ---- parent waited 3m 57.2s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/queries/q16/generate.log)
+
+---- q17 ---- started 2026-05-24 07:38:28
+q17 results.json: 1 rounds passed=True incomplete=False
+---- q17 ---- parent waited 3m 52.7s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/queries/q17/generate.log)
+
+---- q18 ---- started 2026-05-24 07:42:20
+q18 worker exited with code 1
+q18 results.json: 10 rounds passed=False incomplete=False
+---- q18 ---- parent waited 14m 19.5s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/queries/q18/generate.log)
+
+---- q19 ---- started 2026-05-24 07:56:40
+q19 results.json: 1 rounds passed=True incomplete=False
+---- q19 ---- parent waited 2m 53.1s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/queries/q19/generate.log)
+
+---- q20 ---- started 2026-05-24 07:59:33
+q20 worker exited with code -11
+q20 results.json: 3 rounds passed=False incomplete=True
+---- q20 ---- parent waited 5m 58.0s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/queries/q20/generate.log)
+
+---- q21 ---- started 2026-05-24 08:05:31
+q21 results.json: 3 rounds passed=True incomplete=False
+---- q21 ---- parent waited 4m 53.3s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/queries/q21/generate.log)
+
+---- q22 ---- started 2026-05-24 08:10:24
+q22 exceeded query_wall_timeout_min=15 — killing worker
+q22 worker exited with code -9
+q22 results.json: 9 rounds passed=False incomplete=True
+---- q22 ---- parent waited 15m 1.3s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/queries/q22/generate.log)
+
+run finished: 2026-05-24 08:25:26 (elapsed 1h 59m 8.8s)
+---- summary ----
+
+queries total: 22
+passed (correct + speedup): 16/22 — q01, q02, q04, q05, q06, q07, q08, q09, q10, q11, q12, q14, q15, q17, q19, q21
+correct below min speedup: 2/22 — q13, q18
+failed: 4/22 — q03, q16, q20, q22
+written (best correct, else latest): 21
+total tokens: 1815925
+
+log: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/generate_kernel_plans.log
+json: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/generate_kernel_plans.json
+outputs: /u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full
+
+per-query overview:
+  query  passed  correct  rounds  tokens  best_speedup  best_ms
+    q01    True     True       5  140148         1.226  241.548
+    q02    True     True       1   23219         1.286   35.391
+    q03   False    False       0       0           NaN      NaN
+    q04    True     True       2   32044         1.275   39.444
+    q05    True     True       2   28578         1.213   65.297
+    q06    True     True       1   13842         1.627    5.947
+    q07    True     True       1   18781         1.179   39.549
+    q08    True     True       2   30804         1.275   50.552
+    q09    True     True       3   50863         1.576   67.170
+    q10    True     True       3   62703         1.373   52.693
+    q11    True     True       1   14612         2.086   12.682
+    q12    True     True       2   37544         1.152   86.691
+    q13   False     True      10  339562         1.034   59.609
+    q14    True     True       1   17650         1.068   82.255
+    q15    True     True       4   76291         1.474    8.795
+    q16   False    False       4   56184           NaN      NaN
+    q17    True     True       1   19815         1.216    7.201
+    q18   False     True      10  372550         0.953   22.214
+    q19    True     True       1   19838         1.736   39.511
+    q20   False    False       3   76194           NaN      NaN
+    q21    True     True       3   60733         1.094  118.755
+    q22   False    False       9  323970           NaN      NaN
+
+best speedup vs compile — distribution (non-null best_speedup only):
+                     cohort  count  mean   std   min   25%  50%   75%   max
+  queries with best_speedup   18.0 1.325 0.283 0.953 1.159 1.25 1.449 2.086
+
+overall_speedup_vs_torch_compile: 1.214x (21 queries; below min speedup or no candidate time → torch.compile baseline)

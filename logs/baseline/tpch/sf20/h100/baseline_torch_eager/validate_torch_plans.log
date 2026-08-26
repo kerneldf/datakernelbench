@@ -1,0 +1,127 @@
+benchmark=tpch scale_factor=20.0 gpu=h100 model=baseline_torch_eager
+max_diffs=5 limit=None
+results_dir=/u/gok/code/DataKernelBench/results/tpch/sf20/h100/baseline_torch_eager
+
+---- per-query ----
+
+---- q01 ----
+PASS
+
+---- q02 ----
+PASS
+
+---- q03 ----
+PASS
+
+---- q04 ----
+PASS
+
+---- q05 ----
+PASS
+
+---- q06 ----
+PASS
+
+---- q07 ----
+PASS
+
+---- q08 ----
+PASS
+
+---- q09 ----
+PASS
+
+---- q10 ----
+PASS
+
+---- q11 ----
+PASS
+
+---- q12 ----
+PASS
+
+---- q13 ----
+PASS
+
+---- q14 ----
+FAIL [error_run_torch_plan] std::bad_alloc: out_of_memory: CUDA error (failed to allocate 2883622143 bytes) at: /tmp/pip-build-env-2ukpgnrr/normal/lib/python3.11/site-packages/librmm/include/rmm/mr/cuda_memory_resource.hpp:51: cudaErrorMemoryAllocation out of memory
+
+  >>>>>>>>>> TRACEBACK >>>>>>>>>>
+  Traceback (most recent call last):
+    File "/u/gok/code/DataKernelBench/baseline/utils.py", line 278, in validate_query
+      torch_df = _to_pandas_df(mod.run_query(tables_snapshot(tables)), list(sql_df.columns))
+                               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/u/gok/code/DataKernelBench/outputs/baseline/tpch/q14.py", line 47, in run_query
+      joined = df_lineitem.merge(part_proj, left_on="l_partkey", right_on="p_partkey")
+    File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/dataframe.py", line 4585, in merge
+      ).perform_merge()
+        ~~~~~~~~~~~~~^^
+    File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/join/join.py", line 366, in perform_merge
+      self.lhs._gather(
+      ~~~~~~~~~~~~~~~~^
+          GatherMap.from_column_unchecked(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      ...<2 lines>...
+          **gather_kwargs,
+          ^^^^^^^^^^^^^^^^
+      )
+      ^
+    File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/indexed_frame.py", line 2994, in _gather
+      copying.gather(
+      ~~~~~~~~~~~~~~^
+          columns_to_gather,
+          ^^^^^^^^^^^^^^^^^^
+          gather_map.column,
+          ^^^^^^^^^^^^^^^^^^
+          nullify=gather_map.nullify,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      ),
+      ^
+    File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/_internals/copying.py", line 26, in gather
+      plc_tbl = plc.copying.gather(
+          plc.Table([col.plc_column for col in columns]),
+      ...<3 lines>...
+          else plc.copying.OutOfBoundsPolicy.DONT_CHECK,
+      )
+    File "pylibcudf/copying.pyx", line 63, in pylibcudf.copying.gather
+      cpdef Table gather(
+      ^^^^^^^^^^^
+    File "pylibcudf/copying.pyx", line 101, in pylibcudf.copying.gather
+      c_result = cpp_copying.gather(
+      ^^^
+  MemoryError: std::bad_alloc: out_of_memory: CUDA error (failed to allocate 2883622143 bytes) at: /tmp/pip-build-env-2ukpgnrr/normal/lib/python3.11/site-packages/librmm/include/rmm/mr/cuda_memory_resource.hpp:51: cudaErrorMemoryAllocation out of memory
+  <<<<<<<<<< TRACEBACK <<<<<<<<<<
+
+---- q15 ----
+PASS
+
+---- q16 ----
+PASS
+
+---- q17 ----
+PASS
+
+---- q18 ----
+PASS
+
+---- q19 ----
+PASS
+
+---- q20 ----
+PASS
+
+---- q21 ----
+PASS
+
+---- q22 ----
+PASS
+
+---- summary ----
+queries total: 22
+passed: 21/22 (95.5%) — q01, q02, q03, q04, q05, q06, q07, q08, q09, q10, q11, q12, q13, q15, q16, q17, q18, q19, q20, q21, q22
+failed: 1/22 (4.5%)
+
+failures by category:
+  torch plan execution error: 1 — q14
+validation: /u/gok/code/DataKernelBench/results/tpch/sf20/h100/baseline_torch_eager/validation.csv
+log: /u/gok/code/DataKernelBench/logs/baseline/tpch/sf20/h100/baseline_torch_eager/validate_torch_plans.log

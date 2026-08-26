@@ -1,0 +1,9 @@
+baseline eager=101.279ms compile=105.868ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8627 out=2865
+  'l_orderdate'
+round 2: status=fail correctness=error_run_candidate in=12321 out=2769
+  'l_nationkey'
+round 3: status=fail correctness=error_run_candidate in=15931 out=2723
+  expected scalar type Int but found Float
+round 4: status=fail correctness=error_run_candidate in=19182 out=2816
+  expected scalar type Int but found Float

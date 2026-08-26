@@ -1,0 +1,17 @@
+baseline eager=61.622ms compile=61.660ms (from results/, reference for all rounds)
+round 1: status=fail correctness=mismatch_rows in=8494 out=1712
+  table: 45 rows x 2 columns: ['c_count', 'custdist']
+round 2: status=fail correctness=error_run_candidate in=10336 out=1727
+  at 16:11:
+round 3: status=fail correctness=error_run_candidate in=14146 out=1727
+  at 16:11:
+round 4: status=fail correctness=error_run_candidate in=17958 out=1658
+  at 16:11:
+round 5: status=fail correctness=error_run_candidate in=21699 out=1547
+  at 16:11:
+round 6: status=fail correctness=error_run_candidate in=25329 out=1593
+  std::bad_alloc: out_of_memory: CUDA error (failed to allocate 60000004 bytes) at: /tmp/pip-build-env-2ukpgnrr/normal/lib/python3.11/site-packages/librmm/include/rmm/mr/cuda_memory_resource.hpp:51: cudaErrorMemoryAllocation out of memory
+CUDA illegal access in round 6 — stopping repair loop for q13
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/core/q13.py from round 6 (latest, no correct output)
+---- q13 ---- finished 2026-05-24 15:57:52 (elapsed 3m 0.2s)
+

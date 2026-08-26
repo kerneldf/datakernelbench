@@ -1,0 +1,6 @@
+baseline eager=26.288ms compile=26.460ms (from results/, reference for all rounds)
+round 1: status=pass correctness=pass in=7983 out=3246
+  compile_ref=26.46ms candidate=12.836ms speedup=2.061x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/core/q11.py from round 1 (12.836ms, speedup=2.061x, best correct)
+---- q11 ---- finished 2026-05-24 11:14:11 (elapsed 1m 11.7s)
+

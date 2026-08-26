@@ -1,0 +1,128 @@
+{
+  "query": "q15",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 5,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/cuda/full/q15.py",
+  "baseline": {
+    "baseline_eager_ms": 13.262,
+    "baseline_eager_spread_ms": 0.146,
+    "baseline_compile_ms": 12.966,
+    "baseline_compile_spread_ms": 0.297,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_load_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 9018,
+        "output_tokens": 3091,
+        "total_tokens": 12109
+      },
+      "timing": null,
+      "message": "Error building extension 'q15_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q15_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q15_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q15_cuda_l5eyvodv/_q15_kernels.cu -o _q15_kernels.cuda.o \nFAILED: [code=255] _q15_kernels.cuda.o \n/usr/local/cuda/bin/nvcc -MD -MF _q15_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q15_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q15_cuda_l5eyvodv/_q15_kernels.cu -o _q15_kernels.cuda.o \nptxas error   : Entry function '_Z10q15_kernelPKlPKdS2_PKiS0_S0_S0_PdPiiill' uses too much shared data (0x80000 bytes, 0xc000 max)\nninja: build stopped: subcommand failed.\n",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2782, in _run_ninja_build\n    subprocess.run(\n    ~~~~~~~~~~~~~~^\n        command,\n        ^^^^^^^^\n    ...<4 lines>...\n        check=True,\n        ^^^^^^^^^^^\n        env=env)\n        ^^^^^^^^\n  File \"/u/gok/miniconda3/lib/python3.13/subprocess.py\", line 577, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['ninja', '-v']' returned non-zero exit status 255.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 690, in benchmark_candidate\n    candidate_mod = load_module_from_source(candidate_source, filename=f\"{query}.py\")\n  File \"/u/gok/code/DataKernelBench/kernel_plans/utils.py\", line 429, in load_module_from_source\n    spec.loader.exec_module(mod)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 1023, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/dkb_kernel_plan_81ndo6pj/q15.py\", line 189, in <module>\n    _EXT = _load_cuda()\n  File \"/tmp/dkb_kernel_plan_81ndo6pj/q15.py\", line 180, in _load_cuda\n    return load(\n        name=\"q15_cuda_ext\",\n    ...<4 lines>...\n        build_directory=build_dir,\n    )\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 1818, in load\n    return _jit_compile(\n        name,\n    ...<11 lines>...\n        is_standalone,\n        keep_intermediates=keep_intermediates)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2271, in _jit_compile\n    _write_ninja_file_and_build_library(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        name=name,\n        ^^^^^^^^^^\n    ...<9 lines>...\n        with_sycl=with_sycl,\n        ^^^^^^^^^^^^^^^^^^^^\n        is_standalone=is_standalone)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2432, in _write_ninja_file_and_build_library\n    _run_ninja_build(\n    ~~~~~~~~~~~~~~~~^\n        build_directory,\n        ^^^^^^^^^^^^^^^^\n        verbose,\n        ^^^^^^^^\n        error_prefix=f\"Error building extension '{name}'\")\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2799, in _run_ninja_build\n    raise RuntimeError(message) from e\nRuntimeError: Error building extension 'q15_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q15_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q15_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q15_cuda_l5eyvodv/_q15_kernels.cu -o _q15_kernels.cuda.o \nFAILED: [code=255] _q15_kernels.cuda.o \n/usr/local/cuda/bin/nvcc -MD -MF _q15_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q15_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q15_cuda_l5eyvodv/_q15_kernels.cu -o _q15_kernels.cuda.o \nptxas error   : Entry function '_Z10q15_kernelPKlPKdS2_PKiS0_S0_S0_PdPiiill' uses too much shared data (0x80000 bytes, 0xc000 max)\nninja: build stopped: subcommand failed.\n\n"
+    },
+    {
+      "round": 2,
+      "status": "fail",
+      "correctness": "error_load_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 14562,
+        "output_tokens": 1647,
+        "total_tokens": 16209
+      },
+      "timing": null,
+      "message": "Error building extension 'q15_cuda': [1/2] /usr/local/cuda/bin/nvcc -MD -MF q15.cuda.o.d -DTORCH_EXTENSION_NAME=q15_cuda -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -maxrregcount=128 -arch=sm_90 -std=c++20 -c /tmp/q15_cuda_gurhs1bf/q15.cu -o q15.cuda.o \nFAILED: [code=2] q15.cuda.o \n/usr/local/cuda/bin/nvcc -MD -MF q15.cuda.o.d -DTORCH_EXTENSION_NAME=q15_cuda -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -maxrregcount=128 -arch=sm_90 -std=c++20 -c /tmp/q15_cuda_gurhs1bf/q15.cu -o q15.cuda.o \n/tmp/q15_cuda_gurhs1bf/q15.cu(65): error: argument of type \"int32_t *\" (aka \"signed int *\") is incompatible with parameter of type \"int **\"\n          present_accum.data_ptr<int>(),\n          ^\n\n1 error detected in the compilation of \"/tmp/q15_cuda_gurhs1bf/q15.cu\".\nninja: build stopped: subcommand failed.\n",
+      "py_file": "round_02.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2782, in _run_ninja_build\n    subprocess.run(\n    ~~~~~~~~~~~~~~^\n        command,\n        ^^^^^^^^\n    ...<4 lines>...\n        check=True,\n        ^^^^^^^^^^^\n        env=env)\n        ^^^^^^^^\n  File \"/u/gok/miniconda3/lib/python3.13/subprocess.py\", line 577, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['ninja', '-v']' returned non-zero exit status 2.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 690, in benchmark_candidate\n    candidate_mod = load_module_from_source(candidate_source, filename=f\"{query}.py\")\n  File \"/u/gok/code/DataKernelBench/kernel_plans/utils.py\", line 429, in load_module_from_source\n    spec.loader.exec_module(mod)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 1023, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/dkb_kernel_plan_2wx2iyyd/q15.py\", line 100, in <module>\n    EXT = _load_cuda()\n  File \"/tmp/dkb_kernel_plan_2wx2iyyd/q15.py\", line 91, in _load_cuda\n    return load(\n        name=\"q15_cuda\",\n    ...<4 lines>...\n        build_directory=build_dir,\n    )\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 1818, in load\n    return _jit_compile(\n        name,\n    ...<11 lines>...\n        is_standalone,\n        keep_intermediates=keep_intermediates)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2271, in _jit_compile\n    _write_ninja_file_and_build_library(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        name=name,\n        ^^^^^^^^^^\n    ...<9 lines>...\n        with_sycl=with_sycl,\n        ^^^^^^^^^^^^^^^^^^^^\n        is_standalone=is_standalone)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2432, in _write_ninja_file_and_build_library\n    _run_ninja_build(\n    ~~~~~~~~~~~~~~~~^\n        build_directory,\n        ^^^^^^^^^^^^^^^^\n        verbose,\n        ^^^^^^^^\n        error_prefix=f\"Error building extension '{name}'\")\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2799, in _run_ninja_build\n    raise RuntimeError(message) from e\nRuntimeError: Error building extension 'q15_cuda': [1/2] /usr/local/cuda/bin/nvcc -MD -MF q15.cuda.o.d -DTORCH_EXTENSION_NAME=q15_cuda -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -maxrregcount=128 -arch=sm_90 -std=c++20 -c /tmp/q15_cuda_gurhs1bf/q15.cu -o q15.cuda.o \nFAILED: [code=2] q15.cuda.o \n/usr/local/cuda/bin/nvcc -MD -MF q15.cuda.o.d -DTORCH_EXTENSION_NAME=q15_cuda -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -maxrregcount=128 -arch=sm_90 -std=c++20 -c /tmp/q15_cuda_gurhs1bf/q15.cu -o q15.cuda.o \n/tmp/q15_cuda_gurhs1bf/q15.cu(65): error: argument of type \"int32_t *\" (aka \"signed int *\") is incompatible with parameter of type \"int **\"\n          present_accum.data_ptr<int>(),\n          ^\n\n1 error detected in the compilation of \"/tmp/q15_cuda_gurhs1bf/q15.cu\".\nninja: build stopped: subcommand failed.\n\n"
+    },
+    {
+      "round": 3,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 18686,
+        "output_tokens": 1645,
+        "total_tokens": 20331
+      },
+      "timing": null,
+      "message": "table: 1 rows x 5 columns: ['s_suppkey', 's_name', 's_address', 's_phone', 'total_revenue']\nmismatched: 4/5 cells (80.0%) across 4/5 columns\n  s_suppkey: 1/1 rows\n    row 0: baseline=np.int64(69998)  candidate=np.int64(69999)\n  s_name: 1/1 rows\n    row 0: baseline='Supplier#000069998'  candidate='Supplier#000069999'\n  s_address: 1/1 rows\n    row 0: baseline='117W54YtKASNfzkZRS8P32856BMj0HKf895vdukw'  candidate='tg0H8O4zSrgB1soTA'\n  s_phone: 1/1 rows\n    row 0: baseline='16-386-278-9829'  candidate='16-312-171-7535'",
+      "py_file": "round_03.py"
+    },
+    {
+      "round": 4,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 20690,
+        "output_tokens": 1684,
+        "total_tokens": 22374
+      },
+      "timing": null,
+      "message": "'Tensor' object has no attribute 'isin'",
+      "py_file": "round_04.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_xkp4cs79/q15.py\", line 160, in run_query\n    provider_indices = s_suppkey_t.isin(best_suppliers_sorted)\n                       ^^^^^^^^^^^^^^^^\nAttributeError: 'Tensor' object has no attribute 'isin'. Did you mean: 'asin'?\n"
+    },
+    {
+      "round": 5,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 22878,
+        "output_tokens": 1768,
+        "total_tokens": 24646
+      },
+      "timing": {
+        "baseline_eager_ms": 13.262,
+        "baseline_eager_spread_ms": 0.146,
+        "baseline_compile_ms": 12.966,
+        "baseline_compile_spread_ms": 0.297,
+        "candidate_ms": 11.591,
+        "candidate_spread_ms": 2.379,
+        "speedup_vs_eager": 1.144,
+        "speedup_vs_compile": 1.119,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_05.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 5,
+    "total_input_tokens": 85834,
+    "total_output_tokens": 9835,
+    "total_tokens": 95669,
+    "last_round": {
+      "round": 5,
+      "status": "pass",
+      "input_tokens": 22878,
+      "output_tokens": 1768,
+      "total_tokens": 24646
+    },
+    "max_speedup": {
+      "value": 1.119,
+      "round": 5
+    },
+    "best_correct_ms": {
+      "value": 11.591,
+      "round": 5,
+      "speedup_vs_compile": 1.119
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 08:28:09",
+    "finished_at": "2026-05-24 08:33:54",
+    "elapsed_seconds": 345.692
+  }
+}

@@ -1,0 +1,1910 @@
+{
+  "gpu": "h100",
+  "framework": "triton",
+  "level": "full",
+  "benchmark": "tpch",
+  "scale_factor": 10,
+  "llm_provider": "litellm",
+  "model": "azure/gpt-5.5",
+  "max_rounds": 10,
+  "max_output_tokens": 16384,
+  "min_speedup": 1.05,
+  "resume": false,
+  "timing": {
+    "started_at": "2026-05-24 06:24:06",
+    "finished_at": "2026-05-24 07:42:59",
+    "elapsed_seconds": 4733.244
+  },
+  "aggregate": {
+    "total_input_tokens": 259473,
+    "total_output_tokens": 220012,
+    "passed": 22,
+    "written": 22,
+    "total_tokens": 479485,
+    "summary": {
+      "queries_total": 22,
+      "passed": 22,
+      "correct_below_speedup": 0,
+      "failed": 0,
+      "passed_queries": [
+        "q01",
+        "q02",
+        "q03",
+        "q04",
+        "q05",
+        "q06",
+        "q07",
+        "q08",
+        "q09",
+        "q10",
+        "q11",
+        "q12",
+        "q13",
+        "q14",
+        "q15",
+        "q16",
+        "q17",
+        "q18",
+        "q19",
+        "q20",
+        "q21",
+        "q22"
+      ],
+      "correct_below_speedup_queries": [],
+      "failed_queries": [],
+      "overview": [
+        {
+          "query": "q01",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 15055,
+          "best_speedup": 1.901,
+          "best_ms": 155.818
+        },
+        {
+          "query": "q02",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 18669,
+          "best_speedup": 2.206,
+          "best_ms": 20.635
+        },
+        {
+          "query": "q03",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 17688,
+          "best_speedup": 2.798,
+          "best_ms": 29.169
+        },
+        {
+          "query": "q04",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 15504,
+          "best_speedup": 1.358,
+          "best_ms": 37.051
+        },
+        {
+          "query": "q05",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 17479,
+          "best_speedup": 2.532,
+          "best_ms": 31.284
+        },
+        {
+          "query": "q06",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 12456,
+          "best_speedup": 1.693,
+          "best_ms": 5.713
+        },
+        {
+          "query": "q07",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 22973,
+          "best_speedup": 3.947,
+          "best_ms": 11.812
+        },
+        {
+          "query": "q08",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 15347,
+          "best_speedup": 1.333,
+          "best_ms": 48.326
+        },
+        {
+          "query": "q09",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 15865,
+          "best_speedup": 2.255,
+          "best_ms": 46.943
+        },
+        {
+          "query": "q10",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 13806,
+          "best_speedup": 1.548,
+          "best_ms": 46.742
+        },
+        {
+          "query": "q11",
+          "passed": true,
+          "correct": true,
+          "rounds": 2,
+          "tokens": 31126,
+          "best_speedup": 5.284,
+          "best_ms": 5.008
+        },
+        {
+          "query": "q12",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 18985,
+          "best_speedup": 4.056,
+          "best_ms": 24.612
+        },
+        {
+          "query": "q13",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 14939,
+          "best_speedup": 1.739,
+          "best_ms": 35.453
+        },
+        {
+          "query": "q14",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 15387,
+          "best_speedup": 11.326,
+          "best_ms": 7.757
+        },
+        {
+          "query": "q15",
+          "passed": true,
+          "correct": true,
+          "rounds": 2,
+          "tokens": 31101,
+          "best_speedup": 1.213,
+          "best_ms": 10.69
+        },
+        {
+          "query": "q16",
+          "passed": true,
+          "correct": true,
+          "rounds": 2,
+          "tokens": 30869,
+          "best_speedup": 2.176,
+          "best_ms": 25.73
+        },
+        {
+          "query": "q17",
+          "passed": true,
+          "correct": true,
+          "rounds": 2,
+          "tokens": 30353,
+          "best_speedup": 1.566,
+          "best_ms": 5.592
+        },
+        {
+          "query": "q18",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 17222,
+          "best_speedup": 2.13,
+          "best_ms": 9.942
+        },
+        {
+          "query": "q19",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 17393,
+          "best_speedup": 1.724,
+          "best_ms": 39.798
+        },
+        {
+          "query": "q20",
+          "passed": true,
+          "correct": true,
+          "rounds": 3,
+          "tokens": 57907,
+          "best_speedup": 1.52,
+          "best_ms": 39.362
+        },
+        {
+          "query": "q21",
+          "passed": true,
+          "correct": true,
+          "rounds": 2,
+          "tokens": 33054,
+          "best_speedup": 1.161,
+          "best_ms": 111.898
+        },
+        {
+          "query": "q22",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 16307,
+          "best_speedup": 3.399,
+          "best_ms": 6.713
+        }
+      ],
+      "distribution": [
+        {
+          "cohort": "queries with best_speedup",
+          "count": 22.0,
+          "mean": 2.676,
+          "std": 2.202,
+          "min": 1.161,
+          "25%": 1.552,
+          "50%": 2.015,
+          "75%": 2.732,
+          "max": 11.326
+        }
+      ],
+      "overall_speedup_vs_torch_compile": 1.994,
+      "suite_timing": {
+        "query_count": 22,
+        "compile_total_ms": 1507.58,
+        "effective_total_ms": 756.048
+      }
+    }
+  },
+  "queries": {
+    "q01": {
+      "query": "q01",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/q01.py",
+      "baseline": {
+        "baseline_eager_ms": 521.457,
+        "baseline_eager_spread_ms": 6.784,
+        "baseline_compile_ms": 296.175,
+        "baseline_compile_spread_ms": 31.54,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 7898,
+            "output_tokens": 7157,
+            "total_tokens": 15055
+          },
+          "timing": {
+            "baseline_eager_ms": 521.457,
+            "baseline_eager_spread_ms": 6.784,
+            "baseline_compile_ms": 296.175,
+            "baseline_compile_spread_ms": 31.54,
+            "candidate_ms": 155.818,
+            "candidate_spread_ms": 2.851,
+            "speedup_vs_eager": 3.347,
+            "speedup_vs_compile": 1.901,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 7898,
+        "total_output_tokens": 7157,
+        "total_tokens": 15055,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 7898,
+          "output_tokens": 7157,
+          "total_tokens": 15055
+        },
+        "max_speedup": {
+          "value": 1.901,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 155.818,
+          "round": 1,
+          "speedup_vs_compile": 1.901
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 06:24:12",
+        "finished_at": "2026-05-24 06:26:39",
+        "elapsed_seconds": 147.054
+      }
+    },
+    "q02": {
+      "query": "q02",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/q02.py",
+      "baseline": {
+        "baseline_eager_ms": 45.245,
+        "baseline_eager_spread_ms": 0.604,
+        "baseline_compile_ms": 45.512,
+        "baseline_compile_spread_ms": 1.851,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 8656,
+            "output_tokens": 10013,
+            "total_tokens": 18669
+          },
+          "timing": {
+            "baseline_eager_ms": 45.245,
+            "baseline_eager_spread_ms": 0.604,
+            "baseline_compile_ms": 45.512,
+            "baseline_compile_spread_ms": 1.851,
+            "candidate_ms": 20.635,
+            "candidate_spread_ms": 1.4,
+            "speedup_vs_eager": 2.193,
+            "speedup_vs_compile": 2.206,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 8656,
+        "total_output_tokens": 10013,
+        "total_tokens": 18669,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 8656,
+          "output_tokens": 10013,
+          "total_tokens": 18669
+        },
+        "max_speedup": {
+          "value": 2.206,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 20.635,
+          "round": 1,
+          "speedup_vs_compile": 2.206
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 06:26:59",
+        "finished_at": "2026-05-24 06:30:26",
+        "elapsed_seconds": 207.116
+      }
+    },
+    "q03": {
+      "query": "q03",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/q03.py",
+      "baseline": {
+        "baseline_eager_ms": 77.306,
+        "baseline_eager_spread_ms": 2.03,
+        "baseline_compile_ms": 81.628,
+        "baseline_compile_spread_ms": 47.221,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 7915,
+            "output_tokens": 9773,
+            "total_tokens": 17688
+          },
+          "timing": {
+            "baseline_eager_ms": 77.306,
+            "baseline_eager_spread_ms": 2.03,
+            "baseline_compile_ms": 81.628,
+            "baseline_compile_spread_ms": 47.221,
+            "candidate_ms": 29.169,
+            "candidate_spread_ms": 1.277,
+            "speedup_vs_eager": 2.65,
+            "speedup_vs_compile": 2.798,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 7915,
+        "total_output_tokens": 9773,
+        "total_tokens": 17688,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 7915,
+          "output_tokens": 9773,
+          "total_tokens": 17688
+        },
+        "max_speedup": {
+          "value": 2.798,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 29.169,
+          "round": 1,
+          "speedup_vs_compile": 2.798
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 06:30:42",
+        "finished_at": "2026-05-24 06:34:04",
+        "elapsed_seconds": 202.049
+      }
+    },
+    "q04": {
+      "query": "q04",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/q04.py",
+      "baseline": {
+        "baseline_eager_ms": 48.305,
+        "baseline_eager_spread_ms": 4.006,
+        "baseline_compile_ms": 50.3,
+        "baseline_compile_spread_ms": 2.304,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 7484,
+            "output_tokens": 8020,
+            "total_tokens": 15504
+          },
+          "timing": {
+            "baseline_eager_ms": 48.305,
+            "baseline_eager_spread_ms": 4.006,
+            "baseline_compile_ms": 50.3,
+            "baseline_compile_spread_ms": 2.304,
+            "candidate_ms": 37.051,
+            "candidate_spread_ms": 10.805,
+            "speedup_vs_eager": 1.304,
+            "speedup_vs_compile": 1.358,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 7484,
+        "total_output_tokens": 8020,
+        "total_tokens": 15504,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 7484,
+          "output_tokens": 8020,
+          "total_tokens": 15504
+        },
+        "max_speedup": {
+          "value": 1.358,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 37.051,
+          "round": 1,
+          "speedup_vs_compile": 1.358
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 06:34:22",
+        "finished_at": "2026-05-24 06:37:03",
+        "elapsed_seconds": 160.451
+      }
+    },
+    "q05": {
+      "query": "q05",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/q05.py",
+      "baseline": {
+        "baseline_eager_ms": 74.967,
+        "baseline_eager_spread_ms": 1.598,
+        "baseline_compile_ms": 79.207,
+        "baseline_compile_spread_ms": 5.05,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 7774,
+            "output_tokens": 9705,
+            "total_tokens": 17479
+          },
+          "timing": {
+            "baseline_eager_ms": 74.967,
+            "baseline_eager_spread_ms": 1.598,
+            "baseline_compile_ms": 79.207,
+            "baseline_compile_spread_ms": 5.05,
+            "candidate_ms": 31.284,
+            "candidate_spread_ms": 1.086,
+            "speedup_vs_eager": 2.396,
+            "speedup_vs_compile": 2.532,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 7774,
+        "total_output_tokens": 9705,
+        "total_tokens": 17479,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 7774,
+          "output_tokens": 9705,
+          "total_tokens": 17479
+        },
+        "max_speedup": {
+          "value": 2.532,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 31.284,
+          "round": 1,
+          "speedup_vs_compile": 2.532
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 06:37:14",
+        "finished_at": "2026-05-24 06:40:04",
+        "elapsed_seconds": 170.263
+      }
+    },
+    "q06": {
+      "query": "q06",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/q06.py",
+      "baseline": {
+        "baseline_eager_ms": 10.15,
+        "baseline_eager_spread_ms": 0.903,
+        "baseline_compile_ms": 9.674,
+        "baseline_compile_spread_ms": 0.871,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 7075,
+            "output_tokens": 5381,
+            "total_tokens": 12456
+          },
+          "timing": {
+            "baseline_eager_ms": 10.15,
+            "baseline_eager_spread_ms": 0.903,
+            "baseline_compile_ms": 9.674,
+            "baseline_compile_spread_ms": 0.871,
+            "candidate_ms": 5.713,
+            "candidate_spread_ms": 0.447,
+            "speedup_vs_eager": 1.777,
+            "speedup_vs_compile": 1.693,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 7075,
+        "total_output_tokens": 5381,
+        "total_tokens": 12456,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 7075,
+          "output_tokens": 5381,
+          "total_tokens": 12456
+        },
+        "max_speedup": {
+          "value": 1.693,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 5.713,
+          "round": 1,
+          "speedup_vs_compile": 1.693
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 06:40:18",
+        "finished_at": "2026-05-24 06:42:13",
+        "elapsed_seconds": 115.443
+      }
+    },
+    "q07": {
+      "query": "q07",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/q07.py",
+      "baseline": {
+        "baseline_eager_ms": 46.062,
+        "baseline_eager_spread_ms": 1.909,
+        "baseline_compile_ms": 46.615,
+        "baseline_compile_spread_ms": 5.328,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 8831,
+            "output_tokens": 14142,
+            "total_tokens": 22973
+          },
+          "timing": {
+            "baseline_eager_ms": 46.062,
+            "baseline_eager_spread_ms": 1.909,
+            "baseline_compile_ms": 46.615,
+            "baseline_compile_spread_ms": 5.328,
+            "candidate_ms": 11.812,
+            "candidate_spread_ms": 1.608,
+            "speedup_vs_eager": 3.9,
+            "speedup_vs_compile": 3.947,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 8831,
+        "total_output_tokens": 14142,
+        "total_tokens": 22973,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 8831,
+          "output_tokens": 14142,
+          "total_tokens": 22973
+        },
+        "max_speedup": {
+          "value": 3.947,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 11.812,
+          "round": 1,
+          "speedup_vs_compile": 3.947
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 06:42:30",
+        "finished_at": "2026-05-24 06:47:02",
+        "elapsed_seconds": 271.507
+      }
+    },
+    "q08": {
+      "query": "q08",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/q08.py",
+      "baseline": {
+        "baseline_eager_ms": 62.009,
+        "baseline_eager_spread_ms": 1.545,
+        "baseline_compile_ms": 64.43,
+        "baseline_compile_spread_ms": 2.696,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 8055,
+            "output_tokens": 7292,
+            "total_tokens": 15347
+          },
+          "timing": {
+            "baseline_eager_ms": 62.009,
+            "baseline_eager_spread_ms": 1.545,
+            "baseline_compile_ms": 64.43,
+            "baseline_compile_spread_ms": 2.696,
+            "candidate_ms": 48.326,
+            "candidate_spread_ms": 0.37,
+            "speedup_vs_eager": 1.283,
+            "speedup_vs_compile": 1.333,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 8055,
+        "total_output_tokens": 7292,
+        "total_tokens": 15347,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 8055,
+          "output_tokens": 7292,
+          "total_tokens": 15347
+        },
+        "max_speedup": {
+          "value": 1.333,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 48.326,
+          "round": 1,
+          "speedup_vs_compile": 1.333
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 06:47:15",
+        "finished_at": "2026-05-24 06:49:24",
+        "elapsed_seconds": 129.289
+      }
+    },
+    "q09": {
+      "query": "q09",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/q09.py",
+      "baseline": {
+        "baseline_eager_ms": 101.279,
+        "baseline_eager_spread_ms": 3.426,
+        "baseline_compile_ms": 105.868,
+        "baseline_compile_spread_ms": 7.777,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 7431,
+            "output_tokens": 8434,
+            "total_tokens": 15865
+          },
+          "timing": {
+            "baseline_eager_ms": 101.279,
+            "baseline_eager_spread_ms": 3.426,
+            "baseline_compile_ms": 105.868,
+            "baseline_compile_spread_ms": 7.777,
+            "candidate_ms": 46.943,
+            "candidate_spread_ms": 1.234,
+            "speedup_vs_eager": 2.158,
+            "speedup_vs_compile": 2.255,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 7431,
+        "total_output_tokens": 8434,
+        "total_tokens": 15865,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 7431,
+          "output_tokens": 8434,
+          "total_tokens": 15865
+        },
+        "max_speedup": {
+          "value": 2.255,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 46.943,
+          "round": 1,
+          "speedup_vs_compile": 2.255
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 06:49:33",
+        "finished_at": "2026-05-24 06:52:05",
+        "elapsed_seconds": 152.082
+      }
+    },
+    "q10": {
+      "query": "q10",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/q10.py",
+      "baseline": {
+        "baseline_eager_ms": 71.267,
+        "baseline_eager_spread_ms": 0.17,
+        "baseline_compile_ms": 72.337,
+        "baseline_compile_spread_ms": 6.534,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 7712,
+            "output_tokens": 6094,
+            "total_tokens": 13806
+          },
+          "timing": {
+            "baseline_eager_ms": 71.267,
+            "baseline_eager_spread_ms": 0.17,
+            "baseline_compile_ms": 72.337,
+            "baseline_compile_spread_ms": 6.534,
+            "candidate_ms": 46.742,
+            "candidate_spread_ms": 1.881,
+            "speedup_vs_eager": 1.525,
+            "speedup_vs_compile": 1.548,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 7712,
+        "total_output_tokens": 6094,
+        "total_tokens": 13806,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 7712,
+          "output_tokens": 6094,
+          "total_tokens": 13806
+        },
+        "max_speedup": {
+          "value": 1.548,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 46.742,
+          "round": 1,
+          "speedup_vs_compile": 1.548
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 06:52:16",
+        "finished_at": "2026-05-24 06:54:08",
+        "elapsed_seconds": 112.232
+      }
+    },
+    "q11": {
+      "query": "q11",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 2,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/q11.py",
+      "baseline": {
+        "baseline_eager_ms": 26.288,
+        "baseline_eager_spread_ms": 0.289,
+        "baseline_compile_ms": 26.46,
+        "baseline_compile_spread_ms": 10.939,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "fail",
+          "correctness": "error_run_candidate",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 7270,
+            "output_tokens": 8963,
+            "total_tokens": 16233
+          },
+          "timing": null,
+          "message": "at 21:4:\n):\n    threshold = tl.load(total_ptr) * tl.load(fraction_ptr)\n\n    pid = tl.program_id(0)\n    offs = pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)\n    mask = offs < n_sums\n\n    vals = tl.load(sums_ptr + offs, mask=mask, other=0.0)\n    keep = mask & (vals > threshold)\n\n    pos = tl.atomic_add(count_ptr, 1, sem=\"relaxed\", mask=keep)\n    tl.store(keys_out_ptr + pos, offs.to(tl.int64), mask=keep)\n    ^\nValue argument cannot be block type if pointer argument is not a block",
+          "py_file": "round_01.py",
+          "traceback": "Traceback (most recent call last):\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/core.py\", line 43, in wrapper\n    return fn(*args, **kwargs)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/core.py\", line 2269, in store\n    return _semantic.store(pointer, value, mask, boundary_check, cache_modifier, eviction_policy)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/semantic.py\", line 1311, in store\n    return self._store_legacy(ptr, val, mask, boundary_check, cache, eviction)\n           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/semantic.py\", line 1263, in _store_legacy\n    raise ValueError(\"Value argument cannot be block type if pointer argument is not a block\")\nValueError: Value argument cannot be block type if pointer argument is not a block\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_3w6g34tr/q11.py\", line 306, in run_query\n    keys_t, values_t = _query_core(\n                       ~~~~~~~~~~~^\n        ps_partkey=ps_partkey_t,\n        ^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<5 lines>...\n        threshold_fraction=threshold_fraction,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan_3w6g34tr/q11.py\", line 235, in _query_core\n    return _launch_q11(\n        ps_partkey=ps_partkey,\n    ...<5 lines>...\n        threshold_fraction=threshold_fraction,\n    )\n  File \"/tmp/dkb_kernel_plan_3w6g34tr/q11.py\", line 195, in _launch_q11\n    _K._q11_compact_kernel[grid_compact](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        sums,\n        ^^^^^\n    ...<6 lines>...\n        BLOCK_SIZE=compact_block_size,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 739, in run\n    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 884, in _do_compile\n    kernel = self.compile(src, target=target, options=options.__dict__)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 307, in compile\n    module = src.make_ir(target, options, codegen_fns, module_map, context)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 80, in make_ir\n    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,\n                       module_map=module_map)\ntriton.compiler.errors.CompilationError: at 21:4:\n):\n    threshold = tl.load(total_ptr) * tl.load(fraction_ptr)\n\n    pid = tl.program_id(0)\n    offs = pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)\n    mask = offs < n_sums\n\n    vals = tl.load(sums_ptr + offs, mask=mask, other=0.0)\n    keep = mask & (vals > threshold)\n\n    pos = tl.atomic_add(count_ptr, 1, sem=\"relaxed\", mask=keep)\n    tl.store(keys_out_ptr + pos, offs.to(tl.int64), mask=keep)\n    ^\nValue argument cannot be block type if pointer argument is not a block\n"
+        },
+        {
+          "round": 2,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 11671,
+            "output_tokens": 3222,
+            "total_tokens": 14893
+          },
+          "timing": {
+            "baseline_eager_ms": 26.288,
+            "baseline_eager_spread_ms": 0.289,
+            "baseline_compile_ms": 26.46,
+            "baseline_compile_spread_ms": 10.939,
+            "candidate_ms": 5.008,
+            "candidate_spread_ms": 0.072,
+            "speedup_vs_eager": 5.25,
+            "speedup_vs_compile": 5.284,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_02.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 2,
+        "total_input_tokens": 18941,
+        "total_output_tokens": 12185,
+        "total_tokens": 31126,
+        "last_round": {
+          "round": 2,
+          "status": "pass",
+          "input_tokens": 11671,
+          "output_tokens": 3222,
+          "total_tokens": 14893
+        },
+        "max_speedup": {
+          "value": 5.284,
+          "round": 2
+        },
+        "best_correct_ms": {
+          "value": 5.008,
+          "round": 2,
+          "speedup_vs_compile": 5.284
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 06:54:19",
+        "finished_at": "2026-05-24 06:57:54",
+        "elapsed_seconds": 215.248
+      }
+    },
+    "q12": {
+      "query": "q12",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/q12.py",
+      "baseline": {
+        "baseline_eager_ms": 98.891,
+        "baseline_eager_spread_ms": 62.415,
+        "baseline_compile_ms": 99.832,
+        "baseline_compile_spread_ms": 0.94,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 7724,
+            "output_tokens": 11261,
+            "total_tokens": 18985
+          },
+          "timing": {
+            "baseline_eager_ms": 98.891,
+            "baseline_eager_spread_ms": 62.415,
+            "baseline_compile_ms": 99.832,
+            "baseline_compile_spread_ms": 0.94,
+            "candidate_ms": 24.612,
+            "candidate_spread_ms": 1.375,
+            "speedup_vs_eager": 4.018,
+            "speedup_vs_compile": 4.056,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 7724,
+        "total_output_tokens": 11261,
+        "total_tokens": 18985,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 7724,
+          "output_tokens": 11261,
+          "total_tokens": 18985
+        },
+        "max_speedup": {
+          "value": 4.056,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 24.612,
+          "round": 1,
+          "speedup_vs_compile": 4.056
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 06:58:10",
+        "finished_at": "2026-05-24 07:02:05",
+        "elapsed_seconds": 235.868
+      }
+    },
+    "q13": {
+      "query": "q13",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/q13.py",
+      "baseline": {
+        "baseline_eager_ms": 61.622,
+        "baseline_eager_spread_ms": 0.697,
+        "baseline_compile_ms": 61.66,
+        "baseline_compile_spread_ms": 1.085,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 7235,
+            "output_tokens": 7704,
+            "total_tokens": 14939
+          },
+          "timing": {
+            "baseline_eager_ms": 61.622,
+            "baseline_eager_spread_ms": 0.697,
+            "baseline_compile_ms": 61.66,
+            "baseline_compile_spread_ms": 1.085,
+            "candidate_ms": 35.453,
+            "candidate_spread_ms": 0.352,
+            "speedup_vs_eager": 1.738,
+            "speedup_vs_compile": 1.739,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 7235,
+        "total_output_tokens": 7704,
+        "total_tokens": 14939,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 7235,
+          "output_tokens": 7704,
+          "total_tokens": 14939
+        },
+        "max_speedup": {
+          "value": 1.739,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 35.453,
+          "round": 1,
+          "speedup_vs_compile": 1.739
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 07:02:22",
+        "finished_at": "2026-05-24 07:05:18",
+        "elapsed_seconds": 176.417
+      }
+    },
+    "q14": {
+      "query": "q14",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/q14.py",
+      "baseline": {
+        "baseline_eager_ms": 87.082,
+        "baseline_eager_spread_ms": 0.256,
+        "baseline_compile_ms": 87.85,
+        "baseline_compile_spread_ms": 6.445,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 7152,
+            "output_tokens": 8235,
+            "total_tokens": 15387
+          },
+          "timing": {
+            "baseline_eager_ms": 87.082,
+            "baseline_eager_spread_ms": 0.256,
+            "baseline_compile_ms": 87.85,
+            "baseline_compile_spread_ms": 6.445,
+            "candidate_ms": 7.757,
+            "candidate_spread_ms": 2.473,
+            "speedup_vs_eager": 11.227,
+            "speedup_vs_compile": 11.326,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 7152,
+        "total_output_tokens": 8235,
+        "total_tokens": 15387,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 7152,
+          "output_tokens": 8235,
+          "total_tokens": 15387
+        },
+        "max_speedup": {
+          "value": 11.326,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 7.757,
+          "round": 1,
+          "speedup_vs_compile": 11.326
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 07:05:37",
+        "finished_at": "2026-05-24 07:08:51",
+        "elapsed_seconds": 193.591
+      }
+    },
+    "q15": {
+      "query": "q15",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 2,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/q15.py",
+      "baseline": {
+        "baseline_eager_ms": 13.262,
+        "baseline_eager_spread_ms": 0.146,
+        "baseline_compile_ms": 12.966,
+        "baseline_compile_spread_ms": 0.297,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "fail",
+          "correctness": "error_run_candidate",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 7747,
+            "output_tokens": 8147,
+            "total_tokens": 15894
+          },
+          "timing": null,
+          "message": "at 24:4:\n    offs = pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)\n    mask = offs < n_domain\n\n    present = tl.load(present_ptr + offs, mask=mask, other=0)\n    total = tl.load(totals_ptr + offs, mask=mask, other=0.0)\n    max_rev = tl.load(max_ptr)\n\n    keep = mask & (present != 0) & (total == max_rev)\n    slot = tl.atomic_add(count_ptr, 1, sem=\"relaxed\", mask=keep)\n\n    key = offs + supp_base\n    tl.store(sel_keys_ptr + slot, key, mask=keep)\n    ^\nValue argument cannot be block type if pointer argument is not a block",
+          "py_file": "round_01.py",
+          "traceback": "Traceback (most recent call last):\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/core.py\", line 43, in wrapper\n    return fn(*args, **kwargs)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/core.py\", line 2269, in store\n    return _semantic.store(pointer, value, mask, boundary_check, cache_modifier, eviction_policy)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/semantic.py\", line 1311, in store\n    return self._store_legacy(ptr, val, mask, boundary_check, cache, eviction)\n           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/semantic.py\", line 1263, in _store_legacy\n    raise ValueError(\"Value argument cannot be block type if pointer argument is not a block\")\nValueError: Value argument cannot be block type if pointer argument is not a block\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_rsx8lzq0/q15.py\", line 295, in run_query\n    sel_keys_t, sel_rev_t = _query_core(\n                            ~~~~~~~~~~~^\n        l_suppkey_t,\n        ^^^^^^^^^^^^\n    ...<6 lines>...\n        n_domain,\n        ^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan_rsx8lzq0/q15.py\", line 214, in _query_core\n    _K._q15_select_kernel[grid_sel](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        totals,\n        ^^^^^^^\n    ...<8 lines>...\n        num_warps=8,\n        ^^^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 739, in run\n    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 884, in _do_compile\n    kernel = self.compile(src, target=target, options=options.__dict__)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 307, in compile\n    module = src.make_ir(target, options, codegen_fns, module_map, context)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 80, in make_ir\n    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,\n                       module_map=module_map)\ntriton.compiler.errors.CompilationError: at 24:4:\n    offs = pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)\n    mask = offs < n_domain\n\n    present = tl.load(present_ptr + offs, mask=mask, other=0)\n    total = tl.load(totals_ptr + offs, mask=mask, other=0.0)\n    max_rev = tl.load(max_ptr)\n\n    keep = mask & (present != 0) & (total == max_rev)\n    slot = tl.atomic_add(count_ptr, 1, sem=\"relaxed\", mask=keep)\n\n    key = offs + supp_base\n    tl.store(sel_keys_ptr + slot, key, mask=keep)\n    ^\nValue argument cannot be block type if pointer argument is not a block\n"
+        },
+        {
+          "round": 2,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 12106,
+            "output_tokens": 3101,
+            "total_tokens": 15207
+          },
+          "timing": {
+            "baseline_eager_ms": 13.262,
+            "baseline_eager_spread_ms": 0.146,
+            "baseline_compile_ms": 12.966,
+            "baseline_compile_spread_ms": 0.297,
+            "candidate_ms": 10.69,
+            "candidate_spread_ms": 1.303,
+            "speedup_vs_eager": 1.241,
+            "speedup_vs_compile": 1.213,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_02.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 2,
+        "total_input_tokens": 19853,
+        "total_output_tokens": 11248,
+        "total_tokens": 31101,
+        "last_round": {
+          "round": 2,
+          "status": "pass",
+          "input_tokens": 12106,
+          "output_tokens": 3101,
+          "total_tokens": 15207
+        },
+        "max_speedup": {
+          "value": 1.213,
+          "round": 2
+        },
+        "best_correct_ms": {
+          "value": 10.69,
+          "round": 2,
+          "speedup_vs_compile": 1.213
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 07:09:08",
+        "finished_at": "2026-05-24 07:12:43",
+        "elapsed_seconds": 214.917
+      }
+    },
+    "q16": {
+      "query": "q16",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 2,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/q16.py",
+      "baseline": {
+        "baseline_eager_ms": 55.871,
+        "baseline_eager_spread_ms": 1.079,
+        "baseline_compile_ms": 56.0,
+        "baseline_compile_spread_ms": 2.783,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "fail",
+          "correctness": "error_run_candidate",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 7715,
+            "output_tokens": 7329,
+            "total_tokens": 15044
+          },
+          "timing": null,
+          "message": "at 12:10:\ndef _count_bitset_kernel(\n    bitset_ptr,\n    counts_ptr,\n    n_words,\n    BLOCK_WORDS: tl.constexpr,\n):\n    gid = tl.program_id(0)\n    offs = tl.arange(0, BLOCK_WORDS)\n    mask = offs < n_words\n\n    words = tl.load(bitset_ptr + gid * n_words + offs, mask=mask, other=0).to(tl.uint32)\n    pcs = tl.popcount(words).to(tl.int64)\n          ^\nAttributeError(\"module 'triton.language' has no attribute 'popcount'\")",
+          "py_file": "round_01.py",
+          "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_uolk1a_f/q16.py\", line 328, in run_query\n    counts_t = _query_core(\n        ps_partkey=ps_partkey_t,\n    ...<4 lines>...\n        max_suppkey=max_suppkey,\n    )\n  File \"/tmp/dkb_kernel_plan_uolk1a_f/q16.py\", line 234, in _query_core\n    _K._count_bitset_kernel[grid_count](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        bitset,\n        ^^^^^^^\n    ...<2 lines>...\n        BLOCK_WORDS=block_words,\n        ^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 739, in run\n    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 884, in _do_compile\n    kernel = self.compile(src, target=target, options=options.__dict__)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 307, in compile\n    module = src.make_ir(target, options, codegen_fns, module_map, context)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 80, in make_ir\n    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,\n                       module_map=module_map)\ntriton.compiler.errors.CompilationError: at 12:10:\ndef _count_bitset_kernel(\n    bitset_ptr,\n    counts_ptr,\n    n_words,\n    BLOCK_WORDS: tl.constexpr,\n):\n    gid = tl.program_id(0)\n    offs = tl.arange(0, BLOCK_WORDS)\n    mask = offs < n_words\n\n    words = tl.load(bitset_ptr + gid * n_words + offs, mask=mask, other=0).to(tl.uint32)\n    pcs = tl.popcount(words).to(tl.int64)\n          ^\nAttributeError(\"module 'triton.language' has no attribute 'popcount'\")\n"
+        },
+        {
+          "round": 2,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 12076,
+            "output_tokens": 3749,
+            "total_tokens": 15825
+          },
+          "timing": {
+            "baseline_eager_ms": 55.871,
+            "baseline_eager_spread_ms": 1.079,
+            "baseline_compile_ms": 56.0,
+            "baseline_compile_spread_ms": 2.783,
+            "candidate_ms": 25.73,
+            "candidate_spread_ms": 1.482,
+            "speedup_vs_eager": 2.171,
+            "speedup_vs_compile": 2.176,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_02.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 2,
+        "total_input_tokens": 19791,
+        "total_output_tokens": 11078,
+        "total_tokens": 30869,
+        "last_round": {
+          "round": 2,
+          "status": "pass",
+          "input_tokens": 12076,
+          "output_tokens": 3749,
+          "total_tokens": 15825
+        },
+        "max_speedup": {
+          "value": 2.176,
+          "round": 2
+        },
+        "best_correct_ms": {
+          "value": 25.73,
+          "round": 2,
+          "speedup_vs_compile": 2.176
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 07:12:55",
+        "finished_at": "2026-05-24 07:16:02",
+        "elapsed_seconds": 186.85
+      }
+    },
+    "q17": {
+      "query": "q17",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 2,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/q17.py",
+      "baseline": {
+        "baseline_eager_ms": 9.847,
+        "baseline_eager_spread_ms": 1.54,
+        "baseline_compile_ms": 8.759,
+        "baseline_compile_spread_ms": 2.837,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "fail",
+          "correctness": "error_run_candidate",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 7273,
+            "output_tokens": 8542,
+            "total_tokens": 15815
+          },
+          "timing": null,
+          "message": "at 18:4:\n    BLOCK_SIZE: tl.constexpr,\n):\n    pid = tl.program_id(0)\n    offs = pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)\n    mask = offs < dense_size\n\n    tl.store(flag_ptr + offs, 0, mask=mask)\n    tl.store(sum_qty_ptr + offs, 0.0, mask=mask)\n    tl.store(cnt_qty_ptr + offs, 0.0, mask=mask)\n\n    zero_out_mask = (pid == 0) & (offs == 0)\n    tl.store(out_ptr, 0.0, mask=zero_out_mask)\n    ^\nMask argument cannot be block type if pointer argument is not a block",
+          "py_file": "round_01.py",
+          "traceback": "Traceback (most recent call last):\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/core.py\", line 43, in wrapper\n    return fn(*args, **kwargs)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/core.py\", line 2269, in store\n    return _semantic.store(pointer, value, mask, boundary_check, cache_modifier, eviction_policy)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/semantic.py\", line 1311, in store\n    return self._store_legacy(ptr, val, mask, boundary_check, cache, eviction)\n           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/semantic.py\", line 1265, in _store_legacy\n    raise ValueError(\"Mask argument cannot be block type if pointer argument is not a block\")\nValueError: Mask argument cannot be block type if pointer argument is not a block\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_rhhordba/q17.py\", line 317, in run_query\n    res = _query_core(\n        l_partkey=l_partkey_t,\n    ...<3 lines>...\n        dense_size=dense_size,\n    )\n  File \"/tmp/dkb_kernel_plan_rhhordba/q17.py\", line 249, in _query_core\n    total = _launch_q17(\n        l_partkey=l_partkey,\n    ...<3 lines>...\n        dense_size=int(dense_size),\n    )\n  File \"/tmp/dkb_kernel_plan_rhhordba/q17.py\", line 181, in _launch_q17\n    _K._q17_init_state[(triton.cdiv(dense_size, init_block),)](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        flags,\n        ^^^^^^\n    ...<5 lines>...\n        num_warps=4,\n        ^^^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 739, in run\n    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 884, in _do_compile\n    kernel = self.compile(src, target=target, options=options.__dict__)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 307, in compile\n    module = src.make_ir(target, options, codegen_fns, module_map, context)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 80, in make_ir\n    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,\n                       module_map=module_map)\ntriton.compiler.errors.CompilationError: at 18:4:\n    BLOCK_SIZE: tl.constexpr,\n):\n    pid = tl.program_id(0)\n    offs = pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)\n    mask = offs < dense_size\n\n    tl.store(flag_ptr + offs, 0, mask=mask)\n    tl.store(sum_qty_ptr + offs, 0.0, mask=mask)\n    tl.store(cnt_qty_ptr + offs, 0.0, mask=mask)\n\n    zero_out_mask = (pid == 0) & (offs == 0)\n    tl.store(out_ptr, 0.0, mask=zero_out_mask)\n    ^\nMask argument cannot be block type if pointer argument is not a block\n"
+        },
+        {
+          "round": 2,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 11493,
+            "output_tokens": 3045,
+            "total_tokens": 14538
+          },
+          "timing": {
+            "baseline_eager_ms": 9.847,
+            "baseline_eager_spread_ms": 1.54,
+            "baseline_compile_ms": 8.759,
+            "baseline_compile_spread_ms": 2.837,
+            "candidate_ms": 5.592,
+            "candidate_spread_ms": 0.076,
+            "speedup_vs_eager": 1.761,
+            "speedup_vs_compile": 1.566,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_02.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 2,
+        "total_input_tokens": 18766,
+        "total_output_tokens": 11587,
+        "total_tokens": 30353,
+        "last_round": {
+          "round": 2,
+          "status": "pass",
+          "input_tokens": 11493,
+          "output_tokens": 3045,
+          "total_tokens": 14538
+        },
+        "max_speedup": {
+          "value": 1.566,
+          "round": 2
+        },
+        "best_correct_ms": {
+          "value": 5.592,
+          "round": 2,
+          "speedup_vs_compile": 1.566
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 07:16:16",
+        "finished_at": "2026-05-24 07:20:16",
+        "elapsed_seconds": 240.25
+      }
+    },
+    "q18": {
+      "query": "q18",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/q18.py",
+      "baseline": {
+        "baseline_eager_ms": 20.921,
+        "baseline_eager_spread_ms": 0.1,
+        "baseline_compile_ms": 21.181,
+        "baseline_compile_spread_ms": 0.072,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 7362,
+            "output_tokens": 9860,
+            "total_tokens": 17222
+          },
+          "timing": {
+            "baseline_eager_ms": 20.921,
+            "baseline_eager_spread_ms": 0.1,
+            "baseline_compile_ms": 21.181,
+            "baseline_compile_spread_ms": 0.072,
+            "candidate_ms": 9.942,
+            "candidate_spread_ms": 0.688,
+            "speedup_vs_eager": 2.104,
+            "speedup_vs_compile": 2.13,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 7362,
+        "total_output_tokens": 9860,
+        "total_tokens": 17222,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 7362,
+          "output_tokens": 9860,
+          "total_tokens": 17222
+        },
+        "max_speedup": {
+          "value": 2.13,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 9.942,
+          "round": 1,
+          "speedup_vs_compile": 2.13
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 07:20:34",
+        "finished_at": "2026-05-24 07:23:51",
+        "elapsed_seconds": 196.537
+      }
+    },
+    "q19": {
+      "query": "q19",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/q19.py",
+      "baseline": {
+        "baseline_eager_ms": 69.059,
+        "baseline_eager_spread_ms": 1.959,
+        "baseline_compile_ms": 68.594,
+        "baseline_compile_spread_ms": 1.062,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 8103,
+            "output_tokens": 9290,
+            "total_tokens": 17393
+          },
+          "timing": {
+            "baseline_eager_ms": 69.059,
+            "baseline_eager_spread_ms": 1.959,
+            "baseline_compile_ms": 68.594,
+            "baseline_compile_spread_ms": 1.062,
+            "candidate_ms": 39.798,
+            "candidate_spread_ms": 70.376,
+            "speedup_vs_eager": 1.735,
+            "speedup_vs_compile": 1.724,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 8103,
+        "total_output_tokens": 9290,
+        "total_tokens": 17393,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 8103,
+          "output_tokens": 9290,
+          "total_tokens": 17393
+        },
+        "max_speedup": {
+          "value": 1.724,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 39.798,
+          "round": 1,
+          "speedup_vs_compile": 1.724
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 07:24:05",
+        "finished_at": "2026-05-24 07:27:44",
+        "elapsed_seconds": 218.857
+      }
+    },
+    "q20": {
+      "query": "q20",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 3,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/q20.py",
+      "baseline": {
+        "baseline_eager_ms": 60.342,
+        "baseline_eager_spread_ms": 0.378,
+        "baseline_compile_ms": 59.821,
+        "baseline_compile_spread_ms": 2.584,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "fail",
+          "correctness": "error_run_candidate",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 8307,
+            "output_tokens": 10432,
+            "total_tokens": 18739
+          },
+          "timing": null,
+          "message": "error encountered during parsing",
+          "py_file": "round_01.py",
+          "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_sicjs_qj/q20.py\", line 385, in run_query\n    selected_idx_t = _launch_q20_triton(\n        l_partkey_t,\n    ...<8 lines>...\n        shipdate_hi_days,\n    )\n  File \"/tmp/dkb_kernel_plan_sicjs_qj/q20.py\", line 240, in _launch_q20_triton\n    _K._build_pair_hash_kernel[(n_ps,)](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        ps_partkey,\n        ^^^^^^^^^^^\n    ...<4 lines>...\n        MAX_PROBE=max_probe,\n        ^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 739, in run\n    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 884, in _do_compile\n    kernel = self.compile(src, target=target, options=options.__dict__)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 307, in compile\n    module = src.make_ir(target, options, codegen_fns, module_map, context)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 80, in make_ir\n    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,\n                       module_map=module_map)\nRuntimeError: error encountered during parsing\n"
+        },
+        {
+          "round": 2,
+          "status": "fail",
+          "correctness": "error_run_candidate",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 12805,
+            "output_tokens": 4997,
+            "total_tokens": 17802
+          },
+          "timing": null,
+          "message": "error encountered during parsing",
+          "py_file": "round_02.py",
+          "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_h7nwpa_5/q20.py\", line 389, in run_query\n    selected_idx_t = _launch_q20_triton(\n        l_partkey_t,\n    ...<8 lines>...\n        shipdate_hi_days,\n    )\n  File \"/tmp/dkb_kernel_plan_h7nwpa_5/q20.py\", line 246, in _launch_q20_triton\n    _K._build_pair_hash_kernel[(n_ps,)](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        ps_partkey,\n        ^^^^^^^^^^^\n    ...<5 lines>...\n        MAX_PROBE=max_probe,\n        ^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 739, in run\n    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 884, in _do_compile\n    kernel = self.compile(src, target=target, options=options.__dict__)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 307, in compile\n    module = src.make_ir(target, options, codegen_fns, module_map, context)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 80, in make_ir\n    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,\n                       module_map=module_map)\nRuntimeError: error encountered during parsing\n"
+        },
+        {
+          "round": 3,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 17398,
+            "output_tokens": 3968,
+            "total_tokens": 21366
+          },
+          "timing": {
+            "baseline_eager_ms": 60.342,
+            "baseline_eager_spread_ms": 0.378,
+            "baseline_compile_ms": 59.821,
+            "baseline_compile_spread_ms": 2.584,
+            "candidate_ms": 39.362,
+            "candidate_spread_ms": 69.13,
+            "speedup_vs_eager": 1.533,
+            "speedup_vs_compile": 1.52,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_03.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 3,
+        "total_input_tokens": 38510,
+        "total_output_tokens": 19397,
+        "total_tokens": 57907,
+        "last_round": {
+          "round": 3,
+          "status": "pass",
+          "input_tokens": 17398,
+          "output_tokens": 3968,
+          "total_tokens": 21366
+        },
+        "max_speedup": {
+          "value": 1.52,
+          "round": 3
+        },
+        "best_correct_ms": {
+          "value": 39.362,
+          "round": 3,
+          "speedup_vs_compile": 1.52
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 07:27:57",
+        "finished_at": "2026-05-24 07:34:16",
+        "elapsed_seconds": 378.854
+      }
+    },
+    "q21": {
+      "query": "q21",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 2,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/q21.py",
+      "baseline": {
+        "baseline_eager_ms": 127.969,
+        "baseline_eager_spread_ms": 67.37,
+        "baseline_compile_ms": 129.895,
+        "baseline_compile_spread_ms": 2.166,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "no_speedup",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 8216,
+            "output_tokens": 9394,
+            "total_tokens": 17610
+          },
+          "timing": {
+            "baseline_eager_ms": 127.969,
+            "baseline_eager_spread_ms": 67.37,
+            "baseline_compile_ms": 129.895,
+            "baseline_compile_spread_ms": 2.166,
+            "candidate_ms": 134.003,
+            "candidate_spread_ms": 1.855,
+            "speedup_vs_eager": 0.955,
+            "speedup_vs_compile": 0.969,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        },
+        {
+          "round": 2,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 11236,
+            "output_tokens": 4208,
+            "total_tokens": 15444
+          },
+          "timing": {
+            "baseline_eager_ms": 127.969,
+            "baseline_eager_spread_ms": 67.37,
+            "baseline_compile_ms": 129.895,
+            "baseline_compile_spread_ms": 2.166,
+            "candidate_ms": 111.898,
+            "candidate_spread_ms": 27.362,
+            "speedup_vs_eager": 1.144,
+            "speedup_vs_compile": 1.161,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_02.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 2,
+        "total_input_tokens": 19452,
+        "total_output_tokens": 13602,
+        "total_tokens": 33054,
+        "last_round": {
+          "round": 2,
+          "status": "pass",
+          "input_tokens": 11236,
+          "output_tokens": 4208,
+          "total_tokens": 15444
+        },
+        "max_speedup": {
+          "value": 1.161,
+          "round": 2
+        },
+        "best_correct_ms": {
+          "value": 111.898,
+          "round": 2,
+          "speedup_vs_compile": 1.161
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 07:34:32",
+        "finished_at": "2026-05-24 07:39:53",
+        "elapsed_seconds": 320.859
+      }
+    },
+    "q22": {
+      "query": "q22",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/q22.py",
+      "baseline": {
+        "baseline_eager_ms": 20.644,
+        "baseline_eager_spread_ms": 0.244,
+        "baseline_compile_ms": 22.816,
+        "baseline_compile_spread_ms": 9.138,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 7753,
+            "output_tokens": 8554,
+            "total_tokens": 16307
+          },
+          "timing": {
+            "baseline_eager_ms": 20.644,
+            "baseline_eager_spread_ms": 0.244,
+            "baseline_compile_ms": 22.816,
+            "baseline_compile_spread_ms": 9.138,
+            "candidate_ms": 6.713,
+            "candidate_spread_ms": 0.578,
+            "speedup_vs_eager": 3.075,
+            "speedup_vs_compile": 3.399,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 7753,
+        "total_output_tokens": 8554,
+        "total_tokens": 16307,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 7753,
+          "output_tokens": 8554,
+          "total_tokens": 16307
+        },
+        "max_speedup": {
+          "value": 3.399,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 6.713,
+          "round": 1,
+          "speedup_vs_compile": 3.399
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 07:40:09",
+        "finished_at": "2026-05-24 07:42:57",
+        "elapsed_seconds": 167.927
+      }
+    }
+  }
+}

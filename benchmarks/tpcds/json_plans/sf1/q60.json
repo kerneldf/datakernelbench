@@ -1,0 +1,461 @@
+[
+    {
+        "name": "TOP_N",
+        "children": [
+            {
+                "name": "HASH_GROUP_BY",
+                "children": [
+                    {
+                        "name": "PROJECTION",
+                        "children": [
+                            {
+                                "name": "UNION",
+                                "children": [
+                                    {
+                                        "name": "HASH_GROUP_BY",
+                                        "children": [
+                                            {
+                                                "name": "PROJECTION",
+                                                "children": [
+                                                    {
+                                                        "name": "PROJECTION",
+                                                        "children": [
+                                                            {
+                                                                "name": "HASH_JOIN",
+                                                                "children": [
+                                                                    {
+                                                                        "name": "SEQ_SCAN",
+                                                                        "children": [],
+                                                                        "extra_info": {
+                                                                            "Table": "memory.main.customer_address",
+                                                                            "Type": "Sequential Scan",
+                                                                            "Projections": "ca_address_sk",
+                                                                            "Filters": "ca_gmt_offset=-5.00",
+                                                                            "Estimated Cardinality": "8334"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "name": "HASH_JOIN",
+                                                                        "children": [
+                                                                            {
+                                                                                "name": "HASH_JOIN",
+                                                                                "children": [
+                                                                                    {
+                                                                                        "name": "SEQ_SCAN",
+                                                                                        "children": [],
+                                                                                        "extra_info": {
+                                                                                            "Table": "memory.main.store_sales",
+                                                                                            "Type": "Sequential Scan",
+                                                                                            "Projections": [
+                                                                                                "ss_item_sk",
+                                                                                                "ss_sold_date_sk",
+                                                                                                "ss_addr_sk",
+                                                                                                "ss_ext_sales_price"
+                                                                                            ],
+                                                                                            "Estimated Cardinality": "2880404"
+                                                                                        }
+                                                                                    },
+                                                                                    {
+                                                                                        "name": "FILTER",
+                                                                                        "children": [
+                                                                                            {
+                                                                                                "name": "SEQ_SCAN",
+                                                                                                "children": [],
+                                                                                                "extra_info": {
+                                                                                                    "Table": "memory.main.date_dim",
+                                                                                                    "Type": "Sequential Scan",
+                                                                                                    "Projections": "d_date_sk",
+                                                                                                    "Filters": [
+                                                                                                        "d_year=1998",
+                                                                                                        "d_moy=9"
+                                                                                                    ],
+                                                                                                    "Estimated Cardinality": "585"
+                                                                                                }
+                                                                                            }
+                                                                                        ],
+                                                                                        "extra_info": {
+                                                                                            "Expression": "(d_date_sk BETWEEN 2450816 AND 2452642)",
+                                                                                            "Estimated Cardinality": "585"
+                                                                                        }
+                                                                                    }
+                                                                                ],
+                                                                                "extra_info": {
+                                                                                    "Join Type": "INNER",
+                                                                                    "Conditions": "ss_sold_date_sk = d_date_sk",
+                                                                                    "Estimated Cardinality": "23067"
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "name": "HASH_JOIN",
+                                                                                "children": [
+                                                                                    {
+                                                                                        "name": "SEQ_SCAN",
+                                                                                        "children": [],
+                                                                                        "extra_info": {
+                                                                                            "Table": "memory.main.item",
+                                                                                            "Type": "Sequential Scan",
+                                                                                            "Projections": [
+                                                                                                "i_item_id",
+                                                                                                "i_item_sk"
+                                                                                            ],
+                                                                                            "Estimated Cardinality": "18000"
+                                                                                        }
+                                                                                    },
+                                                                                    {
+                                                                                        "name": "SEQ_SCAN",
+                                                                                        "children": [],
+                                                                                        "extra_info": {
+                                                                                            "Table": "memory.main.item",
+                                                                                            "Type": "Sequential Scan",
+                                                                                            "Projections": "i_item_id",
+                                                                                            "Filters": "i_category='Music'",
+                                                                                            "Estimated Cardinality": "1637"
+                                                                                        }
+                                                                                    }
+                                                                                ],
+                                                                                "extra_info": {
+                                                                                    "Join Type": "SEMI",
+                                                                                    "Conditions": "i_item_id = #0",
+                                                                                    "Estimated Cardinality": "3600"
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "extra_info": {
+                                                                            "Join Type": "INNER",
+                                                                            "Conditions": "ss_item_sk = i_item_sk",
+                                                                            "Estimated Cardinality": "4907"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "extra_info": {
+                                                                    "Join Type": "INNER",
+                                                                    "Conditions": "ca_address_sk = ss_addr_sk",
+                                                                    "Estimated Cardinality": "1079"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "extra_info": {
+                                                            "Projections": [
+                                                                "__internal_compress_integral_usmallint(#0, 1)",
+                                                                "#1",
+                                                                "#2"
+                                                            ],
+                                                            "Estimated Cardinality": "1079"
+                                                        }
+                                                    }
+                                                ],
+                                                "extra_info": {
+                                                    "Projections": [
+                                                        "i_item_id",
+                                                        "ss_ext_sales_price"
+                                                    ],
+                                                    "Estimated Cardinality": "1079"
+                                                }
+                                            }
+                                        ],
+                                        "extra_info": {
+                                            "Groups": "#0",
+                                            "Aggregates": "sum(#1)",
+                                            "Estimated Cardinality": "1041"
+                                        }
+                                    },
+                                    {
+                                        "name": "HASH_GROUP_BY",
+                                        "children": [
+                                            {
+                                                "name": "PROJECTION",
+                                                "children": [
+                                                    {
+                                                        "name": "HASH_JOIN",
+                                                        "children": [
+                                                            {
+                                                                "name": "HASH_JOIN",
+                                                                "children": [
+                                                                    {
+                                                                        "name": "SEQ_SCAN",
+                                                                        "children": [],
+                                                                        "extra_info": {
+                                                                            "Table": "memory.main.item",
+                                                                            "Type": "Sequential Scan",
+                                                                            "Projections": [
+                                                                                "i_item_id",
+                                                                                "i_item_sk"
+                                                                            ],
+                                                                            "Filters": "optional: Dynamic Filter (i_item_id)",
+                                                                            "Estimated Cardinality": "18000"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "name": "HASH_JOIN",
+                                                                        "children": [
+                                                                            {
+                                                                                "name": "HASH_JOIN",
+                                                                                "children": [
+                                                                                    {
+                                                                                        "name": "SEQ_SCAN",
+                                                                                        "children": [],
+                                                                                        "extra_info": {
+                                                                                            "Table": "memory.main.catalog_sales",
+                                                                                            "Type": "Sequential Scan",
+                                                                                            "Projections": [
+                                                                                                "cs_item_sk",
+                                                                                                "cs_sold_date_sk",
+                                                                                                "cs_bill_addr_sk",
+                                                                                                "cs_ext_sales_price"
+                                                                                            ],
+                                                                                            "Estimated Cardinality": "1441548"
+                                                                                        }
+                                                                                    },
+                                                                                    {
+                                                                                        "name": "FILTER",
+                                                                                        "children": [
+                                                                                            {
+                                                                                                "name": "SEQ_SCAN",
+                                                                                                "children": [],
+                                                                                                "extra_info": {
+                                                                                                    "Table": "memory.main.date_dim",
+                                                                                                    "Type": "Sequential Scan",
+                                                                                                    "Projections": "d_date_sk",
+                                                                                                    "Filters": [
+                                                                                                        "d_year=1998",
+                                                                                                        "d_moy=9"
+                                                                                                    ],
+                                                                                                    "Estimated Cardinality": "585"
+                                                                                                }
+                                                                                            }
+                                                                                        ],
+                                                                                        "extra_info": {
+                                                                                            "Expression": "(d_date_sk BETWEEN 2450815 AND 2452648)",
+                                                                                            "Estimated Cardinality": "585"
+                                                                                        }
+                                                                                    }
+                                                                                ],
+                                                                                "extra_info": {
+                                                                                    "Join Type": "INNER",
+                                                                                    "Conditions": "cs_sold_date_sk = d_date_sk",
+                                                                                    "Estimated Cardinality": "11544"
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "name": "SEQ_SCAN",
+                                                                                "children": [],
+                                                                                "extra_info": {
+                                                                                    "Table": "memory.main.customer_address",
+                                                                                    "Type": "Sequential Scan",
+                                                                                    "Projections": "ca_address_sk",
+                                                                                    "Filters": "ca_gmt_offset=-5.00",
+                                                                                    "Estimated Cardinality": "8334"
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "extra_info": {
+                                                                            "Join Type": "INNER",
+                                                                            "Conditions": "cs_bill_addr_sk = ca_address_sk",
+                                                                            "Estimated Cardinality": "2538"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "extra_info": {
+                                                                    "Join Type": "INNER",
+                                                                    "Conditions": "i_item_sk = cs_item_sk",
+                                                                    "Estimated Cardinality": "2700"
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "SEQ_SCAN",
+                                                                "children": [],
+                                                                "extra_info": {
+                                                                    "Table": "memory.main.item",
+                                                                    "Type": "Sequential Scan",
+                                                                    "Projections": "i_item_id",
+                                                                    "Filters": "i_category='Music'",
+                                                                    "Estimated Cardinality": "1637"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "extra_info": {
+                                                            "Join Type": "SEMI",
+                                                            "Conditions": "i_item_id = #0",
+                                                            "Estimated Cardinality": "540"
+                                                        }
+                                                    }
+                                                ],
+                                                "extra_info": {
+                                                    "Projections": [
+                                                        "i_item_id",
+                                                        "cs_ext_sales_price"
+                                                    ],
+                                                    "Estimated Cardinality": "540"
+                                                }
+                                            }
+                                        ],
+                                        "extra_info": {
+                                            "Groups": "#0",
+                                            "Aggregates": "sum(#1)",
+                                            "Estimated Cardinality": "530"
+                                        }
+                                    },
+                                    {
+                                        "name": "HASH_GROUP_BY",
+                                        "children": [
+                                            {
+                                                "name": "PROJECTION",
+                                                "children": [
+                                                    {
+                                                        "name": "HASH_JOIN",
+                                                        "children": [
+                                                            {
+                                                                "name": "SEQ_SCAN",
+                                                                "children": [],
+                                                                "extra_info": {
+                                                                    "Table": "memory.main.item",
+                                                                    "Type": "Sequential Scan",
+                                                                    "Projections": "i_item_id",
+                                                                    "Filters": "i_category='Music'",
+                                                                    "Estimated Cardinality": "1637"
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "HASH_JOIN",
+                                                                "children": [
+                                                                    {
+                                                                        "name": "SEQ_SCAN",
+                                                                        "children": [],
+                                                                        "extra_info": {
+                                                                            "Table": "memory.main.item",
+                                                                            "Type": "Sequential Scan",
+                                                                            "Projections": [
+                                                                                "i_item_id",
+                                                                                "i_item_sk"
+                                                                            ],
+                                                                            "Estimated Cardinality": "18000"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "name": "HASH_JOIN",
+                                                                        "children": [
+                                                                            {
+                                                                                "name": "SEQ_SCAN",
+                                                                                "children": [],
+                                                                                "extra_info": {
+                                                                                    "Table": "memory.main.customer_address",
+                                                                                    "Type": "Sequential Scan",
+                                                                                    "Projections": "ca_address_sk",
+                                                                                    "Filters": "ca_gmt_offset=-5.00",
+                                                                                    "Estimated Cardinality": "8334"
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "name": "HASH_JOIN",
+                                                                                "children": [
+                                                                                    {
+                                                                                        "name": "SEQ_SCAN",
+                                                                                        "children": [],
+                                                                                        "extra_info": {
+                                                                                            "Table": "memory.main.web_sales",
+                                                                                            "Type": "Sequential Scan",
+                                                                                            "Projections": [
+                                                                                                "ws_item_sk",
+                                                                                                "ws_sold_date_sk",
+                                                                                                "ws_bill_addr_sk",
+                                                                                                "ws_ext_sales_price"
+                                                                                            ],
+                                                                                            "Estimated Cardinality": "719384"
+                                                                                        }
+                                                                                    },
+                                                                                    {
+                                                                                        "name": "FILTER",
+                                                                                        "children": [
+                                                                                            {
+                                                                                                "name": "SEQ_SCAN",
+                                                                                                "children": [],
+                                                                                                "extra_info": {
+                                                                                                    "Table": "memory.main.date_dim",
+                                                                                                    "Type": "Sequential Scan",
+                                                                                                    "Projections": "d_date_sk",
+                                                                                                    "Filters": [
+                                                                                                        "d_year=1998",
+                                                                                                        "d_moy=9"
+                                                                                                    ],
+                                                                                                    "Estimated Cardinality": "585"
+                                                                                                }
+                                                                                            }
+                                                                                        ],
+                                                                                        "extra_info": {
+                                                                                            "Expression": "(d_date_sk BETWEEN 2450816 AND 2452642)",
+                                                                                            "Estimated Cardinality": "585"
+                                                                                        }
+                                                                                    }
+                                                                                ],
+                                                                                "extra_info": {
+                                                                                    "Join Type": "INNER",
+                                                                                    "Conditions": "ws_sold_date_sk = d_date_sk",
+                                                                                    "Estimated Cardinality": "5761"
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "extra_info": {
+                                                                            "Join Type": "INNER",
+                                                                            "Conditions": "ca_address_sk = ws_bill_addr_sk",
+                                                                            "Estimated Cardinality": "1266"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "extra_info": {
+                                                                    "Join Type": "INNER",
+                                                                    "Conditions": "i_item_sk = ws_item_sk",
+                                                                    "Estimated Cardinality": "1347"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "extra_info": {
+                                                            "Join Type": "RIGHT_SEMI",
+                                                            "Conditions": "#0 = i_item_id",
+                                                            "Estimated Cardinality": "269"
+                                                        }
+                                                    }
+                                                ],
+                                                "extra_info": {
+                                                    "Projections": [
+                                                        "i_item_id",
+                                                        "ws_ext_sales_price"
+                                                    ],
+                                                    "Estimated Cardinality": "269"
+                                                }
+                                            }
+                                        ],
+                                        "extra_info": {
+                                            "Groups": "#0",
+                                            "Aggregates": "sum(#1)",
+                                            "Estimated Cardinality": "266"
+                                        }
+                                    }
+                                ],
+                                "extra_info": {}
+                            }
+                        ],
+                        "extra_info": {
+                            "Projections": [
+                                "i_item_id",
+                                "total_sales"
+                            ],
+                            "Estimated Cardinality": "1837"
+                        }
+                    }
+                ],
+                "extra_info": {
+                    "Groups": "#0",
+                    "Aggregates": "sum(#1)",
+                    "Estimated Cardinality": "1729"
+                }
+            }
+        ],
+        "extra_info": {
+            "Top": "100",
+            "Order By": [
+                "tmp1.i_item_id ASC",
+                "sum(tmp1.total_sales) ASC"
+            ]
+        }
+    }
+]

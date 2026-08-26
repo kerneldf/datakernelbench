@@ -1,0 +1,5 @@
+baseline eager=60.342ms compile=59.821ms (from results/, reference for all rounds)
+round 1: status=fail correctness=mismatch_rows in=9660 out=4586
+  table: 1804 rows x 2 columns: ['s_name', 's_address']
+round 2: status=fail correctness=mismatch_rows in=14383 out=4496
+  table: 1804 rows x 2 columns: ['s_name', 's_address']

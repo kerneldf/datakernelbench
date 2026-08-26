@@ -1,0 +1,6 @@
+baseline eager=26.288ms compile=26.460ms (from results/, reference for all rounds)
+round 1: status=pass correctness=pass in=8331 out=5955
+  compile_ref=26.46ms candidate=12.932ms speedup=2.046x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/q11.py from round 1 (12.932ms, speedup=2.046x, best correct)
+---- q11 ---- finished 2026-05-24 02:05:36 (elapsed 1m 5.3s)
+

@@ -1,0 +1,83 @@
+{
+  "query": "q08",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 2,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/full/q08.py",
+  "baseline": {
+    "baseline_eager_ms": 62.009,
+    "baseline_eager_spread_ms": 1.545,
+    "baseline_compile_ms": 64.43,
+    "baseline_compile_spread_ms": 2.696,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 14128,
+        "output_tokens": 3502,
+        "total_tokens": 17630
+      },
+      "timing": null,
+      "message": "run_query exceeded timed timeout: 244.0ms > 3\u00d764.4ms=193.3ms (baseline_compile=64.4ms)",
+      "py_file": "round_01.py"
+    },
+    {
+      "round": 2,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 17839,
+        "output_tokens": 3336,
+        "total_tokens": 21175
+      },
+      "timing": {
+        "baseline_eager_ms": 62.009,
+        "baseline_eager_spread_ms": 1.545,
+        "baseline_compile_ms": 64.43,
+        "baseline_compile_spread_ms": 2.696,
+        "candidate_ms": 37.607,
+        "candidate_spread_ms": 138.115,
+        "speedup_vs_eager": 1.649,
+        "speedup_vs_compile": 1.713,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_02.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 2,
+    "total_input_tokens": 31967,
+    "total_output_tokens": 6838,
+    "total_tokens": 38805,
+    "last_round": {
+      "round": 2,
+      "status": "pass",
+      "input_tokens": 17839,
+      "output_tokens": 3336,
+      "total_tokens": 21175
+    },
+    "max_speedup": {
+      "value": 1.713,
+      "round": 2
+    },
+    "best_correct_ms": {
+      "value": 37.607,
+      "round": 2,
+      "speedup_vs_compile": 1.713
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 01:21:42",
+    "finished_at": "2026-05-24 01:22:49",
+    "elapsed_seconds": 66.219
+  }
+}

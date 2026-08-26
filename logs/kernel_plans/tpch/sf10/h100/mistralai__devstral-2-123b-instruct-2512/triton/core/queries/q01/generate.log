@@ -1,0 +1,21 @@
+baseline eager=521.457ms compile=296.175ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9329 out=2566
+  list index out of range
+round 2: status=fail correctness=error_run_candidate in=12380 out=2240
+  list index out of range
+round 3: status=fail correctness=error_run_candidate in=15106 out=2252
+  list index out of range
+round 4: status=fail correctness=error_run_candidate in=17844 out=2177
+  'Not all keys in index'
+round 5: status=fail correctness=error_run_candidate in=20903 out=2227
+  list index out of range
+round 6: status=fail correctness=error_load_candidate in=23617 out=2223
+  invalid syntax (q01.py, line 176)
+round 7: status=fail correctness=error_run_candidate in=26225 out=2217
+  list index out of range
+round 8: status=fail correctness=error_run_candidate in=28926 out=2414
+  std::bad_alloc: out_of_memory: CUDA error (failed to allocate 59986052 bytes) at: /tmp/pip-build-env-2ukpgnrr/normal/lib/python3.11/site-packages/librmm/include/rmm/mr/cuda_memory_resource.hpp:51: cudaErrorMemoryAllocation out of memory
+CUDA illegal access in round 8 — stopping repair loop for q01
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/core/q01.py from round 8 (latest, no correct output)
+---- q01 ---- finished 2026-05-24 15:06:59 (elapsed 8m 58.5s)
+

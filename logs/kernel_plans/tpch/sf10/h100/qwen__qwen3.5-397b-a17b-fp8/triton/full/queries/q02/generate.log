@@ -1,0 +1,14 @@
+baseline eager=45.245ms compile=45.512ms (from results/, reference for all rounds)
+round 1: status=error_extract correctness=None in=9788 out=16384
+  Response hit max_output_tokens=16384 before a complete ```python ... ``` block (output truncated).
+round 2: status=fail correctness=error_run_candidate in=12087 out=2442
+  'out_ptr'
+round 3: status=fail correctness=mismatch_rows in=15244 out=2253
+  table: 100 rows x 8 columns: ['s_acctbal', 's_name', 'n_name', 'p_partkey', 'p_mfgr', 's_address', 's_phone', 's_comment']
+round 4: status=fail correctness=error_run_candidate in=17515 out=3717
+  dynamic_func() missing 1 required positional argument: 'BLOCK_SIZE'
+round 5: status=pass correctness=pass in=20082 out=2096
+  compile_ref=45.512ms candidate=29.677ms speedup=1.534x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/q02.py from round 5 (29.677ms, speedup=1.534x, best correct)
+---- q02 ---- finished 2026-05-24 01:38:48 (elapsed 4m 40.7s)
+

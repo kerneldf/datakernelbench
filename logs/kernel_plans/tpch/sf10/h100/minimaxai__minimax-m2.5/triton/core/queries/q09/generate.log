@@ -1,0 +1,8 @@
+baseline eager=101.279ms compile=105.868ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=8148 out=5228
+  module 'importlib.util' has no attribute 'ModuleType'
+round 2: status=pass correctness=pass in=10070 out=1672
+  compile_ref=105.868ms candidate=100.316ms speedup=1.055x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/triton/core/q09.py from round 2 (100.316ms, speedup=1.055x, best correct)
+---- q09 ---- finished 2026-05-24 11:48:47 (elapsed 2m 8.1s)
+

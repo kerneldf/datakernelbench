@@ -1,0 +1,6 @@
+baseline eager=60.342ms compile=59.821ms (from results/, reference for all rounds)
+round 1: status=pass correctness=pass in=9116 out=15734
+  compile_ref=59.821ms candidate=50.231ms speedup=1.191x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/cuda/core/q20.py from round 1 (50.231ms, speedup=1.191x, best correct)
+---- q20 ---- finished 2026-05-24 13:36:16 (elapsed 4m 49.9s)
+

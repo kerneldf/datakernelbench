@@ -1,0 +1,8 @@
+baseline eager=62.009ms compile=64.430ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8702 out=6983
+  expected scalar type Byte but found Bool
+round 2: status=pass correctness=pass in=12109 out=3010
+  compile_ref=64.43ms candidate=50.552ms speedup=1.275x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/q08.py from round 2 (50.552ms, speedup=1.275x, best correct)
+---- q08 ---- finished 2026-05-24 06:56:43 (elapsed 3m 25.9s)
+

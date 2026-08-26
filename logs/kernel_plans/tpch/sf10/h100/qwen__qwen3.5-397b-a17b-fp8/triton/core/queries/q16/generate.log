@@ -1,0 +1,9 @@
+baseline eager=55.871ms compile=56.000ms (from results/, reference for all rounds)
+round 1: status=error_extract correctness=None in=9010 out=16384
+  Response hit max_output_tokens=16384 before a complete ```python ... ``` block (output truncated).
+round 2: status=fail correctness=error_run_candidate in=9133 out=2497
+  CUDA error: an illegal memory access was encountered
+CUDA illegal access in round 2 — stopping repair loop for q16
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/core/q16.py from round 2 (latest, no correct output)
+---- q16 ---- finished 2026-05-24 11:56:04 (elapsed 3m 1.9s)
+

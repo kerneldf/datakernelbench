@@ -1,0 +1,24 @@
+baseline eager=101.279ms compile=105.868ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=8785 out=2049
+  Error building extension 'q9_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q9_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q9_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q9_cuda_gog1y28m/_q9_kernels.cu -o _q9_kernels.cuda.o 
+round 2: status=fail correctness=mismatch_values in=13970 out=1972
+  table: 175 rows x 3 columns: ['nation', 'o_year', 'sum_profit']
+round 3: status=fail correctness=mismatch_values in=16386 out=2072
+  table: 175 rows x 3 columns: ['nation', 'o_year', 'sum_profit']
+round 4: status=fail correctness=mismatch_values in=18908 out=2010
+  table: 175 rows x 3 columns: ['nation', 'o_year', 'sum_profit']
+round 5: status=fail correctness=mismatch_values in=21368 out=1990
+  table: 175 rows x 3 columns: ['nation', 'o_year', 'sum_profit']
+round 6: status=no_speedup correctness=pass in=23808 out=1891
+  compile_ref=105.868ms candidate=101.339ms speedup=1.045x
+round 7: status=fail correctness=mismatch_values in=25869 out=2002
+  table: 175 rows x 3 columns: ['nation', 'o_year', 'sum_profit']
+round 8: status=fail correctness=mismatch_values in=28321 out=2002
+  table: 175 rows x 3 columns: ['nation', 'o_year', 'sum_profit']
+round 9: status=fail correctness=error_run_candidate in=30773 out=1981
+  'Tensor' object has no attribute 'cmd'
+round 10: status=no_speedup correctness=pass in=33244 out=1980
+  compile_ref=105.868ms candidate=103.125ms speedup=1.027x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/cuda/core/q09.py from round 6 (101.339ms, speedup=1.045x, best correct)
+---- q09 ---- finished 2026-05-24 16:28:46 (elapsed 13m 1.8s)
+

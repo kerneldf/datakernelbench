@@ -1,0 +1,13 @@
+row_group_id,column_name,column_id,column_path,segment_id,segment_type,start,count,compression,stats,has_updates,persistent,block_id,block_offset,segment_info,additional_block_ids
+0,sm_ship_mode_sk,0,[0],0,BIGINT,0,20,Uncompressed,"[Min: 1, Max: 20][Has Null: false, Has No Null: true]",False,False,,,,
+0,sm_ship_mode_sk,0,"[0, 0]",0,VALIDITY,0,20,Uncompressed,"[Has Null: false, Has No Null: true]",False,False,,,,
+0,sm_ship_mode_id,1,[1],0,VARCHAR,0,20,Uncompressed,"[Min: AAAAAAAA, Max: AAAAAAAA, Has Unicode: false, Max String Length: 16][Has Null: false, Has No Null: true]",False,False,,,,
+0,sm_ship_mode_id,1,"[1, 0]",0,VALIDITY,0,20,Uncompressed,"[Has Null: false, Has No Null: true]",False,False,,,,
+0,sm_type,2,[2],0,VARCHAR,0,20,Uncompressed,"[Min: EXPRESS, Max: TWO DAY, Has Unicode: false, Max String Length: 9][Has Null: false, Has No Null: true]",False,False,,,,
+0,sm_type,2,"[2, 0]",0,VALIDITY,0,20,Uncompressed,"[Has Null: false, Has No Null: true]",False,False,,,,
+0,sm_code,3,[3],0,VARCHAR,0,20,Uncompressed,"[Min: AIR, Max: SURFACE, Has Unicode: false, Max String Length: 7][Has Null: false, Has No Null: true]",False,False,,,,
+0,sm_code,3,"[3, 0]",0,VALIDITY,0,20,Uncompressed,"[Has Null: false, Has No Null: true]",False,False,,,,
+0,sm_carrier,4,[4],0,VARCHAR,0,20,Uncompressed,"[Min: AIRBORNE, Max: ZOUROS, Has Unicode: false, Max String Length: 14][Has Null: false, Has No Null: true]",False,False,,,,
+0,sm_carrier,4,"[4, 0]",0,VALIDITY,0,20,Uncompressed,"[Has Null: false, Has No Null: true]",False,False,,,,
+0,sm_contract,5,[5],0,VARCHAR,0,20,Uncompressed,"[Min: 2mM8l, Max: yVfotg7T, Has Unicode: false, Max String Length: 20][Has Null: false, Has No Null: true]",False,False,,,,
+0,sm_contract,5,"[5, 0]",0,VALIDITY,0,20,Uncompressed,"[Has Null: false, Has No Null: true]",False,False,,,,

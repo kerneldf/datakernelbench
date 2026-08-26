@@ -1,0 +1,24 @@
+baseline eager=13.262ms compile=12.966ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8420 out=5053
+  Conflicting meta-parameters: BLOCK_SIZE. Make sure that you don't re-define auto-tuned symbols.
+round 2: status=fail correctness=mismatch_values in=11462 out=2422
+  table: 1 rows x 5 columns: ['s_suppkey', 's_name', 's_address', 's_phone', 'total_revenue']
+round 3: status=fail correctness=mismatch_values in=13668 out=5214
+  table: 1 rows x 5 columns: ['s_suppkey', 's_name', 's_address', 's_phone', 'total_revenue']
+round 4: status=fail correctness=error_run_candidate in=16002 out=2885
+  run_query exceeded timed timeout: 115.2ms > 3×13.0ms=38.9ms (baseline_compile=13.0ms)
+round 5: status=fail correctness=error_run_candidate in=18261 out=2441
+  run_query exceeded timed timeout: 115.5ms > 3×13.0ms=38.9ms (baseline_compile=13.0ms)
+round 6: status=no_speedup correctness=pass in=20455 out=3378
+  compile_ref=12.966ms candidate=14.501ms speedup=0.894x
+round 7: status=no_speedup correctness=pass in=22776 out=3393
+  compile_ref=12.966ms candidate=15.287ms speedup=0.848x
+round 8: status=fail correctness=error_run_candidate in=25013 out=2874
+  run_query exceeded timed timeout: 115.8ms > 3×13.0ms=38.9ms (baseline_compile=13.0ms)
+round 9: status=fail correctness=error_run_candidate in=27199 out=2711
+  at 10:4:
+round 10: status=pass correctness=pass in=30455 out=3279
+  compile_ref=12.966ms candidate=10.216ms speedup=1.269x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/triton/core/q15.py from round 10 (10.216ms, speedup=1.269x, best correct)
+---- q15 ---- finished 2026-05-24 11:33:50 (elapsed 3m 56.6s)
+

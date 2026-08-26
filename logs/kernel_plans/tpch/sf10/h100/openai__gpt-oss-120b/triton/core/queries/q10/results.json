@@ -1,0 +1,84 @@
+{
+  "query": "q10",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 2,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/triton/core/q10.py",
+  "baseline": {
+    "baseline_eager_ms": 71.267,
+    "baseline_eager_spread_ms": 0.17,
+    "baseline_compile_ms": 72.337,
+    "baseline_compile_spread_ms": 6.534,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 8385,
+        "output_tokens": 3135,
+        "total_tokens": 11520
+      },
+      "timing": null,
+      "message": "Conflicting meta-parameters: BLOCK_SIZE. Make sure that you don't re-define auto-tuned symbols.",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_1zhmf17g/q10.py\", line 167, in run_query\n    custkey_t, revenue_t = _query_core(\n                           ~~~~~~~~~~~^\n        torch.as_tensor(loc[\"c_custkey\"].to_cupy(), dtype=torch.int64),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        torch.as_tensor(loc[\"l_extendedprice\"].to_cupy(), dtype=torch.float64),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        torch.as_tensor(loc[\"l_discount\"].to_cupy(), dtype=torch.float64),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan_1zhmf17g/q10.py\", line 114, in _query_core\n    revenue = _launch_groupby(inverse, l_extendedprice, l_discount)\n  File \"/tmp/dkb_kernel_plan_1zhmf17g/q10.py\", line 86, in _launch_groupby\n    _K._groupby_kernel[grid](\n    ~~~~~~~~~~~~~~~~~~~~~~~~^\n        l_extendedprice,\n        ^^^^^^^^^^^^^^^^\n    ...<4 lines>...\n        BLOCK_SIZE=4096,  # default, overridden by autotune\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 139, in _bench\n    raise ValueError(f\"Conflicting meta-parameters: {', '.join(conflicts)}.\"\n                     \" Make sure that you don't re-define auto-tuned symbols.\")\nValueError: Conflicting meta-parameters: BLOCK_SIZE. Make sure that you don't re-define auto-tuned symbols.\n"
+    },
+    {
+      "round": 2,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 11437,
+        "output_tokens": 2502,
+        "total_tokens": 13939
+      },
+      "timing": {
+        "baseline_eager_ms": 71.267,
+        "baseline_eager_spread_ms": 0.17,
+        "baseline_compile_ms": 72.337,
+        "baseline_compile_spread_ms": 6.534,
+        "candidate_ms": 57.423,
+        "candidate_spread_ms": 0.546,
+        "speedup_vs_eager": 1.241,
+        "speedup_vs_compile": 1.26,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_02.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 2,
+    "total_input_tokens": 19822,
+    "total_output_tokens": 5637,
+    "total_tokens": 25459,
+    "last_round": {
+      "round": 2,
+      "status": "pass",
+      "input_tokens": 11437,
+      "output_tokens": 2502,
+      "total_tokens": 13939
+    },
+    "max_speedup": {
+      "value": 1.26,
+      "round": 2
+    },
+    "best_correct_ms": {
+      "value": 57.423,
+      "round": 2,
+      "speedup_vs_compile": 1.26
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 11:17:47",
+    "finished_at": "2026-05-24 11:18:28",
+    "elapsed_seconds": 41.539
+  }
+}

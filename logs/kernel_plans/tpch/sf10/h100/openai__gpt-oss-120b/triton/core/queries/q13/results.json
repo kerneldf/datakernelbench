@@ -1,0 +1,238 @@
+{
+  "query": "q13",
+  "passed": false,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 4,
+  "final_status": "no_speedup",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/triton/core/q13.py",
+  "baseline": {
+    "baseline_eager_ms": 61.622,
+    "baseline_eager_spread_ms": 0.697,
+    "baseline_compile_ms": 61.66,
+    "baseline_compile_spread_ms": 1.085,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 7908,
+        "output_tokens": 3945,
+        "total_tokens": 11853
+      },
+      "timing": null,
+      "message": "Conflicting meta-parameters: BLOCK_SIZE. Make sure that you don't re-define auto-tuned symbols.",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_mx7wlacx/q13.py\", line 158, in run_query\n    c_count_t, custdist_t = _query_core(c_custkey_t, o_custkey_t,\n                            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                        num_customers)\n                                        ^^^^^^^^^^^^^^\n  File \"/tmp/dkb_kernel_plan_mx7wlacx/q13.py\", line 104, in _query_core\n    order_counts_int = _launch_scatter_counts(o_custkey_filtered, num_customers)\n  File \"/tmp/dkb_kernel_plan_mx7wlacx/q13.py\", line 78, in _launch_scatter_counts\n    _K._scatter_counts_kernel[grid](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        o_custkey_filtered,\n        ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n        BLOCK_SIZE=8192,  # chosen for H100; autotune will explore alternatives\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 139, in _bench\n    raise ValueError(f\"Conflicting meta-parameters: {', '.join(conflicts)}.\"\n                     \" Make sure that you don't re-define auto-tuned symbols.\")\nValueError: Conflicting meta-parameters: BLOCK_SIZE. Make sure that you don't re-define auto-tuned symbols.\n"
+    },
+    {
+      "round": 2,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 10385,
+        "output_tokens": 1894,
+        "total_tokens": 12279
+      },
+      "timing": null,
+      "message": "at 13:10:\n    custkey_ptr,   # int64*  (orders' o_custkey)\n    out_ptr,       # int32*  (per\u2011customer counters)\n    n_elements,    # total number of orders\n    max_key,       # highest valid customer key (num_customers)\n    BLOCK_SIZE: tl.constexpr,\n):\n    pid = tl.program_id(0)\n    offs = pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)\n\n    mask = offs < n_elements\n    # Load a customer key; for OOB lanes load 0 (invalid)\n    key = tl.load(custkey_ptr + offs, mask=mask, other=0, dtype=tl.int64)\n          ^\nload() got an unexpected keyword argument 'dtype'",
+      "py_file": "round_02.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/core.py\", line 43, in wrapper\n    return fn(*args, **kwargs)\nTypeError: load() got an unexpected keyword argument 'dtype'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_arjitq7u/q13.py\", line 159, in run_query\n    c_count_t, custdist_t = _query_core(c_custkey_t, o_custkey_t,\n                            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                        num_customers)\n                                        ^^^^^^^^^^^^^^\n  File \"/tmp/dkb_kernel_plan_arjitq7u/q13.py\", line 106, in _query_core\n    order_counts_int = _launch_scatter_counts(o_custkey_filtered, num_customers)\n  File \"/tmp/dkb_kernel_plan_arjitq7u/q13.py\", line 80, in _launch_scatter_counts\n    _K._scatter_counts_kernel[grid](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        o_custkey_filtered,\n        ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n        # No explicit BLOCK_SIZE argument \u2013 autotune supplies it.\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 164, in _bench\n    return self.do_bench(kernel_call, quantiles=(0.5, 0.2, 0.8))\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/testing.py\", line 149, in do_bench\n    fn()\n    ~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 150, in kernel_call\n    self.fn.run(\n    ~~~~~~~~~~~^\n        *args,\n        ^^^^^^\n        **current,\n        ^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 739, in run\n    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 884, in _do_compile\n    kernel = self.compile(src, target=target, options=options.__dict__)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 307, in compile\n    module = src.make_ir(target, options, codegen_fns, module_map, context)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 80, in make_ir\n    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,\n                       module_map=module_map)\ntriton.compiler.errors.CompilationError: at 13:10:\n    custkey_ptr,   # int64*  (orders' o_custkey)\n    out_ptr,       # int32*  (per\u2011customer counters)\n    n_elements,    # total number of orders\n    max_key,       # highest valid customer key (num_customers)\n    BLOCK_SIZE: tl.constexpr,\n):\n    pid = tl.program_id(0)\n    offs = pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)\n\n    mask = offs < n_elements\n    # Load a customer key; for OOB lanes load 0 (invalid)\n    key = tl.load(custkey_ptr + offs, mask=mask, other=0, dtype=tl.int64)\n          ^\nload() got an unexpected keyword argument 'dtype'\n"
+    },
+    {
+      "round": 3,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 13704,
+        "output_tokens": 1803,
+        "total_tokens": 15507
+      },
+      "timing": {
+        "baseline_eager_ms": 61.622,
+        "baseline_eager_spread_ms": 0.697,
+        "baseline_compile_ms": 61.66,
+        "baseline_compile_spread_ms": 1.085,
+        "candidate_ms": 59.236,
+        "candidate_spread_ms": 2.406,
+        "speedup_vs_eager": 1.04,
+        "speedup_vs_compile": 1.041,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_03.py"
+    },
+    {
+      "round": 4,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 15347,
+        "output_tokens": 2538,
+        "total_tokens": 17885
+      },
+      "timing": {
+        "baseline_eager_ms": 61.622,
+        "baseline_eager_spread_ms": 0.697,
+        "baseline_compile_ms": 61.66,
+        "baseline_compile_spread_ms": 1.085,
+        "candidate_ms": 59.145,
+        "candidate_spread_ms": 0.54,
+        "speedup_vs_eager": 1.042,
+        "speedup_vs_compile": 1.043,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_04.py"
+    },
+    {
+      "round": 5,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 16959,
+        "output_tokens": 1971,
+        "total_tokens": 18930
+      },
+      "timing": null,
+      "message": "run_query exceeded timed timeout: 275.4ms > 3\u00d761.7ms=185.0ms (baseline_compile=61.7ms)",
+      "py_file": "round_05.py"
+    },
+    {
+      "round": 6,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 18483,
+        "output_tokens": 2342,
+        "total_tokens": 20825
+      },
+      "timing": {
+        "baseline_eager_ms": 61.622,
+        "baseline_eager_spread_ms": 0.697,
+        "baseline_compile_ms": 61.66,
+        "baseline_compile_spread_ms": 1.085,
+        "candidate_ms": 59.219,
+        "candidate_spread_ms": 0.892,
+        "speedup_vs_eager": 1.041,
+        "speedup_vs_compile": 1.041,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_06.py"
+    },
+    {
+      "round": 7,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 19906,
+        "output_tokens": 2163,
+        "total_tokens": 22069
+      },
+      "timing": null,
+      "message": "table: 45 rows x 2 columns: ['c_count', 'custdist']\nmismatched: 42/90 cells (46.7%) across 1/2 columns\n  custdist: 42/45 rows\n    row 0: baseline=np.int64(500019)  candidate=np.int64(500020)\n    row 1: baseline=np.int64(232)  candidate=np.int64(244)\n    row 2: baseline=np.int64(1216)  candidate=np.int64(1258)\n    row 3: baseline=np.int64(3974)  candidate=np.int64(4124)\n    row 4: baseline=np.int64(9929)  candidate=np.int64(10262)\n    ... showing 5/42 rows",
+      "py_file": "round_07.py"
+    },
+    {
+      "round": 8,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 21288,
+        "output_tokens": 1536,
+        "total_tokens": 22824
+      },
+      "timing": {
+        "baseline_eager_ms": 61.622,
+        "baseline_eager_spread_ms": 0.697,
+        "baseline_compile_ms": 61.66,
+        "baseline_compile_spread_ms": 1.085,
+        "candidate_ms": 59.448,
+        "candidate_spread_ms": 0.537,
+        "speedup_vs_eager": 1.037,
+        "speedup_vs_compile": 1.037,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_08.py"
+    },
+    {
+      "round": 9,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 22492,
+        "output_tokens": 2013,
+        "total_tokens": 24505
+      },
+      "timing": null,
+      "message": "DataFrame object has no attribute _obj",
+      "py_file": "round_09.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/mixins/getitem.py\", line 37, in __getattr__\n    return self[key]\n           ~~~~^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/dataframe.py\", line 1495, in __getitem__\n    out = self._get_columns_by_label(arg)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/indexed_frame.py\", line 386, in _get_columns_by_label\n    self._data.select_by_label(labels),\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/column_accessor.py\", line 431, in select_by_label\n    return self._select_by_label_grouped(key)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/column_accessor.py\", line 599, in _select_by_label_grouped\n    result = self._grouped_data[key]\n             ~~~~~~~~~~~~~~~~~~^^^^^\nKeyError: '_obj'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_b_7htzsg/q13.py\", line 106, in run_query\n    device=filtered_orders._obj.device)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/mixins/getitem.py\", line 39, in __getattr__\n    raise AttributeError(\n        f\"{type(self).__name__} object has no attribute {key}\"\n    )\nAttributeError: DataFrame object has no attribute _obj\n"
+    },
+    {
+      "round": 10,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 24484,
+        "output_tokens": 1912,
+        "total_tokens": 26396
+      },
+      "timing": {
+        "baseline_eager_ms": 61.622,
+        "baseline_eager_spread_ms": 0.697,
+        "baseline_compile_ms": 61.66,
+        "baseline_compile_spread_ms": 1.085,
+        "candidate_ms": 59.48,
+        "candidate_spread_ms": 13.504,
+        "speedup_vs_eager": 1.036,
+        "speedup_vs_compile": 1.037,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_10.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 10,
+    "total_input_tokens": 170956,
+    "total_output_tokens": 22117,
+    "total_tokens": 193073,
+    "last_round": {
+      "round": 10,
+      "status": "no_speedup",
+      "input_tokens": 24484,
+      "output_tokens": 1912,
+      "total_tokens": 26396
+    },
+    "max_speedup": {
+      "value": 1.043,
+      "round": 4
+    },
+    "best_correct_ms": {
+      "value": 59.145,
+      "round": 4,
+      "speedup_vs_compile": 1.043
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 11:25:16",
+    "finished_at": "2026-05-24 11:27:51",
+    "elapsed_seconds": 154.876
+  }
+}

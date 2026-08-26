@@ -1,0 +1,149 @@
+{
+  "query": "q20",
+  "passed": false,
+  "correct": false,
+  "output_source": "latest",
+  "output_round": 7,
+  "final_status": "fail",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-haiku-4-5/triton/core/q20.py",
+  "baseline": {
+    "baseline_eager_ms": 60.342,
+    "baseline_eager_spread_ms": 0.378,
+    "baseline_compile_ms": 59.821,
+    "baseline_compile_spread_ms": 2.584,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 11173,
+        "output_tokens": 4309,
+        "total_tokens": 15482
+      },
+      "timing": null,
+      "message": "too many indices for tensor of dimension 1",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_3htmd_2y/q20.py\", line 297, in run_query\n    selected_idx_t = _query_core(\n        l_partkey_t, l_suppkey_t, l_quantity_t,\n        ps_partkey_t, ps_suppkey_t, ps_availqty_t,\n        s_suppkey_t, s_row_idx_t,\n    )\n  File \"/tmp/dkb_kernel_plan_3htmd_2y/q20.py\", line 204, in _query_core\n    agg_out[:, 2] = 0\n    ~~~~~~~^^^^^^\nIndexError: too many indices for tensor of dimension 1\n"
+    },
+    {
+      "round": 2,
+      "status": "fail",
+      "correctness": "error_load_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 16147,
+        "output_tokens": 3890,
+        "total_tokens": 20037
+      },
+      "timing": null,
+      "message": "unterminated triple-quoted string literal (detected at line 284) (q20.py, line 122)",
+      "py_file": "round_02.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 690, in benchmark_candidate\n    candidate_mod = load_module_from_source(candidate_source, filename=f\"{query}.py\")\n  File \"/u/gok/code/DataKernelBench/kernel_plans/utils.py\", line 429, in load_module_from_source\n    spec.loader.exec_module(mod)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 1019, in exec_module\n  File \"<frozen importlib._bootstrap_external>\", line 1157, in get_code\n  File \"<frozen importlib._bootstrap_external>\", line 1087, in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/dkb_kernel_plan_mz1t6c9w/q20.py\", line 122\n    '''\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 284)\n"
+    },
+    {
+      "round": 3,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 20462,
+        "output_tokens": 2879,
+        "total_tokens": 23341
+      },
+      "timing": null,
+      "message": "run_query exceeded correctness timeout: 65000.3ms > max(1min, 20\u00d759.8ms)=60000.0ms (baseline_compile=59.8ms)",
+      "py_file": "round_03.py"
+    },
+    {
+      "round": 4,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 23497,
+        "output_tokens": 2834,
+        "total_tokens": 26331
+      },
+      "timing": null,
+      "message": "CUDA out of memory. Tried to allocate 436.88 GiB. GPU 0 has a total capacity of 79.18 GiB of which 39.31 GiB is free. Including non-PyTorch memory, this process has 39.86 GiB memory in use. Of the allocated memory 639.72 MiB is allocated by PyTorch, and 200.28 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+      "py_file": "round_04.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_m5tt0mae/q20.py\", line 192, in run_query\n    selected_idx_t = _query_core(\n        l_partkey_t, l_suppkey_t, l_quantity_t,\n        ps_partkey_t, ps_suppkey_t, ps_availqty_t,\n        s_suppkey_t, s_row_idx_t,\n    )\n  File \"/tmp/dkb_kernel_plan_m5tt0mae/q20.py\", line 101, in _query_core\n    matches = (ps_key_expanded == unique_groups_expanded)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 436.88 GiB. GPU 0 has a total capacity of 79.18 GiB of which 39.31 GiB is free. Including non-PyTorch memory, this process has 39.86 GiB memory in use. Of the allocated memory 639.72 MiB is allocated by PyTorch, and 200.28 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"
+    },
+    {
+      "round": 5,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 27374,
+        "output_tokens": 3718,
+        "total_tokens": 31092
+      },
+      "timing": null,
+      "message": "at 22:16:\n    pid = tl.program_id(0)\n    offs = pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)\n    mask = offs < n_li\n\n    partkey = tl.load(l_partkey_ptr + offs, mask=mask, other=0)\n    suppkey = tl.load(l_suppkey_ptr + offs, mask=mask, other=0)\n    quantity = tl.load(l_quantity_ptr + offs, mask=mask, other=0.0)\n\n    group_key = (partkey << 32) | suppkey\n\n    for i in tl.static_range(BLOCK_SIZE):\n        key_i = tl.broadcast_to(group_key, (BLOCK_SIZE,))[i]\n                ^\nunsupported tensor index: constexpr[0]",
+      "py_file": "round_05.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/core.py\", line 43, in wrapper\n    return fn(*args, **kwargs)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/core.py\", line 1111, in __getitem__\n    raise ValueError(f\"unsupported tensor index: {sl}\")\nValueError: unsupported tensor index: constexpr[0]\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_qj200qeg/q20.py\", line 256, in run_query\n    selected_idx_t = _query_core(\n        l_partkey_t, l_suppkey_t, l_quantity_t,\n        ps_partkey_t, ps_suppkey_t, ps_availqty_t,\n        s_suppkey_t, s_row_idx_t,\n    )\n  File \"/tmp/dkb_kernel_plan_qj200qeg/q20.py\", line 167, in _query_core\n    _K._agg_lineitem_kernel[grid_li](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        l_partkey, l_suppkey, l_quantity, n_li,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        agg_keys, agg_sums, agg_count\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 164, in _bench\n    return self.do_bench(kernel_call, quantiles=(0.5, 0.2, 0.8))\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/testing.py\", line 149, in do_bench\n    fn()\n    ~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 150, in kernel_call\n    self.fn.run(\n    ~~~~~~~~~~~^\n        *args,\n        ^^^^^^\n        **current,\n        ^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 739, in run\n    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 884, in _do_compile\n    kernel = self.compile(src, target=target, options=options.__dict__)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 307, in compile\n    module = src.make_ir(target, options, codegen_fns, module_map, context)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 80, in make_ir\n    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,\n                       module_map=module_map)\ntriton.compiler.errors.CompilationError: at 22:16:\n    pid = tl.program_id(0)\n    offs = pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)\n    mask = offs < n_li\n\n    partkey = tl.load(l_partkey_ptr + offs, mask=mask, other=0)\n    suppkey = tl.load(l_suppkey_ptr + offs, mask=mask, other=0)\n    quantity = tl.load(l_quantity_ptr + offs, mask=mask, other=0.0)\n\n    group_key = (partkey << 32) | suppkey\n\n    for i in tl.static_range(BLOCK_SIZE):\n        key_i = tl.broadcast_to(group_key, (BLOCK_SIZE,))[i]\n                ^\nunsupported tensor index: constexpr[0]\n"
+    },
+    {
+      "round": 6,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 33402,
+        "output_tokens": 3803,
+        "total_tokens": 37205
+      },
+      "timing": null,
+      "message": "at 25:13:\n    partkey = tl.load(l_partkey_ptr + offs, mask=mask, other=0)\n    suppkey = tl.load(l_suppkey_ptr + offs, mask=mask, other=0)\n    quantity = tl.load(l_quantity_ptr + offs, mask=mask, other=0.0)\n\n    group_key = (partkey << 32) | suppkey\n\n    partkey_keep = tl.where(mask, partkey, 0)\n    suppkey_keep = tl.where(mask, suppkey, 0)\n    qty_keep = tl.where(mask, quantity, 0.0)\n\n    for i in tl.static_range(BLOCK_SIZE):\n        pk = partkey_keep[i] if i < BLOCK_SIZE else 0\n             ^\nunsupported tensor index: constexpr[0]",
+      "py_file": "round_06.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/core.py\", line 43, in wrapper\n    return fn(*args, **kwargs)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/core.py\", line 1111, in __getitem__\n    raise ValueError(f\"unsupported tensor index: {sl}\")\nValueError: unsupported tensor index: constexpr[0]\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_l60dmhme/q20.py\", line 264, in run_query\n    selected_idx_t = _query_core(\n        l_partkey_t, l_suppkey_t, l_quantity_t,\n        ps_partkey_t, ps_suppkey_t, ps_availqty_t,\n        s_suppkey_t, s_row_idx_t,\n    )\n  File \"/tmp/dkb_kernel_plan_l60dmhme/q20.py\", line 175, in _query_core\n    _K._agg_lineitem_kernel[grid_li](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        l_partkey, l_suppkey, l_quantity, n_li,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        agg_keys, agg_sums\n        ^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 164, in _bench\n    return self.do_bench(kernel_call, quantiles=(0.5, 0.2, 0.8))\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/testing.py\", line 149, in do_bench\n    fn()\n    ~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 150, in kernel_call\n    self.fn.run(\n    ~~~~~~~~~~~^\n        *args,\n        ^^^^^^\n        **current,\n        ^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 739, in run\n    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 884, in _do_compile\n    kernel = self.compile(src, target=target, options=options.__dict__)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 307, in compile\n    module = src.make_ir(target, options, codegen_fns, module_map, context)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 80, in make_ir\n    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,\n                       module_map=module_map)\ntriton.compiler.errors.CompilationError: at 25:13:\n    partkey = tl.load(l_partkey_ptr + offs, mask=mask, other=0)\n    suppkey = tl.load(l_suppkey_ptr + offs, mask=mask, other=0)\n    quantity = tl.load(l_quantity_ptr + offs, mask=mask, other=0.0)\n\n    group_key = (partkey << 32) | suppkey\n\n    partkey_keep = tl.where(mask, partkey, 0)\n    suppkey_keep = tl.where(mask, suppkey, 0)\n    qty_keep = tl.where(mask, quantity, 0.0)\n\n    for i in tl.static_range(BLOCK_SIZE):\n        pk = partkey_keep[i] if i < BLOCK_SIZE else 0\n             ^\nunsupported tensor index: constexpr[0]\n"
+    },
+    {
+      "round": 7,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 39523,
+        "output_tokens": 3591,
+        "total_tokens": 43114
+      },
+      "timing": null,
+      "message": "std::bad_alloc: out_of_memory: CUDA error (failed to allocate 239944208 bytes) at: /__w/rmm/rmm/cpp/include/rmm/mr/cuda_memory_resource.hpp:51: cudaErrorMemoryAllocation out of memory",
+      "py_file": "round_07.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_g53xy_it/q20.py\", line 235, in run_query\n    filtered_lineitem = df_lineitem[li_mask][[\"l_partkey\", \"l_suppkey\", \"l_quantity\"]]\n                        ~~~~~~~~~~~^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/dataframe.py\", line 1534, in __getitem__\n    return self._apply_boolean_mask(BooleanMask(mask, len(self)))\n           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/indexed_frame.py\", line 4539, in _apply_boolean_mask\n    plc_table = plc.stream_compaction.apply_boolean_mask(\n        plc.Table([col.plc_column for col in cols]),\n        mask_col.plc_column,\n    )\n  File \"pylibcudf/stream_compaction.pyx\", line 116, in pylibcudf.stream_compaction.apply_boolean_mask\n    cpdef Table apply_boolean_mask(\n    ^^^^^^^^^^^\n  File \"pylibcudf/stream_compaction.pyx\", line 144, in pylibcudf.stream_compaction.apply_boolean_mask\n    c_result = cpp_stream_compaction.apply_boolean_mask(\n    ^^^\nMemoryError: std::bad_alloc: out_of_memory: CUDA error (failed to allocate 239944208 bytes) at: /__w/rmm/rmm/cpp/include/rmm/mr/cuda_memory_resource.hpp:51: cudaErrorMemoryAllocation out of memory\n"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 7,
+    "total_input_tokens": 171578,
+    "total_output_tokens": 25024,
+    "total_tokens": 196602,
+    "last_round": {
+      "round": 7,
+      "status": "fail",
+      "input_tokens": 39523,
+      "output_tokens": 3591,
+      "total_tokens": 43114
+    },
+    "max_speedup": {
+      "value": null,
+      "round": null
+    },
+    "best_correct_ms": {
+      "value": null,
+      "round": null,
+      "speedup_vs_compile": null
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 11:14:28",
+    "finished_at": "2026-05-24 11:17:53",
+    "elapsed_seconds": 204.711
+  }
+}

@@ -1,0 +1,10 @@
+baseline eager=127.969ms compile=129.895ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8630 out=9489
+  at 56:11:
+round 2: status=fail correctness=error_run_candidate in=13842 out=5244
+  at 48:11:
+round 3: status=pass correctness=pass in=19054 out=5266
+  compile_ref=129.895ms candidate=119.132ms speedup=1.09x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/q21.py from round 3 (119.132ms, speedup=1.090x, best correct)
+---- q21 ---- finished 2026-05-24 07:30:46 (elapsed 3m 46.9s)
+

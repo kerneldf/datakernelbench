@@ -1,0 +1,17 @@
+baseline eager=13.262ms compile=12.966ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=10290 out=3037
+  run_query exceeded timed timeout: 110.7ms > 3×13.0ms=38.9ms (baseline_compile=13.0ms)
+round 2: status=fail correctness=error_run_candidate in=13475 out=2320
+  run_query exceeded timed timeout: 111.7ms > 3×13.0ms=38.9ms (baseline_compile=13.0ms)
+round 3: status=fail correctness=error_run_candidate in=15943 out=2346
+  run_query exceeded timed timeout: 112.0ms > 3×13.0ms=38.9ms (baseline_compile=13.0ms)
+round 4: status=no_speedup correctness=pass in=18437 out=1908
+  compile_ref=12.966ms candidate=25.466ms speedup=0.509x
+round 5: status=fail correctness=error_run_candidate in=20515 out=2683
+  run_query exceeded timed timeout: 111.3ms > 3×13.0ms=38.9ms (baseline_compile=13.0ms)
+round 6: status=fail correctness=error_run_candidate in=23346 out=2587
+  CUDA error: an illegal memory access was encountered
+CUDA illegal access in round 6 — stopping repair loop for q15
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/full/q15.py from round 4 (25.466ms, speedup=0.509x, best correct)
+---- q15 ---- finished 2026-05-24 01:36:04 (elapsed 3m 32.2s)
+

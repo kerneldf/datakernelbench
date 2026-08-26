@@ -1,0 +1,24 @@
+baseline eager=521.457ms compile=296.175ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8571 out=5103
+  name 'triton' is not defined
+round 2: status=fail correctness=mismatch_values in=12539 out=3157
+  table: 4 rows x 10 columns: ['l_returnflag', 'l_linestatus', 'sum_qty', 'sum_base_price', 'sum_disc_price', 'sum_charge', 'avg_qty', 'avg_price', 'avg_disc', 'count_order']
+round 3: status=fail correctness=mismatch_values in=15782 out=3128
+  table: 4 rows x 10 columns: ['l_returnflag', 'l_linestatus', 'sum_qty', 'sum_base_price', 'sum_disc_price', 'sum_charge', 'avg_qty', 'avg_price', 'avg_disc', 'count_order']
+round 4: status=no_speedup correctness=pass in=18995 out=4621
+  compile_ref=296.175ms candidate=521.197ms speedup=0.568x
+round 5: status=fail correctness=mismatch_values in=22101 out=3558
+  table: 4 rows x 10 columns: ['l_returnflag', 'l_linestatus', 'sum_qty', 'sum_base_price', 'sum_disc_price', 'sum_charge', 'avg_qty', 'avg_price', 'avg_disc', 'count_order']
+round 6: status=fail correctness=mismatch_values in=25275 out=3143
+  table: 4 rows x 10 columns: ['l_returnflag', 'l_linestatus', 'sum_qty', 'sum_base_price', 'sum_disc_price', 'sum_charge', 'avg_qty', 'avg_price', 'avg_disc', 'count_order']
+round 7: status=no_speedup correctness=pass in=28445 out=3413
+  compile_ref=296.175ms candidate=284.528ms speedup=1.041x
+round 8: status=no_speedup correctness=pass in=31343 out=3645
+  compile_ref=296.175ms candidate=517.161ms speedup=0.573x
+round 9: status=error_extract correctness=None in=34474 out=5670
+  Response hit max_output_tokens=16384 before a complete ```python ... ``` block (output truncated).
+round 10: status=error_extract correctness=None in=37058 out=3086
+  Response hit max_output_tokens=16384 before a complete ```python ... ``` block (output truncated).
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/triton/core/q01.py from round 7 (284.528ms, speedup=1.041x, best correct)
+---- q01 ---- finished 2026-05-24 11:04:28 (elapsed 5m 40.5s)
+

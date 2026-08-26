@@ -1,0 +1,16 @@
+baseline eager=61.622ms compile=61.660ms (from results/, reference for all rounds)
+round 1: status=no_speedup correctness=pass in=7847 out=8153
+  compile_ref=61.66ms candidate=60.245ms speedup=1.023x
+round 2: status=no_speedup correctness=pass in=10560 out=5416
+  compile_ref=61.66ms candidate=60.365ms speedup=1.021x
+round 3: status=no_speedup correctness=pass in=12590 out=3611
+  compile_ref=61.66ms candidate=59.296ms speedup=1.04x
+round 4: status=no_speedup correctness=pass in=14852 out=5801
+  compile_ref=61.66ms candidate=59.764ms speedup=1.032x
+round 5: status=fail correctness=error_run_candidate in=17181 out=5968
+  at 16:8:
+round 6: status=pass correctness=pass in=21060 out=3136
+  compile_ref=61.66ms candidate=58.577ms speedup=1.053x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/azure__gpt-5.5/triton/core/q13.py from round 6 (58.577ms, speedup=1.053x, best correct)
+---- q13 ---- finished 2026-05-24 11:26:11 (elapsed 9m 15.9s)
+

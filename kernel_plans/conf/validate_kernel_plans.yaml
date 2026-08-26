@@ -1,0 +1,28 @@
+defaults:
+  - _self_
+  - override hydra/job_logging: none
+  - override hydra/hydra_logging: none
+
+# Run dimensions (locate generated plans under outputs/kernel_plans/...)
+framework: cuda
+level: full
+benchmark: tpch
+scale_factor: 10
+gpu: null  # auto-detect H100/A100/V100 when null
+model: azure/gpt-5.5
+
+# Datasets to re-check against baseline torch (benchmarks/<bench>/data/<tag>/)
+datasets:
+  - sf1
+  - sf10_s42
+
+max_diffs: 5
+limit: null
+debug: false
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .
+  job:
+    chdir: false

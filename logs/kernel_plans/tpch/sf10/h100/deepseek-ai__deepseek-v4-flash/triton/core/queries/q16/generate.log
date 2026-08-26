@@ -1,0 +1,21 @@
+baseline eager=55.871ms compile=56.000ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=9122 out=2630
+  unexpected indent (q16.py, line 71)
+round 2: status=fail correctness=error_run_candidate in=12125 out=2525
+  at 29:19:
+round 3: status=fail correctness=error_run_candidate in=16616 out=1981
+  at 33:19:
+round 4: status=fail correctness=error_run_candidate in=20682 out=1997
+  run_query exceeded correctness timeout: 65000.3ms > max(1min, 20×56.0ms)=60000.0ms (baseline_compile=56.0ms)
+round 5: status=fail correctness=error_run_candidate in=22827 out=1921
+  run_query exceeded correctness timeout: 65000.3ms > max(1min, 20×56.0ms)=60000.0ms (baseline_compile=56.0ms)
+round 6: status=fail correctness=error_run_candidate in=24896 out=1776
+  run_query exceeded correctness timeout: 65000.2ms > max(1min, 20×56.0ms)=60000.0ms (baseline_compile=56.0ms)
+round 7: status=fail correctness=error_run_candidate in=26820 out=1650
+  dynamic_func() missing 1 required positional argument: 'BLOCK_SIZE'
+round 8: status=fail correctness=error_run_candidate in=29213 out=1650
+  std::bad_alloc: out_of_memory: CUDA error (failed to allocate 479888416 bytes) at: /tmp/pip-build-env-2ukpgnrr/normal/lib/python3.11/site-packages/librmm/include/rmm/mr/cuda_memory_resource.hpp:51: cudaErrorMemoryAllocation out of memory
+CUDA illegal access in round 8 — stopping repair loop for q16
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/core/q16.py from round 8 (latest, no correct output)
+---- q16 ---- finished 2026-05-24 11:43:13 (elapsed 6m 4.8s)
+

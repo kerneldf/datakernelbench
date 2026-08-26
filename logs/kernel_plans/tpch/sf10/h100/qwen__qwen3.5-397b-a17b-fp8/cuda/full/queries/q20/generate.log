@@ -1,0 +1,8 @@
+baseline eager=60.342ms compile=59.821ms (from results/, reference for all rounds)
+round 1: status=fail correctness=mismatch_rows in=9493 out=15387
+  table: 1804 rows x 2 columns: ['s_name', 's_address']
+round 2: status=pass correctness=pass in=12854 out=3645
+  compile_ref=59.821ms candidate=52.537ms speedup=1.139x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/q20.py from round 2 (52.537ms, speedup=1.139x, best correct)
+---- q20 ---- finished 2026-05-24 03:25:37 (elapsed 4m 30.7s)
+

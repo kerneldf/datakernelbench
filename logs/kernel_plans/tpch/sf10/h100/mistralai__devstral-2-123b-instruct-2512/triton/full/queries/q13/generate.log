@@ -1,0 +1,9 @@
+baseline eager=61.622ms compile=61.660ms (from results/, reference for all rounds)
+round 1: status=fail correctness=mismatch_rows in=8336 out=1400
+  table: 45 rows x 2 columns: ['c_count', 'custdist']
+round 2: status=fail correctness=error_run_candidate in=9866 out=1287
+  Fatal CUDA error encountered at: /__w/cudf/cudf/cpp/src/interop/to_arrow_host.cu:99: 710 cudaErrorAssert device-side assert triggered
+CUDA illegal access in round 2 — stopping repair loop for q13
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/full/q13.py from round 2 (latest, no correct output)
+---- q13 ---- finished 2026-05-24 07:28:06 (elapsed 58.8s)
+

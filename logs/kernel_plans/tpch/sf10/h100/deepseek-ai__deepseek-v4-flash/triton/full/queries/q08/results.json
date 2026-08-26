@@ -1,0 +1,84 @@
+{
+  "query": "q08",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 2,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/q08.py",
+  "baseline": {
+    "baseline_eager_ms": 62.009,
+    "baseline_eager_spread_ms": 1.545,
+    "baseline_compile_ms": 64.43,
+    "baseline_compile_spread_ms": 2.696,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_load_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 9286,
+        "output_tokens": 4194,
+        "total_tokens": 13480
+      },
+      "timing": null,
+      "message": "name 'tl' is not defined",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 690, in benchmark_candidate\n    candidate_mod = load_module_from_source(candidate_source, filename=f\"{query}.py\")\n  File \"/u/gok/code/DataKernelBench/kernel_plans/utils.py\", line 429, in load_module_from_source\n    spec.loader.exec_module(mod)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 1023, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/dkb_kernel_plan_f0yaw69v/q08.py\", line 83, in <module>\n    BLOCK_SIZE: tl.constexpr,\n                ^^\nNameError: name 'tl' is not defined\n"
+    },
+    {
+      "round": 2,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 13812,
+        "output_tokens": 2373,
+        "total_tokens": 16185
+      },
+      "timing": {
+        "baseline_eager_ms": 62.009,
+        "baseline_eager_spread_ms": 1.545,
+        "baseline_compile_ms": 64.43,
+        "baseline_compile_spread_ms": 2.696,
+        "candidate_ms": 50.824,
+        "candidate_spread_ms": 0.179,
+        "speedup_vs_eager": 1.22,
+        "speedup_vs_compile": 1.268,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_02.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 2,
+    "total_input_tokens": 23098,
+    "total_output_tokens": 6567,
+    "total_tokens": 29665,
+    "last_round": {
+      "round": 2,
+      "status": "pass",
+      "input_tokens": 13812,
+      "output_tokens": 2373,
+      "total_tokens": 16185
+    },
+    "max_speedup": {
+      "value": 1.268,
+      "round": 2
+    },
+    "best_correct_ms": {
+      "value": 50.824,
+      "round": 2,
+      "speedup_vs_compile": 1.268
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 01:46:13",
+    "finished_at": "2026-05-24 01:47:29",
+    "elapsed_seconds": 76.006
+  }
+}

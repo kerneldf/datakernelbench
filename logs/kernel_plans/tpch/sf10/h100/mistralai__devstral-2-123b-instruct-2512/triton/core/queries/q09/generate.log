@@ -1,0 +1,24 @@
+baseline eager=101.279ms compile=105.868ms (from results/, reference for all rounds)
+round 1: status=fail correctness=mismatch_values in=8719 out=1521
+  table: 175 rows x 3 columns: ['nation', 'o_year', 'sum_profit']
+round 2: status=fail correctness=mismatch_values in=10604 out=1528
+  table: 175 rows x 3 columns: ['nation', 'o_year', 'sum_profit']
+round 3: status=no_speedup correctness=pass in=12496 out=1481
+  compile_ref=105.868ms candidate=102.519ms speedup=1.033x
+round 4: status=fail correctness=error_run_candidate in=14147 out=1535
+  cannot access local variable 'profit_df' where it is not associated with a value
+round 5: status=fail correctness=error_run_candidate in=16191 out=1523
+  Found varying value lengths when all values must have the same length: {1, 3261613}
+round 6: status=no_speedup correctness=pass in=18433 out=1499
+  compile_ref=105.868ms candidate=105.22ms speedup=1.006x
+round 7: status=fail correctness=mismatch_values in=20101 out=1530
+  table: 175 rows x 3 columns: ['nation', 'o_year', 'sum_profit']
+round 8: status=no_speedup correctness=pass in=22080 out=1494
+  compile_ref=105.868ms candidate=104.822ms speedup=1.01x
+round 9: status=no_speedup correctness=pass in=23743 out=1498
+  compile_ref=105.868ms candidate=110.721ms speedup=0.956x
+round 10: status=fail correctness=error_load_candidate in=25411 out=1432
+  cannot assign to expression here. Maybe you meant '==' instead of '='? (q09.py, line 50)
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/core/q09.py from round 3 (102.519ms, speedup=1.033x, best correct)
+---- q09 ---- finished 2026-05-24 15:45:51 (elapsed 5m 0.1s)
+

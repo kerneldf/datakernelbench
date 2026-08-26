@@ -1,0 +1,8 @@
+baseline eager=101.279ms compile=105.868ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8561 out=1490
+  'out_ptr'
+round 2: status=pass correctness=pass in=11297 out=1482
+  compile_ref=105.868ms candidate=99.235ms speedup=1.067x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/full/q09.py from round 2 (99.235ms, speedup=1.067x, best correct)
+---- q09 ---- finished 2026-05-24 07:15:02 (elapsed 1m 0.5s)
+

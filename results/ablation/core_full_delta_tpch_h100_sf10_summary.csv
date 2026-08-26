@@ -1,0 +1,3 @@
+tier,cuda_mean_delta_full_minus_core,triton_mean_delta_full_minus_core
+top5,0.309,0.29
+bottom5,0.018,0.047

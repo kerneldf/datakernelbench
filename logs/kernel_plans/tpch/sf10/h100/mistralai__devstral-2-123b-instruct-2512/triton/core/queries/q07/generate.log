@@ -1,0 +1,24 @@
+baseline eager=46.062ms compile=46.615ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=10274 out=3109
+  name 'cudf' is not defined
+round 2: status=fail correctness=error_load_candidate in=13717 out=2241
+  unterminated triple-quoted string literal (detected at line 184) (q07.py, line 10)
+round 3: status=fail correctness=error_run_candidate in=16356 out=2487
+  at 28:8:
+round 4: status=fail correctness=error_run_candidate in=20551 out=2496
+  at 29:8:
+round 5: status=fail correctness=mismatch_rows in=24735 out=2476
+  table: 4 rows x 4 columns: ['supp_nation', 'cust_nation', 'l_year', 'revenue']
+round 6: status=fail correctness=mismatch_rows in=27349 out=2447
+  table: 4 rows x 4 columns: ['supp_nation', 'cust_nation', 'l_year', 'revenue']
+round 7: status=fail correctness=mismatch_values in=29934 out=2444
+  table: 4 rows x 4 columns: ['supp_nation', 'cust_nation', 'l_year', 'revenue']
+round 8: status=fail correctness=mismatch_values in=32726 out=2487
+  table: 4 rows x 4 columns: ['supp_nation', 'cust_nation', 'l_year', 'revenue']
+round 9: status=fail correctness=error_load_candidate in=35561 out=2652
+  invalid syntax (_q7_kernels.py, line 41)
+round 10: status=fail correctness=mismatch_values in=38742 out=2476
+  table: 4 rows x 4 columns: ['supp_nation', 'cust_nation', 'l_year', 'revenue']
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/core/q07.py from round 10 (latest, no correct output)
+---- q07 ---- finished 2026-05-24 15:39:02 (elapsed 7m 36.7s)
+

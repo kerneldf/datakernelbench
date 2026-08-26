@@ -1,0 +1,10 @@
+baseline eager=45.245ms compile=45.512ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=15217 out=5325
+  'r_regionkey'
+round 2: status=fail correctness=error_run_candidate in=21965 out=5155
+  run_query exceeded timed timeout: 201.7ms > 3×45.5ms=136.5ms (baseline_compile=45.5ms)
+round 3: status=pass correctness=pass in=27329 out=4856
+  compile_ref=45.512ms candidate=21.862ms speedup=2.082x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/full/q02.py from round 3 (21.862ms, speedup=2.082x, best correct)
+---- q02 ---- finished 2026-05-24 01:16:32 (elapsed 2m 13.2s)
+

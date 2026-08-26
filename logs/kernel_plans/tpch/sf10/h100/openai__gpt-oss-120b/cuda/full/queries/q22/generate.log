@@ -1,0 +1,12 @@
+baseline eager=20.644ms compile=22.816ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=8319 out=7058
+  Error building extension 'q22_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q22_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q22_cuda_hq30bay6/kernels.cu -o kernels.cuda.o 
+round 2: status=fail correctness=error_load_candidate in=15289 out=3716
+  /tmp/q22_cuda_emd7te5w/build/q22_cuda_ext_v1.so: undefined symbol: _ZNK2at6Tensor4itemImEET_v
+round 3: status=fail correctness=error_run_candidate in=19120 out=4475
+  expected scalar type Long but found UInt64
+round 4: status=pass correctness=pass in=22784 out=4794
+  compile_ref=22.816ms candidate=13.647ms speedup=1.672x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/full/q22.py from round 4 (13.647ms, speedup=1.672x, best correct)
+---- q22 ---- finished 2026-05-24 02:50:39 (elapsed 4m 32.0s)
+

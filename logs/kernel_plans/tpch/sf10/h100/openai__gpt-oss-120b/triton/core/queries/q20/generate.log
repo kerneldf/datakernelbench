@@ -1,0 +1,95 @@
+baseline eager=60.342ms compile=59.821ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8980 out=5837
+  Conflicting meta-parameters: BLOCK_SIZE. Make sure that you don't re-define auto-tuned symbols.
+round 2: status=fail correctness=error_run_candidate in=13407 out=3705
+  error encountered during parsing
+round 3: status=fail correctness=error_run_candidate in=18220 out=4615
+  error encountered during parsing
+round 4: status=fail correctness=error_run_candidate in=22947 out=4061
+  at 27:18:
+round 5: status=fail correctness=error_run_candidate in=28383 out=3824
+  error encountered during parsing
+round 6: status=fail correctness=error_run_candidate in=33105 out=3985
+  error encountered during parsing
+round 7: status=error_extract correctness=None in=37828 out=2316
+  Response hit max_output_tokens=16384 before a complete ```python ... ``` block (output truncated).
+round 8: status=error_extract correctness=None in=39435 out=709
+  Response hit max_output_tokens=16384 before a complete ```python ... ``` block (output truncated).
+round 9: status=error_extract correctness=None in=40058 out=86
+  Response hit max_output_tokens=16384 before a complete ```python ... ``` block (output truncated).
+LLM call failed for q20 round 10
+Traceback (most recent call last):
+
+  File "/u/gok/code/DataKernelBench/kernel_plans/generate_kernel_plans.py", line 1608, in <module>
+    main()
+    └ <function main at 0x14e1f039f740>
+
+  File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/hydra/main.py", line 94, in decorated_main
+    _run_hydra(
+    └ <function _run_hydra at 0x14e383207f60>
+  File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/hydra/_internal/utils.py", line 394, in _run_hydra
+    _run_app(
+    └ <function _run_app at 0x14e383240040>
+  File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/hydra/_internal/utils.py", line 457, in _run_app
+    run_and_report(
+    └ <function run_and_report at 0x14e383207ec0>
+  File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/hydra/_internal/utils.py", line 220, in run_and_report
+    return func()
+           └ <function _run_app.<locals>.<lambda> at 0x14e1f03afec0>
+  File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/hydra/_internal/utils.py", line 458, in <lambda>
+    lambda: hydra.run(
+            │     └ <function Hydra.run at 0x14e38312a980>
+            └ <hydra._internal.hydra.Hydra object at 0x14e1f03a6270>
+  File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/hydra/_internal/hydra.py", line 119, in run
+    ret = run_job(
+          └ <function run_job at 0x14e383206e80>
+  File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/hydra/core/utils.py", line 186, in run_job
+    ret.return_value = task_function(task_cfg)
+    │   │              │             └ {'query': 'q20', 'framework': 'triton', 'level': 'core', 'benchmark': 'tpch', 'scale_factor': 10, 'gpu': 'h100', 'llm_provide...
+    │   │              └ <function main at 0x14e1f039f6a0>
+    │   └ <property object at 0x14e3831c07c0>
+    └ JobReturn(overrides=['query=q20', 'gpu=h100', 'framework=triton', 'level=core', 'benchmark=tpch', 'scale_factor=10', 'llm_pro...
+
+  File "/u/gok/code/DataKernelBench/kernel_plans/generate_kernel_plans.py", line 1551, in main
+    generate_single_query(
+    └ <function generate_single_query at 0x14e1f039f240>
+
+  File "/u/gok/code/DataKernelBench/kernel_plans/generate_kernel_plans.py", line 975, in generate_single_query
+    best_code, summary = generate_one(
+                         └ <function generate_one at 0x14e1f039ef20>
+
+> File "/u/gok/code/DataKernelBench/kernel_plans/generate_kernel_plans.py", line 578, in generate_one
+    resp = llm_responses_create(
+           └ <function llm_responses_create at 0x14e1f038b740>
+
+  File "/u/gok/code/DataKernelBench/kernel_plans/utils.py", line 574, in llm_responses_create
+    return client.responses.create(
+           │      │         └ <function Responses.create at 0x14dfad8b6c00>
+           │      └ <openai.resources.responses.responses.Responses object at 0x14dfad95e7b0>
+           └ <openai.OpenAI object at 0x14e1f02ed550>
+
+  File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/openai/resources/responses/responses.py", line 920, in create
+    return self._post(
+           │    └ <bound method SyncAPIClient.post of <openai.OpenAI object at 0x14e1f02ed550>>
+           └ <openai.resources.responses.responses.Responses object at 0x14dfad95e7b0>
+  File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+           │    │          │    │       │        │            │                  └ openai.Stream[typing.Annotated[typing.Union[openai.types.responses.response_audio_delta_event.ResponseAudioDeltaEvent, openai...
+           │    │          │    │       │        │            └ False
+           │    │          │    │       │        └ FinalRequestOptions(method='post', url='/responses', params={}, headers=NOT_GIVEN, max_retries=NOT_GIVEN, timeout=NOT_GIVEN, ...
+           │    │          │    │       └ <class 'openai.types.responses.response.Response'>
+           │    │          │    └ <function SyncAPIClient.request at 0x14e1f0418180>
+           │    │          └ <openai.OpenAI object at 0x14e1f02ed550>
+           │    └ ~ResponseT
+           └ <function cast at 0x14e3837e99e0>
+  File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+          │    └ <function BaseClient._make_status_error_from_response at 0x14e1f060e660>
+          └ <openai.OpenAI object at 0x14e1f02ed550>
+
+openai.BadRequestError: Error code: 400 - {'error': {'message': 'The engine prompt length 40178 exceeds the max_model_len 40144. Please reduce prompt.', 'type': 'invalid_request_error', 'param': 'input', 'code': 400}}
+round 10: status=error_llm correctness=None in=None out=None
+  BadRequestError: Error code: 400 - {'error': {'message': 'The engine prompt length 40178 exceeds the max_model_len 40144. Please reduce prompt.', 'type': 'invalid_request_error', 'param': 'input', 'code': 400}}
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/triton/core/q20.py from round 6 (latest, no correct output)
+---- q20 ---- finished 2026-05-24 11:44:24 (elapsed 3m 7.8s)
+

@@ -1,0 +1,16 @@
+baseline eager=45.245ms compile=45.512ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=10004 out=2681
+  'out_ptr'
+round 2: status=fail correctness=error_run_candidate in=13891 out=2619
+  'out_ptr'
+round 3: status=fail correctness=error_run_candidate in=17714 out=2854
+  'out_ptr'
+round 4: status=fail correctness=error_run_candidate in=21772 out=2707
+  'out_ptr'
+round 5: status=fail correctness=error_run_candidate in=25685 out=2727
+  'out_ptr'
+round 6: status=pass correctness=pass in=29622 out=2620
+  compile_ref=45.512ms candidate=38.802ms speedup=1.173x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/core/q02.py from round 6 (38.802ms, speedup=1.173x, best correct)
+---- q02 ---- finished 2026-05-24 15:12:08 (elapsed 4m 56.7s)
+

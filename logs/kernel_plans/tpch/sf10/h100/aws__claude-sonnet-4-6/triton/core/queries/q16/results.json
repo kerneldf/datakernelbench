@@ -1,0 +1,97 @@
+{
+  "query": "q16",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 3,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/core/q16.py",
+  "baseline": {
+    "baseline_eager_ms": 55.871,
+    "baseline_eager_spread_ms": 1.079,
+    "baseline_compile_ms": 56.0,
+    "baseline_compile_spread_ms": 2.783,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 10429,
+        "output_tokens": 3472,
+        "total_tokens": 13901
+      },
+      "timing": null,
+      "message": "table: 27840 rows x 4 columns: ['p_brand', 'p_type', 'p_size', 'supplier_cnt']\nmismatched: 27840/111360 cells (25.0%) across 1/4 columns\n  supplier_cnt: 27840/27840 rows\n    row 0: baseline=np.int64(40)  candidate=np.int64(584760)\n    row 1: baseline=np.int64(56)  candidate=np.int64(818664)\n    row 2: baseline=np.int64(44)  candidate=np.int64(643236)\n    row 3: baseline=np.int64(40)  candidate=np.int64(584760)\n    row 4: baseline=np.int64(64)  candidate=np.int64(935616)\n    ... showing 5/27840 rows",
+      "py_file": "round_01.py"
+    },
+    {
+      "round": 2,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 14230,
+        "output_tokens": 3728,
+        "total_tokens": 17958
+      },
+      "timing": null,
+      "message": "table: 27840 rows x 4 columns: ['p_brand', 'p_type', 'p_size', 'supplier_cnt']\nmismatched: 27840/111360 cells (25.0%) across 1/4 columns\n  supplier_cnt: 27840/27840 rows\n    row 0: baseline=np.int64(40)  candidate=np.int64(598560)\n    row 1: baseline=np.int64(56)  candidate=np.int64(837984)\n    row 2: baseline=np.int64(44)  candidate=np.int64(658416)\n    row 3: baseline=np.int64(40)  candidate=np.int64(598560)\n    row 4: baseline=np.int64(64)  candidate=np.int64(957696)\n    ... showing 5/27840 rows",
+      "py_file": "round_02.py"
+    },
+    {
+      "round": 3,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 18287,
+        "output_tokens": 3271,
+        "total_tokens": 21558
+      },
+      "timing": {
+        "baseline_eager_ms": 55.871,
+        "baseline_eager_spread_ms": 1.079,
+        "baseline_compile_ms": 56.0,
+        "baseline_compile_spread_ms": 2.783,
+        "candidate_ms": 39.362,
+        "candidate_spread_ms": 36.019,
+        "speedup_vs_eager": 1.419,
+        "speedup_vs_compile": 1.423,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_03.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 3,
+    "total_input_tokens": 42946,
+    "total_output_tokens": 10471,
+    "total_tokens": 53417,
+    "last_round": {
+      "round": 3,
+      "status": "pass",
+      "input_tokens": 18287,
+      "output_tokens": 3271,
+      "total_tokens": 21558
+    },
+    "max_speedup": {
+      "value": 1.423,
+      "round": 3
+    },
+    "best_correct_ms": {
+      "value": 39.362,
+      "round": 3,
+      "speedup_vs_compile": 1.423
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 11:21:51",
+    "finished_at": "2026-05-24 11:24:31",
+    "elapsed_seconds": 160.82
+  }
+}

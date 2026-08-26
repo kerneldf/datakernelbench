@@ -1,0 +1,151 @@
+run started: 2026-05-24 06:28:12 resume=False
+gpu=h100 framework=triton level=full
+benchmark=tpch scale_factor=10
+llm_provider=rits model=Qwen/Qwen3.5-397B-A17B-FP8
+max_rounds=10 max_output_tokens=16384 min_speedup=1.05
+warmup=2 runs=5 max_diffs=5 limit=None load_baseline_timing=True
+baseline timing: using results/ (22 queries)
+baseline validation: using results/ (22 queries, 0 failed references — skip those)
+candidate timeouts: correctness+warmup=20× compile (floor 1min), timed=3× compile (-1=off), query_wall_timeout_min=15
+isolate_queries=True (fresh CUDA subprocess per query)
+ablation=drop_gpu_prompt (outputs/logs under ablations/drop_gpu_prompt/...)
+per-query details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/queries/<q>/generate.log
+
+---- per-query ----
+
+---- q01 ---- started 2026-05-24 06:28:12
+q01 results.json: 2 rounds passed=True incomplete=False
+---- q01 ---- parent waited 3m 16.7s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/queries/q01/generate.log)
+
+---- q02 ---- started 2026-05-24 06:31:29
+q02 results.json: 4 rounds passed=True incomplete=False
+---- q02 ---- parent waited 4m 7.7s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/queries/q02/generate.log)
+
+---- q03 ---- started 2026-05-24 06:35:36
+q03 results.json: 1 rounds passed=True incomplete=False
+---- q03 ---- parent waited 1m 31.8s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/queries/q03/generate.log)
+
+---- q04 ---- started 2026-05-24 06:37:08
+q04 results.json: 4 rounds passed=True incomplete=False
+---- q04 ---- parent waited 4m 21.7s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/queries/q04/generate.log)
+
+---- q05 ---- started 2026-05-24 06:41:30
+q05 results.json: 1 rounds passed=True incomplete=False
+---- q05 ---- parent waited 1m 35.6s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/queries/q05/generate.log)
+
+---- q06 ---- started 2026-05-24 06:43:06
+q06 results.json: 1 rounds passed=True incomplete=False
+---- q06 ---- parent waited 46.8s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/queries/q06/generate.log)
+
+---- q07 ---- started 2026-05-24 06:43:52
+q07 worker exited with code 1
+q07 results.json: 1 rounds passed=False incomplete=False
+---- q07 ---- parent waited 59.5s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/queries/q07/generate.log)
+
+---- q08 ---- started 2026-05-24 06:44:52
+q08 results.json: 4 rounds passed=True incomplete=False
+---- q08 ---- parent waited 4m 19.4s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/queries/q08/generate.log)
+
+---- q09 ---- started 2026-05-24 06:49:11
+q09 results.json: 4 rounds passed=True incomplete=False
+---- q09 ---- parent waited 4m 24.7s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/queries/q09/generate.log)
+
+---- q10 ---- started 2026-05-24 06:53:36
+q10 results.json: 2 rounds passed=True incomplete=False
+---- q10 ---- parent waited 4m 18.7s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/queries/q10/generate.log)
+
+---- q11 ---- started 2026-05-24 06:57:55
+q11 results.json: 2 rounds passed=True incomplete=False
+---- q11 ---- parent waited 3m 1.2s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/queries/q11/generate.log)
+
+---- q12 ---- started 2026-05-24 07:00:56
+q12 results.json: 1 rounds passed=True incomplete=False
+---- q12 ---- parent waited 1m 41.6s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/queries/q12/generate.log)
+
+---- q13 ---- started 2026-05-24 07:02:38
+q13 worker exited with code 1
+q13 results.json: 10 rounds passed=False incomplete=False
+---- q13 ---- parent waited 7m 44.1s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/queries/q13/generate.log)
+
+---- q14 ---- started 2026-05-24 07:10:22
+q14 results.json: 1 rounds passed=True incomplete=False
+---- q14 ---- parent waited 2m 14.4s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/queries/q14/generate.log)
+
+---- q15 ---- started 2026-05-24 07:12:36
+q15 results.json: 1 rounds passed=True incomplete=False
+---- q15 ---- parent waited 2m 9.9s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/queries/q15/generate.log)
+
+---- q16 ---- started 2026-05-24 07:14:46
+q16 results.json: 1 rounds passed=True incomplete=False
+---- q16 ---- parent waited 1m 19.8s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/queries/q16/generate.log)
+
+---- q17 ---- started 2026-05-24 07:16:06
+q17 results.json: 2 rounds passed=True incomplete=False
+---- q17 ---- parent waited 2m 20.6s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/queries/q17/generate.log)
+
+---- q18 ---- started 2026-05-24 07:18:26
+q18 worker exited with code 1
+q18 results.json: 5 rounds passed=False incomplete=False
+---- q18 ---- parent waited 4m 2.2s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/queries/q18/generate.log)
+
+---- q19 ---- started 2026-05-24 07:22:28
+q19 results.json: 2 rounds passed=True incomplete=False
+---- q19 ---- parent waited 2m 41.1s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/queries/q19/generate.log)
+
+---- q20 ---- started 2026-05-24 07:25:10
+q20 worker exited with code 1
+q20 results.json: 1 rounds passed=False incomplete=False
+---- q20 ---- parent waited 2m 16.4s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/queries/q20/generate.log)
+
+---- q21 ---- started 2026-05-24 07:27:26
+q21 results.json: 2 rounds passed=True incomplete=False
+---- q21 ---- parent waited 3m 10.7s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/queries/q21/generate.log)
+
+---- q22 ---- started 2026-05-24 07:30:37
+q22 results.json: 2 rounds passed=True incomplete=False
+---- q22 ---- parent waited 4m 52.7s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/queries/q22/generate.log)
+
+run finished: 2026-05-24 07:35:29 (elapsed 1h 7m 17.3s)
+---- summary ----
+
+queries total: 22
+passed (correct + speedup): 18/22 — q01, q02, q03, q04, q05, q06, q08, q09, q10, q11, q12, q14, q15, q16, q17, q19, q21, q22
+correct below min speedup: 1/22 — q13
+failed: 3/22 — q07, q18, q20
+written (best correct, else latest): 22
+total tokens: 1012186
+
+log: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/generate_kernel_plans.log
+json: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/generate_kernel_plans.json
+outputs: /u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full
+
+per-query overview:
+  query  passed  correct  rounds  tokens  best_speedup  best_ms
+    q01    True     True       2   35959         1.851  160.007
+    q02    True     True       4   81637         1.843   24.698
+    q03    True     True       1   14605         1.232   66.249
+    q04    True     True       4   75275         1.148   43.805
+    q05    True     True       1   15282         1.207   65.619
+    q06    True     True       1   10304         1.694    5.711
+    q07   False    False       1   14195           NaN      NaN
+    q08    True     True       4   83000         1.267   50.834
+    q09    True     True       4   68532         1.097   96.490
+    q10    True     True       2   39715         1.302   55.542
+    q11    True     True       2   34261         2.078   12.736
+    q12    True     True       1   15223         1.145   87.191
+    q13   False     True      10  215996         1.035   59.576
+    q14    True     True       1   17989         1.059   82.923
+    q15    True     True       1   18646         1.370    9.466
+    q16    True     True       1   13902         1.374   40.750
+    q17    True     True       2   28769         1.348    6.496
+    q18   False    False       5   98312           NaN      NaN
+    q19    True     True       2   32355         1.603   42.788
+    q20   False    False       1   20577           NaN      NaN
+    q21    True     True       2   34716         1.121  115.896
+    q22    True     True       2   42936         2.045   11.157
+
+best speedup vs compile — distribution (non-null best_speedup only):
+                     cohort  count  mean   std   min   25%   50%   75%   max
+  queries with best_speedup   19.0 1.412 0.337 1.035 1.146 1.302 1.648 2.078
+
+overall_speedup_vs_torch_compile: 1.291x (22 queries; below min speedup or no candidate time → torch.compile baseline)

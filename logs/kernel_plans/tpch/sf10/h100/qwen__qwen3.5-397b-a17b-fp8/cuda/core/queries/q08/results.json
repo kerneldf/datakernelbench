@@ -1,0 +1,84 @@
+{
+  "query": "q08",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 2,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/core/q08.py",
+  "baseline": {
+    "baseline_eager_ms": 62.009,
+    "baseline_eager_spread_ms": 1.545,
+    "baseline_compile_ms": 64.43,
+    "baseline_compile_spread_ms": 2.696,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 9397,
+        "output_tokens": 6691,
+        "total_tokens": 16088
+      },
+      "timing": null,
+      "message": "year_idx must be int32",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_zqy5eywn/q08.py\", line 252, in run_query\n    years_t, mkt_share_t = _query_core(o_year_t, volume_t, is_brazil_t)\n                           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/dkb_kernel_plan_zqy5eywn/q08.py\", line 148, in _query_core\n    sum_brazil, sum_total = _launch_q8(inv, volume, is_brazil, num_groups)\n                            ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/dkb_kernel_plan_zqy5eywn/q08.py\", line 116, in _launch_q8\n    results = _EXT.q8_launcher(year_idx, volume, is_brazil, num_groups)\nRuntimeError: year_idx must be int32\n"
+    },
+    {
+      "round": 2,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 12656,
+        "output_tokens": 2847,
+        "total_tokens": 15503
+      },
+      "timing": {
+        "baseline_eager_ms": 62.009,
+        "baseline_eager_spread_ms": 1.545,
+        "baseline_compile_ms": 64.43,
+        "baseline_compile_spread_ms": 2.696,
+        "candidate_ms": 51.495,
+        "candidate_spread_ms": 3.41,
+        "speedup_vs_eager": 1.204,
+        "speedup_vs_compile": 1.251,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_02.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 2,
+    "total_input_tokens": 22053,
+    "total_output_tokens": 9538,
+    "total_tokens": 31591,
+    "last_round": {
+      "round": 2,
+      "status": "pass",
+      "input_tokens": 12656,
+      "output_tokens": 2847,
+      "total_tokens": 15503
+    },
+    "max_speedup": {
+      "value": 1.251,
+      "round": 2
+    },
+    "best_correct_ms": {
+      "value": 51.495,
+      "round": 2,
+      "speedup_vs_compile": 1.251
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 11:27:31",
+    "finished_at": "2026-05-24 11:30:43",
+    "elapsed_seconds": 191.703
+  }
+}

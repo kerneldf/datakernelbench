@@ -1,0 +1,16 @@
+baseline eager=77.306ms compile=81.628ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=9420 out=4138
+  Error building extension 'q3_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q3_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q3_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q3_cuda_74mo1tjx/_q3_kernels.cu -o _q3_kernels.cuda.o 
+round 2: status=fail correctness=error_load_candidate in=19342 out=4414
+  Error building extension 'q3_cuda_ext_v1': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q3_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q3_cuda_ext_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q3_cuda_noon3s77/_q3_kernels.cu -o _q3_kernels.cuda.o 
+round 3: status=fail correctness=error_load_candidate in=26246 out=3363
+  Error building extension 'q3_cuda_ext_v2': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q3_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q3_cuda_ext_v2 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q3_cuda_gzyrmu9i/_q3_kernels.cu -o _q3_kernels.cuda.o 
+round 4: status=fail correctness=error_run_candidate in=32099 out=3212
+  run_query exceeded timed timeout: 1757.9ms > 3×81.6ms=244.9ms (baseline_compile=81.6ms)
+round 5: status=fail correctness=error_run_candidate in=35453 out=3194
+  run_query exceeded timed timeout: 1762.7ms > 3×81.6ms=244.9ms (baseline_compile=81.6ms)
+round 6: status=pass correctness=pass in=38789 out=3366
+  compile_ref=81.628ms candidate=67.926ms speedup=1.202x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/cuda/core/q03.py from round 6 (67.926ms, speedup=1.202x, best correct)
+---- q03 ---- finished 2026-05-24 11:18:56 (elapsed 6m 56.2s)
+

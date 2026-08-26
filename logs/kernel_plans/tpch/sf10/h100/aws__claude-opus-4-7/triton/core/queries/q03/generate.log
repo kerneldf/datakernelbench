@@ -1,0 +1,7 @@
+baseline eager=77.306ms compile=81.628ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=14288 out=4724
+  Triton Error [CUDA]: an illegal memory access was encountered
+CUDA illegal access in round 1 — stopping repair loop for q03
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/q03.py from round 1 (latest, no correct output)
+---- q03 ---- finished 2026-05-24 10:58:49 (elapsed 38.8s)
+

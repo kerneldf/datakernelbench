@@ -1,0 +1,24 @@
+baseline eager=61.622ms compile=61.660ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=7908 out=3945
+  Conflicting meta-parameters: BLOCK_SIZE. Make sure that you don't re-define auto-tuned symbols.
+round 2: status=fail correctness=error_run_candidate in=10385 out=1894
+  at 13:10:
+round 3: status=no_speedup correctness=pass in=13704 out=1803
+  compile_ref=61.66ms candidate=59.236ms speedup=1.041x
+round 4: status=no_speedup correctness=pass in=15347 out=2538
+  compile_ref=61.66ms candidate=59.145ms speedup=1.043x
+round 5: status=fail correctness=error_run_candidate in=16959 out=1971
+  run_query exceeded timed timeout: 275.4ms > 3×61.7ms=185.0ms (baseline_compile=61.7ms)
+round 6: status=no_speedup correctness=pass in=18483 out=2342
+  compile_ref=61.66ms candidate=59.219ms speedup=1.041x
+round 7: status=fail correctness=mismatch_values in=19906 out=2163
+  table: 45 rows x 2 columns: ['c_count', 'custdist']
+round 8: status=no_speedup correctness=pass in=21288 out=1536
+  compile_ref=61.66ms candidate=59.448ms speedup=1.037x
+round 9: status=fail correctness=error_run_candidate in=22492 out=2013
+  DataFrame object has no attribute _obj
+round 10: status=no_speedup correctness=pass in=24484 out=1912
+  compile_ref=61.66ms candidate=59.48ms speedup=1.037x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/triton/core/q13.py from round 4 (59.145ms, speedup=1.043x, best correct)
+---- q13 ---- finished 2026-05-24 11:27:51 (elapsed 2m 34.9s)
+

@@ -1,0 +1,12 @@
+baseline eager=101.279ms compile=105.868ms (from results/, reference for all rounds)
+round 1: status=fail correctness=mismatch_values in=13210 out=3587
+  table: 175 rows x 3 columns: ['nation', 'o_year', 'sum_profit']
+round 2: status=fail correctness=mismatch_values in=17256 out=2948
+  table: 175 rows x 3 columns: ['nation', 'o_year', 'sum_profit']
+round 3: status=fail correctness=mismatch_values in=20660 out=3073
+  table: 175 rows x 3 columns: ['nation', 'o_year', 'sum_profit']
+round 4: status=pass correctness=pass in=24191 out=3341
+  compile_ref=105.868ms candidate=70.601ms speedup=1.5x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/full/q09.py from round 4 (70.601ms, speedup=1.500x, best correct)
+---- q09 ---- finished 2026-05-24 01:25:05 (elapsed 2m 8.0s)
+

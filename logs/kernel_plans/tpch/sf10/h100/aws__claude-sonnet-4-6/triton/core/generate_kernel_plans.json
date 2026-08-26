@@ -1,0 +1,2236 @@
+{
+  "gpu": "h100",
+  "framework": "triton",
+  "level": "core",
+  "benchmark": "tpch",
+  "scale_factor": 10,
+  "llm_provider": "litellm",
+  "model": "aws/claude-sonnet-4-6",
+  "max_rounds": 10,
+  "max_output_tokens": 16384,
+  "min_speedup": 1.05,
+  "resume": false,
+  "timing": {
+    "started_at": "2026-05-24 10:53:49",
+    "finished_at": "2026-05-24 11:40:17",
+    "elapsed_seconds": 2788.218
+  },
+  "aggregate": {
+    "total_input_tokens": 760993,
+    "total_output_tokens": 146641,
+    "passed": 19,
+    "written": 22,
+    "total_tokens": 907634,
+    "summary": {
+      "queries_total": 22,
+      "passed": 19,
+      "correct_below_speedup": 1,
+      "failed": 2,
+      "passed_queries": [
+        "q01",
+        "q02",
+        "q04",
+        "q05",
+        "q06",
+        "q07",
+        "q08",
+        "q09",
+        "q10",
+        "q11",
+        "q12",
+        "q14",
+        "q15",
+        "q16",
+        "q17",
+        "q18",
+        "q19",
+        "q20",
+        "q22"
+      ],
+      "correct_below_speedup_queries": [
+        "q13"
+      ],
+      "failed_queries": [
+        "q03",
+        "q21"
+      ],
+      "overview": [
+        {
+          "query": "q01",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 15147,
+          "best_speedup": 1.396,
+          "best_ms": 212.231
+        },
+        {
+          "query": "q02",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 15434,
+          "best_speedup": 1.179,
+          "best_ms": 38.602
+        },
+        {
+          "query": "q03",
+          "passed": false,
+          "correct": false,
+          "rounds": 1,
+          "tokens": 15101,
+          "best_speedup": null,
+          "best_ms": null
+        },
+        {
+          "query": "q04",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 13565,
+          "best_speedup": 1.348,
+          "best_ms": 37.322
+        },
+        {
+          "query": "q05",
+          "passed": true,
+          "correct": true,
+          "rounds": 2,
+          "tokens": 29389,
+          "best_speedup": 1.214,
+          "best_ms": 65.266
+        },
+        {
+          "query": "q06",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 11776,
+          "best_speedup": 1.711,
+          "best_ms": 5.655
+        },
+        {
+          "query": "q07",
+          "passed": true,
+          "correct": true,
+          "rounds": 2,
+          "tokens": 34950,
+          "best_speedup": 1.172,
+          "best_ms": 39.759
+        },
+        {
+          "query": "q08",
+          "passed": true,
+          "correct": true,
+          "rounds": 2,
+          "tokens": 33089,
+          "best_speedup": 1.196,
+          "best_ms": 53.89
+        },
+        {
+          "query": "q09",
+          "passed": true,
+          "correct": true,
+          "rounds": 2,
+          "tokens": 27233,
+          "best_speedup": 1.079,
+          "best_ms": 98.135
+        },
+        {
+          "query": "q10",
+          "passed": true,
+          "correct": true,
+          "rounds": 3,
+          "tokens": 49687,
+          "best_speedup": 1.288,
+          "best_ms": 56.178
+        },
+        {
+          "query": "q11",
+          "passed": true,
+          "correct": true,
+          "rounds": 2,
+          "tokens": 26554,
+          "best_speedup": 1.934,
+          "best_ms": 13.678
+        },
+        {
+          "query": "q12",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 13817,
+          "best_speedup": 1.132,
+          "best_ms": 88.156
+        },
+        {
+          "query": "q13",
+          "passed": false,
+          "correct": true,
+          "rounds": 10,
+          "tokens": 257066,
+          "best_speedup": 1.048,
+          "best_ms": 58.831
+        },
+        {
+          "query": "q14",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 12093,
+          "best_speedup": 1.064,
+          "best_ms": 82.592
+        },
+        {
+          "query": "q15",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 13495,
+          "best_speedup": 1.303,
+          "best_ms": 9.949
+        },
+        {
+          "query": "q16",
+          "passed": true,
+          "correct": true,
+          "rounds": 3,
+          "tokens": 53417,
+          "best_speedup": 1.423,
+          "best_ms": 39.362
+        },
+        {
+          "query": "q17",
+          "passed": true,
+          "correct": true,
+          "rounds": 2,
+          "tokens": 29335,
+          "best_speedup": 1.337,
+          "best_ms": 6.549
+        },
+        {
+          "query": "q18",
+          "passed": true,
+          "correct": true,
+          "rounds": 7,
+          "tokens": 179438,
+          "best_speedup": 1.517,
+          "best_ms": 13.967
+        },
+        {
+          "query": "q19",
+          "passed": true,
+          "correct": true,
+          "rounds": 2,
+          "tokens": 32469,
+          "best_speedup": 1.217,
+          "best_ms": 56.377
+        },
+        {
+          "query": "q20",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 15238,
+          "best_speedup": 1.166,
+          "best_ms": 51.304
+        },
+        {
+          "query": "q21",
+          "passed": false,
+          "correct": false,
+          "rounds": 1,
+          "tokens": 14847,
+          "best_speedup": null,
+          "best_ms": null
+        },
+        {
+          "query": "q22",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 14494,
+          "best_speedup": 1.887,
+          "best_ms": 12.094
+        }
+      ],
+      "distribution": [
+        {
+          "cohort": "queries with best_speedup",
+          "count": 20.0,
+          "mean": 1.331,
+          "std": 0.256,
+          "min": 1.048,
+          "25%": 1.17,
+          "50%": 1.252,
+          "75%": 1.403,
+          "max": 1.934
+        }
+      ],
+      "overall_speedup_vs_torch_compile": 1.202,
+      "suite_timing": {
+        "query_count": 22,
+        "compile_total_ms": 1507.58,
+        "effective_total_ms": 1254.249
+      }
+    }
+  },
+  "queries": {
+    "q01": {
+      "query": "q01",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/core/q01.py",
+      "baseline": {
+        "baseline_eager_ms": 521.457,
+        "baseline_eager_spread_ms": 6.784,
+        "baseline_compile_ms": 296.175,
+        "baseline_compile_spread_ms": 31.54,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 10859,
+            "output_tokens": 4288,
+            "total_tokens": 15147
+          },
+          "timing": {
+            "baseline_eager_ms": 521.457,
+            "baseline_eager_spread_ms": 6.784,
+            "baseline_compile_ms": 296.175,
+            "baseline_compile_spread_ms": 31.54,
+            "candidate_ms": 212.231,
+            "candidate_spread_ms": 10.043,
+            "speedup_vs_eager": 2.457,
+            "speedup_vs_compile": 1.396,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 10859,
+        "total_output_tokens": 4288,
+        "total_tokens": 15147,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 10859,
+          "output_tokens": 4288,
+          "total_tokens": 15147
+        },
+        "max_speedup": {
+          "value": 1.396,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 212.231,
+          "round": 1,
+          "speedup_vs_compile": 1.396
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 10:54:00",
+        "finished_at": "2026-05-24 10:55:23",
+        "elapsed_seconds": 83.4
+      }
+    },
+    "q02": {
+      "query": "q02",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/core/q02.py",
+      "baseline": {
+        "baseline_eager_ms": 45.245,
+        "baseline_eager_spread_ms": 0.604,
+        "baseline_compile_ms": 45.512,
+        "baseline_compile_spread_ms": 1.851,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 11668,
+            "output_tokens": 3766,
+            "total_tokens": 15434
+          },
+          "timing": {
+            "baseline_eager_ms": 45.245,
+            "baseline_eager_spread_ms": 0.604,
+            "baseline_compile_ms": 45.512,
+            "baseline_compile_spread_ms": 1.851,
+            "candidate_ms": 38.602,
+            "candidate_spread_ms": 3.856,
+            "speedup_vs_eager": 1.172,
+            "speedup_vs_compile": 1.179,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 11668,
+        "total_output_tokens": 3766,
+        "total_tokens": 15434,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 11668,
+          "output_tokens": 3766,
+          "total_tokens": 15434
+        },
+        "max_speedup": {
+          "value": 1.179,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 38.602,
+          "round": 1,
+          "speedup_vs_compile": 1.179
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 10:55:39",
+        "finished_at": "2026-05-24 10:56:34",
+        "elapsed_seconds": 54.872
+      }
+    },
+    "q03": {
+      "query": "q03",
+      "passed": false,
+      "correct": false,
+      "output_source": "latest",
+      "output_round": 1,
+      "final_status": "fail",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/core/q03.py",
+      "baseline": {
+        "baseline_eager_ms": 77.306,
+        "baseline_eager_spread_ms": 2.03,
+        "baseline_compile_ms": 81.628,
+        "baseline_compile_spread_ms": 47.221,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "fail",
+          "correctness": "error_run_candidate",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 10749,
+            "output_tokens": 4352,
+            "total_tokens": 15101
+          },
+          "timing": null,
+          "message": "CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n",
+          "py_file": "round_01.py",
+          "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_qp7vqii4/q03.py\", line 295, in run_query\n    lk_t, rev_t, od_t, sp_t = _query_core(\n                              ~~~~~~~~~~~^\n        torch.as_tensor(col[\"l_orderkey\"].to_cupy(), dtype=torch.int64),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<7 lines>...\n        int(top_n),\n        ^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan_qp7vqii4/q03.py\", line 190, in _query_core\n    lk, rev, od, sp = _launch_filter_project(\n                      ~~~~~~~~~~~~~~~~~~~~~~^\n        l_orderkey,\n        ^^^^^^^^^^^\n    ...<6 lines>...\n        orderdate_hi_days,\n        ^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan_qp7vqii4/q03.py\", line 132, in _launch_filter_project\n    _K._q3_filter_project_kernel[grid](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        l_orderkey,\n        ^^^^^^^^^^^\n    ...<12 lines>...\n        n,\n        ^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 164, in _bench\n    return self.do_bench(kernel_call, quantiles=(0.5, 0.2, 0.8))\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/testing.py\", line 184, in do_bench\n    start_event[i].record()\n    ~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/cuda/streams.py\", line 209, in record\n    super().record(stream)\n    ~~~~~~~~~~~~~~^^^^^^^^\ntorch.AcceleratorError: CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n\n"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 10749,
+        "total_output_tokens": 4352,
+        "total_tokens": 15101,
+        "last_round": {
+          "round": 1,
+          "status": "fail",
+          "input_tokens": 10749,
+          "output_tokens": 4352,
+          "total_tokens": 15101
+        },
+        "max_speedup": {
+          "value": null,
+          "round": null
+        },
+        "best_correct_ms": {
+          "value": null,
+          "round": null,
+          "speedup_vs_compile": null
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 10:56:47",
+        "finished_at": "2026-05-24 10:57:49",
+        "elapsed_seconds": 61.22
+      }
+    },
+    "q04": {
+      "query": "q04",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/core/q04.py",
+      "baseline": {
+        "baseline_eager_ms": 48.305,
+        "baseline_eager_spread_ms": 4.006,
+        "baseline_compile_ms": 50.3,
+        "baseline_compile_spread_ms": 2.304,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 10189,
+            "output_tokens": 3376,
+            "total_tokens": 13565
+          },
+          "timing": {
+            "baseline_eager_ms": 48.305,
+            "baseline_eager_spread_ms": 4.006,
+            "baseline_compile_ms": 50.3,
+            "baseline_compile_spread_ms": 2.304,
+            "candidate_ms": 37.322,
+            "candidate_spread_ms": 5.254,
+            "speedup_vs_eager": 1.294,
+            "speedup_vs_compile": 1.348,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 10189,
+        "total_output_tokens": 3376,
+        "total_tokens": 13565,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 10189,
+          "output_tokens": 3376,
+          "total_tokens": 13565
+        },
+        "max_speedup": {
+          "value": 1.348,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 37.322,
+          "round": 1,
+          "speedup_vs_compile": 1.348
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 10:58:01",
+        "finished_at": "2026-05-24 10:58:56",
+        "elapsed_seconds": 54.186
+      }
+    },
+    "q05": {
+      "query": "q05",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 2,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/core/q05.py",
+      "baseline": {
+        "baseline_eager_ms": 74.967,
+        "baseline_eager_spread_ms": 1.598,
+        "baseline_compile_ms": 79.207,
+        "baseline_compile_spread_ms": 5.05,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "fail",
+          "correctness": "error_run_candidate",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 10444,
+            "output_tokens": 2807,
+            "total_tokens": 13251
+          },
+          "timing": null,
+          "message": "run_query exceeded timed timeout: 418.3ms > 3\u00d779.2ms=237.6ms (baseline_compile=79.2ms)",
+          "py_file": "round_01.py"
+        },
+        {
+          "round": 2,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 13399,
+            "output_tokens": 2739,
+            "total_tokens": 16138
+          },
+          "timing": {
+            "baseline_eager_ms": 74.967,
+            "baseline_eager_spread_ms": 1.598,
+            "baseline_compile_ms": 79.207,
+            "baseline_compile_spread_ms": 5.05,
+            "candidate_ms": 65.266,
+            "candidate_spread_ms": 35.303,
+            "speedup_vs_eager": 1.149,
+            "speedup_vs_compile": 1.214,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_02.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 2,
+        "total_input_tokens": 23843,
+        "total_output_tokens": 5546,
+        "total_tokens": 29389,
+        "last_round": {
+          "round": 2,
+          "status": "pass",
+          "input_tokens": 13399,
+          "output_tokens": 2739,
+          "total_tokens": 16138
+        },
+        "max_speedup": {
+          "value": 1.214,
+          "round": 2
+        },
+        "best_correct_ms": {
+          "value": 65.266,
+          "round": 2,
+          "speedup_vs_compile": 1.214
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 10:59:10",
+        "finished_at": "2026-05-24 11:01:43",
+        "elapsed_seconds": 152.592
+      }
+    },
+    "q06": {
+      "query": "q06",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/core/q06.py",
+      "baseline": {
+        "baseline_eager_ms": 10.15,
+        "baseline_eager_spread_ms": 0.903,
+        "baseline_compile_ms": 9.674,
+        "baseline_compile_spread_ms": 0.871,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 9640,
+            "output_tokens": 2136,
+            "total_tokens": 11776
+          },
+          "timing": {
+            "baseline_eager_ms": 10.15,
+            "baseline_eager_spread_ms": 0.903,
+            "baseline_compile_ms": 9.674,
+            "baseline_compile_spread_ms": 0.871,
+            "candidate_ms": 5.655,
+            "candidate_spread_ms": 0.095,
+            "speedup_vs_eager": 1.795,
+            "speedup_vs_compile": 1.711,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 9640,
+        "total_output_tokens": 2136,
+        "total_tokens": 11776,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 9640,
+          "output_tokens": 2136,
+          "total_tokens": 11776
+        },
+        "max_speedup": {
+          "value": 1.711,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 5.655,
+          "round": 1,
+          "speedup_vs_compile": 1.711
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:02:07",
+        "finished_at": "2026-05-24 11:02:42",
+        "elapsed_seconds": 35.13
+      }
+    },
+    "q07": {
+      "query": "q07",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 2,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/core/q07.py",
+      "baseline": {
+        "baseline_eager_ms": 46.062,
+        "baseline_eager_spread_ms": 1.909,
+        "baseline_compile_ms": 46.615,
+        "baseline_compile_spread_ms": 5.328,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "fail",
+          "correctness": "error_run_candidate",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 11757,
+            "output_tokens": 4053,
+            "total_tokens": 15810
+          },
+          "timing": null,
+          "message": "run_query exceeded timed timeout: 282.1ms > 3\u00d746.6ms=139.8ms (baseline_compile=46.6ms)",
+          "py_file": "round_01.py"
+        },
+        {
+          "round": 2,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 15958,
+            "output_tokens": 3182,
+            "total_tokens": 19140
+          },
+          "timing": {
+            "baseline_eager_ms": 46.062,
+            "baseline_eager_spread_ms": 1.909,
+            "baseline_compile_ms": 46.615,
+            "baseline_compile_spread_ms": 5.328,
+            "candidate_ms": 39.759,
+            "candidate_spread_ms": 0.451,
+            "speedup_vs_eager": 1.159,
+            "speedup_vs_compile": 1.172,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_02.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 2,
+        "total_input_tokens": 27715,
+        "total_output_tokens": 7235,
+        "total_tokens": 34950,
+        "last_round": {
+          "round": 2,
+          "status": "pass",
+          "input_tokens": 15958,
+          "output_tokens": 3182,
+          "total_tokens": 19140
+        },
+        "max_speedup": {
+          "value": 1.172,
+          "round": 2
+        },
+        "best_correct_ms": {
+          "value": 39.759,
+          "round": 2,
+          "speedup_vs_compile": 1.172
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:02:59",
+        "finished_at": "2026-05-24 11:05:01",
+        "elapsed_seconds": 121.307
+      }
+    },
+    "q08": {
+      "query": "q08",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 2,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/core/q08.py",
+      "baseline": {
+        "baseline_eager_ms": 62.009,
+        "baseline_eager_spread_ms": 1.545,
+        "baseline_compile_ms": 64.43,
+        "baseline_compile_spread_ms": 2.696,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "fail",
+          "correctness": "error_run_candidate",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 10810,
+            "output_tokens": 4061,
+            "total_tokens": 14871
+          },
+          "timing": null,
+          "message": "run_query exceeded timed timeout: 266.1ms > 3\u00d764.4ms=193.3ms (baseline_compile=64.4ms)",
+          "py_file": "round_01.py"
+        },
+        {
+          "round": 2,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 15019,
+            "output_tokens": 3199,
+            "total_tokens": 18218
+          },
+          "timing": {
+            "baseline_eager_ms": 62.009,
+            "baseline_eager_spread_ms": 1.545,
+            "baseline_compile_ms": 64.43,
+            "baseline_compile_spread_ms": 2.696,
+            "candidate_ms": 53.89,
+            "candidate_spread_ms": 4.297,
+            "speedup_vs_eager": 1.151,
+            "speedup_vs_compile": 1.196,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_02.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 2,
+        "total_input_tokens": 25829,
+        "total_output_tokens": 7260,
+        "total_tokens": 33089,
+        "last_round": {
+          "round": 2,
+          "status": "pass",
+          "input_tokens": 15019,
+          "output_tokens": 3199,
+          "total_tokens": 18218
+        },
+        "max_speedup": {
+          "value": 1.196,
+          "round": 2
+        },
+        "best_correct_ms": {
+          "value": 53.89,
+          "round": 2,
+          "speedup_vs_compile": 1.196
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:05:10",
+        "finished_at": "2026-05-24 11:06:56",
+        "elapsed_seconds": 105.792
+      }
+    },
+    "q09": {
+      "query": "q09",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 2,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/core/q09.py",
+      "baseline": {
+        "baseline_eager_ms": 101.279,
+        "baseline_eager_spread_ms": 3.426,
+        "baseline_compile_ms": 105.868,
+        "baseline_compile_spread_ms": 7.777,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "fail",
+          "correctness": "error_run_candidate",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 10072,
+            "output_tokens": 2489,
+            "total_tokens": 12561
+          },
+          "timing": null,
+          "message": "run_query exceeded timed timeout: 318.0ms > 3\u00d7105.9ms=317.6ms (baseline_compile=105.9ms)",
+          "py_file": "round_01.py"
+        },
+        {
+          "round": 2,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 12709,
+            "output_tokens": 1963,
+            "total_tokens": 14672
+          },
+          "timing": {
+            "baseline_eager_ms": 101.279,
+            "baseline_eager_spread_ms": 3.426,
+            "baseline_compile_ms": 105.868,
+            "baseline_compile_spread_ms": 7.777,
+            "candidate_ms": 98.135,
+            "candidate_spread_ms": 4.818,
+            "speedup_vs_eager": 1.032,
+            "speedup_vs_compile": 1.079,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_02.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 2,
+        "total_input_tokens": 22781,
+        "total_output_tokens": 4452,
+        "total_tokens": 27233,
+        "last_round": {
+          "round": 2,
+          "status": "pass",
+          "input_tokens": 12709,
+          "output_tokens": 1963,
+          "total_tokens": 14672
+        },
+        "max_speedup": {
+          "value": 1.079,
+          "round": 2
+        },
+        "best_correct_ms": {
+          "value": 98.135,
+          "round": 2,
+          "speedup_vs_compile": 1.079
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:07:12",
+        "finished_at": "2026-05-24 11:08:19",
+        "elapsed_seconds": 67.223
+      }
+    },
+    "q10": {
+      "query": "q10",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 3,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/core/q10.py",
+      "baseline": {
+        "baseline_eager_ms": 71.267,
+        "baseline_eager_spread_ms": 0.17,
+        "baseline_compile_ms": 72.337,
+        "baseline_compile_spread_ms": 6.534,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "fail",
+          "correctness": "mismatch_values",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 10432,
+            "output_tokens": 2867,
+            "total_tokens": 13299
+          },
+          "timing": null,
+          "message": "table: 20 rows x 8 columns: ['c_custkey', 'c_name', 'revenue', 'c_acctbal', 'n_name', 'c_address', 'c_phone', 'c_comment']\nmismatched: 20/160 cells (12.5%) across 1/8 columns\n  revenue: 20/20 rows\n    row 0: baseline=np.float64(715001.8824999998)  candidate=np.float64(10293167100.466835)\n    row 1: baseline=np.float64(710673.3317000001)  candidate=np.float64(10230853283.132095)\n    row 2: baseline=np.float64(682212.6365)  candidate=np.float64(9821133115.059233)\n    row 3: baseline=np.float64(826167.5138000001)  candidate=np.float64(11893507528.673164)\n    row 4: baseline=np.float64(684978.1043999998)  candidate=np.float64(9860944790.933147)\n    ... showing 5/20 rows",
+          "py_file": "round_01.py"
+        },
+        {
+          "round": 2,
+          "status": "fail",
+          "correctness": "error_run_candidate",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 13698,
+            "output_tokens": 3016,
+            "total_tokens": 16714
+          },
+          "timing": null,
+          "message": "run_query exceeded timed timeout: 277.2ms > 3\u00d772.3ms=217.0ms (baseline_compile=72.3ms)",
+          "py_file": "round_02.py"
+        },
+        {
+          "round": 3,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 16862,
+            "output_tokens": 2812,
+            "total_tokens": 19674
+          },
+          "timing": {
+            "baseline_eager_ms": 71.267,
+            "baseline_eager_spread_ms": 0.17,
+            "baseline_compile_ms": 72.337,
+            "baseline_compile_spread_ms": 6.534,
+            "candidate_ms": 56.178,
+            "candidate_spread_ms": 45.276,
+            "speedup_vs_eager": 1.269,
+            "speedup_vs_compile": 1.288,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_03.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 3,
+        "total_input_tokens": 40992,
+        "total_output_tokens": 8695,
+        "total_tokens": 49687,
+        "last_round": {
+          "round": 3,
+          "status": "pass",
+          "input_tokens": 16862,
+          "output_tokens": 2812,
+          "total_tokens": 19674
+        },
+        "max_speedup": {
+          "value": 1.288,
+          "round": 3
+        },
+        "best_correct_ms": {
+          "value": 56.178,
+          "round": 3,
+          "speedup_vs_compile": 1.288
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:08:34",
+        "finished_at": "2026-05-24 11:10:33",
+        "elapsed_seconds": 119.086
+      }
+    },
+    "q11": {
+      "query": "q11",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 2,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/core/q11.py",
+      "baseline": {
+        "baseline_eager_ms": 26.288,
+        "baseline_eager_spread_ms": 0.289,
+        "baseline_compile_ms": 26.46,
+        "baseline_compile_spread_ms": 10.939,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "fail",
+          "correctness": "error_run_candidate",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 9820,
+            "output_tokens": 2364,
+            "total_tokens": 12184
+          },
+          "timing": null,
+          "message": "run_query exceeded timed timeout: 209.0ms > 3\u00d726.5ms=79.4ms (baseline_compile=26.5ms)",
+          "py_file": "round_01.py"
+        },
+        {
+          "round": 2,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 12332,
+            "output_tokens": 2038,
+            "total_tokens": 14370
+          },
+          "timing": {
+            "baseline_eager_ms": 26.288,
+            "baseline_eager_spread_ms": 0.289,
+            "baseline_compile_ms": 26.46,
+            "baseline_compile_spread_ms": 10.939,
+            "candidate_ms": 13.678,
+            "candidate_spread_ms": 0.658,
+            "speedup_vs_eager": 1.922,
+            "speedup_vs_compile": 1.934,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_02.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 2,
+        "total_input_tokens": 22152,
+        "total_output_tokens": 4402,
+        "total_tokens": 26554,
+        "last_round": {
+          "round": 2,
+          "status": "pass",
+          "input_tokens": 12332,
+          "output_tokens": 2038,
+          "total_tokens": 14370
+        },
+        "max_speedup": {
+          "value": 1.934,
+          "round": 2
+        },
+        "best_correct_ms": {
+          "value": 13.678,
+          "round": 2,
+          "speedup_vs_compile": 1.934
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:10:51",
+        "finished_at": "2026-05-24 11:12:04",
+        "elapsed_seconds": 73.251
+      }
+    },
+    "q12": {
+      "query": "q12",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/core/q12.py",
+      "baseline": {
+        "baseline_eager_ms": 98.891,
+        "baseline_eager_spread_ms": 62.415,
+        "baseline_compile_ms": 99.832,
+        "baseline_compile_spread_ms": 0.94,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 10448,
+            "output_tokens": 3369,
+            "total_tokens": 13817
+          },
+          "timing": {
+            "baseline_eager_ms": 98.891,
+            "baseline_eager_spread_ms": 62.415,
+            "baseline_compile_ms": 99.832,
+            "baseline_compile_spread_ms": 0.94,
+            "candidate_ms": 88.156,
+            "candidate_spread_ms": 5.303,
+            "speedup_vs_eager": 1.122,
+            "speedup_vs_compile": 1.132,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 10448,
+        "total_output_tokens": 3369,
+        "total_tokens": 13817,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 10448,
+          "output_tokens": 3369,
+          "total_tokens": 13817
+        },
+        "max_speedup": {
+          "value": 1.132,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 88.156,
+          "round": 1,
+          "speedup_vs_compile": 1.132
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:12:22",
+        "finished_at": "2026-05-24 11:13:22",
+        "elapsed_seconds": 59.875
+      }
+    },
+    "q13": {
+      "query": "q13",
+      "passed": false,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 9,
+      "final_status": "no_speedup",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/core/q13.py",
+      "baseline": {
+        "baseline_eager_ms": 61.622,
+        "baseline_eager_spread_ms": 0.697,
+        "baseline_compile_ms": 61.66,
+        "baseline_compile_spread_ms": 1.085,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "fail",
+          "correctness": "mismatch_values",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 9786,
+            "output_tokens": 2713,
+            "total_tokens": 12499
+          },
+          "timing": null,
+          "message": "table: 45 rows x 2 columns: ['c_count', 'custdist']\nmismatched: 44/90 cells (48.9%) across 1/2 columns\n  c_count: 44/45 rows\n    row 1: baseline=np.int64(1)  candidate=np.int64(4357)\n    row 2: baseline=np.int64(2)  candidate=np.int64(8714)\n    row 3: baseline=np.int64(3)  candidate=np.int64(13071)\n    row 4: baseline=np.int64(4)  candidate=np.int64(17428)\n    row 5: baseline=np.int64(5)  candidate=np.int64(21785)\n    ... showing 5/44 rows",
+          "py_file": "round_01.py"
+        },
+        {
+          "round": 2,
+          "status": "no_speedup",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 12810,
+            "output_tokens": 2322,
+            "total_tokens": 15132
+          },
+          "timing": {
+            "baseline_eager_ms": 61.622,
+            "baseline_eager_spread_ms": 0.697,
+            "baseline_compile_ms": 61.66,
+            "baseline_compile_spread_ms": 1.085,
+            "candidate_ms": 59.005,
+            "candidate_spread_ms": 0.588,
+            "speedup_vs_eager": 1.044,
+            "speedup_vs_compile": 1.045,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_02.py"
+        },
+        {
+          "round": 3,
+          "status": "no_speedup",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 15302,
+            "output_tokens": 2928,
+            "total_tokens": 18230
+          },
+          "timing": {
+            "baseline_eager_ms": 61.622,
+            "baseline_eager_spread_ms": 0.697,
+            "baseline_compile_ms": 61.66,
+            "baseline_compile_spread_ms": 1.085,
+            "candidate_ms": 59.972,
+            "candidate_spread_ms": 1.425,
+            "speedup_vs_eager": 1.028,
+            "speedup_vs_compile": 1.028,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_03.py"
+        },
+        {
+          "round": 4,
+          "status": "fail",
+          "correctness": "mismatch_values",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 18400,
+            "output_tokens": 2702,
+            "total_tokens": 21102
+          },
+          "timing": null,
+          "message": "table: 45 rows x 2 columns: ['c_count', 'custdist']\nmismatched: 89/90 cells (98.9%) across 2/2 columns\n  custdist: 45/45 rows\n    row 0: baseline=np.int64(500019)  candidate=np.int64(1531558197)\n    row 1: baseline=np.int64(232)  candidate=np.int64(710616)\n    row 2: baseline=np.int64(1216)  candidate=np.int64(3724608)\n    row 3: baseline=np.int64(3974)  candidate=np.int64(12172362)\n    row 4: baseline=np.int64(9929)  candidate=np.int64(30412527)\n    ... showing 5/45 rows\n  c_count: 44/45 rows\n    row 1: baseline=np.int64(1)  candidate=np.int64(3145)\n    row 2: baseline=np.int64(2)  candidate=np.int64(6290)\n    row 3: baseline=np.int64(3)  candidate=np.int64(9435)\n    row 4: baseline=np.int64(4)  candidate=np.int64(12580)\n    row 5: baseline=np.int64(5)  candidate=np.int64(15725)\n    ... showing 5/44 rows",
+          "py_file": "round_04.py"
+        },
+        {
+          "round": 5,
+          "status": "fail",
+          "correctness": "error_run_candidate",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 21574,
+            "output_tokens": 2327,
+            "total_tokens": 23901
+          },
+          "timing": null,
+          "message": "at 31:22:\n    custkey = tl.load(c_custkey_ptr + offs, mask=mask, other=0)\n    in_range = mask & (custkey >= 0) & (custkey <= num_customers)\n    safe_key = tl.where(in_range, custkey, 0)\n\n    # Gather: how many filtered orders does this customer have?\n    c_count = tl.load(counts_ptr + safe_key, mask=mask, other=0)\n    c_count = tl.where(mask, c_count, tl.zeros([BLOCK_SIZE], dtype=tl.int64))\n\n    # Scatter into custdist histogram one lane at a time using a loop.\n    # We iterate over lanes in the block; only the responsible lane fires.\n    for i in tl.static_range(BLOCK_SIZE):\n        lane_active = mask[i]\n                      ^\nunsupported tensor index: constexpr[0]",
+          "py_file": "round_05.py",
+          "traceback": "Traceback (most recent call last):\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/core.py\", line 43, in wrapper\n    return fn(*args, **kwargs)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/core.py\", line 1111, in __getitem__\n    raise ValueError(f\"unsupported tensor index: {sl}\")\nValueError: unsupported tensor index: constexpr[0]\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_4r2gvdgg/q13.py\", line 183, in run_query\n    c_count_t, custdist_t = _query_core(c_custkey_t, o_custkey_t, num_customers)\n                            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/dkb_kernel_plan_4r2gvdgg/q13.py\", line 131, in _query_core\n    custdist = _launch_gather_and_custdist(\n        c_custkey.to(torch.int64),\n    ...<2 lines>...\n        max_c_count,\n    )\n  File \"/tmp/dkb_kernel_plan_4r2gvdgg/q13.py\", line 85, in _launch_gather_and_custdist\n    _K._gather_and_custdist_kernel[grid](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        c_custkey_t,\n        ^^^^^^^^^^^^\n    ...<3 lines>...\n        num_customers,\n        ^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 164, in _bench\n    return self.do_bench(kernel_call, quantiles=(0.5, 0.2, 0.8))\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/testing.py\", line 149, in do_bench\n    fn()\n    ~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 150, in kernel_call\n    self.fn.run(\n    ~~~~~~~~~~~^\n        *args,\n        ^^^^^^\n        **current,\n        ^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 739, in run\n    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 884, in _do_compile\n    kernel = self.compile(src, target=target, options=options.__dict__)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 307, in compile\n    module = src.make_ir(target, options, codegen_fns, module_map, context)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 80, in make_ir\n    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,\n                       module_map=module_map)\ntriton.compiler.errors.CompilationError: at 31:22:\n    custkey = tl.load(c_custkey_ptr + offs, mask=mask, other=0)\n    in_range = mask & (custkey >= 0) & (custkey <= num_customers)\n    safe_key = tl.where(in_range, custkey, 0)\n\n    # Gather: how many filtered orders does this customer have?\n    c_count = tl.load(counts_ptr + safe_key, mask=mask, other=0)\n    c_count = tl.where(mask, c_count, tl.zeros([BLOCK_SIZE], dtype=tl.int64))\n\n    # Scatter into custdist histogram one lane at a time using a loop.\n    # We iterate over lanes in the block; only the responsible lane fires.\n    for i in tl.static_range(BLOCK_SIZE):\n        lane_active = mask[i]\n                      ^\nunsupported tensor index: constexpr[0]\n"
+        },
+        {
+          "round": 6,
+          "status": "no_speedup",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 26307,
+            "output_tokens": 2165,
+            "total_tokens": 28472
+          },
+          "timing": {
+            "baseline_eager_ms": 61.622,
+            "baseline_eager_spread_ms": 0.697,
+            "baseline_compile_ms": 61.66,
+            "baseline_compile_spread_ms": 1.085,
+            "candidate_ms": 58.959,
+            "candidate_spread_ms": 0.656,
+            "speedup_vs_eager": 1.045,
+            "speedup_vs_compile": 1.046,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_06.py"
+        },
+        {
+          "round": 7,
+          "status": "no_speedup",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 28642,
+            "output_tokens": 2277,
+            "total_tokens": 30919
+          },
+          "timing": {
+            "baseline_eager_ms": 61.622,
+            "baseline_eager_spread_ms": 0.697,
+            "baseline_compile_ms": 61.66,
+            "baseline_compile_spread_ms": 1.085,
+            "candidate_ms": 59.13,
+            "candidate_spread_ms": 0.626,
+            "speedup_vs_eager": 1.042,
+            "speedup_vs_compile": 1.043,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_07.py"
+        },
+        {
+          "round": 8,
+          "status": "no_speedup",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 31089,
+            "output_tokens": 2104,
+            "total_tokens": 33193
+          },
+          "timing": {
+            "baseline_eager_ms": 61.622,
+            "baseline_eager_spread_ms": 0.697,
+            "baseline_compile_ms": 61.66,
+            "baseline_compile_spread_ms": 1.085,
+            "candidate_ms": 59.272,
+            "candidate_spread_ms": 0.531,
+            "speedup_vs_eager": 1.04,
+            "speedup_vs_compile": 1.04,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_08.py"
+        },
+        {
+          "round": 9,
+          "status": "no_speedup",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 33363,
+            "output_tokens": 2282,
+            "total_tokens": 35645
+          },
+          "timing": {
+            "baseline_eager_ms": 61.622,
+            "baseline_eager_spread_ms": 0.697,
+            "baseline_compile_ms": 61.66,
+            "baseline_compile_spread_ms": 1.085,
+            "candidate_ms": 58.831,
+            "candidate_spread_ms": 0.577,
+            "speedup_vs_eager": 1.047,
+            "speedup_vs_compile": 1.048,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_09.py"
+        },
+        {
+          "round": 10,
+          "status": "no_speedup",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 35815,
+            "output_tokens": 2158,
+            "total_tokens": 37973
+          },
+          "timing": {
+            "baseline_eager_ms": 61.622,
+            "baseline_eager_spread_ms": 0.697,
+            "baseline_compile_ms": 61.66,
+            "baseline_compile_spread_ms": 1.085,
+            "candidate_ms": 59.338,
+            "candidate_spread_ms": 1.528,
+            "speedup_vs_eager": 1.038,
+            "speedup_vs_compile": 1.039,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_10.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 10,
+        "total_input_tokens": 233088,
+        "total_output_tokens": 23978,
+        "total_tokens": 257066,
+        "last_round": {
+          "round": 10,
+          "status": "no_speedup",
+          "input_tokens": 35815,
+          "output_tokens": 2158,
+          "total_tokens": 37973
+        },
+        "max_speedup": {
+          "value": 1.048,
+          "round": 9
+        },
+        "best_correct_ms": {
+          "value": 58.831,
+          "round": 9,
+          "speedup_vs_compile": 1.048
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:13:41",
+        "finished_at": "2026-05-24 11:19:33",
+        "elapsed_seconds": 352.153
+      }
+    },
+    "q14": {
+      "query": "q14",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/core/q14.py",
+      "baseline": {
+        "baseline_eager_ms": 87.082,
+        "baseline_eager_spread_ms": 0.256,
+        "baseline_compile_ms": 87.85,
+        "baseline_compile_spread_ms": 6.445,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 9760,
+            "output_tokens": 2333,
+            "total_tokens": 12093
+          },
+          "timing": {
+            "baseline_eager_ms": 87.082,
+            "baseline_eager_spread_ms": 0.256,
+            "baseline_compile_ms": 87.85,
+            "baseline_compile_spread_ms": 6.445,
+            "candidate_ms": 82.592,
+            "candidate_spread_ms": 3.219,
+            "speedup_vs_eager": 1.054,
+            "speedup_vs_compile": 1.064,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 9760,
+        "total_output_tokens": 2333,
+        "total_tokens": 12093,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 9760,
+          "output_tokens": 2333,
+          "total_tokens": 12093
+        },
+        "max_speedup": {
+          "value": 1.064,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 82.592,
+          "round": 1,
+          "speedup_vs_compile": 1.064
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:19:52",
+        "finished_at": "2026-05-24 11:20:33",
+        "elapsed_seconds": 41.06
+      }
+    },
+    "q15": {
+      "query": "q15",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/core/q15.py",
+      "baseline": {
+        "baseline_eager_ms": 13.262,
+        "baseline_eager_spread_ms": 0.146,
+        "baseline_compile_ms": 12.966,
+        "baseline_compile_spread_ms": 0.297,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 10470,
+            "output_tokens": 3025,
+            "total_tokens": 13495
+          },
+          "timing": {
+            "baseline_eager_ms": 13.262,
+            "baseline_eager_spread_ms": 0.146,
+            "baseline_compile_ms": 12.966,
+            "baseline_compile_spread_ms": 0.297,
+            "candidate_ms": 9.949,
+            "candidate_spread_ms": 1.963,
+            "speedup_vs_eager": 1.333,
+            "speedup_vs_compile": 1.303,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 10470,
+        "total_output_tokens": 3025,
+        "total_tokens": 13495,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 10470,
+          "output_tokens": 3025,
+          "total_tokens": 13495
+        },
+        "max_speedup": {
+          "value": 1.303,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 9.949,
+          "round": 1,
+          "speedup_vs_compile": 1.303
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:20:44",
+        "finished_at": "2026-05-24 11:21:37",
+        "elapsed_seconds": 52.985
+      }
+    },
+    "q16": {
+      "query": "q16",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 3,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/core/q16.py",
+      "baseline": {
+        "baseline_eager_ms": 55.871,
+        "baseline_eager_spread_ms": 1.079,
+        "baseline_compile_ms": 56.0,
+        "baseline_compile_spread_ms": 2.783,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "fail",
+          "correctness": "mismatch_values",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 10429,
+            "output_tokens": 3472,
+            "total_tokens": 13901
+          },
+          "timing": null,
+          "message": "table: 27840 rows x 4 columns: ['p_brand', 'p_type', 'p_size', 'supplier_cnt']\nmismatched: 27840/111360 cells (25.0%) across 1/4 columns\n  supplier_cnt: 27840/27840 rows\n    row 0: baseline=np.int64(40)  candidate=np.int64(584760)\n    row 1: baseline=np.int64(56)  candidate=np.int64(818664)\n    row 2: baseline=np.int64(44)  candidate=np.int64(643236)\n    row 3: baseline=np.int64(40)  candidate=np.int64(584760)\n    row 4: baseline=np.int64(64)  candidate=np.int64(935616)\n    ... showing 5/27840 rows",
+          "py_file": "round_01.py"
+        },
+        {
+          "round": 2,
+          "status": "fail",
+          "correctness": "mismatch_values",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 14230,
+            "output_tokens": 3728,
+            "total_tokens": 17958
+          },
+          "timing": null,
+          "message": "table: 27840 rows x 4 columns: ['p_brand', 'p_type', 'p_size', 'supplier_cnt']\nmismatched: 27840/111360 cells (25.0%) across 1/4 columns\n  supplier_cnt: 27840/27840 rows\n    row 0: baseline=np.int64(40)  candidate=np.int64(598560)\n    row 1: baseline=np.int64(56)  candidate=np.int64(837984)\n    row 2: baseline=np.int64(44)  candidate=np.int64(658416)\n    row 3: baseline=np.int64(40)  candidate=np.int64(598560)\n    row 4: baseline=np.int64(64)  candidate=np.int64(957696)\n    ... showing 5/27840 rows",
+          "py_file": "round_02.py"
+        },
+        {
+          "round": 3,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 18287,
+            "output_tokens": 3271,
+            "total_tokens": 21558
+          },
+          "timing": {
+            "baseline_eager_ms": 55.871,
+            "baseline_eager_spread_ms": 1.079,
+            "baseline_compile_ms": 56.0,
+            "baseline_compile_spread_ms": 2.783,
+            "candidate_ms": 39.362,
+            "candidate_spread_ms": 36.019,
+            "speedup_vs_eager": 1.419,
+            "speedup_vs_compile": 1.423,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_03.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 3,
+        "total_input_tokens": 42946,
+        "total_output_tokens": 10471,
+        "total_tokens": 53417,
+        "last_round": {
+          "round": 3,
+          "status": "pass",
+          "input_tokens": 18287,
+          "output_tokens": 3271,
+          "total_tokens": 21558
+        },
+        "max_speedup": {
+          "value": 1.423,
+          "round": 3
+        },
+        "best_correct_ms": {
+          "value": 39.362,
+          "round": 3,
+          "speedup_vs_compile": 1.423
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:21:51",
+        "finished_at": "2026-05-24 11:24:31",
+        "elapsed_seconds": 160.82
+      }
+    },
+    "q17": {
+      "query": "q17",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 2,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/core/q17.py",
+      "baseline": {
+        "baseline_eager_ms": 9.847,
+        "baseline_eager_spread_ms": 1.54,
+        "baseline_compile_ms": 8.759,
+        "baseline_compile_spread_ms": 2.837,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "fail",
+          "correctness": "error_run_candidate",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 9923,
+            "output_tokens": 3267,
+            "total_tokens": 13190
+          },
+          "timing": null,
+          "message": "run_query exceeded correctness timeout: 65000.4ms > max(1min, 20\u00d78.8ms)=60000.0ms (baseline_compile=8.8ms)",
+          "py_file": "round_01.py"
+        },
+        {
+          "round": 2,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 13346,
+            "output_tokens": 2799,
+            "total_tokens": 16145
+          },
+          "timing": {
+            "baseline_eager_ms": 9.847,
+            "baseline_eager_spread_ms": 1.54,
+            "baseline_compile_ms": 8.759,
+            "baseline_compile_spread_ms": 2.837,
+            "candidate_ms": 6.549,
+            "candidate_spread_ms": 0.241,
+            "speedup_vs_eager": 1.504,
+            "speedup_vs_compile": 1.337,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_02.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 2,
+        "total_input_tokens": 23269,
+        "total_output_tokens": 6066,
+        "total_tokens": 29335,
+        "last_round": {
+          "round": 2,
+          "status": "pass",
+          "input_tokens": 13346,
+          "output_tokens": 2799,
+          "total_tokens": 16145
+        },
+        "max_speedup": {
+          "value": 1.337,
+          "round": 2
+        },
+        "best_correct_ms": {
+          "value": 6.549,
+          "round": 2,
+          "speedup_vs_compile": 1.337
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:24:49",
+        "finished_at": "2026-05-24 11:27:37",
+        "elapsed_seconds": 168.03
+      }
+    },
+    "q18": {
+      "query": "q18",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 7,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/core/q18.py",
+      "baseline": {
+        "baseline_eager_ms": 20.921,
+        "baseline_eager_spread_ms": 0.1,
+        "baseline_compile_ms": 21.181,
+        "baseline_compile_spread_ms": 0.072,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "fail",
+          "correctness": "mismatch_values",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 9977,
+            "output_tokens": 3601,
+            "total_tokens": 13578
+          },
+          "timing": null,
+          "message": "table: 100 rows x 6 columns: ['c_name', 'c_custkey', 'o_orderkey', 'o_orderdate', 'o_totalprice', 'sum(l_quantity)']\nmismatched: 593/600 cells (98.8%) across 6/6 columns\n  c_name: 99/100 rows\n    row 0: baseline='Customer#000008782'  candidate='Customer#001287812'\n    row 1: baseline='Customer#000015127'  candidate='Customer#001287812'\n    row 2: baseline='Customer#000018472'  candidate='Customer#001287812'\n    row 3: baseline='Customer#000024484'  candidate='Customer#001287812'\n    row 4: baseline='Customer#000027808'  candidate='Customer#001287812'\n    ... showing 5/99 rows\n  c_custkey: 99/100 rows\n    row 0: baseline=np.int64(8782)  candidate=np.int64(1287812)\n    row 1: baseline=np.int64(15127)  candidate=np.int64(1287812)\n    row 2: baseline=np.int64(18472)  candidate=np.int64(1287812)\n    row 3: baseline=np.int64(24484)  candidate=np.int64(1287812)\n    row 4: baseline=np.int64(27808)  candidate=np.int64(1287812)\n    ... showing 5/99 rows\n  o_orderkey: 99/100 rows\n    row 0: baseline=np.int64(29294434)  candidate=np.int64(42290181)\n    row 1: baseline=np.int64(34551296)  candidate=np.int64(42290181)\n    row 2: baseline=np.int64(22291718)  candidate=np.int64(42290181)\n    row 3: baseline=np.int64(41588929)  candidate=np.int64(42290181)\n    row 4: baseline=np.int64(32161635)  candidate=np.int64(42290181)\n    ... showing 5/99 rows\n  o_orderdate: 99/100 rows\n    row 0: baseline=np.datetime64('1993-01-05T00:00:00')  candidate=np.datetime64('1997-11-26T00:00:00')\n    row 1: baseline=np.datetime64('1998-04-12T00:00:00')  candidate=np.datetime64('1997-11-26T00:00:00')\n    row 2: baseline=np.datetime64('1992-09-03T00:00:00')  candidate=np.datetime64('1997-11-26T00:00:00')\n    row 3: baseline=np.datetime64('1998-03-28T00:00:00')  candidate=np.datetime64('1997-11-26T00:00:00')\n    row 4: baseline=np.datetime64('1992-08-06T00:00:00')  candidate=np.datetime64('1997-11-26T00:00:00')\n    ... showing 5/99 rows\n  o_totalprice: 99/100 rows\n    row 0: baseline=np.float64(518140.85)  candidate=np.float64(558289.1699999999)\n    row 1: baseline=np.float64(508442.04)  candidate=np.float64(558289.1699999999)\n    row 2: baseline=np.float64(500694.69)  candidate=np.float64(558289.1699999999)\n    row 3: baseline=np.float64(509719.48000000004)  candidate=np.float64(558289.1699999999)\n    row 4: baseline=np.float64(496173.99000000005)  candidate=np.float64(558289.1699999999)\n    ... showing 5/99 rows\n  sum(l_quantity): 98/100 rows\n    row 0: baseline=np.float64(322.0)  candidate=np.float64(318.0)\n    row 1: baseline=np.float64(312.0)  candidate=np.float64(318.0)\n    row 2: baseline=np.float64(306.0)  candidate=np.float64(318.0)\n    row 3: baseline=np.float64(303.0)  candidate=np.float64(318.0)\n    row 4: baseline=np.float64(309.0)  candidate=np.float64(318.0)\n    ... showing 5/98 rows",
+          "py_file": "round_01.py"
+        },
+        {
+          "round": 2,
+          "status": "no_speedup",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 14864,
+            "output_tokens": 2532,
+            "total_tokens": 17396
+          },
+          "timing": {
+            "baseline_eager_ms": 20.921,
+            "baseline_eager_spread_ms": 0.1,
+            "baseline_compile_ms": 21.181,
+            "baseline_compile_spread_ms": 0.072,
+            "candidate_ms": 20.269,
+            "candidate_spread_ms": 8.932,
+            "speedup_vs_eager": 1.032,
+            "speedup_vs_compile": 1.045,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_02.py"
+        },
+        {
+          "round": 3,
+          "status": "fail",
+          "correctness": "error_run_candidate",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 17566,
+            "output_tokens": 4203,
+            "total_tokens": 21769
+          },
+          "timing": null,
+          "message": "at 42:8:\n    # We do up to 32 probe steps; for low load factor this is sufficient\n    for _ in tl.static_range(32):\n        # Load current key at slot\n        cur_keys = tl.load(ht_keys_ptr + slots, mask=mask, other=EMPTY_KEY)\n        # Case 1: slot is empty -> try to claim it with CAS\n        is_empty = mask & (cur_keys == EMPTY_KEY)\n        # Case 2: slot has our key already\n        is_mine = mask & (cur_keys == keys)\n        # If claimed or ours, we can add quantity; stop probing\n        done = is_empty | is_mine\n        # Attempt CAS on empty slots (lane by lane via mask)\n        tl.atomic_cas(ht_keys_ptr + slots, EMPTY_KEY, keys, mask=is_empty)\n        ^\natomic_cas() got an unexpected keyword argument 'mask'",
+          "py_file": "round_03.py",
+          "traceback": "Traceback (most recent call last):\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/core.py\", line 43, in wrapper\n    return fn(*args, **kwargs)\nTypeError: atomic_cas() got an unexpected keyword argument 'mask'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_wyglppu9/q18.py\", line 283, in run_query\n    big_keys_t, big_sums_t, _ = _query_core(l_orderkey_t, l_quantity_t, float(qty_threshold))\n                                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/dkb_kernel_plan_wyglppu9/q18.py\", line 251, in _query_core\n    big_keys, big_sums = _launch_q18_hash(l_orderkey, l_quantity, qty_threshold)\n                         ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/dkb_kernel_plan_wyglppu9/q18.py\", line 192, in _launch_q18_hash\n    _K._q18_build_kernel[(n_blocks,)](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        l_orderkey,\n        ^^^^^^^^^^^\n    ...<6 lines>...\n        BLOCK_SIZE=BLOCK_SIZE_BUILD,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 739, in run\n    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 884, in _do_compile\n    kernel = self.compile(src, target=target, options=options.__dict__)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 307, in compile\n    module = src.make_ir(target, options, codegen_fns, module_map, context)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 80, in make_ir\n    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,\n                       module_map=module_map)\ntriton.compiler.errors.CompilationError: at 42:8:\n    # We do up to 32 probe steps; for low load factor this is sufficient\n    for _ in tl.static_range(32):\n        # Load current key at slot\n        cur_keys = tl.load(ht_keys_ptr + slots, mask=mask, other=EMPTY_KEY)\n        # Case 1: slot is empty -> try to claim it with CAS\n        is_empty = mask & (cur_keys == EMPTY_KEY)\n        # Case 2: slot has our key already\n        is_mine = mask & (cur_keys == keys)\n        # If claimed or ours, we can add quantity; stop probing\n        done = is_empty | is_mine\n        # Attempt CAS on empty slots (lane by lane via mask)\n        tl.atomic_cas(ht_keys_ptr + slots, EMPTY_KEY, keys, mask=is_empty)\n        ^\natomic_cas() got an unexpected keyword argument 'mask'\n"
+        },
+        {
+          "round": 4,
+          "status": "fail",
+          "correctness": "error_run_candidate",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 23614,
+            "output_tokens": 3343,
+            "total_tokens": 26957
+          },
+          "timing": null,
+          "message": "run_query exceeded timed timeout: 81.2ms > 3\u00d721.2ms=63.5ms (baseline_compile=21.2ms)",
+          "py_file": "round_04.py"
+        },
+        {
+          "round": 5,
+          "status": "no_speedup",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 27105,
+            "output_tokens": 2588,
+            "total_tokens": 29693
+          },
+          "timing": {
+            "baseline_eager_ms": 20.921,
+            "baseline_eager_spread_ms": 0.1,
+            "baseline_compile_ms": 21.181,
+            "baseline_compile_spread_ms": 0.072,
+            "candidate_ms": 21.194,
+            "candidate_spread_ms": 1.487,
+            "speedup_vs_eager": 0.987,
+            "speedup_vs_compile": 0.999,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_05.py"
+        },
+        {
+          "round": 6,
+          "status": "no_speedup",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 29863,
+            "output_tokens": 3278,
+            "total_tokens": 33141
+          },
+          "timing": {
+            "baseline_eager_ms": 20.921,
+            "baseline_eager_spread_ms": 0.1,
+            "baseline_compile_ms": 21.181,
+            "baseline_compile_spread_ms": 0.072,
+            "candidate_ms": 24.082,
+            "candidate_spread_ms": 0.298,
+            "speedup_vs_eager": 0.869,
+            "speedup_vs_compile": 0.88,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_06.py"
+        },
+        {
+          "round": 7,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 33311,
+            "output_tokens": 3593,
+            "total_tokens": 36904
+          },
+          "timing": {
+            "baseline_eager_ms": 20.921,
+            "baseline_eager_spread_ms": 0.1,
+            "baseline_compile_ms": 21.181,
+            "baseline_compile_spread_ms": 0.072,
+            "candidate_ms": 13.967,
+            "candidate_spread_ms": 4.795,
+            "speedup_vs_eager": 1.498,
+            "speedup_vs_compile": 1.517,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_07.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 7,
+        "total_input_tokens": 156300,
+        "total_output_tokens": 23138,
+        "total_tokens": 179438,
+        "last_round": {
+          "round": 7,
+          "status": "pass",
+          "input_tokens": 33311,
+          "output_tokens": 3593,
+          "total_tokens": 36904
+        },
+        "max_speedup": {
+          "value": 1.517,
+          "round": 7
+        },
+        "best_correct_ms": {
+          "value": 13.967,
+          "round": 7,
+          "speedup_vs_compile": 1.517
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:27:54",
+        "finished_at": "2026-05-24 11:33:41",
+        "elapsed_seconds": 346.761
+      }
+    },
+    "q19": {
+      "query": "q19",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 2,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/core/q19.py",
+      "baseline": {
+        "baseline_eager_ms": 69.059,
+        "baseline_eager_spread_ms": 1.959,
+        "baseline_compile_ms": 68.594,
+        "baseline_compile_spread_ms": 1.062,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "fail",
+          "correctness": "error_run_candidate",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 10977,
+            "output_tokens": 3530,
+            "total_tokens": 14507
+          },
+          "timing": null,
+          "message": "run_query exceeded timed timeout: 311.0ms > 3\u00d768.6ms=205.8ms (baseline_compile=68.6ms)",
+          "py_file": "round_01.py"
+        },
+        {
+          "round": 2,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 14655,
+            "output_tokens": 3307,
+            "total_tokens": 17962
+          },
+          "timing": {
+            "baseline_eager_ms": 69.059,
+            "baseline_eager_spread_ms": 1.959,
+            "baseline_compile_ms": 68.594,
+            "baseline_compile_spread_ms": 1.062,
+            "candidate_ms": 56.377,
+            "candidate_spread_ms": 50.672,
+            "speedup_vs_eager": 1.225,
+            "speedup_vs_compile": 1.217,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_02.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 2,
+        "total_input_tokens": 25632,
+        "total_output_tokens": 6837,
+        "total_tokens": 32469,
+        "last_round": {
+          "round": 2,
+          "status": "pass",
+          "input_tokens": 14655,
+          "output_tokens": 3307,
+          "total_tokens": 17962
+        },
+        "max_speedup": {
+          "value": 1.217,
+          "round": 2
+        },
+        "best_correct_ms": {
+          "value": 56.377,
+          "round": 2,
+          "speedup_vs_compile": 1.217
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:34:05",
+        "finished_at": "2026-05-24 11:35:52",
+        "elapsed_seconds": 106.453
+      }
+    },
+    "q20": {
+      "query": "q20",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/core/q20.py",
+      "baseline": {
+        "baseline_eager_ms": 60.342,
+        "baseline_eager_spread_ms": 0.378,
+        "baseline_compile_ms": 59.821,
+        "baseline_compile_spread_ms": 2.584,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 11173,
+            "output_tokens": 4065,
+            "total_tokens": 15238
+          },
+          "timing": {
+            "baseline_eager_ms": 60.342,
+            "baseline_eager_spread_ms": 0.378,
+            "baseline_compile_ms": 59.821,
+            "baseline_compile_spread_ms": 2.584,
+            "candidate_ms": 51.304,
+            "candidate_spread_ms": 25.412,
+            "speedup_vs_eager": 1.176,
+            "speedup_vs_compile": 1.166,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 11173,
+        "total_output_tokens": 4065,
+        "total_tokens": 15238,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 11173,
+          "output_tokens": 4065,
+          "total_tokens": 15238
+        },
+        "max_speedup": {
+          "value": 1.166,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 51.304,
+          "round": 1,
+          "speedup_vs_compile": 1.166
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:36:12",
+        "finished_at": "2026-05-24 11:37:24",
+        "elapsed_seconds": 72.308
+      }
+    },
+    "q21": {
+      "query": "q21",
+      "passed": false,
+      "correct": false,
+      "output_source": "latest",
+      "output_round": 1,
+      "final_status": "fail",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/core/q21.py",
+      "baseline": {
+        "baseline_eager_ms": 127.969,
+        "baseline_eager_spread_ms": 67.37,
+        "baseline_compile_ms": 129.895,
+        "baseline_compile_spread_ms": 2.166,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "fail",
+          "correctness": "error_run_candidate",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 11027,
+            "output_tokens": 3820,
+            "total_tokens": 14847
+          },
+          "timing": null,
+          "message": "CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n",
+          "py_file": "round_01.py",
+          "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_1r_m14f1/q21.py\", line 274, in run_query\n    supp_idx_t, counts_t = _query_core(\n                           ~~~~~~~~~~~^\n        l1_orderkey_t,\n        ^^^^^^^^^^^^^^\n    ...<6 lines>...\n        num_suppliers,\n        ^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan_1r_m14f1/q21.py\", line 190, in _query_core\n    counts = _launch_q21(\n        l1_orderkey,\n    ...<5 lines>...\n        num_suppliers,\n    )\n  File \"/tmp/dkb_kernel_plan_1r_m14f1/q21.py\", line 146, in _launch_q21\n    _K._q21_lookup_kernel[grid](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        l1_orderkey,\n        ^^^^^^^^^^^^\n    ...<7 lines>...\n        n,\n        ^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 164, in _bench\n    return self.do_bench(kernel_call, quantiles=(0.5, 0.2, 0.8))\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/testing.py\", line 150, in do_bench\n    di.synchronize()\n    ~~~~~~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/cuda/__init__.py\", line 1181, in synchronize\n    return torch._C._cuda_synchronize()\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^\ntorch.AcceleratorError: CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n\n"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 11027,
+        "total_output_tokens": 3820,
+        "total_tokens": 14847,
+        "last_round": {
+          "round": 1,
+          "status": "fail",
+          "input_tokens": 11027,
+          "output_tokens": 3820,
+          "total_tokens": 14847
+        },
+        "max_speedup": {
+          "value": null,
+          "round": null
+        },
+        "best_correct_ms": {
+          "value": null,
+          "round": null,
+          "speedup_vs_compile": null
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:37:41",
+        "finished_at": "2026-05-24 11:38:35",
+        "elapsed_seconds": 54.344
+      }
+    },
+    "q22": {
+      "query": "q22",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/core/q22.py",
+      "baseline": {
+        "baseline_eager_ms": 20.644,
+        "baseline_eager_spread_ms": 0.244,
+        "baseline_compile_ms": 22.816,
+        "baseline_compile_spread_ms": 9.138,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 10463,
+            "output_tokens": 4031,
+            "total_tokens": 14494
+          },
+          "timing": {
+            "baseline_eager_ms": 20.644,
+            "baseline_eager_spread_ms": 0.244,
+            "baseline_compile_ms": 22.816,
+            "baseline_compile_spread_ms": 9.138,
+            "candidate_ms": 12.094,
+            "candidate_spread_ms": 0.297,
+            "speedup_vs_eager": 1.707,
+            "speedup_vs_compile": 1.887,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 10463,
+        "total_output_tokens": 4031,
+        "total_tokens": 14494,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 10463,
+          "output_tokens": 4031,
+          "total_tokens": 14494
+        },
+        "max_speedup": {
+          "value": 1.887,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 12.094,
+          "round": 1,
+          "speedup_vs_compile": 1.887
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:38:53",
+        "finished_at": "2026-05-24 11:40:14",
+        "elapsed_seconds": 81.895
+      }
+    }
+  }
+}

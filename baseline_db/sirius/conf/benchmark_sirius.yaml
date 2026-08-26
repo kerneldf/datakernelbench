@@ -1,0 +1,31 @@
+defaults:
+  - _self_
+  - override hydra/job_logging: none
+  - override hydra/hydra_logging: none
+
+benchmark: tpch
+scale_factor: 10
+
+gpu: null  # auto-detect H100/A100/V100 when null
+
+warmup: 2
+runs: 5
+limit: null
+
+# Sirius clone outside this repo — set SIRIUS_ROOT or override here
+sirius_root: null
+duckdb_bin: null       # default: <sirius_root>/build/release/duckdb
+database_path: null    # default: <sirius_root>/tpch_sf<N>.duckdb
+allow_unsigned: true
+
+# GPU memory regions for gpu_buffer_init (leave ~10 GB headroom on 80 GB H100)
+gpu_cache_size: "30 GB"
+gpu_processing_size: "40 GB"
+pinned_memory_size: null  # default: same as gpu_processing_size
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .
+  job:
+    chdir: false

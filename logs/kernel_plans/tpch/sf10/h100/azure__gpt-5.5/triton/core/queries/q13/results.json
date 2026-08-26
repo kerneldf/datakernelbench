@@ -1,0 +1,180 @@
+{
+  "query": "q13",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 6,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/azure__gpt-5.5/triton/core/q13.py",
+  "baseline": {
+    "baseline_eager_ms": 61.622,
+    "baseline_eager_spread_ms": 0.697,
+    "baseline_compile_ms": 61.66,
+    "baseline_compile_spread_ms": 1.085,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 7847,
+        "output_tokens": 8153,
+        "total_tokens": 16000
+      },
+      "timing": {
+        "baseline_eager_ms": 61.622,
+        "baseline_eager_spread_ms": 0.697,
+        "baseline_compile_ms": 61.66,
+        "baseline_compile_spread_ms": 1.085,
+        "candidate_ms": 60.245,
+        "candidate_spread_ms": 1.136,
+        "speedup_vs_eager": 1.023,
+        "speedup_vs_compile": 1.023,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_01.py"
+    },
+    {
+      "round": 2,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 10560,
+        "output_tokens": 5416,
+        "total_tokens": 15976
+      },
+      "timing": {
+        "baseline_eager_ms": 61.622,
+        "baseline_eager_spread_ms": 0.697,
+        "baseline_compile_ms": 61.66,
+        "baseline_compile_spread_ms": 1.085,
+        "candidate_ms": 60.365,
+        "candidate_spread_ms": 0.795,
+        "speedup_vs_eager": 1.021,
+        "speedup_vs_compile": 1.021,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_02.py"
+    },
+    {
+      "round": 3,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 12590,
+        "output_tokens": 3611,
+        "total_tokens": 16201
+      },
+      "timing": {
+        "baseline_eager_ms": 61.622,
+        "baseline_eager_spread_ms": 0.697,
+        "baseline_compile_ms": 61.66,
+        "baseline_compile_spread_ms": 1.085,
+        "candidate_ms": 59.296,
+        "candidate_spread_ms": 0.45,
+        "speedup_vs_eager": 1.039,
+        "speedup_vs_compile": 1.04,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_03.py"
+    },
+    {
+      "round": 4,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 14852,
+        "output_tokens": 5801,
+        "total_tokens": 20653
+      },
+      "timing": {
+        "baseline_eager_ms": 61.622,
+        "baseline_eager_spread_ms": 0.697,
+        "baseline_compile_ms": 61.66,
+        "baseline_compile_spread_ms": 1.085,
+        "candidate_ms": 59.764,
+        "candidate_spread_ms": 20.483,
+        "speedup_vs_eager": 1.031,
+        "speedup_vs_compile": 1.032,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_04.py"
+    },
+    {
+      "round": 5,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 17181,
+        "output_tokens": 5968,
+        "total_tokens": 23149
+      },
+      "timing": null,
+      "message": "at 16:8:\n    HIST_BINS: tl.constexpr,\n    BLOCK_SIZE: tl.constexpr,\n):\n    pid = tl.program_id(0)\n    offs0 = pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)\n    mask = offs0 < n_customers\n    cnt = tl.load(counts_ptr + offs0 + 1, mask=mask, other=-1)\n\n    for b in tl.static_range(0, 64):\n        hits = mask & (cnt == b)\n        addv = tl.sum(tl.where(hits, 1, 0), axis=0).to(tl.int32)\n        tl.atomic_add(hist_ptr + b, addv, sem=\"relaxed\", mask=b < HIST_BINS)\n        ^\n'bool' object has no attribute 'handle'",
+      "py_file": "round_05.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/core.py\", line 43, in wrapper\n    return fn(*args, **kwargs)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/core.py\", line 2430, in atomic_add\n    return _semantic.atomic_add(pointer, val, mask, sem, scope)\n           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/semantic.py\", line 1442, in atomic_add\n    return self.tensor(self.builder.create_atomic_rmw(op, ptr.handle, val.handle, mask.handle, sem, scope),\n                                                                                  ^^^^^^^^^^^\nAttributeError: 'bool' object has no attribute 'handle'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_b1wrfs_1/q13.py\", line 261, in run_query\n    c_count_t, custdist_t = _query_core(c_custkey_t, o_custkey_t, num_customers)\n                            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/dkb_kernel_plan_b1wrfs_1/q13.py\", line 195, in _query_core\n    _K._hist_dense_customer_counts_i32_kernel[(_ceil_div(n_customer_rows, hist_block),)](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        counts,\n        ^^^^^^^\n    ...<4 lines>...\n        num_warps=4,\n        ^^^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 739, in run\n    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 884, in _do_compile\n    kernel = self.compile(src, target=target, options=options.__dict__)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 307, in compile\n    module = src.make_ir(target, options, codegen_fns, module_map, context)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 80, in make_ir\n    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,\n                       module_map=module_map)\ntriton.compiler.errors.CompilationError: at 16:8:\n    HIST_BINS: tl.constexpr,\n    BLOCK_SIZE: tl.constexpr,\n):\n    pid = tl.program_id(0)\n    offs0 = pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)\n    mask = offs0 < n_customers\n    cnt = tl.load(counts_ptr + offs0 + 1, mask=mask, other=-1)\n\n    for b in tl.static_range(0, 64):\n        hits = mask & (cnt == b)\n        addv = tl.sum(tl.where(hits, 1, 0), axis=0).to(tl.int32)\n        tl.atomic_add(hist_ptr + b, addv, sem=\"relaxed\", mask=b < HIST_BINS)\n        ^\n'bool' object has no attribute 'handle'\n"
+    },
+    {
+      "round": 6,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 21060,
+        "output_tokens": 3136,
+        "total_tokens": 24196
+      },
+      "timing": {
+        "baseline_eager_ms": 61.622,
+        "baseline_eager_spread_ms": 0.697,
+        "baseline_compile_ms": 61.66,
+        "baseline_compile_spread_ms": 1.085,
+        "candidate_ms": 58.577,
+        "candidate_spread_ms": 3.387,
+        "speedup_vs_eager": 1.052,
+        "speedup_vs_compile": 1.053,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_06.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 6,
+    "total_input_tokens": 84090,
+    "total_output_tokens": 32085,
+    "total_tokens": 116175,
+    "last_round": {
+      "round": 6,
+      "status": "pass",
+      "input_tokens": 21060,
+      "output_tokens": 3136,
+      "total_tokens": 24196
+    },
+    "max_speedup": {
+      "value": 1.053,
+      "round": 6
+    },
+    "best_correct_ms": {
+      "value": 58.577,
+      "round": 6,
+      "speedup_vs_compile": 1.053
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 11:16:55",
+    "finished_at": "2026-05-24 11:26:11",
+    "elapsed_seconds": 555.92
+  }
+}

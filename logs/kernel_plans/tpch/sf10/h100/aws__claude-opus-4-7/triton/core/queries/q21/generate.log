@@ -1,0 +1,18 @@
+baseline eager=127.969ms compile=129.895ms (from results/, reference for all rounds)
+round 1: status=fail correctness=mismatch_values in=14657 out=3794
+  table: 100 rows x 2 columns: ['s_name', 'numwait']
+round 2: status=fail correctness=mismatch_values in=18841 out=3933
+  table: 100 rows x 2 columns: ['s_name', 'numwait']
+round 3: status=fail correctness=mismatch_values in=23164 out=4022
+  table: 100 rows x 2 columns: ['s_name', 'numwait']
+round 4: status=fail correctness=mismatch_values in=27576 out=4339
+  table: 100 rows x 2 columns: ['s_name', 'numwait']
+round 5: status=fail correctness=error_run_candidate in=32305 out=4486
+  run_query exceeded correctness timeout: 60292.7ms > max(1min, 20×129.9ms)=60000.0ms (baseline_compile=129.9ms)
+round 6: status=fail correctness=mismatch_values in=37009 out=3899
+  table: 100 rows x 2 columns: ['s_name', 'numwait']
+round 7: status=pass correctness=pass in=41298 out=3847
+  compile_ref=129.895ms candidate=121.747ms speedup=1.067x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/q21.py from round 7 (121.747ms, speedup=1.067x, best correct)
+---- q21 ---- finished 2026-05-24 11:35:56 (elapsed 8m 31.5s)
+

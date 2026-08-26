@@ -1,0 +1,7 @@
+row_group_id,column_name,column_id,column_path,segment_id,segment_type,start,count,compression,stats,has_updates,persistent,block_id,block_offset,segment_info,additional_block_ids
+0,r_regionkey,0,[0],0,INTEGER,0,5,Uncompressed,"[Min: 0, Max: 4][Has Null: false, Has No Null: true]",False,False,,,,
+0,r_regionkey,0,"[0, 0]",0,VALIDITY,0,5,Uncompressed,"[Has Null: false, Has No Null: true]",False,False,,,,
+0,r_name,1,[1],0,VARCHAR,0,5,Uncompressed,"[Min: AFRICA, Max: MIDDLE E, Has Unicode: false, Max String Length: 11][Has Null: false, Has No Null: true]",False,False,,,,
+0,r_name,1,"[1, 0]",0,VALIDITY,0,5,Uncompressed,"[Has Null: false, Has No Null: true]",False,False,,,,
+0,r_comment,2,[2],0,VARCHAR,0,5,Uncompressed,"[Min:  foxes b, Max: s are. f, Has Unicode: false, Max String Length: 115][Has Null: false, Has No Null: true]",False,False,,,,
+0,r_comment,2,"[2, 0]",0,VALIDITY,0,5,Uncompressed,"[Has Null: false, Has No Null: true]",False,False,,,,

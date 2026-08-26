@@ -1,0 +1,9 @@
+baseline eager=9.847ms compile=8.759ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8403 out=1273
+  name 'avg_qty_t' is not defined
+round 2: status=fail correctness=error_run_candidate in=10165 out=1402
+  CUDA error: device-side assert triggered
+CUDA illegal access in round 2 — stopping repair loop for q17
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/full/q17.py from round 2 (latest, no correct output)
+---- q17 ---- finished 2026-05-24 07:41:18 (elapsed 47.0s)
+

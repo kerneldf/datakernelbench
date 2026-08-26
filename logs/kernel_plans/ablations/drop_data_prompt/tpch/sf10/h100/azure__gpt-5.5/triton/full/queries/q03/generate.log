@@ -1,0 +1,8 @@
+baseline eager=77.306ms compile=81.628ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=7773 out=11675
+  error encountered during parsing
+round 2: status=pass correctness=pass in=11384 out=2831
+  compile_ref=81.628ms candidate=35.848ms speedup=2.277x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/q03.py from round 2 (35.848ms, speedup=2.277x, best correct)
+---- q03 ---- finished 2026-05-24 06:33:45 (elapsed 4m 52.4s)
+

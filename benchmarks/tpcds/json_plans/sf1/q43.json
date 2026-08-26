@@ -1,0 +1,166 @@
+[
+    {
+        "name": "TOP_N",
+        "children": [
+            {
+                "name": "PROJECTION",
+                "children": [
+                    {
+                        "name": "HASH_GROUP_BY",
+                        "children": [
+                            {
+                                "name": "PROJECTION",
+                                "children": [
+                                    {
+                                        "name": "PROJECTION",
+                                        "children": [
+                                            {
+                                                "name": "HASH_JOIN",
+                                                "children": [
+                                                    {
+                                                        "name": "HASH_JOIN",
+                                                        "children": [
+                                                            {
+                                                                "name": "SEQ_SCAN",
+                                                                "children": [],
+                                                                "extra_info": {
+                                                                    "Table": "memory.main.store_sales",
+                                                                    "Type": "Sequential Scan",
+                                                                    "Projections": [
+                                                                        "ss_sold_date_sk",
+                                                                        "ss_store_sk",
+                                                                        "ss_sales_price"
+                                                                    ],
+                                                                    "Estimated Cardinality": "2880404"
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "FILTER",
+                                                                "children": [
+                                                                    {
+                                                                        "name": "SEQ_SCAN",
+                                                                        "children": [],
+                                                                        "extra_info": {
+                                                                            "Table": "memory.main.date_dim",
+                                                                            "Type": "Sequential Scan",
+                                                                            "Projections": [
+                                                                                "d_date_sk",
+                                                                                "d_day_name"
+                                                                            ],
+                                                                            "Filters": "d_year=2000",
+                                                                            "Estimated Cardinality": "585"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "extra_info": {
+                                                                    "Expression": "(d_date_sk BETWEEN 2450816 AND 2452642)",
+                                                                    "Estimated Cardinality": "585"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "extra_info": {
+                                                            "Join Type": "INNER",
+                                                            "Conditions": "ss_sold_date_sk = d_date_sk",
+                                                            "Estimated Cardinality": "23067"
+                                                        }
+                                                    },
+                                                    {
+                                                        "name": "SEQ_SCAN",
+                                                        "children": [],
+                                                        "extra_info": {
+                                                            "Table": "memory.main.store",
+                                                            "Type": "Sequential Scan",
+                                                            "Projections": [
+                                                                "s_store_sk",
+                                                                "s_store_name",
+                                                                "s_store_id"
+                                                            ],
+                                                            "Filters": "s_store_sk<=10",
+                                                            "Estimated Cardinality": "2"
+                                                        }
+                                                    }
+                                                ],
+                                                "extra_info": {
+                                                    "Join Type": "INNER",
+                                                    "Conditions": "ss_store_sk = s_store_sk",
+                                                    "Estimated Cardinality": "3844"
+                                                }
+                                            }
+                                        ],
+                                        "extra_info": {
+                                            "Projections": [
+                                                "#1",
+                                                "#0",
+                                                "__internal_compress_string_ubigint(#2)",
+                                                "#3"
+                                            ],
+                                            "Estimated Cardinality": "3844"
+                                        }
+                                    }
+                                ],
+                                "extra_info": {
+                                    "Projections": [
+                                        "s_store_name",
+                                        "s_store_id",
+                                        "CASE  WHEN ((d_day_name = 'Sunday')) THEN (ss_sales_price) ELSE NULL END",
+                                        "CASE  WHEN ((d_day_name = 'Monday')) THEN (ss_sales_price) ELSE NULL END",
+                                        "CASE  WHEN ((d_day_name = 'Tuesday')) THEN (ss_sales_price) ELSE NULL END",
+                                        "CASE  WHEN ((d_day_name = 'Wednesday')) THEN (ss_sales_price) ELSE NULL END",
+                                        "CASE  WHEN ((d_day_name = 'Thursday')) THEN (ss_sales_price) ELSE NULL END",
+                                        "CASE  WHEN ((d_day_name = 'Friday')) THEN (ss_sales_price) ELSE NULL END",
+                                        "CASE  WHEN ((d_day_name = 'Saturday')) THEN (ss_sales_price) ELSE NULL END"
+                                    ],
+                                    "Estimated Cardinality": "3844"
+                                }
+                            }
+                        ],
+                        "extra_info": {
+                            "Groups": [
+                                "#0",
+                                "#1"
+                            ],
+                            "Aggregates": [
+                                "sum(#2)",
+                                "sum(#3)",
+                                "sum(#4)",
+                                "sum(#5)",
+                                "sum(#6)",
+                                "sum(#7)",
+                                "sum(#8)"
+                            ],
+                            "Estimated Cardinality": "3336"
+                        }
+                    }
+                ],
+                "extra_info": {
+                    "Projections": [
+                        "__internal_decompress_string(#0)",
+                        "#1",
+                        "#2",
+                        "#3",
+                        "#4",
+                        "#5",
+                        "#6",
+                        "#7",
+                        "#8"
+                    ],
+                    "Estimated Cardinality": "3336"
+                }
+            }
+        ],
+        "extra_info": {
+            "Top": "100",
+            "Order By": [
+                "memory.main.store.s_store_name ASC",
+                "memory.main.store.s_store_id ASC",
+                "sum(CASE  WHEN ((memory.main.date_dim.d_day_name = 'Sunday')) THEN (memory.main.store_sales.ss_sales_price) ELSE NULL END) ASC",
+                "sum(CASE  WHEN ((memory.main.date_dim.d_day_name = 'Monday')) THEN (memory.main.store_sales.ss_sales_price) ELSE NULL END) ASC",
+                "sum(CASE  WHEN ((memory.main.date_dim.d_day_name = 'Tuesday')) THEN (memory.main.store_sales.ss_sales_price) ELSE NULL END) ASC",
+                "sum(CASE  WHEN ((memory.main.date_dim.d_day_name = 'Wednesday')) THEN (memory.main.store_sales.ss_sales_price) ELSE NULL END) ASC",
+                "sum(CASE  WHEN ((memory.main.date_dim.d_day_name = 'Thursday')) THEN (memory.main.store_sales.ss_sales_price) ELSE NULL END) ASC",
+                "sum(CASE  WHEN ((memory.main.date_dim.d_day_name = 'Friday')) THEN (memory.main.store_sales.ss_sales_price) ELSE NULL END) ASC",
+                "sum(CASE  WHEN ((memory.main.date_dim.d_day_name = 'Saturday')) THEN (memory.main.store_sales.ss_sales_price) ELSE NULL END) ASC"
+            ]
+        }
+    }
+]

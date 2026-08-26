@@ -1,0 +1,84 @@
+{
+  "query": "q11",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 2,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/q11.py",
+  "baseline": {
+    "baseline_eager_ms": 26.288,
+    "baseline_eager_spread_ms": 0.289,
+    "baseline_compile_ms": 26.46,
+    "baseline_compile_spread_ms": 10.939,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 7270,
+        "output_tokens": 8963,
+        "total_tokens": 16233
+      },
+      "timing": null,
+      "message": "at 21:4:\n):\n    threshold = tl.load(total_ptr) * tl.load(fraction_ptr)\n\n    pid = tl.program_id(0)\n    offs = pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)\n    mask = offs < n_sums\n\n    vals = tl.load(sums_ptr + offs, mask=mask, other=0.0)\n    keep = mask & (vals > threshold)\n\n    pos = tl.atomic_add(count_ptr, 1, sem=\"relaxed\", mask=keep)\n    tl.store(keys_out_ptr + pos, offs.to(tl.int64), mask=keep)\n    ^\nValue argument cannot be block type if pointer argument is not a block",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/core.py\", line 43, in wrapper\n    return fn(*args, **kwargs)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/core.py\", line 2269, in store\n    return _semantic.store(pointer, value, mask, boundary_check, cache_modifier, eviction_policy)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/semantic.py\", line 1311, in store\n    return self._store_legacy(ptr, val, mask, boundary_check, cache, eviction)\n           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/language/semantic.py\", line 1263, in _store_legacy\n    raise ValueError(\"Value argument cannot be block type if pointer argument is not a block\")\nValueError: Value argument cannot be block type if pointer argument is not a block\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_3w6g34tr/q11.py\", line 306, in run_query\n    keys_t, values_t = _query_core(\n                       ~~~~~~~~~~~^\n        ps_partkey=ps_partkey_t,\n        ^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<5 lines>...\n        threshold_fraction=threshold_fraction,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan_3w6g34tr/q11.py\", line 235, in _query_core\n    return _launch_q11(\n        ps_partkey=ps_partkey,\n    ...<5 lines>...\n        threshold_fraction=threshold_fraction,\n    )\n  File \"/tmp/dkb_kernel_plan_3w6g34tr/q11.py\", line 195, in _launch_q11\n    _K._q11_compact_kernel[grid_compact](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        sums,\n        ^^^^^\n    ...<6 lines>...\n        BLOCK_SIZE=compact_block_size,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 739, in run\n    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 884, in _do_compile\n    kernel = self.compile(src, target=target, options=options.__dict__)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 307, in compile\n    module = src.make_ir(target, options, codegen_fns, module_map, context)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 80, in make_ir\n    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,\n                       module_map=module_map)\ntriton.compiler.errors.CompilationError: at 21:4:\n):\n    threshold = tl.load(total_ptr) * tl.load(fraction_ptr)\n\n    pid = tl.program_id(0)\n    offs = pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)\n    mask = offs < n_sums\n\n    vals = tl.load(sums_ptr + offs, mask=mask, other=0.0)\n    keep = mask & (vals > threshold)\n\n    pos = tl.atomic_add(count_ptr, 1, sem=\"relaxed\", mask=keep)\n    tl.store(keys_out_ptr + pos, offs.to(tl.int64), mask=keep)\n    ^\nValue argument cannot be block type if pointer argument is not a block\n"
+    },
+    {
+      "round": 2,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 11671,
+        "output_tokens": 3222,
+        "total_tokens": 14893
+      },
+      "timing": {
+        "baseline_eager_ms": 26.288,
+        "baseline_eager_spread_ms": 0.289,
+        "baseline_compile_ms": 26.46,
+        "baseline_compile_spread_ms": 10.939,
+        "candidate_ms": 5.008,
+        "candidate_spread_ms": 0.072,
+        "speedup_vs_eager": 5.25,
+        "speedup_vs_compile": 5.284,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_02.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 2,
+    "total_input_tokens": 18941,
+    "total_output_tokens": 12185,
+    "total_tokens": 31126,
+    "last_round": {
+      "round": 2,
+      "status": "pass",
+      "input_tokens": 11671,
+      "output_tokens": 3222,
+      "total_tokens": 14893
+    },
+    "max_speedup": {
+      "value": 5.284,
+      "round": 2
+    },
+    "best_correct_ms": {
+      "value": 5.008,
+      "round": 2,
+      "speedup_vs_compile": 5.284
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 06:54:19",
+    "finished_at": "2026-05-24 06:57:54",
+    "elapsed_seconds": 215.248
+  }
+}

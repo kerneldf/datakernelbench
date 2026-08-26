@@ -1,0 +1,156 @@
+{
+  "query": "q22",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 7,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/q22.py",
+  "baseline": {
+    "baseline_eager_ms": 20.644,
+    "baseline_eager_spread_ms": 0.244,
+    "baseline_compile_ms": 22.816,
+    "baseline_compile_spread_ms": 9.138,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_load_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 8950,
+        "output_tokens": 2621,
+        "total_tokens": 11571
+      },
+      "timing": null,
+      "message": "unterminated triple-quoted string literal (detected at line 222) (q22.py, line 11)",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 690, in benchmark_candidate\n    candidate_mod = load_module_from_source(candidate_source, filename=f\"{query}.py\")\n  File \"/u/gok/code/DataKernelBench/kernel_plans/utils.py\", line 429, in load_module_from_source\n    spec.loader.exec_module(mod)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 1019, in exec_module\n  File \"<frozen importlib._bootstrap_external>\", line 1157, in get_code\n  File \"<frozen importlib._bootstrap_external>\", line 1087, in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/dkb_kernel_plan_d_1ueti3/q22.py\", line 11\n    _KERNEL_SOURCE = r'''\n                     ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 222)\n"
+    },
+    {
+      "round": 2,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 11971,
+        "output_tokens": 2416,
+        "total_tokens": 14387
+      },
+      "timing": null,
+      "message": "at 21:7:\n    mask = offs < n_elements\n\n    c_custkey = tl.load(c_custkey_ptr + offs, mask=mask, other=-1)\n    acctbal = tl.load(c_acctbal_ptr + offs, mask=mask, other=0.0)\n    cntrycode = tl.load(cntrycode_ptr + offs, mask=mask, other=0)\n    in_mask = tl.load(in_mask_ptr + offs, mask=mask, other=0)\n\n    keep = mask & (in_mask > 0) & (acctbal > avg_val)\n\n    # NOT EXISTS check using searchsorted\n    has_order = tl.full((BLOCK_SIZE,), 0, dtype=tl.int32)\n    if keep.any():\n       ^\nAttributeError(\"'tensor' object has no attribute 'any'\")",
+      "py_file": "round_02.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_mwkpqh69/q22.py\", line 175, in run_query\n    _K._q22_filter_group_kernel[grid_filter](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        c_custkey, c_acctbal, cntrycode, in_mask,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        sorted_okeys, n_okeys,\n        ^^^^^^^^^^^^^^^^^^^^^^\n        avg_val, cust_count, tot_bal, n_customer,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 164, in _bench\n    return self.do_bench(kernel_call, quantiles=(0.5, 0.2, 0.8))\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/testing.py\", line 149, in do_bench\n    fn()\n    ~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 150, in kernel_call\n    self.fn.run(\n    ~~~~~~~~~~~^\n        *args,\n        ^^^^^^\n        **current,\n        ^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 739, in run\n    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 884, in _do_compile\n    kernel = self.compile(src, target=target, options=options.__dict__)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 307, in compile\n    module = src.make_ir(target, options, codegen_fns, module_map, context)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 80, in make_ir\n    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,\n                       module_map=module_map)\ntriton.compiler.errors.CompilationError: at 21:7:\n    mask = offs < n_elements\n\n    c_custkey = tl.load(c_custkey_ptr + offs, mask=mask, other=-1)\n    acctbal = tl.load(c_acctbal_ptr + offs, mask=mask, other=0.0)\n    cntrycode = tl.load(cntrycode_ptr + offs, mask=mask, other=0)\n    in_mask = tl.load(in_mask_ptr + offs, mask=mask, other=0)\n\n    keep = mask & (in_mask > 0) & (acctbal > avg_val)\n\n    # NOT EXISTS check using searchsorted\n    has_order = tl.full((BLOCK_SIZE,), 0, dtype=tl.int32)\n    if keep.any():\n       ^\nAttributeError(\"'tensor' object has no attribute 'any'\")\n"
+    },
+    {
+      "round": 3,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 16154,
+        "output_tokens": 2567,
+        "total_tokens": 18721
+      },
+      "timing": null,
+      "message": "run_query exceeded correctness timeout: 65000.3ms > max(1min, 20\u00d722.8ms)=60000.0ms (baseline_compile=22.8ms)",
+      "py_file": "round_03.py"
+    },
+    {
+      "round": 4,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 18869,
+        "output_tokens": 2253,
+        "total_tokens": 21122
+      },
+      "timing": null,
+      "message": "dynamic_func() missing 1 required positional argument: 'BLOCK_SIZE'",
+      "py_file": "round_04.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_64stg019/q22.py\", line 142, in run_query\n    _K._q22_avg_kernel[grid_avg](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        c_acctbal, cntrycode, in_mask,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        avg_out, count_out, n_customer,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 723, in run\n    bound_args, specialization, options = binder(*args, **kwargs)\n                                          ~~~~~~^^^^^^^^^^^^^^^^^\nTypeError: dynamic_func() missing 1 required positional argument: 'BLOCK_SIZE'\n"
+    },
+    {
+      "round": 5,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 21843,
+        "output_tokens": 2262,
+        "total_tokens": 24105
+      },
+      "timing": null,
+      "message": "table: 7 rows x 3 columns: ['cntrycode', 'numcust', 'totacctbal']\nmismatched: 14/21 cells (66.7%) across 2/3 columns\n  numcust: 7/7 rows\n    row 0: baseline=np.int64(9025)  candidate=np.int64(0)\n    row 1: baseline=np.int64(9067)  candidate=np.int64(9343)\n    row 2: baseline=np.int64(9210)  candidate=np.int64(9086)\n    row 3: baseline=np.int64(8984)  candidate=np.int64(0)\n    row 4: baseline=np.int64(9199)  candidate=np.int64(0)\n    ... showing 5/7 rows\n  totacctbal: 7/7 rows\n    row 0: baseline=np.float64(67592468.27999993)  candidate=np.float64(0.0)\n    row 1: baseline=np.float64(68084663.33999981)  candidate=np.float64(70118838.03999998)\n    row 2: baseline=np.float64(69312783.60999987)  candidate=np.float64(68144525.37999998)\n    row 3: baseline=np.float64(67607771.31999998)  candidate=np.float64(0.0)\n    row 4: baseline=np.float64(69015438.2600002)  candidate=np.float64(0.0)\n    ... showing 5/7 rows",
+      "py_file": "round_05.py"
+    },
+    {
+      "round": 6,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 24550,
+        "output_tokens": 2132,
+        "total_tokens": 26682
+      },
+      "timing": null,
+      "message": "table: 7 rows x 3 columns: ['cntrycode', 'numcust', 'totacctbal']\nmismatched: 14/21 cells (66.7%) across 2/3 columns\n  numcust: 7/7 rows\n    row 0: baseline=np.int64(9025)  candidate=np.int64(0)\n    row 1: baseline=np.int64(9067)  candidate=np.int64(9343)\n    row 2: baseline=np.int64(9210)  candidate=np.int64(9086)\n    row 3: baseline=np.int64(8984)  candidate=np.int64(0)\n    row 4: baseline=np.int64(9199)  candidate=np.int64(0)\n    ... showing 5/7 rows\n  totacctbal: 7/7 rows\n    row 0: baseline=np.float64(67592468.27999993)  candidate=np.float64(0.0)\n    row 1: baseline=np.float64(68084663.33999981)  candidate=np.float64(70118838.03999995)\n    row 2: baseline=np.float64(69312783.60999987)  candidate=np.float64(68144525.38000003)\n    row 3: baseline=np.float64(67607771.31999998)  candidate=np.float64(0.0)\n    row 4: baseline=np.float64(69015438.2600002)  candidate=np.float64(0.0)\n    ... showing 5/7 rows",
+      "py_file": "round_06.py"
+    },
+    {
+      "round": 7,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 27127,
+        "output_tokens": 2121,
+        "total_tokens": 29248
+      },
+      "timing": {
+        "baseline_eager_ms": 20.644,
+        "baseline_eager_spread_ms": 0.244,
+        "baseline_compile_ms": 22.816,
+        "baseline_compile_spread_ms": 9.138,
+        "candidate_ms": 12.343,
+        "candidate_spread_ms": 0.181,
+        "speedup_vs_eager": 1.673,
+        "speedup_vs_compile": 1.849,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_07.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 7,
+    "total_input_tokens": 129464,
+    "total_output_tokens": 16372,
+    "total_tokens": 145836,
+    "last_round": {
+      "round": 7,
+      "status": "pass",
+      "input_tokens": 27127,
+      "output_tokens": 2121,
+      "total_tokens": 29248
+    },
+    "max_speedup": {
+      "value": 1.849,
+      "round": 7
+    },
+    "best_correct_ms": {
+      "value": 12.343,
+      "round": 7,
+      "speedup_vs_compile": 1.849
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 02:15:59",
+    "finished_at": "2026-05-24 02:20:23",
+    "elapsed_seconds": 264.392
+  }
+}

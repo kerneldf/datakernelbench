@@ -1,0 +1,8 @@
+baseline eager=69.059ms compile=68.594ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9379 out=2129
+  run_query exceeded timed timeout: 254.1ms > 3×68.6ms=205.8ms (baseline_compile=68.6ms)
+round 2: status=pass correctness=pass in=11648 out=1778
+  compile_ref=68.594ms candidate=41.767ms speedup=1.642x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/full/q19.py from round 2 (41.767ms, speedup=1.642x, best correct)
+---- q19 ---- finished 2026-05-24 07:48:11 (elapsed 1m 26.6s)
+

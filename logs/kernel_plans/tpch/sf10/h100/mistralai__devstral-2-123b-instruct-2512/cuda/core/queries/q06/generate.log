@@ -1,0 +1,12 @@
+baseline eager=10.150ms compile=9.674ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=8487 out=1830
+  Error building extension 'q6_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q6_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q6_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -gencode arch=compute_90,code=sm_90 -std=c++20 -c /tmp/q6_cuda_469jx2i0/_q6_kernels.cu -o _q6_kernels.cuda.o 
+round 2: status=fail correctness=error_run_candidate in=12872 out=1931
+  'str' object has no attribute 'q6_launcher'
+round 3: status=fail correctness=error_load_candidate in=15434 out=1827
+  Error building extension 'q6_cuda_ext_v2'
+round 4: status=pass correctness=pass in=18337 out=1864
+  compile_ref=9.674ms candidate=6.083ms speedup=1.59x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/cuda/core/q06.py from round 4 (6.083ms, speedup=1.590x, best correct)
+---- q06 ---- finished 2026-05-24 15:59:43 (elapsed 4m 9.8s)
+

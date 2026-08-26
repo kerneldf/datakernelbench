@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+title: "DataKernelBench: Can LLMs Optimize Database Queries on GPUs?"
+message: If you use these artifacts, please cite the EMNLP 2026 paper.
+type: dataset
+version: 1.0.0
+license: Apache-2.0
+authors:
+  - family-names: Kumar
+    given-names: Gokul Karthik
+  - family-names: Perlitz
+    given-names: Yotam
+  - family-names: Lammie
+    given-names: Corey
+  - family-names: Giovannini
+    given-names: Andrea
+  - family-names: Hose
+    given-names: Katja
+url: https://kerneldf.github.io/datakernelbench
+year: 2026
+keywords:
+  - GPU
+  - SQL
+  - CUDA
+  - Triton
+  - TPC-H
+  - LLM
+preferred-citation:
+  type: conference-paper
+  title: "DataKernelBench: Can LLMs Optimize Database Queries on GPUs?"
+  authors:
+    - family-names: Kumar
+      given-names: Gokul Karthik
+    - family-names: Perlitz
+      given-names: Yotam
+    - family-names: Lammie
+      given-names: Corey
+    - family-names: Giovannini
+      given-names: Andrea
+    - family-names: Hose
+      given-names: Katja
+  year: 2026
+  collection-title: "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing"
+  url: https://kerneldf.github.io/datakernelbench

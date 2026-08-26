@@ -1,0 +1,220 @@
+{
+  "query": "q18",
+  "passed": false,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 9,
+  "final_status": "fail",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/triton/core/q18.py",
+  "baseline": {
+    "baseline_eager_ms": 20.921,
+    "baseline_eager_spread_ms": 0.1,
+    "baseline_compile_ms": 21.181,
+    "baseline_compile_spread_ms": 0.072,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 8059,
+        "output_tokens": 12260,
+        "total_tokens": 20319
+      },
+      "timing": null,
+      "message": "at 18:4:\n    in chunks of BLOCK_SIZE and accumulates the sum using a simple loop.\n    \"\"\"\n    gid = tl.program_id(0)\n\n    # Load start and end indices for this group (int64)\n    start = tl.load(starts_ptr + gid)\n    end   = tl.load(ends_ptr   + gid)\n\n    # Accumulate sum over the group's segment\n    sum_val = 0.0\n    # Loop over the segment in increments of BLOCK_SIZE\n    for offset in range(0, end - start, BLOCK_SIZE):\n    ^\nAssertionError('Loop-carried variable sum_val has initial type fp32 but is re-assigned to fp64 in loop! Please make sure that the type stays consistent.')",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_semqww1p/q18.py\", line 184, in run_query\n    big_keys_t, big_sums_t, _ = _query_core(l_orderkey_t, l_quantity_t, float(qty_threshold))\n                                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/dkb_kernel_plan_semqww1p/q18.py\", line 134, in _query_core\n    _K._group_sum_kernel[grid](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        sorted_qty,\n        ^^^^^^^^^^^\n    ...<3 lines>...\n        num_groups,\n        ^^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 164, in _bench\n    return self.do_bench(kernel_call, quantiles=(0.5, 0.2, 0.8))\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/testing.py\", line 149, in do_bench\n    fn()\n    ~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 150, in kernel_call\n    self.fn.run(\n    ~~~~~~~~~~~^\n        *args,\n        ^^^^^^\n        **current,\n        ^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 739, in run\n    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 884, in _do_compile\n    kernel = self.compile(src, target=target, options=options.__dict__)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 307, in compile\n    module = src.make_ir(target, options, codegen_fns, module_map, context)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 80, in make_ir\n    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,\n                       module_map=module_map)\ntriton.compiler.errors.CompilationError: at 18:4:\n    in chunks of BLOCK_SIZE and accumulates the sum using a simple loop.\n    \"\"\"\n    gid = tl.program_id(0)\n\n    # Load start and end indices for this group (int64)\n    start = tl.load(starts_ptr + gid)\n    end   = tl.load(ends_ptr   + gid)\n\n    # Accumulate sum over the group's segment\n    sum_val = 0.0\n    # Loop over the segment in increments of BLOCK_SIZE\n    for offset in range(0, end - start, BLOCK_SIZE):\n    ^\nAssertionError('Loop-carried variable sum_val has initial type fp32 but is re-assigned to fp64 in loop! Please make sure that the type stays consistent.')\n"
+    },
+    {
+      "round": 2,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 11616,
+        "output_tokens": 2811,
+        "total_tokens": 14427
+      },
+      "timing": {
+        "baseline_eager_ms": 20.921,
+        "baseline_eager_spread_ms": 0.1,
+        "baseline_compile_ms": 21.181,
+        "baseline_compile_spread_ms": 0.072,
+        "candidate_ms": 28.358,
+        "candidate_spread_ms": 1.504,
+        "speedup_vs_eager": 0.738,
+        "speedup_vs_compile": 0.747,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_02.py"
+    },
+    {
+      "round": 3,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 13775,
+        "output_tokens": 2720,
+        "total_tokens": 16495
+      },
+      "timing": {
+        "baseline_eager_ms": 20.921,
+        "baseline_eager_spread_ms": 0.1,
+        "baseline_compile_ms": 21.181,
+        "baseline_compile_spread_ms": 0.072,
+        "candidate_ms": 26.912,
+        "candidate_spread_ms": 0.07,
+        "speedup_vs_eager": 0.777,
+        "speedup_vs_compile": 0.787,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_03.py"
+    },
+    {
+      "round": 4,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 16032,
+        "output_tokens": 2675,
+        "total_tokens": 18707
+      },
+      "timing": null,
+      "message": "dynamic_func() got multiple values for argument 'BLOCK_SIZE'",
+      "py_file": "round_04.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_oy4f3xxq/q18.py\", line 182, in run_query\n    big_keys_t, big_sums_t, _ = _query_core(l_orderkey_t, l_quantity_t, float(qty_threshold))\n                                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/dkb_kernel_plan_oy4f3xxq/q18.py\", line 127, in _query_core\n    _K._grouped_sum_kernel[grid](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        l_orderkey, l_quantity,\n        ^^^^^^^^^^^^^^^^^^^^^^^\n        out_keys, out_sums, out_count,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        n, num_buckets, BLOCK_SIZE\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 164, in _bench\n    return self.do_bench(kernel_call, quantiles=(0.5, 0.2, 0.8))\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/testing.py\", line 149, in do_bench\n    fn()\n    ~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 150, in kernel_call\n    self.fn.run(\n    ~~~~~~~~~~~^\n        *args,\n        ^^^^^^\n        **current,\n        ^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 723, in run\n    bound_args, specialization, options = binder(*args, **kwargs)\n                                          ~~~~~~^^^^^^^^^^^^^^^^^\nTypeError: dynamic_func() got multiple values for argument 'BLOCK_SIZE'\n"
+    },
+    {
+      "round": 5,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 19113,
+        "output_tokens": 2275,
+        "total_tokens": 21388
+      },
+      "timing": null,
+      "message": "",
+      "py_file": "round_05.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_4_0336qd/q18.py\", line 154, in run_query\n    big_keys_t, big_sums_t, _ = _query_core(l_orderkey_t, l_quantity_t, float(qty_threshold))\n                                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/dkb_kernel_plan_4_0336qd/q18.py\", line 119, in _query_core\n    return compute_aggregate(l_orderkey, l_quantity, float(qty_threshold))\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/_dynamo/eval_frame.py\", line 1047, in compile_wrapper\n    result = fn(*args, **kwargs)\n  File \"/tmp/dkb_kernel_plan_4_0336qd/q18.py\", line 99, in compute_aggregate\n    @torch.compile(mode=\"reduce-overhead\")\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/_dynamo/eval_frame.py\", line 1298, in _fn\n    return fn(*args, **kwargs)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/_functorch/aot_autograd.py\", line 1273, in forward\n    return compiled_fn(full_args)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py\", line 777, in runtime_wrapper\n    all_outs = compiled_invoker.run(args, on_before_call=exit_prologue)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py\", line 523, in run\n    return call_func_at_runtime_with_args(\n        self.compiled_fn,\n    ...<2 lines>...\n        steal_args=True,\n    )\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/utils.py\", line 126, in call_func_at_runtime_with_args\n    out = normalize_as_list(f(args))\n                            ~^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py\", line 2384, in __call__\n    return self.compiled_fn(*args, **kwargs)\n           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py\", line 850, in wrapper\n    return compiled_fn(runtime_args)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py\", line 1055, in inner_fn\n    outs = compiled_fn(args)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/_inductor/output_code.py\", line 725, in __call__\n    return self.current_callable(inputs)\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^\n  File \"/tmp/torchinductor_gok/3a/c3arqjgfqq4xwonig55kcyzzmvsubpzygvaef3hinvhgw5ll7fn3.py\", line 126, in call\n    (buf1, buf3) = self.partitions[0](partition0_args)\n                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/_inductor/compile_fx.py\", line 1913, in run\n    return compiled_fn(new_inputs)  # type: ignore[arg-type]\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/_inductor/cudagraph_trees.py\", line 446, in deferred_cudagraphify\n    fn, out = cudagraphify(model, inputs, new_static_input_idxs, *args, **kwargs)\n              ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/_inductor/cudagraph_trees.py\", line 504, in cudagraphify\n    manager = get_container(device_index).get_tree_manager()\n              ~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/_inductor/cudagraph_trees.py\", line 374, in get_container\n    container_dict = get_obj(local, \"tree_manager_containers\")\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/_inductor/cudagraph_trees.py\", line 369, in get_obj\n    assert torch._C._is_key_in_tls(attr_name)\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "round": 6,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 22481,
+        "output_tokens": 2590,
+        "total_tokens": 25071
+      },
+      "timing": null,
+      "message": "dynamic_func() got multiple values for argument 'BLOCK_SIZE'",
+      "py_file": "round_06.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_5ziuljdk/q18.py\", line 188, in run_query\n    big_keys_t, big_sums_t, _ = _query_core(l_orderkey_t, l_quantity_t, float(qty_threshold))\n                                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/dkb_kernel_plan_5ziuljdk/q18.py\", line 133, in _query_core\n    _K._hash_agg_kernel[grid](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~^\n        l_orderkey, l_quantity,\n        ^^^^^^^^^^^^^^^^^^^^^^^\n        out_keys, out_sums,\n        ^^^^^^^^^^^^^^^^^^^\n        n, num_buckets, BLOCK_SIZE\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 164, in _bench\n    return self.do_bench(kernel_call, quantiles=(0.5, 0.2, 0.8))\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/testing.py\", line 149, in do_bench\n    fn()\n    ~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 150, in kernel_call\n    self.fn.run(\n    ~~~~~~~~~~~^\n        *args,\n        ^^^^^^\n        **current,\n        ^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 723, in run\n    bound_args, specialization, options = binder(*args, **kwargs)\n                                          ~~~~~~^^^^^^^^^^^^^^^^^\nTypeError: dynamic_func() got multiple values for argument 'BLOCK_SIZE'\n"
+    },
+    {
+      "round": 7,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 25620,
+        "output_tokens": 2168,
+        "total_tokens": 27788
+      },
+      "timing": null,
+      "message": "at 22:8:\n    \"\"\"\n    pid = tl.program_id(0)\n    offs = pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)\n    mask = offs < n_elements\n\n    # Load data\n    key = tl.load(orderkey_ptr + offs, mask=mask, other=0)\n    qty = tl.load(quantity_ptr + offs, mask=mask, other=0.0)\n\n    # Process each element in the block\n    for i in range(BLOCK_SIZE):\n        if mask:\n        ^\nBoolean value of Tensor with more than one value is ambiguous",
+      "py_file": "round_07.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_7b6skbgo/q18.py\", line 187, in run_query\n    big_keys_t, big_sums_t, _ = _query_core(l_orderkey_t, l_quantity_t, float(qty_threshold))\n                                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/dkb_kernel_plan_7b6skbgo/q18.py\", line 132, in _query_core\n    _K._hash_agg_kernel[grid](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~^\n        l_orderkey, l_quantity,\n        ^^^^^^^^^^^^^^^^^^^^^^^\n        out_keys, out_sums,\n        ^^^^^^^^^^^^^^^^^^^\n        n, num_buckets\n        ^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 164, in _bench\n    return self.do_bench(kernel_call, quantiles=(0.5, 0.2, 0.8))\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/testing.py\", line 149, in do_bench\n    fn()\n    ~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 150, in kernel_call\n    self.fn.run(\n    ~~~~~~~~~~~^\n        *args,\n        ^^^^^^\n        **current,\n        ^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 739, in run\n    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 884, in _do_compile\n    kernel = self.compile(src, target=target, options=options.__dict__)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 307, in compile\n    module = src.make_ir(target, options, codegen_fns, module_map, context)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 80, in make_ir\n    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,\n                       module_map=module_map)\ntriton.compiler.errors.UnsupportedLanguageConstruct: at 22:8:\n    \"\"\"\n    pid = tl.program_id(0)\n    offs = pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)\n    mask = offs < n_elements\n\n    # Load data\n    key = tl.load(orderkey_ptr + offs, mask=mask, other=0)\n    qty = tl.load(quantity_ptr + offs, mask=mask, other=0.0)\n\n    # Process each element in the block\n    for i in range(BLOCK_SIZE):\n        if mask:\n        ^\nBoolean value of Tensor with more than one value is ambiguous\n"
+    },
+    {
+      "round": 8,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 29237,
+        "output_tokens": 2282,
+        "total_tokens": 31519
+      },
+      "timing": null,
+      "message": "run_query exceeded correctness timeout: 65000.3ms > max(1min, 20\u00d721.2ms)=60000.0ms (baseline_compile=21.2ms)",
+      "py_file": "round_08.py"
+    },
+    {
+      "round": 9,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 31323,
+        "output_tokens": 1869,
+        "total_tokens": 33192
+      },
+      "timing": {
+        "baseline_eager_ms": 20.921,
+        "baseline_eager_spread_ms": 0.1,
+        "baseline_compile_ms": 21.181,
+        "baseline_compile_spread_ms": 0.072,
+        "candidate_ms": 22.959,
+        "candidate_spread_ms": 25.313,
+        "speedup_vs_eager": 0.911,
+        "speedup_vs_compile": 0.923,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_09.py"
+    },
+    {
+      "round": 10,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 32851,
+        "output_tokens": 2450,
+        "total_tokens": 35301
+      },
+      "timing": null,
+      "message": "table: 100 rows x 6 columns: ['c_name', 'c_custkey', 'o_orderkey', 'o_orderdate', 'o_totalprice', 'sum(l_quantity)']\nmismatched: 592/600 cells (98.7%) across 6/6 columns\n  c_name: 100/100 rows\n    row 0: baseline='Customer#000008782'  candidate='Customer#000029086'\n    row 1: baseline='Customer#000015127'  candidate='Customer#000040262'\n    row 2: baseline='Customer#000018472'  candidate='Customer#000048541'\n    row 3: baseline='Customer#000024484'  candidate='Customer#000062437'\n    row 4: baseline='Customer#000027808'  candidate='Customer#000064762'\n    ... showing 5/100 rows\n  c_custkey: 100/100 rows\n    row 0: baseline=np.int64(8782)  candidate=np.int64(29086)\n    row 1: baseline=np.int64(15127)  candidate=np.int64(40262)\n    row 2: baseline=np.int64(18472)  candidate=np.int64(48541)\n    row 3: baseline=np.int64(24484)  candidate=np.int64(62437)\n    row 4: baseline=np.int64(27808)  candidate=np.int64(64762)\n    ... showing 5/100 rows\n  o_orderkey: 100/100 rows\n    row 0: baseline=np.int64(29294434)  candidate=np.int64(27997575)\n    row 1: baseline=np.int64(34551296)  candidate=np.int64(9158274)\n    row 2: baseline=np.int64(22291718)  candidate=np.int64(19207042)\n    row 3: baseline=np.int64(41588929)  candidate=np.int64(29805378)\n    row 4: baseline=np.int64(32161635)  candidate=np.int64(18451366)\n    ... showing 5/100 rows\n  o_orderdate: 100/100 rows\n    row 0: baseline=np.datetime64('1993-01-05T00:00:00')  candidate=np.datetime64('1992-06-02T00:00:00')\n    row 1: baseline=np.datetime64('1998-04-12T00:00:00')  candidate=np.datetime64('1993-10-11T00:00:00')\n    row 2: baseline=np.datetime64('1992-09-03T00:00:00')  candidate=np.datetime64('1992-12-27T00:00:00')\n    row 3: baseline=np.datetime64('1998-03-28T00:00:00')  candidate=np.datetime64('1996-10-08T00:00:00')\n    row 4: baseline=np.datetime64('1992-08-06T00:00:00')  candidate=np.datetime64('1997-06-28T00:00:00')\n    ... showing 5/100 rows\n  o_totalprice: 100/100 rows\n    row 0: baseline=np.float64(518140.85)  candidate=np.float64(304426.63999999996)\n    row 1: baseline=np.float64(508442.04)  candidate=np.float64(363540.67)\n    row 2: baseline=np.float64(500694.69)  candidate=np.float64(332773.31)\n    row 3: baseline=np.float64(509719.48000000004)  candidate=np.float64(332602.72000000003)\n    row 4: baseline=np.float64(496173.99000000005)  candidate=np.float64(279354.06)\n    ... showing 5/100 rows\n  sum(l_quantity): 92/100 rows\n    row 0: baseline=np.float64(322.0)  candidate=np.float64(311.0)\n    row 1: baseline=np.float64(312.0)  candidate=np.float64(303.0)\n    row 2: baseline=np.float64(306.0)  candidate=np.float64(319.0)\n    row 3: baseline=np.float64(303.0)  candidate=np.float64(307.0)\n    row 4: baseline=np.float64(309.0)  candidate=np.float64(301.0)\n    ... showing 5/92 rows",
+      "py_file": "round_10.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 10,
+    "total_input_tokens": 210107,
+    "total_output_tokens": 34100,
+    "total_tokens": 244207,
+    "last_round": {
+      "round": 10,
+      "status": "fail",
+      "input_tokens": 32851,
+      "output_tokens": 2450,
+      "total_tokens": 35301
+    },
+    "max_speedup": {
+      "value": 0.923,
+      "round": 9
+    },
+    "best_correct_ms": {
+      "value": 22.959,
+      "round": 9,
+      "speedup_vs_compile": 0.923
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 12:47:51",
+    "finished_at": "2026-05-24 12:59:32",
+    "elapsed_seconds": 701.328
+  }
+}

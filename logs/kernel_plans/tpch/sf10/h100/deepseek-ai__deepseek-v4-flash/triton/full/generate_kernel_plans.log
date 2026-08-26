@@ -1,0 +1,151 @@
+run started: 2026-05-24 01:28:25 resume=False
+gpu=h100 framework=triton level=full
+benchmark=tpch scale_factor=10
+llm_provider=rits model=deepseek-ai/DeepSeek-V4-Flash
+max_rounds=10 max_output_tokens=16384 min_speedup=1.05
+warmup=2 runs=5 max_diffs=5 limit=None load_baseline_timing=True
+baseline timing: using results/ (22 queries)
+baseline validation: using results/ (22 queries, 0 failed references — skip those)
+candidate timeouts: correctness+warmup=20× compile (floor 1min), timed=3× compile (-1=off), query_wall_timeout_min=15
+isolate_queries=True (fresh CUDA subprocess per query)
+per-query details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/queries/<q>/generate.log
+
+---- per-query ----
+
+---- q01 ---- started 2026-05-24 01:28:25
+q01 worker exited with code 1
+q01 results.json: 5 rounds passed=False incomplete=False
+---- q01 ---- parent waited 6m 22.0s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/queries/q01/generate.log)
+
+---- q02 ---- started 2026-05-24 01:34:47
+q02 results.json: 4 rounds passed=True incomplete=False
+---- q02 ---- parent waited 1m 56.6s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/queries/q02/generate.log)
+
+---- q03 ---- started 2026-05-24 01:36:44
+q03 results.json: 7 rounds passed=True incomplete=False
+---- q03 ---- parent waited 3m 59.5s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/queries/q03/generate.log)
+
+---- q04 ---- started 2026-05-24 01:40:43
+q04 results.json: 4 rounds passed=True incomplete=False
+---- q04 ---- parent waited 1m 51.7s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/queries/q04/generate.log)
+
+---- q05 ---- started 2026-05-24 01:42:35
+q05 results.json: 2 rounds passed=True incomplete=False
+---- q05 ---- parent waited 1m 20.3s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/queries/q05/generate.log)
+
+---- q06 ---- started 2026-05-24 01:43:55
+q06 results.json: 1 rounds passed=True incomplete=False
+---- q06 ---- parent waited 30.3s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/queries/q06/generate.log)
+
+---- q07 ---- started 2026-05-24 01:44:25
+q07 results.json: 2 rounds passed=True incomplete=False
+---- q07 ---- parent waited 1m 30.5s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/queries/q07/generate.log)
+
+---- q08 ---- started 2026-05-24 01:45:56
+q08 results.json: 2 rounds passed=True incomplete=False
+---- q08 ---- parent waited 1m 35.4s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/queries/q08/generate.log)
+
+---- q09 ---- started 2026-05-24 01:47:31
+q09 results.json: 2 rounds passed=True incomplete=False
+---- q09 ---- parent waited 59.1s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/queries/q09/generate.log)
+
+---- q10 ---- started 2026-05-24 01:48:30
+q10 results.json: 4 rounds passed=True incomplete=False
+---- q10 ---- parent waited 2m 12.5s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/queries/q10/generate.log)
+
+---- q11 ---- started 2026-05-24 01:50:43
+q11 results.json: 4 rounds passed=True incomplete=False
+---- q11 ---- parent waited 1m 40.6s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/queries/q11/generate.log)
+
+---- q12 ---- started 2026-05-24 01:52:23
+q12 results.json: 2 rounds passed=True incomplete=False
+---- q12 ---- parent waited 1m 9.8s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/queries/q12/generate.log)
+
+---- q13 ---- started 2026-05-24 01:53:33
+q13 worker exited with code 1
+q13 results.json: 10 rounds passed=False incomplete=False
+---- q13 ---- parent waited 3m 29.9s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/queries/q13/generate.log)
+
+---- q14 ---- started 2026-05-24 01:57:03
+q14 results.json: 2 rounds passed=True incomplete=False
+---- q14 ---- parent waited 54.3s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/queries/q14/generate.log)
+
+---- q15 ---- started 2026-05-24 01:57:58
+q15 worker exited with code 1
+q15 results.json: 3 rounds passed=False incomplete=False
+---- q15 ---- parent waited 1m 49.1s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/queries/q15/generate.log)
+
+---- q16 ---- started 2026-05-24 01:59:47
+q16 results.json: 1 rounds passed=True incomplete=False
+---- q16 ---- parent waited 46.8s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/queries/q16/generate.log)
+
+---- q17 ---- started 2026-05-24 02:00:33
+q17 results.json: 5 rounds passed=True incomplete=False
+---- q17 ---- parent waited 3m 10.2s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/queries/q17/generate.log)
+
+---- q18 ---- started 2026-05-24 02:03:44
+q18 worker exited with code 1
+q18 results.json: 6 rounds passed=False incomplete=False
+---- q18 ---- parent waited 2m 47.5s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/queries/q18/generate.log)
+
+---- q19 ---- started 2026-05-24 02:06:31
+q19 results.json: 2 rounds passed=True incomplete=False
+---- q19 ---- parent waited 1m 25.9s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/queries/q19/generate.log)
+
+---- q20 ---- started 2026-05-24 02:07:57
+q20 worker exited with code 1
+q20 results.json: 10 rounds passed=False incomplete=False
+---- q20 ---- parent waited 6m 6.0s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/queries/q20/generate.log)
+
+---- q21 ---- started 2026-05-24 02:14:03
+q21 results.json: 3 rounds passed=True incomplete=False
+---- q21 ---- parent waited 1m 41.6s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/queries/q21/generate.log)
+
+---- q22 ---- started 2026-05-24 02:15:45
+q22 results.json: 7 rounds passed=True incomplete=False
+---- q22 ---- parent waited 4m 39.5s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/queries/q22/generate.log)
+
+run finished: 2026-05-24 02:20:24 (elapsed 51m 59.0s)
+---- summary ----
+
+queries total: 22
+passed (correct + speedup): 17/22 — q02, q03, q04, q05, q06, q07, q08, q09, q10, q11, q12, q14, q16, q17, q19, q21, q22
+correct below min speedup: 2/22 — q13, q20
+failed: 3/22 — q01, q15, q18
+written (best correct, else latest): 22
+total tokens: 1634055
+
+log: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/generate_kernel_plans.log
+json: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/generate_kernel_plans.json
+outputs: /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full
+
+per-query overview:
+  query  passed  correct  rounds  tokens  best_speedup  best_ms
+    q01   False    False       5   97666           NaN      NaN
+    q02    True     True       4   64922         1.381   32.966
+    q03    True     True       7  145995         1.242   65.710
+    q04    True     True       4   61175         1.163   43.267
+    q05    True     True       2   27342         1.243   63.744
+    q06    True     True       1    9465         1.677    5.768
+    q07    True     True       2   30231         1.179   39.547
+    q08    True     True       2   29665         1.268   50.824
+    q09    True     True       2   23638         1.116   94.900
+    q10    True     True       4   73322         1.299   55.675
+    q11    True     True       4   63392         2.059   12.849
+    q12    True     True       2   25971         1.173   85.096
+    q13   False     True      10  206322         0.669   92.160
+    q14    True     True       2   22884         1.075   81.743
+    q15   False    False       3   51356           NaN      NaN
+    q16    True     True       1   12129         1.374   40.769
+    q17    True     True       5   79619         1.347    6.503
+    q18   False    False       6  124753           NaN      NaN
+    q19    True     True       2   25434         1.457   47.064
+    q20   False     True      10  266319         0.969   61.752
+    q21    True     True       3   46619         1.099  118.184
+    q22    True     True       7  145836         1.849   12.343
+
+best speedup vs compile — distribution (non-null best_speedup only):
+                     cohort  count  mean   std   min  25%   50%   75%   max
+  queries with best_speedup   19.0 1.297 0.312 0.669 1.14 1.243 1.378 2.059
+
+overall_speedup_vs_torch_compile: 1.152x (22 queries; below min speedup or no candidate time → torch.compile baseline)

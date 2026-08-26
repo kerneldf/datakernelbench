@@ -1,0 +1,24 @@
+baseline eager=9.847ms compile=8.759ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=7982 out=15291
+  at 21:4:
+round 2: status=fail correctness=mismatch_values in=11641 out=2853
+  table: 1 rows x 1 columns: ['value']
+round 3: status=fail correctness=error_run_candidate in=13941 out=3017
+  at 39:7:
+round 4: status=fail correctness=error_run_candidate in=18105 out=2457
+  at 33:7:
+round 5: status=no_speedup correctness=pass in=21827 out=2399
+  compile_ref=8.759ms candidate=16.23ms speedup=0.54x
+round 6: status=fail correctness=error_run_candidate in=24036 out=3191
+  at 58:7:
+round 7: status=fail correctness=error_run_candidate in=28290 out=2959
+  at 33:23:
+round 8: status=fail correctness=error_run_candidate in=32246 out=2327
+  at 35:13:
+round 9: status=fail correctness=mismatch_values in=36158 out=2307
+  table: 1 rows x 1 columns: ['value']
+round 10: status=fail correctness=error_run_candidate in=38492 out=2873
+  at 39:17:
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/triton/core/q17.py from round 5 (16.230ms, speedup=0.540x, best correct)
+---- q17 ---- finished 2026-05-24 12:47:31 (elapsed 12m 32.0s)
+

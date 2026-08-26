@@ -1,0 +1,10 @@
+baseline eager=55.871ms compile=56.000ms (from results/, reference for all rounds)
+round 1: status=fail correctness=mismatch_values in=10429 out=3472
+  table: 27840 rows x 4 columns: ['p_brand', 'p_type', 'p_size', 'supplier_cnt']
+round 2: status=fail correctness=mismatch_values in=14230 out=3728
+  table: 27840 rows x 4 columns: ['p_brand', 'p_type', 'p_size', 'supplier_cnt']
+round 3: status=pass correctness=pass in=18287 out=3271
+  compile_ref=56.0ms candidate=39.362ms speedup=1.423x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/core/q16.py from round 3 (39.362ms, speedup=1.423x, best correct)
+---- q16 ---- finished 2026-05-24 11:24:31 (elapsed 2m 40.8s)
+

@@ -1,0 +1,20 @@
+baseline eager=13.262ms compile=12.966ms (from results/, reference for all rounds)
+round 1: status=fail correctness=mismatch_values in=8316 out=15446
+  table: 1 rows x 5 columns: ['s_suppkey', 's_name', 's_address', 's_phone', 'total_revenue']
+round 2: status=fail correctness=mismatch_values in=10510 out=3210
+  table: 1 rows x 5 columns: ['s_suppkey', 's_name', 's_address', 's_phone', 'total_revenue']
+round 3: status=fail correctness=error_run_candidate in=12895 out=2993
+  run_query exceeded timed timeout: 50.8ms > 3×13.0ms=38.9ms (baseline_compile=13.0ms)
+round 4: status=fail correctness=error_run_candidate in=15220 out=4648
+  at 43:15:
+round 5: status=fail correctness=error_run_candidate in=19259 out=2985
+  at 36:10:
+round 6: status=fail correctness=error_run_candidate in=23300 out=2931
+  at 30:10:
+round 7: status=fail correctness=error_run_candidate in=27372 out=2709
+  run_query exceeded timed timeout: 115.7ms > 3×13.0ms=38.9ms (baseline_compile=13.0ms)
+round 8: status=pass correctness=pass in=29747 out=2785
+  compile_ref=12.966ms candidate=10.841ms speedup=1.196x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/triton/full/q15.py from round 8 (10.841ms, speedup=1.196x, best correct)
+---- q15 ---- finished 2026-05-24 02:44:41 (elapsed 12m 39.0s)
+

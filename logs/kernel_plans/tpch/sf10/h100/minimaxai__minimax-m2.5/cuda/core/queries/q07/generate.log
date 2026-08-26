@@ -1,0 +1,8 @@
+baseline eager=46.062ms compile=46.615ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9652 out=15560
+  'bool' object is not callable
+round 2: status=pass correctness=pass in=13261 out=3426
+  compile_ref=46.615ms candidate=43.107ms speedup=1.081x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/cuda/core/q07.py from round 2 (43.107ms, speedup=1.081x, best correct)
+---- q07 ---- finished 2026-05-24 12:02:53 (elapsed 7m 53.7s)
+

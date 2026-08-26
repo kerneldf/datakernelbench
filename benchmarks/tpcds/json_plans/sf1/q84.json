@@ -1,0 +1,150 @@
+[
+    {
+        "name": "TOP_N",
+        "children": [
+            {
+                "name": "PROJECTION",
+                "children": [
+                    {
+                        "name": "HASH_JOIN",
+                        "children": [
+                            {
+                                "name": "SEQ_SCAN",
+                                "children": [],
+                                "extra_info": {
+                                    "Table": "memory.main.customer_demographics",
+                                    "Type": "Sequential Scan",
+                                    "Projections": "cd_demo_sk",
+                                    "Filters": "cd_demo_sk>=17 AND cd_demo_sk<=1920788",
+                                    "Estimated Cardinality": "1920800"
+                                }
+                            },
+                            {
+                                "name": "HASH_JOIN",
+                                "children": [
+                                    {
+                                        "name": "HASH_JOIN",
+                                        "children": [
+                                            {
+                                                "name": "SEQ_SCAN",
+                                                "children": [],
+                                                "extra_info": {
+                                                    "Table": "memory.main.household_demographics",
+                                                    "Type": "Sequential Scan",
+                                                    "Projections": [
+                                                        "hd_income_band_sk",
+                                                        "hd_demo_sk"
+                                                    ],
+                                                    "Estimated Cardinality": "7200"
+                                                }
+                                            },
+                                            {
+                                                "name": "HASH_JOIN",
+                                                "children": [
+                                                    {
+                                                        "name": "SEQ_SCAN",
+                                                        "children": [],
+                                                        "extra_info": {
+                                                            "Table": "memory.main.store_returns",
+                                                            "Type": "Sequential Scan",
+                                                            "Projections": "sr_cdemo_sk",
+                                                            "Filters": "sr_cdemo_sk>=17 AND sr_cdemo_sk<=1920788",
+                                                            "Estimated Cardinality": "287867"
+                                                        }
+                                                    },
+                                                    {
+                                                        "name": "HASH_JOIN",
+                                                        "children": [
+                                                            {
+                                                                "name": "SEQ_SCAN",
+                                                                "children": [],
+                                                                "extra_info": {
+                                                                    "Table": "memory.main.customer",
+                                                                    "Type": "Sequential Scan",
+                                                                    "Projections": [
+                                                                        "c_current_addr_sk",
+                                                                        "c_current_cdemo_sk",
+                                                                        "c_current_hdemo_sk",
+                                                                        "c_customer_id",
+                                                                        "c_last_name",
+                                                                        "c_first_name"
+                                                                    ],
+                                                                    "Estimated Cardinality": "100000"
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "SEQ_SCAN",
+                                                                "children": [],
+                                                                "extra_info": {
+                                                                    "Table": "memory.main.customer_address",
+                                                                    "Type": "Sequential Scan",
+                                                                    "Projections": "ca_address_sk",
+                                                                    "Filters": "ca_city='Edgewood'",
+                                                                    "Estimated Cardinality": "132"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "extra_info": {
+                                                            "Join Type": "INNER",
+                                                            "Conditions": "c_current_addr_sk = ca_address_sk",
+                                                            "Estimated Cardinality": "340"
+                                                        }
+                                                    }
+                                                ],
+                                                "extra_info": {
+                                                    "Join Type": "INNER",
+                                                    "Conditions": "sr_cdemo_sk = c_current_cdemo_sk",
+                                                    "Estimated Cardinality": "50"
+                                                }
+                                            }
+                                        ],
+                                        "extra_info": {
+                                            "Join Type": "INNER",
+                                            "Conditions": "hd_demo_sk = c_current_hdemo_sk",
+                                            "Estimated Cardinality": "50"
+                                        }
+                                    },
+                                    {
+                                        "name": "SEQ_SCAN",
+                                        "children": [],
+                                        "extra_info": {
+                                            "Table": "memory.main.income_band",
+                                            "Type": "Sequential Scan",
+                                            "Projections": "ib_income_band_sk",
+                                            "Filters": [
+                                                "ib_lower_bound>=38128",
+                                                "ib_upper_bound<=88128"
+                                            ],
+                                            "Estimated Cardinality": "4"
+                                        }
+                                    }
+                                ],
+                                "extra_info": {
+                                    "Join Type": "INNER",
+                                    "Conditions": "hd_income_band_sk = ib_income_band_sk",
+                                    "Estimated Cardinality": "9"
+                                }
+                            }
+                        ],
+                        "extra_info": {
+                            "Join Type": "INNER",
+                            "Conditions": "cd_demo_sk = c_current_cdemo_sk",
+                            "Estimated Cardinality": "9"
+                        }
+                    }
+                ],
+                "extra_info": {
+                    "Projections": [
+                        "customer_id",
+                        "customername"
+                    ],
+                    "Estimated Cardinality": "9"
+                }
+            }
+        ],
+        "extra_info": {
+            "Top": "100",
+            "Order By": "memory.main.customer.c_customer_id ASC"
+        }
+    }
+]

@@ -1,0 +1,7 @@
+row_group_id,column_name,column_id,column_path,segment_id,segment_type,start,count,compression,stats,has_updates,persistent,block_id,block_offset,segment_info,additional_block_ids
+0,r_reason_sk,0,[0],0,BIGINT,0,35,Uncompressed,"[Min: 1, Max: 35][Has Null: false, Has No Null: true]",False,False,,,,
+0,r_reason_sk,0,"[0, 0]",0,VALIDITY,0,35,Uncompressed,"[Has Null: false, Has No Null: true]",False,False,,,,
+0,r_reason_id,1,[1],0,VARCHAR,0,35,Uncompressed,"[Min: AAAAAAAA, Max: AAAAAAAA, Has Unicode: false, Max String Length: 16][Has Null: false, Has No Null: true]",False,False,,,,
+0,r_reason_id,1,"[1, 0]",0,VALIDITY,0,35,Uncompressed,"[Has Null: false, Has No Null: true]",False,False,,,,
+0,r_reason_desc,2,[2],0,VARCHAR,0,35,Uncompressed,"[Min: Did not , Max: unauthoi, Has Unicode: false, Max String Length: 43][Has Null: false, Has No Null: true]",False,False,,,,
+0,r_reason_desc,2,"[2, 0]",0,VALIDITY,0,35,Uncompressed,"[Has Null: false, Has No Null: true]",False,False,,,,

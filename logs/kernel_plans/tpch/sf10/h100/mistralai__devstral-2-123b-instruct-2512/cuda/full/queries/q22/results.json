@@ -1,0 +1,98 @@
+{
+  "query": "q22",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 3,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/cuda/full/q22.py",
+  "baseline": {
+    "baseline_eager_ms": 20.644,
+    "baseline_eager_spread_ms": 0.244,
+    "baseline_compile_ms": 22.816,
+    "baseline_compile_spread_ms": 9.138,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 8984,
+        "output_tokens": 2927,
+        "total_tokens": 11911
+      },
+      "timing": null,
+      "message": "q22_launcher(): incompatible function arguments. The following argument types are supported:\n    1. (arg0: torch.Tensor, arg1: torch.Tensor, arg2: torch.Tensor, arg3: torch.Tensor, arg4: torch.Tensor, arg5: torch.Tensor, arg6: torch.Tensor, arg7: torch.Tensor, arg8: torch.Tensor, arg9: typing.SupportsInt, arg10: typing.SupportsInt, arg11: typing.SupportsInt) -> None\n\nInvoked with: tensor([      1,       2,       3,  ..., 1499998, 1499999, 1500000],\n       device='cuda:0'), tensor([ 711.5600,  121.6500, 7498.1200,  ..., 4932.4200, 1206.3700,\n         347.3300], device='cuda:0', dtype=torch.float64), tensor([25, 23, 11,  ..., 13, 15, 27], device='cuda:0', dtype=torch.int32), tensor([False,  True, False,  ...,  True, False, False], device='cuda:0'), tensor([      1,       2,       4,  ..., 1499996, 1499998, 1499999],\n       device='cuda:0'), tensor([0., 0.], device='cuda:0', dtype=torch.float64), tensor([0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,\n        0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,\n        0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,\n        0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,\n        0., 0., 0., 0.], device='cuda:0', dtype=torch.float64), tensor([0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,\n        0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,\n        0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,\n        0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,\n        0., 0., 0., 0.], device='cuda:0', dtype=torch.float64), tensor([0, 0], device='cuda:0', dtype=torch.int32), 1500000, 999982, 23384014457344",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_aaqfad51/q22.py\", line 241, in run_query\n    EXT.q22_launcher(\n    ~~~~~~~~~~~~~~~~^\n        c_custkey_t, c_acctbal_t, cntrycode_t, in_mask_t,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<4 lines>...\n        cntry_ptrs.data_ptr()\n        ^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nTypeError: q22_launcher(): incompatible function arguments. The following argument types are supported:\n    1. (arg0: torch.Tensor, arg1: torch.Tensor, arg2: torch.Tensor, arg3: torch.Tensor, arg4: torch.Tensor, arg5: torch.Tensor, arg6: torch.Tensor, arg7: torch.Tensor, arg8: torch.Tensor, arg9: typing.SupportsInt, arg10: typing.SupportsInt, arg11: typing.SupportsInt) -> None\n\nInvoked with: tensor([      1,       2,       3,  ..., 1499998, 1499999, 1500000],\n       device='cuda:0'), tensor([ 711.5600,  121.6500, 7498.1200,  ..., 4932.4200, 1206.3700,\n         347.3300], device='cuda:0', dtype=torch.float64), tensor([25, 23, 11,  ..., 13, 15, 27], device='cuda:0', dtype=torch.int32), tensor([False,  True, False,  ...,  True, False, False], device='cuda:0'), tensor([      1,       2,       4,  ..., 1499996, 1499998, 1499999],\n       device='cuda:0'), tensor([0., 0.], device='cuda:0', dtype=torch.float64), tensor([0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,\n        0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,\n        0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,\n        0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,\n        0., 0., 0., 0.], device='cuda:0', dtype=torch.float64), tensor([0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,\n        0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,\n        0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,\n        0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,\n        0., 0., 0., 0.], device='cuda:0', dtype=torch.float64), tensor([0, 0], device='cuda:0', dtype=torch.int32), 1500000, 999982, 23384014457344\n"
+    },
+    {
+      "round": 2,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 14632,
+        "output_tokens": 2303,
+        "total_tokens": 16935
+      },
+      "timing": null,
+      "message": "table: 7 rows x 3 columns: ['cntrycode', 'numcust', 'totacctbal']\nmismatched: 14/21 cells (66.7%) across 2/3 columns\n  numcust: 7/7 rows\n    row 0: baseline=np.int64(9025)  candidate=np.int64(7584)\n    row 1: baseline=np.int64(9067)  candidate=np.int64(7589)\n    row 2: baseline=np.int64(9210)  candidate=np.int64(7644)\n    row 3: baseline=np.int64(8984)  candidate=np.int64(7510)\n    row 4: baseline=np.int64(9199)  candidate=np.int64(7624)\n    ... showing 5/7 rows\n  totacctbal: 7/7 rows\n    row 0: baseline=np.float64(67592468.28000005)  candidate=np.float64(56727004.010000065)\n    row 1: baseline=np.float64(68084663.33999977)  candidate=np.float64(57057238.36999984)\n    row 2: baseline=np.float64(69312783.60999994)  candidate=np.float64(57593086.610000044)\n    row 3: baseline=np.float64(67607771.31999996)  candidate=np.float64(56553606.790000066)\n    row 4: baseline=np.float64(69015438.26000011)  candidate=np.float64(57227096.88000023)\n    ... showing 5/7 rows",
+      "py_file": "round_02.py"
+    },
+    {
+      "round": 3,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 17536,
+        "output_tokens": 2427,
+        "total_tokens": 19963
+      },
+      "timing": {
+        "baseline_eager_ms": 20.644,
+        "baseline_eager_spread_ms": 0.244,
+        "baseline_compile_ms": 22.816,
+        "baseline_compile_spread_ms": 9.138,
+        "candidate_ms": 11.282,
+        "candidate_spread_ms": 0.117,
+        "speedup_vs_eager": 1.83,
+        "speedup_vs_compile": 2.022,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_03.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 3,
+    "total_input_tokens": 41152,
+    "total_output_tokens": 7657,
+    "total_tokens": 48809,
+    "last_round": {
+      "round": 3,
+      "status": "pass",
+      "input_tokens": 17536,
+      "output_tokens": 2427,
+      "total_tokens": 19963
+    },
+    "max_speedup": {
+      "value": 2.022,
+      "round": 3
+    },
+    "best_correct_ms": {
+      "value": 11.282,
+      "round": 3,
+      "speedup_vs_compile": 2.022
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 09:18:45",
+    "finished_at": "2026-05-24 09:23:59",
+    "elapsed_seconds": 313.214
+  }
+}

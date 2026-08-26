@@ -1,0 +1,52 @@
+{
+  "_comment": [
+    "Boncz et al. (2013) 'TPC-H Analyzed' — sub-choke-point to query-number mapping.",
+    "Each (sub-CP -> [query numbers]) pair is taken from a literal mention of those",
+    "query numbers in the corresponding section/paragraph of the paper. Sub-CPs that",
+    "the paper discusses without naming specific queries are omitted, so this is a",
+    "lower-bound encoding of the taxonomy, not a full ground truth.",
+    "",
+    "Source: Boncz, P., Neumann, T., & Erling, O. (2013). TPC-H analyzed:",
+    "Hidden messages and lessons learned from an influential benchmark. TPCTC 2013."
+  ],
+  "subcheckpoint_to_queries": {
+    "CP1.2 Interesting Orders":            [3, 4, 18, 21],
+    "CP1.3 Small Group-By Keys":           [1],
+    "CP1.4 Dependent Group-By Keys":       [3, 4, 10, 13, 18, 20, 21],
+    "CP2.1 Large Joins":                   [9, 18],
+    "CP2.2 Sparse FK Joins (bloom)":       [2],
+    "CP2.4 Late Projection":               [5, 10],
+    "CP3.2 Physical Locality by Key":      [3, 4, 5, 7, 8, 10, 12],
+    "CP3.3 Detecting Correlation":         [6, 12, 15, 20],
+    "CP4.1 Raw Expression Arithmetic":     [1],
+    "CP4.1c Compressed Execution":         [6],
+    "CP4.2a Common Subexpression Elim.":   [1],
+    "CP4.2b Join-Dep. Predicate Pushdown": [7, 19],
+    "CP4.2c Large IN Clauses":             [12, 16, 19, 22],
+    "CP4.2d Eval Order Conj/Disj":         [6, 19],
+    "CP4.3a LIKE -> Range":                [2, 9, 13, 14, 16, 20],
+    "CP5.1 Flattening Subqueries":         [21],
+    "CP5.2 Moving Predicates into Subq.":  [2, 17, 20],
+    "CP5.3 Overlap Outer/Subquery":        [2, 11, 15, 17, 20]
+  },
+  "subcheckpoint_to_top_category": {
+    "CP1.2 Interesting Orders":            "CP1_Aggregation",
+    "CP1.3 Small Group-By Keys":           "CP1_Aggregation",
+    "CP1.4 Dependent Group-By Keys":       "CP1_Aggregation",
+    "CP2.1 Large Joins":                   "CP2_Join",
+    "CP2.2 Sparse FK Joins (bloom)":       "CP2_Join",
+    "CP2.4 Late Projection":               "CP2_Join",
+    "CP3.2 Physical Locality by Key":      "CP3_Locality",
+    "CP3.3 Detecting Correlation":         "CP3_Locality",
+    "CP4.1 Raw Expression Arithmetic":     "CP4_Expression",
+    "CP4.1c Compressed Execution":         "CP4_Expression",
+    "CP4.2a Common Subexpression Elim.":   "CP4_Expression",
+    "CP4.2b Join-Dep. Predicate Pushdown": "CP4_Expression",
+    "CP4.2c Large IN Clauses":             "CP4_Expression",
+    "CP4.2d Eval Order Conj/Disj":         "CP4_Expression",
+    "CP4.3a LIKE -> Range":                "CP4_Expression",
+    "CP5.1 Flattening Subqueries":         "CP5_Subquery",
+    "CP5.2 Moving Predicates into Subq.":  "CP5_Subquery",
+    "CP5.3 Overlap Outer/Subquery":        "CP5_Subquery"
+  }
+}

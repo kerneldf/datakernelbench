@@ -1,0 +1,12 @@
+baseline eager=521.457ms compile=296.175ms (from results/, reference for all rounds)
+round 1: status=error_extract correctness=None in=10282 out=16380
+  No ```python ... ``` code block in the response.
+round 2: status=error_extract correctness=None in=11045 out=16380
+  No ```python ... ``` code block in the response.
+round 3: status=fail correctness=error_load_candidate in=14170 out=9021
+  /tmp/q1_cuda_0fcs2nww/build/q1_cuda_ext.so: undefined symbol: _ZNK2at10TensorBase8data_ptrIxEEPT_v
+round 4: status=pass correctness=pass in=18282 out=11770
+  compile_ref=296.175ms candidate=166.366ms speedup=1.78x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/gcp__gemini-3.1-pro-preview/cuda/full/q01.py from round 4 (166.366ms, speedup=1.780x, best correct)
+---- q01 ---- finished 2026-05-24 06:41:21 (elapsed 8m 48.2s)
+

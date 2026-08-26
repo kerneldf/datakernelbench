@@ -1,0 +1,8 @@
+baseline eager=20.644ms compile=22.816ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=7651 out=6496
+  /tmp/q22_cuda_50r7tf4x/build/q22_cuda_ext.so: undefined symbol: _ZNK2at10TensorBase8data_ptrIxEEPT_v
+round 2: status=pass correctness=pass in=11728 out=3893
+  compile_ref=22.816ms candidate=11.084ms speedup=2.058x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/azure__gpt-5.5/cuda/full/q22.py from round 2 (11.084ms, speedup=2.058x, best correct)
+---- q22 ---- finished 2026-05-24 07:42:46 (elapsed 4m 30.5s)
+

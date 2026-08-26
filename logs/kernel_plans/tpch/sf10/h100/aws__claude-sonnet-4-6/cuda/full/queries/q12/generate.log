@@ -1,0 +1,8 @@
+baseline eager=98.891ms compile=99.832ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=10285 out=4456
+  Error building extension 'q12_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q12_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q12_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 --use_fast_math -std=c++20 -c /tmp/q12_cuda_ekcwig1i/_q12_kernels.cu -o _q12_kernels.cuda.o 
+round 2: status=pass correctness=pass in=26612 out=3936
+  compile_ref=99.832ms candidate=74.476ms speedup=1.34x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/q12.py from round 2 (74.476ms, speedup=1.340x, best correct)
+---- q12 ---- finished 2026-05-24 01:46:47 (elapsed 2m 51.7s)
+

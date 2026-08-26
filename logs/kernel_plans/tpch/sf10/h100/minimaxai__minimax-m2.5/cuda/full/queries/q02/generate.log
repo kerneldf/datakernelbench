@@ -1,0 +1,12 @@
+baseline eager=45.245ms compile=45.512ms (from results/, reference for all rounds)
+round 1: status=error_extract correctness=None in=9310 out=16384
+  Response hit max_output_tokens=16384 before a complete ```python ... ``` block (output truncated).
+round 2: status=no_speedup correctness=pass in=12474 out=8996
+  compile_ref=45.512ms candidate=43.494ms speedup=1.046x
+round 3: status=no_speedup correctness=pass in=15545 out=3964
+  compile_ref=45.512ms candidate=45.007ms speedup=1.011x
+round 4: status=pass correctness=pass in=18655 out=4859
+  compile_ref=45.512ms candidate=33.425ms speedup=1.362x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/cuda/full/q02.py from round 4 (33.425ms, speedup=1.362x, best correct)
+---- q02 ---- finished 2026-05-24 01:53:01 (elapsed 14m 24.0s)
+

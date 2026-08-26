@@ -1,0 +1,7 @@
+baseline eager=521.457ms compile=296.175ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9237 out=3378
+  CUDA error: an illegal memory access was encountered
+CUDA illegal access in round 1 — stopping repair loop for q01
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/cuda/full/q01.py from round 1 (latest, no correct output)
+---- q01 ---- finished 2026-05-24 06:38:11 (elapsed 4m 17.4s)
+

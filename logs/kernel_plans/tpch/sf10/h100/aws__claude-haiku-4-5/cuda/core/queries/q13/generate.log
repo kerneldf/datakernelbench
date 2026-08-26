@@ -1,0 +1,24 @@
+baseline eager=61.622ms compile=61.660ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=9803 out=2197
+  Error building extension 'q13_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q13_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q13_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q13_cuda_tc9_cyne/_q13_kernels.cu -o _q13_kernels.cuda.o 
+round 2: status=no_speedup correctness=pass in=16945 out=2373
+  compile_ref=61.66ms candidate=58.914ms speedup=1.047x
+round 3: status=no_speedup correctness=pass in=19488 out=2913
+  compile_ref=61.66ms candidate=59.094ms speedup=1.043x
+round 4: status=fail correctness=error_load_candidate in=22571 out=2916
+  Error building extension 'q13_cuda_ext_v3': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q13_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q13_cuda_ext_v3 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q13_cuda__z143mz6/_q13_kernels.cu -o _q13_kernels.cuda.o 
+round 5: status=fail correctness=error_run_candidate in=30452 out=2086
+  run_query exceeded timed timeout: 284.5ms > 3×61.7ms=185.0ms (baseline_compile=61.7ms)
+round 6: status=no_speedup correctness=pass in=32686 out=2018
+  compile_ref=61.66ms candidate=58.872ms speedup=1.047x
+round 7: status=no_speedup correctness=pass in=34874 out=3013
+  compile_ref=61.66ms candidate=76.721ms speedup=0.804x
+round 8: status=no_speedup correctness=pass in=38057 out=1171
+  compile_ref=61.66ms candidate=59.223ms speedup=1.041x
+round 9: status=no_speedup correctness=pass in=39398 out=1207
+  compile_ref=61.66ms candidate=59.06ms speedup=1.044x
+round 10: status=no_speedup correctness=pass in=40775 out=1093
+  compile_ref=61.66ms candidate=59.277ms speedup=1.04x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-haiku-4-5/cuda/core/q13.py from round 6 (58.872ms, speedup=1.047x, best correct)
+---- q13 ---- finished 2026-05-24 11:25:41 (elapsed 7m 0.5s)
+

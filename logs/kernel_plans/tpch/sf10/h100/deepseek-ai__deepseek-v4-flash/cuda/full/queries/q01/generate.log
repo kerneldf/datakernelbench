@@ -1,0 +1,22 @@
+baseline eager=521.457ms compile=296.175ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9305 out=2839
+  cuDF does not support conversion to host memory via the `tolist()` method. Consider using `.to_arrow().to_pylist()` to construct a Python list.
+round 2: status=fail correctness=error_run_candidate in=12756 out=3019
+  run_query exceeded correctness timeout: 65970.7ms > max(1min, 20×296.2ms)=60000.0ms (baseline_compile=296.2ms)
+round 3: status=fail correctness=error_run_candidate in=15923 out=2724
+  run_query exceeded correctness timeout: 71901.7ms > max(1min, 20×296.2ms)=60000.0ms (baseline_compile=296.2ms)
+round 4: status=fail correctness=error_run_candidate in=18795 out=3178
+  run_query exceeded correctness timeout: 66230.8ms > max(1min, 20×296.2ms)=60000.0ms (baseline_compile=296.2ms)
+round 5: status=fail correctness=error_run_candidate in=22121 out=2762
+  Can only use .cat accessor with a 'category' dtype
+round 6: status=no_speedup correctness=pass in=25556 out=2732
+  compile_ref=296.175ms candidate=515.38ms speedup=0.575x
+round 7: status=no_speedup correctness=pass in=28449 out=3448
+  compile_ref=296.175ms candidate=525.859ms speedup=0.563x
+round 8: status=fail correctness=mismatch_rows in=32058 out=3564
+  table: 4 rows x 10 columns: ['l_returnflag', 'l_linestatus', 'sum_qty', 'sum_base_price', 'sum_disc_price', 'sum_charge', 'avg_qty', 'avg_price', 'avg_disc', 'count_order']
+round 9: status=pass correctness=pass in=35799 out=3070
+  compile_ref=296.175ms candidate=206.809ms speedup=1.432x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/cuda/full/q01.py from round 9 (206.809ms, speedup=1.432x, best correct)
+---- q01 ---- finished 2026-05-24 01:34:04 (elapsed 11m 15.8s)
+

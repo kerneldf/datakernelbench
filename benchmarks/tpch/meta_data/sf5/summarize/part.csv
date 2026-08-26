@@ -1,0 +1,10 @@
+column_name,column_type,min,max,approx_unique,avg,std,q25,q50,q75,count,null_percentage
+p_partkey,BIGINT,1,1000000,953281,500000.5,288675.2789323441,249826,500000,750000,1000000,0.0
+p_name,VARCHAR,almond antique aquamarine blanched floral,yellow white wheat peach aquamarine,955523,,,,,,1000000,0.0
+p_mfgr,VARCHAR,Manufacturer#1,Manufacturer#5,4,,,,,,1000000,0.0
+p_brand,VARCHAR,Brand#11,Brand#55,29,,,,,,1000000,0.0
+p_type,VARCHAR,ECONOMY ANODIZED BRASS,STANDARD POLISHED TIN,141,,,,,,1000000,0.0
+p_size,INTEGER,1,50,45,25.495912,14.429286104743834,13,25,38,1000000,0.0
+p_container,VARCHAR,JUMBO BAG,WRAP PKG,37,,,,,,1000000,0.0
+p_retailprice,"DECIMAL(15,2)",900.96,2098.99,21972,1499.49520096,294.641680015948,1249,1499,1749,1000000,0.0
+p_comment,VARCHAR, Tire,zzle? fur,495310,,,,,,1000000,0.0

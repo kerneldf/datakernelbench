@@ -1,0 +1,18 @@
+baseline eager=20.921ms compile=21.181ms (from results/, reference for all rounds)
+round 1: status=fail correctness=mismatch_values in=9977 out=3601
+  table: 100 rows x 6 columns: ['c_name', 'c_custkey', 'o_orderkey', 'o_orderdate', 'o_totalprice', 'sum(l_quantity)']
+round 2: status=no_speedup correctness=pass in=14864 out=2532
+  compile_ref=21.181ms candidate=20.269ms speedup=1.045x
+round 3: status=fail correctness=error_run_candidate in=17566 out=4203
+  at 42:8:
+round 4: status=fail correctness=error_run_candidate in=23614 out=3343
+  run_query exceeded timed timeout: 81.2ms > 3×21.2ms=63.5ms (baseline_compile=21.2ms)
+round 5: status=no_speedup correctness=pass in=27105 out=2588
+  compile_ref=21.181ms candidate=21.194ms speedup=0.999x
+round 6: status=no_speedup correctness=pass in=29863 out=3278
+  compile_ref=21.181ms candidate=24.082ms speedup=0.88x
+round 7: status=pass correctness=pass in=33311 out=3593
+  compile_ref=21.181ms candidate=13.967ms speedup=1.517x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/core/q18.py from round 7 (13.967ms, speedup=1.517x, best correct)
+---- q18 ---- finished 2026-05-24 11:33:41 (elapsed 5m 46.8s)
+

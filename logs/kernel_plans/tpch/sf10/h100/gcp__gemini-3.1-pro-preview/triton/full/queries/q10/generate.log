@@ -1,0 +1,61 @@
+baseline eager=71.267ms compile=72.337ms (from results/, reference for all rounds)
+LLM call failed for q10 round 1
+Traceback (most recent call last):
+
+  File "/u/gok/code/DataKernelBench/kernel_plans/generate_kernel_plans.py", line 1608, in <module>
+    main()
+    └ <function main at 0x1507eff5b740>
+
+  File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/hydra/main.py", line 94, in decorated_main
+    _run_hydra(
+    └ <function _run_hydra at 0x150982eaff60>
+  File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/hydra/_internal/utils.py", line 394, in _run_hydra
+    _run_app(
+    └ <function _run_app at 0x150982ee8040>
+  File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/hydra/_internal/utils.py", line 457, in _run_app
+    run_and_report(
+    └ <function run_and_report at 0x150982eafec0>
+  File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/hydra/_internal/utils.py", line 220, in run_and_report
+    return func()
+           └ <function _run_app.<locals>.<lambda> at 0x1507eff67ec0>
+  File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/hydra/_internal/utils.py", line 458, in <lambda>
+    lambda: hydra.run(
+            │     └ <function Hydra.run at 0x150982dd2980>
+            └ <hydra._internal.hydra.Hydra object at 0x1507eff62270>
+  File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/hydra/_internal/hydra.py", line 119, in run
+    ret = run_job(
+          └ <function run_job at 0x150982eaee80>
+  File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/hydra/core/utils.py", line 186, in run_job
+    ret.return_value = task_function(task_cfg)
+    │   │              │             └ {'query': 'q10', 'framework': 'triton', 'level': 'full', 'benchmark': 'tpch', 'scale_factor': 10, 'gpu': 'h100', 'llm_provide...
+    │   │              └ <function main at 0x1507eff5b6a0>
+    │   └ <property object at 0x150982e688b0>
+    └ JobReturn(overrides=['query=q10', 'gpu=h100', 'framework=triton', 'level=full', 'benchmark=tpch', 'scale_factor=10', 'llm_pro...
+
+  File "/u/gok/code/DataKernelBench/kernel_plans/generate_kernel_plans.py", line 1551, in main
+    generate_single_query(
+    └ <function generate_single_query at 0x1507eff5b240>
+
+  File "/u/gok/code/DataKernelBench/kernel_plans/generate_kernel_plans.py", line 975, in generate_single_query
+    best_code, summary = generate_one(
+                         └ <function generate_one at 0x1507eff5af20>
+
+> File "/u/gok/code/DataKernelBench/kernel_plans/generate_kernel_plans.py", line 585, in generate_one
+    raw = llm_output(resp)
+          │          └ Response(id='resp_NbK2osdL2PY7yIejFz8LYpy6UVKMwbqad_zXJ0X5rzDMHPH_TjfG-sCzx4C2mOu83B8HAVQHE-e_BaFD7vKdS5dLTISTLOQk1WiQXEDQdB_...
+          └ <function llm_output at 0x1507eff477e0>
+
+  File "/u/gok/code/DataKernelBench/kernel_plans/utils.py", line 582, in llm_output
+    out = getattr(resp, "output_text", None)
+                  └ Response(id='resp_NbK2osdL2PY7yIejFz8LYpy6UVKMwbqad_zXJ0X5rzDMHPH_TjfG-sCzx4C2mOu83B8HAVQHE-e_BaFD7vKdS5dLTISTLOQk1WiQXEDQdB_...
+
+  File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/openai/types/responses/response.py", line 322, in output_text
+    return "".join(texts)
+                   └ [None]
+
+TypeError: sequence item 0: expected str instance, NoneType found
+round 1: status=error_llm correctness=None in=None out=None
+  TypeError: sequence item 0: expected str instance, NoneType found
+wrote empty /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/gcp__gemini-3.1-pro-preview/triton/full/q10.py
+---- q10 ---- finished 2026-05-24 07:13:11 (elapsed 7m 15.2s)
+

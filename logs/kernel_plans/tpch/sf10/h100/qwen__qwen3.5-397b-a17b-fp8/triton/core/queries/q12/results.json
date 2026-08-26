@@ -1,0 +1,122 @@
+{
+  "query": "q12",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 4,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/core/q12.py",
+  "baseline": {
+    "baseline_eager_ms": 98.891,
+    "baseline_eager_spread_ms": 62.415,
+    "baseline_compile_ms": 99.832,
+    "baseline_compile_spread_ms": 0.94,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "error_extract",
+      "correctness": null,
+      "extract_ok": false,
+      "tokens": {
+        "input_tokens": 9030,
+        "output_tokens": 16384,
+        "total_tokens": 25414
+      },
+      "timing": null,
+      "message": "Response hit max_output_tokens=16384 before a complete ```python ... ``` block (output truncated).",
+      "py_file": null
+    },
+    {
+      "round": 2,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 9153,
+        "output_tokens": 2335,
+        "total_tokens": 11488
+      },
+      "timing": {
+        "baseline_eager_ms": 98.891,
+        "baseline_eager_spread_ms": 62.415,
+        "baseline_compile_ms": 99.832,
+        "baseline_compile_spread_ms": 0.94,
+        "candidate_ms": 104.305,
+        "candidate_spread_ms": 88.037,
+        "speedup_vs_eager": 0.948,
+        "speedup_vs_compile": 0.957,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_02.py"
+    },
+    {
+      "round": 3,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 11406,
+        "output_tokens": 2588,
+        "total_tokens": 13994
+      },
+      "timing": null,
+      "message": "at 34:32:\n        & (receipt < receipt_hi)\n    )\n\n    is_high = (priority == 1)\n    is_low = (priority == 0)\n\n    high_mail = tl.sum(tl.where(keep & is_high & (shipmode == 0), 1, 0).to(tl.int64))\n    high_ship = tl.sum(tl.where(keep & is_high & (shipmode == 1), 1, 0).to(tl.int64))\n    low_mail = tl.sum(tl.where(keep & is_low & (shipmode == 0), 1, 0).to(tl.int64))\n    low_ship = tl.sum(tl.where(keep & is_low & (shipmode == 1), 1, 0).to(tl.int64))\n\n    tl.atomic_add(high_out_ptr, tl.stack([high_mail, high_ship]), sem=\"relaxed\")\n                                ^\nAttributeError(\"module 'triton.language' has no attribute 'stack'\")",
+      "py_file": "round_03.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_mznq80kb/q12.py\", line 175, in run_query\n    group_ids, high_counts, low_counts = _query_core(\n                                         ~~~~~~~~~~~^\n        shipmode_t,\n        ^^^^^^^^^^^\n    ...<5 lines>...\n        receipt_hi_days,\n        ^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan_mznq80kb/q12.py\", line 116, in _query_core\n    return _launch_q12(\n        l_shipmode_code,\n    ...<5 lines>...\n        receipt_hi_days,\n    )\n  File \"/tmp/dkb_kernel_plan_mznq80kb/q12.py\", line 91, in _launch_q12\n    _K._q12_kernel[grid](\n    ~~~~~~~~~~~~~~~~~~~~^\n        l_shipmode_code, o_orderpriority_high,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n        n,\n        ^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 164, in _bench\n    return self.do_bench(kernel_call, quantiles=(0.5, 0.2, 0.8))\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/testing.py\", line 149, in do_bench\n    fn()\n    ~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 150, in kernel_call\n    self.fn.run(\n    ~~~~~~~~~~~^\n        *args,\n        ^^^^^^\n        **current,\n        ^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 739, in run\n    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 884, in _do_compile\n    kernel = self.compile(src, target=target, options=options.__dict__)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 307, in compile\n    module = src.make_ir(target, options, codegen_fns, module_map, context)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 80, in make_ir\n    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,\n                       module_map=module_map)\ntriton.compiler.errors.CompilationError: at 34:32:\n        & (receipt < receipt_hi)\n    )\n\n    is_high = (priority == 1)\n    is_low = (priority == 0)\n\n    high_mail = tl.sum(tl.where(keep & is_high & (shipmode == 0), 1, 0).to(tl.int64))\n    high_ship = tl.sum(tl.where(keep & is_high & (shipmode == 1), 1, 0).to(tl.int64))\n    low_mail = tl.sum(tl.where(keep & is_low & (shipmode == 0), 1, 0).to(tl.int64))\n    low_ship = tl.sum(tl.where(keep & is_low & (shipmode == 1), 1, 0).to(tl.int64))\n\n    tl.atomic_add(high_out_ptr, tl.stack([high_mail, high_ship]), sem=\"relaxed\")\n                                ^\nAttributeError(\"module 'triton.language' has no attribute 'stack'\")\n"
+    },
+    {
+      "round": 4,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 15459,
+        "output_tokens": 2245,
+        "total_tokens": 17704
+      },
+      "timing": {
+        "baseline_eager_ms": 98.891,
+        "baseline_eager_spread_ms": 62.415,
+        "baseline_compile_ms": 99.832,
+        "baseline_compile_spread_ms": 0.94,
+        "candidate_ms": 90.037,
+        "candidate_spread_ms": 6.189,
+        "speedup_vs_eager": 1.098,
+        "speedup_vs_compile": 1.109,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_04.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 4,
+    "total_input_tokens": 45048,
+    "total_output_tokens": 23552,
+    "total_tokens": 68600,
+    "last_round": {
+      "round": 4,
+      "status": "pass",
+      "input_tokens": 15459,
+      "output_tokens": 2245,
+      "total_tokens": 17704
+    },
+    "max_speedup": {
+      "value": 1.109,
+      "round": 4
+    },
+    "best_correct_ms": {
+      "value": 90.037,
+      "round": 4,
+      "speedup_vs_compile": 1.109
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 11:36:43",
+    "finished_at": "2026-05-24 11:41:14",
+    "elapsed_seconds": 270.659
+  }
+}

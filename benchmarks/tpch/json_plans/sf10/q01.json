@@ -1,0 +1,165 @@
+[
+    {
+        "name": "PROJECTION",
+        "children": [
+            {
+                "name": "ORDER_BY",
+                "children": [
+                    {
+                        "name": "PROJECTION",
+                        "children": [
+                            {
+                                "name": "PROJECTION",
+                                "children": [
+                                    {
+                                        "name": "PERFECT_HASH_GROUP_BY",
+                                        "children": [
+                                            {
+                                                "name": "PROJECTION",
+                                                "children": [
+                                                    {
+                                                        "name": "PROJECTION",
+                                                        "children": [
+                                                            {
+                                                                "name": "PROJECTION",
+                                                                "children": [
+                                                                    {
+                                                                        "name": "SEQ_SCAN",
+                                                                        "children": [],
+                                                                        "extra_info": {
+                                                                            "Table": "memory.main.lineitem",
+                                                                            "Type": "Sequential Scan",
+                                                                            "Projections": [
+                                                                                "l_returnflag",
+                                                                                "l_linestatus",
+                                                                                "l_quantity",
+                                                                                "l_extendedprice",
+                                                                                "l_discount",
+                                                                                "l_tax"
+                                                                            ],
+                                                                            "Filters": "l_shipdate<='1998-09-02'::DATE",
+                                                                            "Estimated Cardinality": "11997210"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "extra_info": {
+                                                                    "Projections": [
+                                                                        "l_returnflag",
+                                                                        "l_linestatus",
+                                                                        "l_quantity",
+                                                                        "l_extendedprice",
+                                                                        "(l_extendedprice * (1.00 - l_discount))",
+                                                                        "l_tax",
+                                                                        "l_discount"
+                                                                    ],
+                                                                    "Estimated Cardinality": "11997210"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "extra_info": {
+                                                            "Projections": [
+                                                                "__internal_compress_string_utinyint(#0)",
+                                                                "__internal_compress_string_utinyint(#1)",
+                                                                "#2",
+                                                                "#3",
+                                                                "#4",
+                                                                "#5",
+                                                                "#6"
+                                                            ],
+                                                            "Estimated Cardinality": "11997210"
+                                                        }
+                                                    }
+                                                ],
+                                                "extra_info": {
+                                                    "Projections": [
+                                                        "l_returnflag",
+                                                        "l_linestatus",
+                                                        "l_quantity",
+                                                        "l_extendedprice",
+                                                        "#4",
+                                                        "(#4 * (1.00 + l_tax))",
+                                                        "l_quantity",
+                                                        "l_extendedprice",
+                                                        "l_discount"
+                                                    ],
+                                                    "Estimated Cardinality": "11997210"
+                                                }
+                                            }
+                                        ],
+                                        "extra_info": {
+                                            "Groups": [
+                                                "#0",
+                                                "#1"
+                                            ],
+                                            "Aggregates": [
+                                                "sum_no_overflow(#2)",
+                                                "sum_no_overflow(#3)",
+                                                "sum_no_overflow(#4)",
+                                                "sum_no_overflow(#5)",
+                                                "avg(#6)",
+                                                "avg(#7)",
+                                                "avg(#8)",
+                                                "count_star()"
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "extra_info": {
+                                    "Projections": [
+                                        "__internal_decompress_string(#0)",
+                                        "__internal_decompress_string(#1)",
+                                        "#2",
+                                        "#3",
+                                        "#4",
+                                        "#5",
+                                        "#6",
+                                        "#7",
+                                        "#8",
+                                        "#9"
+                                    ],
+                                    "Estimated Cardinality": "5"
+                                }
+                            }
+                        ],
+                        "extra_info": {
+                            "Projections": [
+                                "__internal_compress_string_utinyint(#0)",
+                                "__internal_compress_string_utinyint(#1)",
+                                "#2",
+                                "#3",
+                                "#4",
+                                "#5",
+                                "#6",
+                                "#7",
+                                "#8",
+                                "#9"
+                            ],
+                            "Estimated Cardinality": "5"
+                        }
+                    }
+                ],
+                "extra_info": {
+                    "Order By": [
+                        "memory.main.lineitem.l_returnflag ASC",
+                        "memory.main.lineitem.l_linestatus ASC"
+                    ]
+                }
+            }
+        ],
+        "extra_info": {
+            "Projections": [
+                "__internal_decompress_string(#0)",
+                "__internal_decompress_string(#1)",
+                "#2",
+                "#3",
+                "#4",
+                "#5",
+                "#6",
+                "#7",
+                "#8",
+                "#9"
+            ],
+            "Estimated Cardinality": "0"
+        }
+    }
+]

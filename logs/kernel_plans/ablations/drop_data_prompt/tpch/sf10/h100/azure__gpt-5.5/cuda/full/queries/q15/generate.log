@@ -1,0 +1,10 @@
+baseline eager=13.262ms compile=12.966ms (from results/, reference for all rounds)
+round 1: status=no_speedup correctness=pass in=7645 out=6289
+  compile_ref=12.966ms candidate=12.559ms speedup=1.032x
+round 2: status=no_speedup correctness=pass in=10980 out=4957
+  compile_ref=12.966ms candidate=13.995ms speedup=0.926x
+round 3: status=pass correctness=pass in=14537 out=5386
+  compile_ref=12.966ms candidate=8.372ms speedup=1.549x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/azure__gpt-5.5/cuda/full/q15.py from round 3 (8.372ms, speedup=1.549x, best correct)
+---- q15 ---- finished 2026-05-24 07:17:39 (elapsed 7m 23.8s)
+

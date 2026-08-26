@@ -1,0 +1,12 @@
+baseline eager=101.279ms compile=105.868ms (from results/, reference for all rounds)
+round 1: status=no_speedup correctness=pass in=9909 out=4107
+  compile_ref=105.868ms candidate=108.801ms speedup=0.973x
+round 2: status=fail correctness=error_run_candidate in=14186 out=3794
+  run_query exceeded timed timeout: 458.3ms > 3×105.9ms=317.6ms (baseline_compile=105.9ms)
+round 3: status=no_speedup correctness=pass in=18128 out=3061
+  compile_ref=105.868ms candidate=109.836ms speedup=0.964x
+round 4: status=pass correctness=pass in=21359 out=4252
+  compile_ref=105.868ms candidate=57.371ms speedup=1.845x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/q09.py from round 4 (57.371ms, speedup=1.845x, best correct)
+---- q09 ---- finished 2026-05-24 01:35:46 (elapsed 6m 19.5s)
+

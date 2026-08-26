@@ -1,0 +1,84 @@
+{
+  "query": "q09",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 2,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/q09.py",
+  "baseline": {
+    "baseline_eager_ms": 101.279,
+    "baseline_eager_spread_ms": 3.426,
+    "baseline_compile_ms": 105.868,
+    "baseline_compile_spread_ms": 7.777,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 8623,
+        "output_tokens": 2138,
+        "total_tokens": 10761
+      },
+      "timing": null,
+      "message": "name 'tl' is not defined",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_0pnm5cig/q09.py\", line 166, in run_query\n    amount_t = _query_core(l_extendedprice, l_discount, ps_supplycost, l_quantity, name_pattern)\n  File \"/tmp/dkb_kernel_plan_0pnm5cig/q09.py\", line 92, in _query_core\n    BLOCK_SIZE: tl.constexpr,\n                ^^\nNameError: name 'tl' is not defined\n"
+    },
+    {
+      "round": 2,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 11308,
+        "output_tokens": 1569,
+        "total_tokens": 12877
+      },
+      "timing": {
+        "baseline_eager_ms": 101.279,
+        "baseline_eager_spread_ms": 3.426,
+        "baseline_compile_ms": 105.868,
+        "baseline_compile_spread_ms": 7.777,
+        "candidate_ms": 94.9,
+        "candidate_spread_ms": 0.606,
+        "speedup_vs_eager": 1.067,
+        "speedup_vs_compile": 1.116,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_02.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 2,
+    "total_input_tokens": 19931,
+    "total_output_tokens": 3707,
+    "total_tokens": 23638,
+    "last_round": {
+      "round": 2,
+      "status": "pass",
+      "input_tokens": 11308,
+      "output_tokens": 1569,
+      "total_tokens": 12877
+    },
+    "max_speedup": {
+      "value": 1.116,
+      "round": 2
+    },
+    "best_correct_ms": {
+      "value": 94.9,
+      "round": 2,
+      "speedup_vs_compile": 1.116
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 01:47:45",
+    "finished_at": "2026-05-24 01:48:28",
+    "elapsed_seconds": 42.431
+  }
+}

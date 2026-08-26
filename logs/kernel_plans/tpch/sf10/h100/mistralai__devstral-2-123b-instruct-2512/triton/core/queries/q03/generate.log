@@ -1,0 +1,24 @@
+baseline eager=77.306ms compile=81.628ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9301 out=2195
+  'revenue_ptr'
+round 2: status=fail correctness=error_run_candidate in=12989 out=1938
+  name 'topk_indices_long' is not defined
+round 3: status=fail correctness=mismatch_values in=15643 out=2049
+  table: 10 rows x 4 columns: ['l_orderkey', 'revenue', 'o_orderdate', 'o_shippriority']
+round 4: status=fail correctness=mismatch_values in=18600 out=2371
+  table: 10 rows x 4 columns: ['l_orderkey', 'revenue', 'o_orderdate', 'o_shippriority']
+round 5: status=fail correctness=mismatch_values in=21887 out=2363
+  table: 10 rows x 4 columns: ['l_orderkey', 'revenue', 'o_orderdate', 'o_shippriority']
+round 6: status=fail correctness=mismatch_values in=25167 out=2481
+  table: 10 rows x 4 columns: ['l_orderkey', 'revenue', 'o_orderdate', 'o_shippriority']
+round 7: status=fail correctness=mismatch_values in=28571 out=2515
+  table: 10 rows x 4 columns: ['l_orderkey', 'revenue', 'o_orderdate', 'o_shippriority']
+round 8: status=fail correctness=mismatch_values in=32059 out=2449
+  table: 10 rows x 4 columns: ['l_orderkey', 'revenue', 'o_orderdate', 'o_shippriority']
+round 9: status=fail correctness=mismatch_values in=35428 out=2536
+  table: 10 rows x 4 columns: ['l_orderkey', 'revenue', 'o_orderdate', 'o_shippriority']
+round 10: status=fail correctness=mismatch_values in=38894 out=2779
+  table: 10 rows x 4 columns: ['l_orderkey', 'revenue', 'o_orderdate', 'o_shippriority']
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/core/q03.py from round 10 (latest, no correct output)
+---- q03 ---- finished 2026-05-24 15:20:55 (elapsed 8m 36.7s)
+

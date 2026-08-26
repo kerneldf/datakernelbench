@@ -1,0 +1,14 @@
+baseline eager=20.921ms compile=21.181ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9797 out=4296
+  argsort() got an unexpected keyword argument 'stable'
+round 2: status=fail correctness=error_run_candidate in=14827 out=3262
+  operands could not be broadcast together with shape (59986052,) and requested shape (14996513,)
+round 3: status=no_speedup correctness=pass in=19035 out=3093
+  compile_ref=21.181ms candidate=31.951ms speedup=0.663x
+round 4: status=no_speedup correctness=pass in=22298 out=2814
+  compile_ref=21.181ms candidate=31.688ms speedup=0.668x
+round 5: status=pass correctness=pass in=25282 out=2632
+  compile_ref=21.181ms candidate=18.072ms speedup=1.172x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/full/q18.py from round 5 (18.072ms, speedup=1.172x, best correct)
+---- q18 ---- finished 2026-05-24 01:44:06 (elapsed 3m 56.8s)
+

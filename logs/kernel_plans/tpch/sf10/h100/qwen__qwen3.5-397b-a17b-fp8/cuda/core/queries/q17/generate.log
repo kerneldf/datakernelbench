@@ -1,0 +1,8 @@
+baseline eager=9.847ms compile=8.759ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=8572 out=10240
+  /tmp/q17_cuda_xxylmtjf/build/q17_cuda_ext.so: undefined symbol: _ZNK2at10TensorBase8data_ptrIxEEPT_v
+round 2: status=pass correctness=pass in=12094 out=2927
+  compile_ref=8.759ms candidate=6.179ms speedup=1.418x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/core/q17.py from round 2 (6.179ms, speedup=1.418x, best correct)
+---- q17 ---- finished 2026-05-24 12:05:06 (elapsed 3m 44.3s)
+

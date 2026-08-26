@@ -1,0 +1,10 @@
+baseline eager=13.262ms compile=12.966ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=8259 out=6086
+  Error building extension 'q15_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q15_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q15_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q15_cuda_lvxwxadn/_q15_kernels.cu -o _q15_kernels.cuda.o 
+round 2: status=fail correctness=error_run_candidate in=14914 out=3671
+  expected scalar type UInt32 but found Int
+round 3: status=pass correctness=pass in=18926 out=3778
+  compile_ref=12.966ms candidate=9.513ms speedup=1.363x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/q15.py from round 3 (9.513ms, speedup=1.363x, best correct)
+---- q15 ---- finished 2026-05-24 07:38:22 (elapsed 4m 3.6s)
+

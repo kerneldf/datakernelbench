@@ -1,0 +1,10 @@
+baseline eager=98.891ms compile=99.832ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=9210 out=3044
+  Error building extension 'q12_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q12_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q12_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q12_cuda_l9nnsnuy/_q12_kernels.cu -o _q12_kernels.cuda.o 
+round 2: status=fail correctness=error_load_candidate in=22142 out=3017
+  Error building extension 'q12_cuda_ext_v1': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q12_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q12_cuda_ext_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q12_cuda_cxxs3nay/_q12_kernels.cu -o _q12_kernels.cuda.o 
+round 3: status=pass correctness=pass in=34929 out=3049
+  compile_ref=99.832ms candidate=86.73ms speedup=1.151x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/cuda/core/q12.py from round 3 (86.730ms, speedup=1.151x, best correct)
+---- q12 ---- finished 2026-05-24 11:39:45 (elapsed 2m 49.8s)
+

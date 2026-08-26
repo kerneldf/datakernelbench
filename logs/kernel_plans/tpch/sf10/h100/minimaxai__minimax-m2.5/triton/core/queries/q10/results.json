@@ -1,0 +1,83 @@
+{
+  "query": "q10",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 2,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/triton/core/q10.py",
+  "baseline": {
+    "baseline_eager_ms": 71.267,
+    "baseline_eager_spread_ms": 0.17,
+    "baseline_compile_ms": 72.337,
+    "baseline_compile_spread_ms": 6.534,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 8413,
+        "output_tokens": 12860,
+        "total_tokens": 21273
+      },
+      "timing": null,
+      "message": "table: 20 rows x 8 columns: ['c_custkey', 'c_name', 'revenue', 'c_acctbal', 'n_name', 'c_address', 'c_phone', 'c_comment']\nmismatched: 20/160 cells (12.5%) across 1/8 columns\n  revenue: 20/20 rows\n    row 0: baseline=np.float64(715001.8824999998)  candidate=np.float64(9750480671.648119)\n    row 1: baseline=np.float64(710673.3317)  candidate=np.float64(9691452224.373722)\n    row 2: baseline=np.float64(682212.6364999999)  candidate=np.float64(9303333723.954735)\n    row 3: baseline=np.float64(826167.5138000001)  candidate=np.float64(11266446385.696321)\n    row 4: baseline=np.float64(684978.1044000001)  candidate=np.float64(9341046409.694513)\n    ... showing 5/20 rows",
+      "py_file": "round_01.py"
+    },
+    {
+      "round": 2,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 10735,
+        "output_tokens": 2800,
+        "total_tokens": 13535
+      },
+      "timing": {
+        "baseline_eager_ms": 71.267,
+        "baseline_eager_spread_ms": 0.17,
+        "baseline_compile_ms": 72.337,
+        "baseline_compile_spread_ms": 6.534,
+        "candidate_ms": 57.606,
+        "candidate_spread_ms": 6.957,
+        "speedup_vs_eager": 1.237,
+        "speedup_vs_compile": 1.256,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_02.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 2,
+    "total_input_tokens": 19148,
+    "total_output_tokens": 15660,
+    "total_tokens": 34808,
+    "last_round": {
+      "round": 2,
+      "status": "pass",
+      "input_tokens": 10735,
+      "output_tokens": 2800,
+      "total_tokens": 13535
+    },
+    "max_speedup": {
+      "value": 1.256,
+      "round": 2
+    },
+    "best_correct_ms": {
+      "value": 57.606,
+      "round": 2,
+      "speedup_vs_compile": 1.256
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 11:49:08",
+    "finished_at": "2026-05-24 11:54:26",
+    "elapsed_seconds": 318.311
+  }
+}

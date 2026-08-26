@@ -1,0 +1,19 @@
+baseline eager=60.342ms compile=59.821ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=11173 out=4309
+  too many indices for tensor of dimension 1
+round 2: status=fail correctness=error_load_candidate in=16147 out=3890
+  unterminated triple-quoted string literal (detected at line 284) (q20.py, line 122)
+round 3: status=fail correctness=error_run_candidate in=20462 out=2879
+  run_query exceeded correctness timeout: 65000.3ms > max(1min, 20×59.8ms)=60000.0ms (baseline_compile=59.8ms)
+round 4: status=fail correctness=error_run_candidate in=23497 out=2834
+  CUDA out of memory. Tried to allocate 436.88 GiB. GPU 0 has a total capacity of 79.18 GiB of which 39.31 GiB is free. Including non-PyTorch memory, this process has 39.86 GiB memory in use. Of the allocated memory 639.72 MiB is allocated by PyTorch, and 200.28 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+round 5: status=fail correctness=error_run_candidate in=27374 out=3718
+  at 22:16:
+round 6: status=fail correctness=error_run_candidate in=33402 out=3803
+  at 25:13:
+round 7: status=fail correctness=error_run_candidate in=39523 out=3591
+  std::bad_alloc: out_of_memory: CUDA error (failed to allocate 239944208 bytes) at: /__w/rmm/rmm/cpp/include/rmm/mr/cuda_memory_resource.hpp:51: cudaErrorMemoryAllocation out of memory
+CUDA illegal access in round 7 — stopping repair loop for q20
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-haiku-4-5/triton/core/q20.py from round 7 (latest, no correct output)
+---- q20 ---- finished 2026-05-24 11:17:53 (elapsed 3m 24.7s)
+

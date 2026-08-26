@@ -1,0 +1,24 @@
+baseline eager=55.871ms compile=56.000ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9065 out=2223
+  at 14:13:
+round 2: status=fail correctness=error_load_candidate in=13593 out=1851
+  name 'sspec' is not defined
+round 3: status=fail correctness=error_run_candidate in=15825 out=1843
+  at 24:7:
+round 4: status=fail correctness=error_run_candidate in=19470 out=1785
+  'out_ptr'
+round 5: status=fail correctness=error_run_candidate in=22447 out=1837
+  name 'triton' is not defined
+round 6: status=fail correctness=mismatch_values in=25544 out=1782
+  table: 27840 rows x 4 columns: ['p_brand', 'p_type', 'p_size', 'supplier_cnt']
+round 7: status=fail correctness=error_run_candidate in=27647 out=1852
+  at 14:67:
+round 8: status=fail correctness=error_run_candidate in=31331 out=1887
+  at 20:31:
+round 9: status=fail correctness=mismatch_rows in=35032 out=1864
+  table: 27840 rows x 4 columns: ['p_brand', 'p_type', 'p_size', 'supplier_cnt']
+round 10: status=fail correctness=mismatch_values in=37045 out=1869
+  table: 27840 rows x 4 columns: ['p_brand', 'p_type', 'p_size', 'supplier_cnt']
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/core/q16.py from round 10 (latest, no correct output)
+---- q16 ---- finished 2026-05-24 16:17:25 (elapsed 5m 40.3s)
+

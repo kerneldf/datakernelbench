@@ -1,0 +1,24 @@
+baseline eager=61.622ms compile=61.660ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=8630 out=1749
+  Error building extension 'q13_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q13_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q13_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q13_cuda_dk0331km/_q13_kernels.cu -o _q13_kernels.cuda.o 
+round 2: status=fail correctness=error_load_candidate in=14529 out=1628
+  /tmp/q13_cuda_uz20mcq5/build/q13_cuda_ext_v1.so: undefined symbol: _ZNK2at10TensorBase8data_ptrIyEEPT_v
+round 3: status=fail correctness=error_load_candidate in=16922 out=1622
+  /tmp/q13_cuda_piqkdh0f/build/q13_cuda_ext_v2.so: undefined symbol: _ZNK2at10TensorBase8data_ptrIyEEPT_v
+round 4: status=no_speedup correctness=pass in=19311 out=1631
+  compile_ref=61.66ms candidate=60.248ms speedup=1.023x
+round 5: status=fail correctness=error_load_candidate in=21103 out=1621
+  Error building extension 'q13_cuda_ext_v4': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q13_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q13_cuda_ext_v4 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 --use_fast_math -std=c++20 -c /tmp/q13_cuda_p1s6vbyo/_q13_kernels.cu -o _q13_kernels.cuda.o 
+round 6: status=fail correctness=error_load_candidate in=26924 out=1741
+  /tmp/q13_cuda_krvj6sdb/build/q13_cuda_ext_v5.so: undefined symbol: _ZNK2at10TensorBase8data_ptrIyEEPT_v
+round 7: status=no_speedup correctness=pass in=29428 out=1721
+  compile_ref=61.66ms candidate=60.266ms speedup=1.023x
+round 8: status=fail correctness=error_run_candidate in=31310 out=2032
+  run_query exceeded timed timeout: 279.0ms > 3×61.7ms=185.0ms (baseline_compile=61.7ms)
+round 9: status=no_speedup correctness=pass in=33483 out=1444
+  compile_ref=61.66ms candidate=60.412ms speedup=1.021x
+round 10: status=fail correctness=mismatch_rows in=35088 out=1575
+  table: 45 rows x 2 columns: ['c_count', 'custdist']
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/cuda/core/q13.py from round 4 (60.248ms, speedup=1.023x, best correct)
+---- q13 ---- finished 2026-05-24 11:49:39 (elapsed 9m 38.1s)
+

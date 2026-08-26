@@ -1,0 +1,22 @@
+baseline eager=48.305ms compile=50.300ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8892 out=2696
+  'out_exists'
+round 2: status=fail correctness=mismatch_values in=12764 out=2076
+  table: 5 rows x 2 columns: ['o_orderpriority', 'order_count']
+round 3: status=fail correctness=mismatch_values in=15109 out=2127
+  table: 5 rows x 2 columns: ['o_orderpriority', 'order_count']
+round 4: status=fail correctness=mismatch_values in=17505 out=2192
+  table: 5 rows x 2 columns: ['o_orderpriority', 'order_count']
+round 5: status=fail correctness=mismatch_values in=19966 out=2271
+  table: 5 rows x 2 columns: ['o_orderpriority', 'order_count']
+round 6: status=fail correctness=mismatch_values in=22506 out=2362
+  table: 5 rows x 2 columns: ['o_orderpriority', 'order_count']
+round 7: status=fail correctness=mismatch_values in=25137 out=1938
+  table: 5 rows x 2 columns: ['o_orderpriority', 'order_count']
+round 8: status=fail correctness=mismatch_values in=27344 out=2127
+  table: 5 rows x 2 columns: ['o_orderpriority', 'order_count']
+round 9: status=pass correctness=pass in=29740 out=1422
+  compile_ref=50.3ms candidate=44.396ms speedup=1.133x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/core/q04.py from round 9 (44.396ms, speedup=1.133x, best correct)
+---- q04 ---- finished 2026-05-24 11:14:43 (elapsed 4m 21.4s)
+

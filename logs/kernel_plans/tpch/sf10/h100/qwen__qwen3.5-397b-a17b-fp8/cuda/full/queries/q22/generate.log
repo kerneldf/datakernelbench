@@ -1,0 +1,10 @@
+baseline eager=20.644ms compile=22.816ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=8906 out=4485
+  Error building extension 'q22_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q22_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q22_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q22_cuda_hwoydhpa/_q22_kernels.cu -o _q22_kernels.cuda.o 
+round 2: status=fail correctness=error_load_candidate in=18362 out=3580
+  /tmp/q22_cuda_lcxguxuc/build/q22_cuda_ext_v1.so: undefined symbol: _ZNK2at6Tensor4itemIyEET_v
+round 3: status=pass correctness=pass in=22334 out=3659
+  compile_ref=22.816ms candidate=13.921ms speedup=1.639x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/q22.py from round 3 (13.921ms, speedup=1.639x, best correct)
+---- q22 ---- finished 2026-05-24 03:32:31 (elapsed 3m 54.0s)
+

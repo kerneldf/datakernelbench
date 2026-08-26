@@ -1,0 +1,14 @@
+baseline eager=13.262ms compile=12.966ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=9018 out=3091
+  Error building extension 'q15_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q15_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q15_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q15_cuda_l5eyvodv/_q15_kernels.cu -o _q15_kernels.cuda.o 
+round 2: status=fail correctness=error_load_candidate in=14562 out=1647
+  Error building extension 'q15_cuda': [1/2] /usr/local/cuda/bin/nvcc -MD -MF q15.cuda.o.d -DTORCH_EXTENSION_NAME=q15_cuda -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -maxrregcount=128 -arch=sm_90 -std=c++20 -c /tmp/q15_cuda_gurhs1bf/q15.cu -o q15.cuda.o 
+round 3: status=fail correctness=mismatch_values in=18686 out=1645
+  table: 1 rows x 5 columns: ['s_suppkey', 's_name', 's_address', 's_phone', 'total_revenue']
+round 4: status=fail correctness=error_run_candidate in=20690 out=1684
+  'Tensor' object has no attribute 'isin'
+round 5: status=pass correctness=pass in=22878 out=1768
+  compile_ref=12.966ms candidate=11.591ms speedup=1.119x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/cuda/full/q15.py from round 5 (11.591ms, speedup=1.119x, best correct)
+---- q15 ---- finished 2026-05-24 08:33:54 (elapsed 5m 45.7s)
+

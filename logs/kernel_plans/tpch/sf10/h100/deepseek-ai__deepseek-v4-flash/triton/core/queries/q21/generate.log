@@ -1,0 +1,16 @@
+baseline eager=127.969ms compile=129.895ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9606 out=3156
+  at 19:61:
+round 2: status=fail correctness=error_run_candidate in=14500 out=2521
+  at 24:11:
+round 3: status=fail correctness=error_run_candidate in=18823 out=2533
+  run_query exceeded correctness timeout: 65000.3ms > max(1min, 20×129.9ms)=60000.0ms (baseline_compile=129.9ms)
+round 4: status=fail correctness=error_run_candidate in=21504 out=2347
+  run_query exceeded correctness timeout: 65000.3ms > max(1min, 20×129.9ms)=60000.0ms (baseline_compile=129.9ms)
+round 5: status=fail correctness=mismatch_values in=23999 out=2346
+  table: 100 rows x 2 columns: ['s_name', 'numwait']
+round 6: status=pass correctness=pass in=26736 out=2360
+  compile_ref=129.895ms candidate=120.206ms speedup=1.081x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/core/q21.py from round 6 (120.206ms, speedup=1.081x, best correct)
+---- q21 ---- finished 2026-05-24 11:56:23 (elapsed 5m 30.6s)
+

@@ -1,0 +1,13 @@
+benchmark,scale_factor,gpu,system,label,kind,spearman_rho,p_value,n
+tpch,sf10,h100,MiniMaxAI/MiniMax-M2.5,MiniMax-M2.5,llm,-0.2081,0.3526243519295716,22
+tpch,sf10,h100,Qwen/Qwen3.5-397B-A17B-FP8,Qwen3.5-397B,llm,-0.349,0.11140611900470773,22
+tpch,sf10,h100,aws/claude-haiku-4-5,Claude Haiku 4.5,llm,-0.4125,0.05641173032133868,22
+tpch,sf10,h100,aws/claude-opus-4-7,Claude Opus 4.7,llm,-0.1761,0.43316521415539594,22
+tpch,sf10,h100,aws/claude-sonnet-4-6,Claude Sonnet 4.6,llm,-0.3811,0.0801635647872029,22
+tpch,sf10,h100,azure/gpt-5.5,GPT-5.5,llm,-0.3421,0.11916851720464886,22
+tpch,sf10,h100,deepseek-ai/DeepSeek-V4-Flash,DeepSeek V4,llm,-0.4201,0.05161465973313645,22
+tpch,sf10,h100,gcp/gemini-3.1-pro-preview,Gemini 3.1 Pro,llm,-0.1593,0.47895623611881555,22
+tpch,sf10,h100,mistralai/Devstral-2-123B-Instruct-2512,Devstral-2-123B,llm,-0.3226,0.1430568254839633,22
+tpch,sf10,h100,openai/gpt-oss-120b,GPT-OSS-120B,llm,-0.3421,0.11916851720464886,22
+tpch,sf10,h100,sirius,Sirius,sirius,0.4232,0.04971143669015922,22
+tpch,sf10,h100,all_llms_pooled,All LLMs (pooled),pooled,-0.2669,6.090375217539482e-05,220

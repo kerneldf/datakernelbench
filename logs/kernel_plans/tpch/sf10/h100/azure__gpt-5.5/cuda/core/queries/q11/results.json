@@ -1,0 +1,84 @@
+{
+  "query": "q11",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 2,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/azure__gpt-5.5/cuda/core/q11.py",
+  "baseline": {
+    "baseline_eager_ms": 26.288,
+    "baseline_eager_spread_ms": 0.289,
+    "baseline_compile_ms": 26.46,
+    "baseline_compile_spread_ms": 10.939,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_load_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 7922,
+        "output_tokens": 7442,
+        "total_tokens": 15364
+      },
+      "timing": null,
+      "message": "Error building extension 'q11_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q11_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q11_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 --expt-relaxed-constexpr -std=c++20 -c /tmp/q11_cuda_vbxr7161/_q11_kernels.cu -o _q11_kernels.cuda.o \nFAILED: [code=2] _q11_kernels.cuda.o \n/usr/local/cuda/bin/nvcc -MD -MF _q11_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q11_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 --expt-relaxed-constexpr -std=c++20 -c /tmp/q11_cuda_vbxr7161/_q11_kernels.cu -o _q11_kernels.cuda.o \n/tmp/q11_cuda_vbxr7161/_q11_kernels.cu(135): error: namespace \"at::cuda\" has no member \"OptionalCUDAGuard\"\n      at::cuda::OptionalCUDAGuard device_guard(at::device_of(ps_partkey));\n                ^\n\n1 error detected in the compilation of \"/tmp/q11_cuda_vbxr7161/_q11_kernels.cu\".\nninja: build stopped: subcommand failed.\n",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2782, in _run_ninja_build\n    subprocess.run(\n    ~~~~~~~~~~~~~~^\n        command,\n        ^^^^^^^^\n    ...<4 lines>...\n        check=True,\n        ^^^^^^^^^^^\n        env=env)\n        ^^^^^^^^\n  File \"/u/gok/miniconda3/lib/python3.13/subprocess.py\", line 577, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['ninja', '-v']' returned non-zero exit status 2.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 690, in benchmark_candidate\n    candidate_mod = load_module_from_source(candidate_source, filename=f\"{query}.py\")\n  File \"/u/gok/code/DataKernelBench/kernel_plans/utils.py\", line 429, in load_module_from_source\n    spec.loader.exec_module(mod)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 1023, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/dkb_kernel_plan_pnn01ptp/q11.py\", line 277, in <module>\n    _EXT = _load_cuda()\n  File \"/tmp/dkb_kernel_plan_pnn01ptp/q11.py\", line 266, in _load_cuda\n    return load(\n        name=\"q11_cuda_ext\",\n    ...<5 lines>...\n        verbose=False,\n    )\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 1818, in load\n    return _jit_compile(\n        name,\n    ...<11 lines>...\n        is_standalone,\n        keep_intermediates=keep_intermediates)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2271, in _jit_compile\n    _write_ninja_file_and_build_library(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        name=name,\n        ^^^^^^^^^^\n    ...<9 lines>...\n        with_sycl=with_sycl,\n        ^^^^^^^^^^^^^^^^^^^^\n        is_standalone=is_standalone)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2432, in _write_ninja_file_and_build_library\n    _run_ninja_build(\n    ~~~~~~~~~~~~~~~~^\n        build_directory,\n        ^^^^^^^^^^^^^^^^\n        verbose,\n        ^^^^^^^^\n        error_prefix=f\"Error building extension '{name}'\")\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2799, in _run_ninja_build\n    raise RuntimeError(message) from e\nRuntimeError: Error building extension 'q11_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q11_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q11_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 --expt-relaxed-constexpr -std=c++20 -c /tmp/q11_cuda_vbxr7161/_q11_kernels.cu -o _q11_kernels.cuda.o \nFAILED: [code=2] _q11_kernels.cuda.o \n/usr/local/cuda/bin/nvcc -MD -MF _q11_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q11_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 --expt-relaxed-constexpr -std=c++20 -c /tmp/q11_cuda_vbxr7161/_q11_kernels.cu -o _q11_kernels.cuda.o \n/tmp/q11_cuda_vbxr7161/_q11_kernels.cu(135): error: namespace \"at::cuda\" has no member \"OptionalCUDAGuard\"\n      at::cuda::OptionalCUDAGuard device_guard(at::device_of(ps_partkey));\n                ^\n\n1 error detected in the compilation of \"/tmp/q11_cuda_vbxr7161/_q11_kernels.cu\".\nninja: build stopped: subcommand failed.\n\n"
+    },
+    {
+      "round": 2,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 13234,
+        "output_tokens": 3587,
+        "total_tokens": 16821
+      },
+      "timing": {
+        "baseline_eager_ms": 26.288,
+        "baseline_eager_spread_ms": 0.289,
+        "baseline_compile_ms": 26.46,
+        "baseline_compile_spread_ms": 10.939,
+        "candidate_ms": 13.287,
+        "candidate_spread_ms": 1.7,
+        "speedup_vs_eager": 1.978,
+        "speedup_vs_compile": 1.991,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_02.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 2,
+    "total_input_tokens": 21156,
+    "total_output_tokens": 11029,
+    "total_tokens": 32185,
+    "last_round": {
+      "round": 2,
+      "status": "pass",
+      "input_tokens": 13234,
+      "output_tokens": 3587,
+      "total_tokens": 16821
+    },
+    "max_speedup": {
+      "value": 1.991,
+      "round": 2
+    },
+    "best_correct_ms": {
+      "value": 13.287,
+      "round": 2,
+      "speedup_vs_compile": 1.991
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 11:24:41",
+    "finished_at": "2026-05-24 11:28:31",
+    "elapsed_seconds": 229.838
+  }
+}

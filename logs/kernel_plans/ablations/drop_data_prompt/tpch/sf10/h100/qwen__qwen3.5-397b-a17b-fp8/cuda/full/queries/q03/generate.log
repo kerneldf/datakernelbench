@@ -1,0 +1,8 @@
+baseline eager=77.306ms compile=81.628ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=8480 out=9561
+  Error building extension 'q3_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q3_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q3_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q3_cuda_tf5iv__i/_q3_kernels.cu -o _q3_kernels.cuda.o 
+round 2: status=pass correctness=pass in=16480 out=4103
+  compile_ref=81.628ms candidate=65.855ms speedup=1.24x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/q03.py from round 2 (65.855ms, speedup=1.240x, best correct)
+---- q03 ---- finished 2026-05-24 06:43:09 (elapsed 3m 30.5s)
+

@@ -1,0 +1,17 @@
+baseline eager=20.921ms compile=21.181ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8642 out=2228
+  dynamic_func() missing 1 required positional argument: 'BLOCK_SIZE'
+round 2: status=fail correctness=error_run_candidate in=11754 out=1337
+  dynamic_func() missing 1 required positional argument: 'BLOCK_SIZE'
+round 3: status=fail correctness=error_run_candidate in=13987 out=1376
+  at 13:4:
+round 4: status=fail correctness=error_run_candidate in=17184 out=1428
+  at 14:7:
+round 5: status=fail correctness=error_run_candidate in=20444 out=1409
+  CUDA out of memory. Tried to allocate 458.00 MiB. GPU 0 has a total capacity of 79.18 GiB of which 445.94 MiB is free. Including non-PyTorch memory, this process has 78.74 GiB memory in use. Of the allocated memory 5.14 GiB is allocated by PyTorch, and 245.80 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+round 6: status=fail correctness=error_run_candidate in=22824 out=1553
+  std::bad_alloc: out_of_memory: CUDA error (failed to allocate 479888416 bytes) at: /tmp/pip-build-env-2ukpgnrr/normal/lib/python3.11/site-packages/librmm/include/rmm/mr/cuda_memory_resource.hpp:51: cudaErrorMemoryAllocation out of memory
+CUDA illegal access in round 6 — stopping repair loop for q18
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/core/q18.py from round 6 (latest, no correct output)
+---- q18 ---- finished 2026-05-24 16:23:13 (elapsed 2m 42.4s)
+

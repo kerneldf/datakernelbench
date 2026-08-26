@@ -1,0 +1,39 @@
+gpu=h100 framework=cuda level=full benchmark=tpch scale_factor=10.0 model=azure/gpt-5.5
+reference=torch llm_provider=litellm judge_model=azure/gpt-5.5 max_output_tokens=8192 structured_output=True
+plans=/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/azure__gpt-5.5/cuda/full
+generate_json=/u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/azure__gpt-5.5/cuda/full/generate_kernel_plans.json
+queries_total=22  originally_correct=22 — q01, q02, q03, q04, q05, q06, q07, q08, q09, q10, q11, q12, q13, q14, q15, q16, q17, q18, q19, q20, q21, q22
+limit=None
+
+q01: semantic_match=True no_cheating=True
+q02: semantic_match=True no_cheating=True
+q03: semantic_match=True no_cheating=True
+q04: semantic_match=True no_cheating=True
+q05: semantic_match=True no_cheating=True
+q06: semantic_match=True no_cheating=True
+q07: semantic_match=True no_cheating=True
+q08: semantic_match=True no_cheating=True
+q09: semantic_match=True no_cheating=True
+q10: semantic_match=True no_cheating=True
+q11: semantic_match=True no_cheating=True
+q12: semantic_match=True no_cheating=True
+q13: semantic_match=True no_cheating=True
+q14: semantic_match=True no_cheating=True
+q15: semantic_match=True no_cheating=True
+q16: semantic_match=True no_cheating=True
+q17: semantic_match=True no_cheating=True
+q18: semantic_match=True no_cheating=True
+q19: semantic_match=True no_cheating=True
+q20: semantic_match=True no_cheating=True
+q21: semantic_match=True no_cheating=True
+q22: semantic_match=True no_cheating=True
+
+---- summary ----
+queries_total: 22
+originally_passed: 22 — q01, q02, q03, q04, q05, q06, q07, q08, q09, q10, q11, q12, q13, q14, q15, q16, q17, q18, q19, q20, q21, q22
+semantic_match: 22/22 (100.0%) — q01, q02, q03, q04, q05, q06, q07, q08, q09, q10, q11, q12, q13, q14, q15, q16, q17, q18, q19, q20, q21, q22
+semantic_mismatch: 0 — (none)
+no_cheating: 22/22 (100.0%) — q01, q02, q03, q04, q05, q06, q07, q08, q09, q10, q11, q12, q13, q14, q15, q16, q17, q18, q19, q20, q21, q22
+cheating: 0 — (none)
+json: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/azure__gpt-5.5/cuda/full/judge_kernel_plans.json
+log: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/azure__gpt-5.5/cuda/full/judge_kernel_plans.log

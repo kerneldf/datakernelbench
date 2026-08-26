@@ -1,0 +1,8 @@
+baseline eager=26.288ms compile=26.460ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=7836 out=5287
+  expected scalar type Double but found Long
+round 2: status=pass correctness=pass in=10505 out=2849
+  compile_ref=26.46ms candidate=13.466ms speedup=1.965x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/full/q11.py from round 2 (13.466ms, speedup=1.965x, best correct)
+---- q11 ---- finished 2026-05-24 02:07:46 (elapsed 2m 27.0s)
+

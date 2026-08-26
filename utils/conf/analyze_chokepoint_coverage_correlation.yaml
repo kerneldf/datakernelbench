@@ -1,0 +1,21 @@
+defaults:
+  - _self_
+  - override hydra/job_logging: none
+  - override hydra/hydra_logging: none
+
+benchmark: tpch
+scale_factor: 10
+gpu: h100
+cpu: intel_r_xeon_r_platinum_8468
+results_dir: results
+chokepoints_json: ${results_dir}/analysis/boncz_chokepoints.json
+leaderboard_compact: ${results_dir}/leaderboards-compact/${benchmark}_sf${scale_factor}_${gpu}.csv
+output_csv: ${results_dir}/analysis/chokepoint_coverage_correlation_${benchmark}_sf${scale_factor}_${gpu}.csv
+output_figure: ${results_dir}/figures/chokepoint_coverage_correlation_${benchmark}_${gpu}_sf${scale_factor}.png
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .
+  job:
+    chdir: false

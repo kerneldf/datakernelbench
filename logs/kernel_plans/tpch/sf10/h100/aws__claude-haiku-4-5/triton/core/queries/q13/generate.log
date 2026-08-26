@@ -1,0 +1,24 @@
+baseline eager=61.622ms compile=61.660ms (from results/, reference for all rounds)
+round 1: status=no_speedup correctness=pass in=9786 out=2237
+  compile_ref=61.66ms candidate=58.986ms speedup=1.045x
+round 2: status=no_speedup correctness=pass in=12193 out=2056
+  compile_ref=61.66ms candidate=59.032ms speedup=1.045x
+round 3: status=fail correctness=mismatch_rows in=14419 out=1834
+  table: 45 rows x 2 columns: ['c_count', 'custdist']
+round 4: status=no_speedup correctness=pass in=16401 out=2025
+  compile_ref=61.66ms candidate=58.918ms speedup=1.047x
+round 5: status=no_speedup correctness=pass in=18596 out=1912
+  compile_ref=61.66ms candidate=59.23ms speedup=1.041x
+round 6: status=fail correctness=error_load_candidate in=20678 out=1779
+  No module named 'importfile'
+round 7: status=fail correctness=mismatch_values in=22818 out=1779
+  table: 45 rows x 2 columns: ['c_count', 'custdist']
+round 8: status=no_speedup correctness=pass in=24911 out=1843
+  compile_ref=61.66ms candidate=59.22ms speedup=1.041x
+round 9: status=no_speedup correctness=pass in=26924 out=1755
+  compile_ref=61.66ms candidate=58.754ms speedup=1.049x
+round 10: status=no_speedup correctness=pass in=28849 out=2123
+  compile_ref=61.66ms candidate=59.213ms speedup=1.041x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-haiku-4-5/triton/core/q13.py from round 9 (58.754ms, speedup=1.049x, best correct)
+---- q13 ---- finished 2026-05-24 11:08:31 (elapsed 4m 8.0s)
+

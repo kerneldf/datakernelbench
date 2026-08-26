@@ -1,0 +1,10 @@
+baseline eager=61.622ms compile=61.660ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=7761 out=4923
+  Conflicting meta-parameters: BLOCK_SIZE. Make sure that you don't re-define auto-tuned symbols.
+round 2: status=fail correctness=error_run_candidate in=10990 out=2535
+  at 17:10:
+round 3: status=pass correctness=pass in=14620 out=2482
+  compile_ref=61.66ms candidate=35.503ms speedup=1.737x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/triton/full/q13.py from round 3 (35.503ms, speedup=1.737x, best correct)
+---- q13 ---- finished 2026-05-24 01:50:06 (elapsed 1m 7.2s)
+

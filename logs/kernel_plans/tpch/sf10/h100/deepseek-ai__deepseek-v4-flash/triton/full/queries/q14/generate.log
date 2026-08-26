@@ -1,0 +1,8 @@
+baseline eager=87.082ms compile=87.850ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8339 out=1672
+  'out_ptr'
+round 2: status=pass correctness=pass in=11194 out=1679
+  compile_ref=87.85ms candidate=81.743ms speedup=1.075x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/q14.py from round 2 (81.743ms, speedup=1.075x, best correct)
+---- q14 ---- finished 2026-05-24 01:57:55 (elapsed 43.1s)
+

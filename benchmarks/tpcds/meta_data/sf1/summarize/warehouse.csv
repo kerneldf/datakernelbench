@@ -1,0 +1,15 @@
+column_name,column_type,min,max,approx_unique,avg,std,q25,q50,q75,count,null_percentage
+w_warehouse_sk,BIGINT,1,5,5,3.0,1.5811388300841898,2,3,4,5,0.0
+w_warehouse_id,VARCHAR,AAAAAAAABAAAAAAA,AAAAAAAAFAAAAAAA,5,,,,,,5,0.0
+w_warehouse_name,VARCHAR,Conventional childr,Terms overcome instr,4,,,,,,5,20.0
+w_warehouse_sq_ft,BIGINT,138504,977787,4,507941.75,372264.0313597998,216373,457738,799510,5,20.0
+w_street_number,VARCHAR,368,651,4,,,,,,5,20.0
+w_street_name,VARCHAR,6th ,Wilson Elm,4,,,,,,5,20.0
+w_street_type,VARCHAR,Avenue,Parkway,4,,,,,,5,20.0
+w_suite_number,VARCHAR,Suite 0,Suite P,4,,,,,,5,20.0
+w_city,VARCHAR,Fairview,Fairview,1,,,,,,5,0.0
+w_county,VARCHAR,Williamson County,Williamson County,1,,,,,,5,0.0
+w_state,VARCHAR,TN,TN,1,,,,,,5,0.0
+w_zip,VARCHAR,35709,35709,1,,,,,,5,0.0
+w_country,VARCHAR,United States,United States,1,,,,,,5,0.0
+w_gmt_offset,"DECIMAL(5,2)",-5.00,-5.00,1,-5.0,0.0,-5,-5,-5,5,20.0

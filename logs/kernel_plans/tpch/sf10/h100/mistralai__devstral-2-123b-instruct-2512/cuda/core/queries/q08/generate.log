@@ -1,0 +1,22 @@
+baseline eager=62.009ms compile=64.430ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=9473 out=2399
+  Error building extension 'q8_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q8_kernel.cuda.o.d -DTORCH_EXTENSION_NAME=q8_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q8_cuda_y65qz_uq/_q8_kernel.cu -o _q8_kernel.cuda.o 
+round 2: status=fail correctness=error_run_candidate in=14318 out=2125
+  expected scalar type Double but found Int
+round 3: status=fail correctness=error_run_candidate in=17076 out=2155
+  too many indices for tensor of dimension 0
+round 4: status=fail correctness=error_load_candidate in=19806 out=2305
+  Error building extension 'q8_cuda_ext_v3': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q8_kernel.cuda.o.d -DTORCH_EXTENSION_NAME=q8_cuda_ext_v3 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q8_cuda_f7x1v9oq/_q8_kernel.cu -o _q8_kernel.cuda.o 
+round 5: status=fail correctness=error_load_candidate in=24569 out=2255
+  Error building extension 'q8_cuda_ext_v4': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q8_kernel.cuda.o.d -DTORCH_EXTENSION_NAME=q8_cuda_ext_v4 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q8_cuda_2qqlxrs0/_q8_kernel.cu -o _q8_kernel.cuda.o 
+round 6: status=fail correctness=error_run_candidate in=29272 out=2297
+  zero-dimensional tensor (at position 0) cannot be concatenated
+round 7: status=fail correctness=error_load_candidate in=32212 out=2257
+  Error building extension 'q8_cuda_ext_v6': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q8_kernel.cuda.o.d -DTORCH_EXTENSION_NAME=q8_cuda_ext_v6 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q8_cuda_5l6hp5bg/_q8_kernel.cu -o _q8_kernel.cuda.o 
+round 8: status=fail correctness=error_run_candidate in=36927 out=2267
+  'Tensor' object has no attribute 'options'
+round 9: status=pass correctness=pass in=39799 out=2261
+  compile_ref=64.43ms candidate=54.122ms speedup=1.19x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/cuda/core/q08.py from round 9 (54.122ms, speedup=1.190x, best correct)
+---- q08 ---- finished 2026-05-24 16:15:35 (elapsed 10m 47.1s)
+

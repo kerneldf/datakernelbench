@@ -1,0 +1,6 @@
+column_name,column_type,min,max,approx_unique,avg,std,q25,q50,q75,count,null_percentage
+ps_partkey,BIGINT,1,2000000,1831607,1000000.5,577350.3052739422,499533,999941,1497598,8000000,0.0
+ps_suppkey,BIGINT,1,100000,96025,50000.5,28867.51526225765,25031,49991,74994,8000000,0.0
+ps_availqty,BIGINT,1,9999,8565,5000.41664375,2886.4229789243786,2501,5001,7500,8000000,0.0
+ps_supplycost,"DECIMAL(15,2)",1.00,1000.00,96025,500.42444407625,288.43573034705565,251,500,750,8000000,0.0
+ps_comment,VARCHAR, Tiresias about the blithely ironic packages poach,zzle? furiously ironic packages are silently. carefully pending theodolites wake carefully blithely regular courts. final accou,5513667,,,,,,8000000,0.0

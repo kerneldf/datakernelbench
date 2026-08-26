@@ -1,0 +1,10 @@
+baseline eager=127.969ms compile=129.895ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=9428 out=3701
+  name 'tl' is not defined
+round 2: status=fail correctness=error_run_candidate in=13461 out=1934
+  dynamic_func() missing 1 required positional argument: 'BLOCK_SIZE'
+round 3: status=pass correctness=pass in=16165 out=1930
+  compile_ref=129.895ms candidate=118.184ms speedup=1.099x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/q21.py from round 3 (118.184ms, speedup=1.099x, best correct)
+---- q21 ---- finished 2026-05-24 02:15:43 (elapsed 1m 22.2s)
+

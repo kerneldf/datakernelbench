@@ -1,0 +1,8 @@
+baseline eager=62.009ms compile=64.430ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=10827 out=4509
+  module 'torch' has no attribute 'TensorOptions'
+round 2: status=pass correctness=pass in=16081 out=3867
+  compile_ref=64.43ms candidate=58.307ms speedup=1.105x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/core/q08.py from round 2 (58.307ms, speedup=1.105x, best correct)
+---- q08 ---- finished 2026-05-24 11:14:16 (elapsed 3m 20.6s)
+

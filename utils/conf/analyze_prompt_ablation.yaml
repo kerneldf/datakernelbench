@@ -1,0 +1,24 @@
+defaults:
+  - _self_
+  - override hydra/job_logging: none
+  - override hydra/hydra_logging: none
+
+benchmark: tpch
+scale_factor: 10
+gpu: h100
+logs_dir: logs/kernel_plans/ablations
+results_dir: results
+output_dir: results/ablation
+# Empty list = no filter (include all). Override on CLI, e.g.:
+#   models=[azure/gpt-5.5]
+#   models=[azure/gpt-5.5] frameworks=[cuda] levels=[full]
+models: ["azure/gpt-5.5"]
+frameworks: ["cuda", "triton"]
+levels: ["full"]
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .
+  job:
+    chdir: false

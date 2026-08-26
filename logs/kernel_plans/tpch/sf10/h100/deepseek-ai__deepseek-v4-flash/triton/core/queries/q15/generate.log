@@ -1,0 +1,24 @@
+baseline eager=13.262ms compile=12.966ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9166 out=2046
+  error encountered during parsing
+round 2: status=fail correctness=error_run_candidate in=12682 out=1824
+  error encountered during parsing
+round 3: status=fail correctness=error_run_candidate in=15980 out=1824
+  error encountered during parsing
+round 4: status=fail correctness=error_run_candidate in=19276 out=1824
+  error encountered during parsing
+round 5: status=fail correctness=error_run_candidate in=22572 out=1824
+  error encountered during parsing
+round 6: status=fail correctness=error_run_candidate in=25866 out=1824
+  error encountered during parsing
+round 7: status=fail correctness=error_run_candidate in=29160 out=1710
+  error encountered during parsing
+round 8: status=fail correctness=error_run_candidate in=31929 out=1710
+  name 'triton' is not defined
+round 9: status=fail correctness=error_run_candidate in=34231 out=1714
+  error encountered during parsing
+round 10: status=fail correctness=error_run_candidate in=37014 out=2180
+  name 'triton' is not defined
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/core/q15.py from round 10 (latest, no correct output)
+---- q15 ---- finished 2026-05-24 11:36:48 (elapsed 3m 16.1s)
+

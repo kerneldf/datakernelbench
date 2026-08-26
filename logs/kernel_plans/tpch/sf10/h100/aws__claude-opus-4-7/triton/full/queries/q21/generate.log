@@ -1,0 +1,14 @@
+baseline eager=127.969ms compile=129.895ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=14429 out=5762
+  run_query exceeded correctness timeout: 65000.3ms > max(1min, 20×129.9ms)=60000.0ms (baseline_compile=129.9ms)
+round 2: status=fail correctness=error_run_candidate in=20409 out=3616
+  run_query exceeded correctness timeout: 65000.4ms > max(1min, 20×129.9ms)=60000.0ms (baseline_compile=129.9ms)
+round 3: status=fail correctness=error_run_candidate in=24243 out=4911
+  run_query exceeded correctness timeout: 65000.4ms > max(1min, 20×129.9ms)=60000.0ms (baseline_compile=129.9ms)
+round 4: status=fail correctness=error_run_candidate in=29372 out=3327
+  run_query exceeded correctness timeout: 65000.4ms > max(1min, 20×129.9ms)=60000.0ms (baseline_compile=129.9ms)
+round 5: status=pass correctness=pass in=32917 out=3252
+  compile_ref=129.895ms candidate=119.213ms speedup=1.09x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/full/q21.py from round 5 (119.213ms, speedup=1.090x, best correct)
+---- q21 ---- finished 2026-05-24 01:57:43 (elapsed 7m 8.7s)
+

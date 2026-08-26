@@ -1,0 +1,17 @@
+baseline eager=9.847ms compile=8.759ms (from results/, reference for all rounds)
+round 1: status=error_extract correctness=None in=7902 out=16384
+  Response hit max_output_tokens=16384 before a complete ```python ... ``` block (output truncated).
+round 2: status=fail correctness=error_run_candidate in=9666 out=1434
+  name 'np' is not defined
+round 3: status=fail correctness=error_run_candidate in=11415 out=1346
+  expected np.ndarray (got ndarray)
+round 4: status=fail correctness=mismatch_values in=13163 out=1424
+  table: 1 rows x 1 columns: ['value']
+round 5: status=fail correctness=mismatch_values in=14651 out=2857
+  table: 1 rows x 1 columns: ['value']
+round 6: status=fail correctness=mismatch_values in=16161 out=2150
+  table: 1 rows x 1 columns: ['value']
+round 7: status=fail correctness=mismatch_values in=17679 out=2132
+  table: 1 rows x 1 columns: ['value']
+round 8: status=fail correctness=mismatch_values in=19196 out=2851
+  table: 1 rows x 1 columns: ['value']

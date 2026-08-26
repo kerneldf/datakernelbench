@@ -1,0 +1,8 @@
+baseline eager=48.305ms compile=50.300ms (from results/, reference for all rounds)
+round 1: status=fail correctness=mismatch_values in=8178 out=16171
+  table: 5 rows x 2 columns: ['o_orderpriority', 'order_count']
+round 2: status=pass correctness=pass in=10070 out=2487
+  compile_ref=50.3ms candidate=44.076ms speedup=1.141x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/triton/core/q04.py from round 2 (44.076ms, speedup=1.141x, best correct)
+---- q04 ---- finished 2026-05-24 11:27:30 (elapsed 6m 9.7s)
+

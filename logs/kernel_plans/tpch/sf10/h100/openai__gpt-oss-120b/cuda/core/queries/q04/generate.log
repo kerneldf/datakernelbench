@@ -1,0 +1,8 @@
+baseline eager=48.305ms compile=50.300ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=8197 out=4859
+  Error building extension 'q4_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF q4_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q4_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q4_cuda_6tvppxnl/q4_kernels.cu -o q4_kernels.cuda.o 
+round 2: status=pass correctness=pass in=14715 out=3192
+  compile_ref=50.3ms candidate=37.276ms speedup=1.349x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/core/q04.py from round 2 (37.276ms, speedup=1.349x, best correct)
+---- q04 ---- finished 2026-05-24 11:02:21 (elapsed 1m 55.7s)
+

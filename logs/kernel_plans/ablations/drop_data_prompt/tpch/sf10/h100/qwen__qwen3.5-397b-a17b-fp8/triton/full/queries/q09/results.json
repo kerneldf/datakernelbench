@@ -1,0 +1,267 @@
+{
+  "query": "q09",
+  "passed": false,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 10,
+  "final_status": "no_speedup",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/q09.py",
+  "baseline": {
+    "baseline_eager_ms": 101.279,
+    "baseline_eager_spread_ms": 3.426,
+    "baseline_compile_ms": 105.868,
+    "baseline_compile_spread_ms": 7.777,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 7848,
+        "output_tokens": 7849,
+        "total_tokens": 15697
+      },
+      "timing": null,
+      "message": "'ndarray' object has no attribute 'to_cupy'",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_ig7xc5ve/q09.py\", line 169, in run_query\n    nation_codes = torch.as_tensor(nation_codes_series.to_cupy(), dtype=torch.int32)\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'ndarray' object has no attribute 'to_cupy'\n"
+    },
+    {
+      "round": 2,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 10769,
+        "output_tokens": 2838,
+        "total_tokens": 13607
+      },
+      "timing": {
+        "baseline_eager_ms": 101.279,
+        "baseline_eager_spread_ms": 3.426,
+        "baseline_compile_ms": 105.868,
+        "baseline_compile_spread_ms": 7.777,
+        "candidate_ms": 109.033,
+        "candidate_spread_ms": 175.298,
+        "speedup_vs_eager": 0.929,
+        "speedup_vs_compile": 0.971,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_02.py"
+    },
+    {
+      "round": 3,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 13432,
+        "output_tokens": 4044,
+        "total_tokens": 17476
+      },
+      "timing": {
+        "baseline_eager_ms": 101.279,
+        "baseline_eager_spread_ms": 3.426,
+        "baseline_compile_ms": 105.868,
+        "baseline_compile_spread_ms": 7.777,
+        "candidate_ms": 108.095,
+        "candidate_spread_ms": 0.572,
+        "speedup_vs_eager": 0.937,
+        "speedup_vs_compile": 0.979,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_03.py"
+    },
+    {
+      "round": 4,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 17060,
+        "output_tokens": 3534,
+        "total_tokens": 20594
+      },
+      "timing": {
+        "baseline_eager_ms": 101.279,
+        "baseline_eager_spread_ms": 3.426,
+        "baseline_compile_ms": 105.868,
+        "baseline_compile_spread_ms": 7.777,
+        "candidate_ms": 108.446,
+        "candidate_spread_ms": 4.548,
+        "speedup_vs_eager": 0.934,
+        "speedup_vs_compile": 0.976,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_04.py"
+    },
+    {
+      "round": 5,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 20260,
+        "output_tokens": 2540,
+        "total_tokens": 22800
+      },
+      "timing": null,
+      "message": "'ndarray' object has no attribute 'to_cupy'",
+      "py_file": "round_05.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_3dqo6y3t/q09.py\", line 121, in run_query\n    nation_codes = torch.as_tensor(nation_codes_raw.to_cupy(), dtype=torch.int32)\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'ndarray' object has no attribute 'to_cupy'\n"
+    },
+    {
+      "round": 6,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 22751,
+        "output_tokens": 2121,
+        "total_tokens": 24872
+      },
+      "timing": {
+        "baseline_eager_ms": 101.279,
+        "baseline_eager_spread_ms": 3.426,
+        "baseline_compile_ms": 105.868,
+        "baseline_compile_spread_ms": 7.777,
+        "candidate_ms": 108.105,
+        "candidate_spread_ms": 3.638,
+        "speedup_vs_eager": 0.937,
+        "speedup_vs_compile": 0.979,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_06.py"
+    },
+    {
+      "round": 7,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 24977,
+        "output_tokens": 2824,
+        "total_tokens": 27801
+      },
+      "timing": {
+        "baseline_eager_ms": 101.279,
+        "baseline_eager_spread_ms": 3.426,
+        "baseline_compile_ms": 105.868,
+        "baseline_compile_spread_ms": 7.777,
+        "candidate_ms": 108.606,
+        "candidate_spread_ms": 0.551,
+        "speedup_vs_eager": 0.933,
+        "speedup_vs_compile": 0.975,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_07.py"
+    },
+    {
+      "round": 8,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 27242,
+        "output_tokens": 3029,
+        "total_tokens": 30271
+      },
+      "timing": {
+        "baseline_eager_ms": 101.279,
+        "baseline_eager_spread_ms": 3.426,
+        "baseline_compile_ms": 105.868,
+        "baseline_compile_spread_ms": 7.777,
+        "candidate_ms": 110.792,
+        "candidate_spread_ms": 4.195,
+        "speedup_vs_eager": 0.914,
+        "speedup_vs_compile": 0.956,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_08.py"
+    },
+    {
+      "round": 9,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 29603,
+        "output_tokens": 1816,
+        "total_tokens": 31419
+      },
+      "timing": {
+        "baseline_eager_ms": 101.279,
+        "baseline_eager_spread_ms": 3.426,
+        "baseline_compile_ms": 105.868,
+        "baseline_compile_spread_ms": 7.777,
+        "candidate_ms": 107.062,
+        "candidate_spread_ms": 3.563,
+        "speedup_vs_eager": 0.946,
+        "speedup_vs_compile": 0.989,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_09.py"
+    },
+    {
+      "round": 10,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 31275,
+        "output_tokens": 2720,
+        "total_tokens": 33995
+      },
+      "timing": {
+        "baseline_eager_ms": 101.279,
+        "baseline_eager_spread_ms": 3.426,
+        "baseline_compile_ms": 105.868,
+        "baseline_compile_spread_ms": 7.777,
+        "candidate_ms": 107.039,
+        "candidate_spread_ms": 4.711,
+        "speedup_vs_eager": 0.946,
+        "speedup_vs_compile": 0.989,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_10.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 10,
+    "total_input_tokens": 205217,
+    "total_output_tokens": 33315,
+    "total_tokens": 238532,
+    "last_round": {
+      "round": 10,
+      "status": "no_speedup",
+      "input_tokens": 31275,
+      "output_tokens": 2720,
+      "total_tokens": 33995
+    },
+    "max_speedup": {
+      "value": 0.989,
+      "round": 9
+    },
+    "best_correct_ms": {
+      "value": 107.039,
+      "round": 10,
+      "speedup_vs_compile": 0.989
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 06:58:36",
+    "finished_at": "2026-05-24 07:05:01",
+    "elapsed_seconds": 384.498
+  }
+}

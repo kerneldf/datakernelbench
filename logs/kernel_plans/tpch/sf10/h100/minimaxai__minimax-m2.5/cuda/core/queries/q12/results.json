@@ -1,0 +1,83 @@
+{
+  "query": "q12",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 2,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/cuda/core/q12.py",
+  "baseline": {
+    "baseline_eager_ms": 98.891,
+    "baseline_eager_spread_ms": 62.415,
+    "baseline_compile_ms": 99.832,
+    "baseline_compile_spread_ms": 0.94,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "error_extract",
+      "correctness": null,
+      "extract_ok": false,
+      "tokens": {
+        "input_tokens": 8508,
+        "output_tokens": 16384,
+        "total_tokens": 24892
+      },
+      "timing": null,
+      "message": "Response hit max_output_tokens=16384 before a complete ```python ... ``` block (output truncated).",
+      "py_file": null
+    },
+    {
+      "round": 2,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 8630,
+        "output_tokens": 5757,
+        "total_tokens": 14387
+      },
+      "timing": {
+        "baseline_eager_ms": 98.891,
+        "baseline_eager_spread_ms": 62.415,
+        "baseline_compile_ms": 99.832,
+        "baseline_compile_spread_ms": 0.94,
+        "candidate_ms": 89.83,
+        "candidate_spread_ms": 3.091,
+        "speedup_vs_eager": 1.101,
+        "speedup_vs_compile": 1.111,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_02.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 2,
+    "total_input_tokens": 17138,
+    "total_output_tokens": 22141,
+    "total_tokens": 39279,
+    "last_round": {
+      "round": 2,
+      "status": "pass",
+      "input_tokens": 8630,
+      "output_tokens": 5757,
+      "total_tokens": 14387
+    },
+    "max_speedup": {
+      "value": 1.111,
+      "round": 2
+    },
+    "best_correct_ms": {
+      "value": 89.83,
+      "round": 2,
+      "speedup_vs_compile": 1.111
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 12:24:45",
+    "finished_at": "2026-05-24 12:31:29",
+    "elapsed_seconds": 404.168
+  }
+}

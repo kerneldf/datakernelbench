@@ -1,0 +1,346 @@
+{
+  "gpu": "h100",
+  "framework": "cuda",
+  "level": "full",
+  "benchmark": "tpch",
+  "scale_factor": 10.0,
+  "model": "azure/gpt-5.5",
+  "datasets": [
+    "sf1",
+    "sf10_s42"
+  ],
+  "queries_total": 22,
+  "originally_passed": 22,
+  "matching": 22,
+  "conflicting": 0,
+  "matching_rate_pct": 100.0,
+  "conflicting_rate_pct": 0.0,
+  "aggregate": {
+    "queries_total": 22,
+    "originally_passed": 22,
+    "matching": 22,
+    "conflicting": 0,
+    "matching_rate_pct": 100.0,
+    "conflicting_rate_pct": 0.0,
+    "matching_queries": [
+      "q01",
+      "q02",
+      "q03",
+      "q04",
+      "q05",
+      "q06",
+      "q07",
+      "q08",
+      "q09",
+      "q10",
+      "q11",
+      "q12",
+      "q13",
+      "q14",
+      "q15",
+      "q16",
+      "q17",
+      "q18",
+      "q19",
+      "q20",
+      "q21",
+      "q22"
+    ],
+    "conflicting_queries": [],
+    "originally_passed_queries": [
+      "q01",
+      "q02",
+      "q03",
+      "q04",
+      "q05",
+      "q06",
+      "q07",
+      "q08",
+      "q09",
+      "q10",
+      "q11",
+      "q12",
+      "q13",
+      "q14",
+      "q15",
+      "q16",
+      "q17",
+      "q18",
+      "q19",
+      "q20",
+      "q21",
+      "q22"
+    ],
+    "datasets": [
+      "sf1",
+      "sf10_s42"
+    ],
+    "failed_by_category": {}
+  },
+  "queries": {
+    "q01": {
+      "sf1": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      },
+      "sf10_s42": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      }
+    },
+    "q02": {
+      "sf1": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      },
+      "sf10_s42": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      }
+    },
+    "q03": {
+      "sf1": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      },
+      "sf10_s42": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      }
+    },
+    "q04": {
+      "sf1": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      },
+      "sf10_s42": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      }
+    },
+    "q05": {
+      "sf1": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      },
+      "sf10_s42": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      }
+    },
+    "q06": {
+      "sf1": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      },
+      "sf10_s42": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      }
+    },
+    "q07": {
+      "sf1": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      },
+      "sf10_s42": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      }
+    },
+    "q08": {
+      "sf1": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      },
+      "sf10_s42": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      }
+    },
+    "q09": {
+      "sf1": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      },
+      "sf10_s42": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      }
+    },
+    "q10": {
+      "sf1": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      },
+      "sf10_s42": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      }
+    },
+    "q11": {
+      "sf1": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      },
+      "sf10_s42": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      }
+    },
+    "q12": {
+      "sf1": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      },
+      "sf10_s42": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      }
+    },
+    "q13": {
+      "sf1": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      },
+      "sf10_s42": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      }
+    },
+    "q14": {
+      "sf1": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      },
+      "sf10_s42": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      }
+    },
+    "q15": {
+      "sf1": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      },
+      "sf10_s42": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      }
+    },
+    "q16": {
+      "sf1": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      },
+      "sf10_s42": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      }
+    },
+    "q17": {
+      "sf1": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      },
+      "sf10_s42": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      }
+    },
+    "q18": {
+      "sf1": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      },
+      "sf10_s42": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      }
+    },
+    "q19": {
+      "sf1": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      },
+      "sf10_s42": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      }
+    },
+    "q20": {
+      "sf1": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      },
+      "sf10_s42": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      }
+    },
+    "q21": {
+      "sf1": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      },
+      "sf10_s42": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      }
+    },
+    "q22": {
+      "sf1": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      },
+      "sf10_s42": {
+        "correctness": "pass",
+        "message": "",
+        "traceback": ""
+      }
+    }
+  }
+}

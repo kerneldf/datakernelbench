@@ -1,0 +1,14 @@
+baseline eager=98.891ms compile=99.832ms (from results/, reference for all rounds)
+round 1: status=fail correctness=mismatch_values in=8250 out=4805
+  table: 2 rows x 3 columns: ['l_shipmode', 'high_line_count', 'low_line_count']
+round 2: status=no_speedup correctness=pass in=10526 out=2873
+  compile_ref=99.832ms candidate=112.539ms speedup=0.887x
+round 3: status=fail correctness=error_run_candidate in=12792 out=3484
+  at 17:20:
+round 4: status=fail correctness=mismatch_values in=16801 out=3529
+  table: 2 rows x 3 columns: ['l_shipmode', 'high_line_count', 'low_line_count']
+round 5: status=pass correctness=pass in=19264 out=2799
+  compile_ref=99.832ms candidate=89.484ms speedup=1.116x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/triton/full/q12.py from round 5 (89.484ms, speedup=1.116x, best correct)
+---- q12 ---- finished 2026-05-24 01:48:39 (elapsed 2m 26.4s)
+

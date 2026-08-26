@@ -1,0 +1,99 @@
+{
+  "query": "q03",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 3,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/q03.py",
+  "baseline": {
+    "baseline_eager_ms": 77.306,
+    "baseline_eager_spread_ms": 2.03,
+    "baseline_compile_ms": 81.628,
+    "baseline_compile_spread_ms": 47.221,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 9083,
+        "output_tokens": 13386,
+        "total_tokens": 22469
+      },
+      "timing": null,
+      "message": "Conflicting meta-parameters: BLOCK_SIZE. Make sure that you don't re-define auto-tuned symbols.",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_0ouxmr3b/q03.py\", line 443, in run_query\n    lk_res, rev_res, od_res, sp_res = _query_core(\n                                      ~~~~~~~~~~~^\n        lk_t, ep_t, disc_t, sd_t, od_t, sp_t,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        shipdate_lo_days, orderdate_hi_days, int(top_n)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan_0ouxmr3b/q03.py\", line 320, in _query_core\n    packed_keys, revenues, count = _run_triton_filter(\n                                   ~~~~~~~~~~~~~~~~~~^\n        l_orderkey, l_extendedprice, l_discount,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        l_shipdate_days, o_orderdate_days, o_shippriority,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        shipdate_lo_days, orderdate_hi_days\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan_0ouxmr3b/q03.py\", line 255, in _run_triton_filter\n    _K._count_valid_kernel[grid](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        sd, od, block_counts,\n        ^^^^^^^^^^^^^^^^^^^^^\n    ...<2 lines>...\n        BLOCK_SIZE=4096,\n        ^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 139, in _bench\n    raise ValueError(f\"Conflicting meta-parameters: {', '.join(conflicts)}.\"\n                     \" Make sure that you don't re-define auto-tuned symbols.\")\nValueError: Conflicting meta-parameters: BLOCK_SIZE. Make sure that you don't re-define auto-tuned symbols.\n"
+    },
+    {
+      "round": 2,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 15193,
+        "output_tokens": 5167,
+        "total_tokens": 20360
+      },
+      "timing": null,
+      "message": "module 'torch' has no attribute 'lexsort'",
+      "py_file": "round_02.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_jn0k_f3i/q03.py\", line 324, in run_query\n    lk_res, rev_res, od_res, sp_res = _query_core(\n                                      ~~~~~~~~~~~^\n        lk_t, ep_t, disc_t, sd_t, od_t, sp_t,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        shipdate_lo_days, orderdate_hi_days, int(top_n)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan_jn0k_f3i/q03.py\", line 246, in _query_core\n    idx = torch.lexsort(sort_keys)\n          ^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/__init__.py\", line 2922, in __getattr__\n    raise AttributeError(f\"module '{__name__}' has no attribute '{name}'\")\nAttributeError: module 'torch' has no attribute 'lexsort'\n"
+    },
+    {
+      "round": 3,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 19215,
+        "output_tokens": 3527,
+        "total_tokens": 22742
+      },
+      "timing": {
+        "baseline_eager_ms": 77.306,
+        "baseline_eager_spread_ms": 2.03,
+        "baseline_compile_ms": 81.628,
+        "baseline_compile_spread_ms": 47.221,
+        "candidate_ms": 66.575,
+        "candidate_spread_ms": 0.753,
+        "speedup_vs_eager": 1.161,
+        "speedup_vs_compile": 1.226,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_03.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 3,
+    "total_input_tokens": 43491,
+    "total_output_tokens": 22080,
+    "total_tokens": 65571,
+    "last_round": {
+      "round": 3,
+      "status": "pass",
+      "input_tokens": 19215,
+      "output_tokens": 3527,
+      "total_tokens": 22742
+    },
+    "max_speedup": {
+      "value": 1.226,
+      "round": 3
+    },
+    "best_correct_ms": {
+      "value": 66.575,
+      "round": 3,
+      "speedup_vs_compile": 1.226
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 01:38:57",
+    "finished_at": "2026-05-24 01:42:44",
+    "elapsed_seconds": 226.115
+  }
+}

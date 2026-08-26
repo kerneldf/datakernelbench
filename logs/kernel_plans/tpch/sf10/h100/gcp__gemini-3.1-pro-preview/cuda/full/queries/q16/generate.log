@@ -1,0 +1,8 @@
+baseline eager=55.871ms compile=56.000ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=9875 out=16380
+  unterminated string literal (detected at line 3) (q16.py, line 3)
+round 2: status=pass correctness=pass in=10948 out=7645
+  compile_ref=56.0ms candidate=31.993ms speedup=1.75x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/gcp__gemini-3.1-pro-preview/cuda/full/q16.py from round 2 (31.993ms, speedup=1.750x, best correct)
+---- q16 ---- finished 2026-05-24 07:44:38 (elapsed 4m 14.6s)
+

@@ -1,0 +1,10 @@
+baseline eager=20.921ms compile=21.181ms (from results/, reference for all rounds)
+round 1: status=error_extract correctness=None in=9362 out=16380
+  No ```python ... ``` code block in the response.
+round 2: status=fail correctness=error_run_candidate in=10127 out=6806
+  name 'triton' is not defined
+round 3: status=pass correctness=pass in=12628 out=3083
+  compile_ref=21.181ms candidate=12.271ms speedup=1.726x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/gcp__gemini-3.1-pro-preview/triton/full/q18.py from round 3 (12.271ms, speedup=1.726x, best correct)
+---- q18 ---- finished 2026-05-24 07:44:15 (elapsed 3m 53.7s)
+

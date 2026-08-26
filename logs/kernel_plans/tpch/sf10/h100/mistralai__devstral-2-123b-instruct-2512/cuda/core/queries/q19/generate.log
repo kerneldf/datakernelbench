@@ -1,0 +1,6 @@
+baseline eager=69.059ms compile=68.594ms (from results/, reference for all rounds)
+round 1: status=pass correctness=pass in=9603 out=2779
+  compile_ref=68.594ms candidate=40.342ms speedup=1.7x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/cuda/core/q19.py from round 1 (40.342ms, speedup=1.700x, best correct)
+---- q19 ---- finished 2026-05-24 18:04:48 (elapsed 1m 38.9s)
+

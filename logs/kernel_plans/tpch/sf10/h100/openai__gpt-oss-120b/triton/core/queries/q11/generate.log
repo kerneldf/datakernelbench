@@ -1,0 +1,10 @@
+baseline eager=26.288ms compile=26.460ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=7943 out=2983
+  at 24:16:
+round 2: status=fail correctness=error_run_candidate in=11311 out=2237
+  at 16:57:
+round 3: status=pass correctness=pass in=14662 out=2293
+  compile_ref=26.46ms candidate=13.201ms speedup=2.004x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/triton/core/q11.py from round 3 (13.201ms, speedup=2.004x, best correct)
+---- q11 ---- finished 2026-05-24 11:19:36 (elapsed 54.4s)
+

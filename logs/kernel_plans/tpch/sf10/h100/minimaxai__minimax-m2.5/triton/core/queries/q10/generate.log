@@ -1,0 +1,8 @@
+baseline eager=71.267ms compile=72.337ms (from results/, reference for all rounds)
+round 1: status=fail correctness=mismatch_values in=8413 out=12860
+  table: 20 rows x 8 columns: ['c_custkey', 'c_name', 'revenue', 'c_acctbal', 'n_name', 'c_address', 'c_phone', 'c_comment']
+round 2: status=pass correctness=pass in=10735 out=2800
+  compile_ref=72.337ms candidate=57.606ms speedup=1.256x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/triton/core/q10.py from round 2 (57.606ms, speedup=1.256x, best correct)
+---- q10 ---- finished 2026-05-24 11:54:26 (elapsed 5m 18.3s)
+

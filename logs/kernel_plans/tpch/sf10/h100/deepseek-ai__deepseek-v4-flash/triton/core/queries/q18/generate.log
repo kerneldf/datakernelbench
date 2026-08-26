@@ -1,0 +1,8 @@
+baseline eager=20.921ms compile=21.181ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=8714 out=2438
+  unexpected indent (q18.py, line 101)
+round 2: status=pass correctness=pass in=11518 out=1693
+  compile_ref=21.181ms candidate=19.745ms speedup=1.073x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/core/q18.py from round 2 (19.745ms, speedup=1.073x, best correct)
+---- q18 ---- finished 2026-05-24 11:48:30 (elapsed 45.9s)
+

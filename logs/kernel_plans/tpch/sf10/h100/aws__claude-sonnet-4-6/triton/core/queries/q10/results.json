@@ -1,0 +1,97 @@
+{
+  "query": "q10",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 3,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/core/q10.py",
+  "baseline": {
+    "baseline_eager_ms": 71.267,
+    "baseline_eager_spread_ms": 0.17,
+    "baseline_compile_ms": 72.337,
+    "baseline_compile_spread_ms": 6.534,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 10432,
+        "output_tokens": 2867,
+        "total_tokens": 13299
+      },
+      "timing": null,
+      "message": "table: 20 rows x 8 columns: ['c_custkey', 'c_name', 'revenue', 'c_acctbal', 'n_name', 'c_address', 'c_phone', 'c_comment']\nmismatched: 20/160 cells (12.5%) across 1/8 columns\n  revenue: 20/20 rows\n    row 0: baseline=np.float64(715001.8824999998)  candidate=np.float64(10293167100.466835)\n    row 1: baseline=np.float64(710673.3317000001)  candidate=np.float64(10230853283.132095)\n    row 2: baseline=np.float64(682212.6365)  candidate=np.float64(9821133115.059233)\n    row 3: baseline=np.float64(826167.5138000001)  candidate=np.float64(11893507528.673164)\n    row 4: baseline=np.float64(684978.1043999998)  candidate=np.float64(9860944790.933147)\n    ... showing 5/20 rows",
+      "py_file": "round_01.py"
+    },
+    {
+      "round": 2,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 13698,
+        "output_tokens": 3016,
+        "total_tokens": 16714
+      },
+      "timing": null,
+      "message": "run_query exceeded timed timeout: 277.2ms > 3\u00d772.3ms=217.0ms (baseline_compile=72.3ms)",
+      "py_file": "round_02.py"
+    },
+    {
+      "round": 3,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 16862,
+        "output_tokens": 2812,
+        "total_tokens": 19674
+      },
+      "timing": {
+        "baseline_eager_ms": 71.267,
+        "baseline_eager_spread_ms": 0.17,
+        "baseline_compile_ms": 72.337,
+        "baseline_compile_spread_ms": 6.534,
+        "candidate_ms": 56.178,
+        "candidate_spread_ms": 45.276,
+        "speedup_vs_eager": 1.269,
+        "speedup_vs_compile": 1.288,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_03.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 3,
+    "total_input_tokens": 40992,
+    "total_output_tokens": 8695,
+    "total_tokens": 49687,
+    "last_round": {
+      "round": 3,
+      "status": "pass",
+      "input_tokens": 16862,
+      "output_tokens": 2812,
+      "total_tokens": 19674
+    },
+    "max_speedup": {
+      "value": 1.288,
+      "round": 3
+    },
+    "best_correct_ms": {
+      "value": 56.178,
+      "round": 3,
+      "speedup_vs_compile": 1.288
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 11:08:34",
+    "finished_at": "2026-05-24 11:10:33",
+    "elapsed_seconds": 119.086
+  }
+}

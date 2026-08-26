@@ -1,0 +1,74 @@
+{
+  "query": "q13",
+  "passed": false,
+  "correct": false,
+  "output_source": "latest",
+  "output_round": 2,
+  "final_status": "fail",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/full/q13.py",
+  "baseline": {
+    "baseline_eager_ms": 61.622,
+    "baseline_eager_spread_ms": 0.697,
+    "baseline_compile_ms": 61.66,
+    "baseline_compile_spread_ms": 1.085,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "mismatch_rows",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 8336,
+        "output_tokens": 1400,
+        "total_tokens": 9736
+      },
+      "timing": null,
+      "message": "table: 45 rows x 2 columns: ['c_count', 'custdist']\nrow count differs: baseline=45 candidate=2",
+      "py_file": "round_01.py"
+    },
+    {
+      "round": 2,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 9866,
+        "output_tokens": 1287,
+        "total_tokens": 11153
+      },
+      "timing": null,
+      "message": "Fatal CUDA error encountered at: /__w/cudf/cudf/cpp/src/interop/to_arrow_host.cu:99: 710 cudaErrorAssert device-side assert triggered",
+      "py_file": "round_02.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 346, in _run_query_df\n    return _to_pandas(out, ref_columns)\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 87, in _to_pandas\n    return output.to_pandas()\n           ~~~~~~~~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/dataframe.py\", line 5661, in to_pandas\n    i: col.to_pandas(nullable=nullable, arrow_type=arrow_type)\n       ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/column/column.py\", line 1146, in to_pandas\n    pa_array = self.to_arrow()\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/column/column.py\", line 1402, in to_arrow\n    self.plc_column.to_arrow(\n    ~~~~~~~~~~~~~~~~~~~~~~~~^\n        metadata=_dtype_to_metadata(self.dtype)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"pylibcudf/column.pyx\", line 398, in pylibcudf.column.Column.to_arrow\n    return pa.array(_ObjectWithArrowMetadata(self, metadata, stream))\n    ^^^\n  File \"pyarrow/array.pxi\", line 299, in pyarrow.lib.array\n  File \"pylibcudf/_interop_helpers.pyx\", line 45, in pylibcudf._interop_helpers._ObjectWithArrowMetadata.__arrow_c_array__\n    self.obj._to_host_array(stream=self.stream),\n    \n  File \"pylibcudf/column.pyx\", line 1425, in pylibcudf.column.Column._to_host_array\n    raw_host_array_ptr = to_arrow_host_raw(self.view(), stream.view())\n    \nRuntimeError: Fatal CUDA error encountered at: /__w/cudf/cudf/cpp/src/interop/to_arrow_host.cu:99: 710 cudaErrorAssert device-side assert triggered\n"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 2,
+    "total_input_tokens": 18202,
+    "total_output_tokens": 2687,
+    "total_tokens": 20889,
+    "last_round": {
+      "round": 2,
+      "status": "fail",
+      "input_tokens": 9866,
+      "output_tokens": 1287,
+      "total_tokens": 11153
+    },
+    "max_speedup": {
+      "value": null,
+      "round": null
+    },
+    "best_correct_ms": {
+      "value": null,
+      "round": null,
+      "speedup_vs_compile": null
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 07:27:07",
+    "finished_at": "2026-05-24 07:28:06",
+    "elapsed_seconds": 58.843
+  }
+}

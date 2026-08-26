@@ -1,0 +1,160 @@
+benchmark=tpch scale_factor=20.0 gpu=h100 model=baseline_torch_compile
+max_diffs=5 limit=None
+results_dir=/u/gok/code/DataKernelBench/results/tpch/sf20/h100/baseline_torch_compile
+
+---- per-query ----
+
+---- q01 ----
+PASS
+
+---- q02 ----
+PASS
+
+---- q03 ----
+PASS
+
+---- q04 ----
+PASS
+
+---- q05 ----
+PASS
+
+---- q06 ----
+PASS
+
+---- q07 ----
+PASS
+
+---- q08 ----
+PASS
+
+---- q09 ----
+PASS
+
+---- q10 ----
+PASS
+
+---- q11 ----
+PASS
+
+---- q12 ----
+FAIL [error_run_torch_plan] std::bad_alloc: out_of_memory: CUDA error (failed to allocate 34281779 bytes) at: /tmp/pip-build-env-2ukpgnrr/normal/lib/python3.11/site-packages/librmm/include/rmm/mr/cuda_memory_resource.hpp:51: cudaErrorMemoryAllocation out of memory
+
+  >>>>>>>>>> TRACEBACK >>>>>>>>>>
+  Traceback (most recent call last):
+    File "/u/gok/code/DataKernelBench/baseline/utils.py", line 278, in validate_query
+      torch_df = _to_pandas_df(mod.run_query(tables_snapshot(tables)), list(sql_df.columns))
+                               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/u/gok/code/DataKernelBench/outputs/baseline/tpch/q12.py", line 82, in run_query
+      ((joined["l_shipdate"].astype("int64") // 86400).astype("int32")).to_cupy()
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^~~~~~~
+    File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/mixins/mixin_factory.py", line 13, in wrapper
+      return method(self, *args1, *args2, **kwargs1, **kwargs2)
+    File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/indexed_frame.py", line 5024, in _binaryop
+      type(self)._colwise_binop(operands, op),
+      ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+    File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/frame.py", line 1752, in _colwise_binop
+      else getattr(operator, fn)(left_column, right_column)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/mixins/mixin_factory.py", line 13, in wrapper
+      return method(self, *args1, *args2, **kwargs1, **kwargs2)
+    File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/column/numerical.py", line 473, in _binaryop
+      result_is_inf = cp.isinf(result_values)
+    File "cupy/_core/_kernel.pyx", line 1357, in cupy._core._kernel.ufunc.__call__
+    File "cupy/_core/_kernel.pyx", line 636, in cupy._core._kernel._get_out_args_from_optionals
+    File "cupy/_core/core.pyx", line 3157, in cupy._core.core._ndarray_init
+    File "cupy/_core/core.pyx", line 297, in cupy._core.core._ndarray_base._init_fast
+    File "cupy/cuda/memory.pyx", line 877, in cupy.cuda.memory.alloc
+    File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/rmm/allocators/cupy.py", line 28, in rmm_cupy_allocator
+      buf = pylibrmm.device_buffer.DeviceBuffer(size=nbytes, stream=stream)
+    File "rmm/pylibrmm/device_buffer.pyx", line 93, in rmm.pylibrmm.device_buffer.DeviceBuffer.__cinit__
+      self.c_obj.reset(new device_buffer(size, stream.view(), mr_ptr))
+      
+  MemoryError: std::bad_alloc: out_of_memory: CUDA error (failed to allocate 34281779 bytes) at: /tmp/pip-build-env-2ukpgnrr/normal/lib/python3.11/site-packages/librmm/include/rmm/mr/cuda_memory_resource.hpp:51: cudaErrorMemoryAllocation out of memory
+  <<<<<<<<<< TRACEBACK <<<<<<<<<<
+
+---- q13 ----
+PASS
+
+---- q14 ----
+FAIL [error_run_torch_plan] std::bad_alloc: out_of_memory: CUDA error (failed to allocate 2883622143 bytes) at: /tmp/pip-build-env-2ukpgnrr/normal/lib/python3.11/site-packages/librmm/include/rmm/mr/cuda_memory_resource.hpp:51: cudaErrorMemoryAllocation out of memory
+
+  >>>>>>>>>> TRACEBACK >>>>>>>>>>
+  Traceback (most recent call last):
+    File "/u/gok/code/DataKernelBench/baseline/utils.py", line 278, in validate_query
+      torch_df = _to_pandas_df(mod.run_query(tables_snapshot(tables)), list(sql_df.columns))
+                               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/u/gok/code/DataKernelBench/outputs/baseline/tpch/q14.py", line 47, in run_query
+      joined = df_lineitem.merge(part_proj, left_on="l_partkey", right_on="p_partkey")
+    File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/dataframe.py", line 4585, in merge
+      ).perform_merge()
+        ~~~~~~~~~~~~~^^
+    File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/join/join.py", line 366, in perform_merge
+      self.lhs._gather(
+      ~~~~~~~~~~~~~~~~^
+          GatherMap.from_column_unchecked(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      ...<2 lines>...
+          **gather_kwargs,
+          ^^^^^^^^^^^^^^^^
+      )
+      ^
+    File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/indexed_frame.py", line 2994, in _gather
+      copying.gather(
+      ~~~~~~~~~~~~~~^
+          columns_to_gather,
+          ^^^^^^^^^^^^^^^^^^
+          gather_map.column,
+          ^^^^^^^^^^^^^^^^^^
+          nullify=gather_map.nullify,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      ),
+      ^
+    File "/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/_internals/copying.py", line 26, in gather
+      plc_tbl = plc.copying.gather(
+          plc.Table([col.plc_column for col in columns]),
+      ...<3 lines>...
+          else plc.copying.OutOfBoundsPolicy.DONT_CHECK,
+      )
+    File "pylibcudf/copying.pyx", line 63, in pylibcudf.copying.gather
+      cpdef Table gather(
+      ^^^^^^^^^^^
+    File "pylibcudf/copying.pyx", line 101, in pylibcudf.copying.gather
+      c_result = cpp_copying.gather(
+      ^^^
+  MemoryError: std::bad_alloc: out_of_memory: CUDA error (failed to allocate 2883622143 bytes) at: /tmp/pip-build-env-2ukpgnrr/normal/lib/python3.11/site-packages/librmm/include/rmm/mr/cuda_memory_resource.hpp:51: cudaErrorMemoryAllocation out of memory
+  <<<<<<<<<< TRACEBACK <<<<<<<<<<
+
+---- q15 ----
+PASS
+
+---- q16 ----
+PASS
+
+---- q17 ----
+PASS
+
+---- q18 ----
+PASS
+
+---- q19 ----
+PASS
+
+---- q20 ----
+PASS
+
+---- q21 ----
+PASS
+
+---- q22 ----
+PASS
+
+---- summary ----
+queries total: 22
+passed: 20/22 (90.9%) — q01, q02, q03, q04, q05, q06, q07, q08, q09, q10, q11, q13, q15, q16, q17, q18, q19, q20, q21, q22
+failed: 2/22 (9.1%)
+
+failures by category:
+  torch plan execution error: 2 — q12, q14
+validation: /u/gok/code/DataKernelBench/results/tpch/sf20/h100/baseline_torch_compile/validation.csv
+log: /u/gok/code/DataKernelBench/logs/baseline/tpch/sf20/h100/baseline_torch_compile/validate_torch_plans.log

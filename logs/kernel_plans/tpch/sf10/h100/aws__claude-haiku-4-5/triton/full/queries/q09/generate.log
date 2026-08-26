@@ -1,0 +1,18 @@
+baseline eager=101.279ms compile=105.868ms (from results/, reference for all rounds)
+round 1: status=fail correctness=mismatch_values in=9892 out=2670
+  table: 175 rows x 3 columns: ['nation', 'o_year', 'sum_profit']
+round 2: status=fail correctness=error_run_candidate in=12936 out=2217
+  run_query exceeded timed timeout: 500.4ms > 3×105.9ms=317.6ms (baseline_compile=105.9ms)
+round 3: status=no_speedup correctness=pass in=15301 out=2166
+  compile_ref=105.868ms candidate=109.512ms speedup=0.967x
+round 4: status=fail correctness=error_run_candidate in=17637 out=2679
+  at 38:11:
+round 5: status=no_speedup correctness=pass in=22170 out=2130
+  compile_ref=105.868ms candidate=102.345ms speedup=1.034x
+round 6: status=fail correctness=error_run_candidate in=24470 out=2651
+  run_query exceeded timed timeout: 675.9ms > 3×105.9ms=317.6ms (baseline_compile=105.9ms)
+round 7: status=pass correctness=pass in=27269 out=1984
+  compile_ref=105.868ms candidate=98.95ms speedup=1.07x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-haiku-4-5/triton/full/q09.py from round 7 (98.950ms, speedup=1.070x, best correct)
+---- q09 ---- finished 2026-05-24 01:30:21 (elapsed 2m 23.3s)
+

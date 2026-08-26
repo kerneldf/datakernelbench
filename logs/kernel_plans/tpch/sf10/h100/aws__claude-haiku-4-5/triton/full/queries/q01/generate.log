@@ -1,0 +1,24 @@
+baseline eager=521.457ms compile=296.175ms (from results/, reference for all rounds)
+round 1: status=no_speedup correctness=pass in=10679 out=2917
+  compile_ref=296.175ms candidate=527.013ms speedup=0.562x
+round 2: status=no_speedup correctness=pass in=13766 out=2944
+  compile_ref=296.175ms candidate=527.925ms speedup=0.561x
+round 3: status=no_speedup correctness=pass in=16880 out=2865
+  compile_ref=296.175ms candidate=558.654ms speedup=0.53x
+round 4: status=no_speedup correctness=pass in=19915 out=2669
+  compile_ref=296.175ms candidate=552.763ms speedup=0.536x
+round 5: status=no_speedup correctness=pass in=22754 out=2420
+  compile_ref=296.175ms candidate=517.15ms speedup=0.573x
+round 6: status=no_speedup correctness=pass in=25344 out=2603
+  compile_ref=296.175ms candidate=528.244ms speedup=0.561x
+round 7: status=no_speedup correctness=pass in=28117 out=2855
+  compile_ref=296.175ms candidate=534.753ms speedup=0.554x
+round 8: status=no_speedup correctness=pass in=31142 out=2650
+  compile_ref=296.175ms candidate=526.747ms speedup=0.562x
+round 9: status=no_speedup correctness=pass in=33962 out=2810
+  compile_ref=296.175ms candidate=538.35ms speedup=0.55x
+round 10: status=pass correctness=pass in=36942 out=913
+  compile_ref=296.175ms candidate=135.318ms speedup=2.189x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-haiku-4-5/triton/full/q01.py from round 10 (135.318ms, speedup=2.189x, best correct)
+---- q01 ---- finished 2026-05-24 01:18:55 (elapsed 3m 48.1s)
+

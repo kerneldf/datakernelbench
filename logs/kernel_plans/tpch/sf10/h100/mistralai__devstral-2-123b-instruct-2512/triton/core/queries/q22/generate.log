@@ -1,0 +1,8 @@
+baseline eager=20.644ms compile=22.816ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=9076 out=1233
+  unterminated triple-quoted string literal (detected at line 107) (q22.py, line 10)
+round 2: status=pass correctness=pass in=10707 out=1681
+  compile_ref=22.816ms candidate=12.147ms speedup=1.878x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/core/q22.py from round 2 (12.147ms, speedup=1.878x, best correct)
+---- q22 ---- finished 2026-05-24 16:36:27 (elapsed 53.7s)
+

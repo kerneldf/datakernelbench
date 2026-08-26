@@ -1,0 +1,24 @@
+baseline eager=13.262ms compile=12.966ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9110 out=2687
+  at 29:12:
+round 2: status=fail correctness=error_run_candidate in=13653 out=2335
+  at 26:4:
+round 3: status=fail correctness=error_run_candidate in=17983 out=2093
+  at 40:4:
+round 4: status=fail correctness=mismatch_values in=22530 out=2102
+  table: 1 rows x 5 columns: ['s_suppkey', 's_name', 's_address', 's_phone', 'total_revenue']
+round 5: status=fail correctness=mismatch_values in=25056 out=2134
+  table: 1 rows x 5 columns: ['s_suppkey', 's_name', 's_address', 's_phone', 'total_revenue']
+round 6: status=fail correctness=error_run_candidate in=27614 out=2313
+  'BLOCK_SP'
+round 7: status=fail correctness=mismatch_values in=31357 out=2172
+  table: 1 rows x 5 columns: ['s_suppkey', 's_name', 's_address', 's_phone', 'total_revenue']
+round 8: status=fail correctness=error_run_candidate in=33953 out=2058
+  run_query exceeded timed timeout: 113.3ms > 3×13.0ms=38.9ms (baseline_compile=13.0ms)
+round 9: status=fail correctness=mismatch_values in=36150 out=2027
+  table: 1 rows x 5 columns: ['s_suppkey', 's_name', 's_address', 's_phone', 'total_revenue']
+round 10: status=fail correctness=error_run_candidate in=38610 out=2032
+  Data must be 1-dimensional
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/core/q15.py from round 10 (latest, no correct output)
+---- q15 ---- finished 2026-05-24 16:11:37 (elapsed 8m 16.2s)
+

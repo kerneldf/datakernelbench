@@ -1,0 +1,14 @@
+baseline eager=87.082ms compile=87.850ms (from results/, reference for all rounds)
+round 1: status=no_speedup correctness=pass in=9303 out=10252
+  compile_ref=87.85ms candidate=83.718ms speedup=1.049x
+round 2: status=error_extract correctness=None in=11247 out=16380
+  No ```python ... ``` code block in the response.
+round 3: status=fail correctness=error_run_candidate in=12013 out=5883
+  run_query exceeded timed timeout: 442.7ms > 3×87.8ms=263.5ms (baseline_compile=87.8ms)
+round 4: status=fail correctness=error_run_candidate in=13958 out=15306
+  run_query exceeded timed timeout: 288.8ms > 3×87.8ms=263.5ms (baseline_compile=87.8ms)
+round 5: status=pass correctness=pass in=15890 out=11777
+  compile_ref=87.85ms candidate=83.011ms speedup=1.058x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/gcp__gemini-3.1-pro-preview/triton/core/q14.py from round 5 (83.011ms, speedup=1.058x, best correct)
+---- q14 ---- finished 2026-05-24 15:40:45 (elapsed 9m 18.2s)
+

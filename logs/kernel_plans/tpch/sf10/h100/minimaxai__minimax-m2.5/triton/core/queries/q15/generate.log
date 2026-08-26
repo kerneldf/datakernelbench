@@ -1,0 +1,18 @@
+baseline eager=13.262ms compile=12.966ms (from results/, reference for all rounds)
+round 1: status=no_speedup correctness=pass in=8464 out=15958
+  compile_ref=12.966ms candidate=14.32ms speedup=0.905x
+round 2: status=fail correctness=error_run_candidate in=10318 out=2625
+  at 18:11:
+round 3: status=fail correctness=error_run_candidate in=13863 out=1955
+  at 16:12:
+round 4: status=fail correctness=error_run_candidate in=17607 out=2278
+  at 16:12:
+round 5: status=fail correctness=error_run_candidate in=21229 out=2031
+  run_query exceeded timed timeout: 49.7ms > 3×13.0ms=38.9ms (baseline_compile=13.0ms)
+round 6: status=fail correctness=error_run_candidate in=23013 out=2256
+  at 18:39:
+round 7: status=pass correctness=pass in=26582 out=1708
+  compile_ref=12.966ms candidate=9.573ms speedup=1.354x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/triton/core/q15.py from round 7 (9.573ms, speedup=1.354x, best correct)
+---- q15 ---- finished 2026-05-24 12:28:06 (elapsed 9m 11.1s)
+

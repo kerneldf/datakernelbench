@@ -1,0 +1,69 @@
+{
+  "query": "q13",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 1,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/q13.py",
+  "baseline": {
+    "baseline_eager_ms": 61.622,
+    "baseline_eager_spread_ms": 0.697,
+    "baseline_compile_ms": 61.66,
+    "baseline_compile_spread_ms": 1.085,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 7235,
+        "output_tokens": 7704,
+        "total_tokens": 14939
+      },
+      "timing": {
+        "baseline_eager_ms": 61.622,
+        "baseline_eager_spread_ms": 0.697,
+        "baseline_compile_ms": 61.66,
+        "baseline_compile_spread_ms": 1.085,
+        "candidate_ms": 35.453,
+        "candidate_spread_ms": 0.352,
+        "speedup_vs_eager": 1.738,
+        "speedup_vs_compile": 1.739,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_01.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 1,
+    "total_input_tokens": 7235,
+    "total_output_tokens": 7704,
+    "total_tokens": 14939,
+    "last_round": {
+      "round": 1,
+      "status": "pass",
+      "input_tokens": 7235,
+      "output_tokens": 7704,
+      "total_tokens": 14939
+    },
+    "max_speedup": {
+      "value": 1.739,
+      "round": 1
+    },
+    "best_correct_ms": {
+      "value": 35.453,
+      "round": 1,
+      "speedup_vs_compile": 1.739
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 07:02:22",
+    "finished_at": "2026-05-24 07:05:18",
+    "elapsed_seconds": 176.417
+  }
+}

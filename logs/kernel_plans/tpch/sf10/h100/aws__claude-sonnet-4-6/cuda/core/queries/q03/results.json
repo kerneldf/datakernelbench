@@ -1,0 +1,69 @@
+{
+  "query": "q03",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 1,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/core/q03.py",
+  "baseline": {
+    "baseline_eager_ms": 77.306,
+    "baseline_eager_spread_ms": 2.03,
+    "baseline_compile_ms": 81.628,
+    "baseline_compile_spread_ms": 47.221,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 10766,
+        "output_tokens": 4797,
+        "total_tokens": 15563
+      },
+      "timing": {
+        "baseline_eager_ms": 77.306,
+        "baseline_eager_spread_ms": 2.03,
+        "baseline_compile_ms": 81.628,
+        "baseline_compile_spread_ms": 47.221,
+        "candidate_ms": 67.128,
+        "candidate_spread_ms": 2.713,
+        "speedup_vs_eager": 1.152,
+        "speedup_vs_compile": 1.216,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_01.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 1,
+    "total_input_tokens": 10766,
+    "total_output_tokens": 4797,
+    "total_tokens": 15563,
+    "last_round": {
+      "round": 1,
+      "status": "pass",
+      "input_tokens": 10766,
+      "output_tokens": 4797,
+      "total_tokens": 15563
+    },
+    "max_speedup": {
+      "value": 1.216,
+      "round": 1
+    },
+    "best_correct_ms": {
+      "value": 67.128,
+      "round": 1,
+      "speedup_vs_compile": 1.216
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 10:57:51",
+    "finished_at": "2026-05-24 10:59:40",
+    "elapsed_seconds": 108.912
+  }
+}

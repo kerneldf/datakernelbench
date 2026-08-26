@@ -1,0 +1,14 @@
+baseline eager=9.847ms compile=8.759ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8456 out=2165
+  at 38:10:
+round 2: status=fail correctness=error_run_candidate in=12603 out=1908
+  run_query exceeded correctness timeout: 65000.3ms > max(1min, 20×8.8ms)=60000.0ms (baseline_compile=8.8ms)
+round 3: status=fail correctness=mismatch_values in=14659 out=1686
+  table: 1 rows x 1 columns: ['value']
+round 4: status=fail correctness=mismatch_values in=16525 out=1674
+  table: 1 rows x 1 columns: ['value']
+round 5: status=pass correctness=pass in=18379 out=1564
+  compile_ref=8.759ms candidate=6.503ms speedup=1.347x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/q17.py from round 5 (6.503ms, speedup=1.347x, best correct)
+---- q17 ---- finished 2026-05-24 02:03:41 (elapsed 2m 53.9s)
+

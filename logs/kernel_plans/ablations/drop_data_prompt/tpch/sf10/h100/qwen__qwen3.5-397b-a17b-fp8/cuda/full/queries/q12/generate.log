@@ -1,0 +1,10 @@
+baseline eager=98.891ms compile=99.832ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8273 out=5898
+  CUDA extension failed to load
+round 2: status=fail correctness=error_load_candidate in=11679 out=2812
+  Error building extension 'q12_cuda_ext_v1'
+round 3: status=pass correctness=pass in=15133 out=2363
+  compile_ref=99.832ms candidate=88.452ms speedup=1.129x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/q12.py from round 3 (88.452ms, speedup=1.129x, best correct)
+---- q12 ---- finished 2026-05-24 07:19:17 (elapsed 3m 16.4s)
+

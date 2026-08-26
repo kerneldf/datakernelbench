@@ -1,0 +1,27 @@
+column_name,column_type,min,max,approx_unique,avg,std,q25,q50,q75,count,null_percentage
+web_site_sk,BIGINT,1,30,29,15.5,8.803408430829505,8,16,23,30,0.0
+web_site_id,VARCHAR,AAAAAAAAABAAAAAA,AAAAAAAAOAAAAAAA,13,,,,,,30,0.0
+web_rec_start_date,DATE,1997-08-16,2001-08-16,4,1999-02-15 00:00:00,,1997-08-16,1998-08-16,2000-08-16,30,0.0
+web_rec_end_date,DATE,1999-08-16,2001-08-15,3,2000-08-15 00:00:00,,1999-08-16,2000-08-15,2001-08-15,30,50.0
+web_name,VARCHAR,site_0,site_4,5,,,,,,30,0.0
+web_open_date_sk,BIGINT,2450577,2450807,16,2450689.0,74.12245227296154,2450628,2450688,2450747,30,0.0
+web_close_date_sk,BIGINT,2446944,2448956,9,2447984.8,931.8535292630908,2447046,2448752,2448854,30,16.67
+web_class,VARCHAR,Unknown,Unknown,1,,,,,,30,0.0
+web_manager,VARCHAR,Arnoldo Reed,William Carter,22,,,,,,30,0.0
+web_mkt_id,BIGINT,1,6,6,3.466666666666667,1.6344003083137535,2,4,5,30,0.0
+web_mkt_class,VARCHAR,Components take even levels. Also ,Years arrest quite different contexts; ani,23,,,,,,30,0.0
+web_mkt_desc,VARCHAR,"Above possible winners shall add sure, beneficial others",Young weeks would resign. Lessons might not assess a,26,,,,,,30,0.0
+web_market_manager,VARCHAR,Albert Leung,William Reyes,25,,,,,,30,0.0
+web_company_id,BIGINT,1,6,6,3.8,1.689725543925138,2,4,5,30,0.0
+web_company_name,VARCHAR,able,pri,6,,,,,,30,0.0
+web_street_number,VARCHAR,184,973,21,,,,,,30,0.0
+web_street_name,VARCHAR,11th ,Wilson Ridge,28,,,,,,30,0.0
+web_street_type,VARCHAR,Avenue,Wy,13,,,,,,30,0.0
+web_suite_number,VARCHAR,Suite 100,Suite U,22,,,,,,30,0.0
+web_city,VARCHAR,Fairview,Midway,2,,,,,,30,0.0
+web_county,VARCHAR,Williamson County,Williamson County,1,,,,,,30,0.0
+web_state,VARCHAR,TN,TN,1,,,,,,30,0.0
+web_zip,VARCHAR,31904,35709,2,,,,,,30,0.0
+web_country,VARCHAR,United States,United States,1,,,,,,30,0.0
+web_gmt_offset,"DECIMAL(5,2)",-5.00,-5.00,1,-5.0,0.0,-5,-5,-5,30,0.0
+web_tax_percentage,"DECIMAL(5,2)",0.00,0.12,12,0.06433333333333334,0.030249916880288576,0,0,0,30,0.0

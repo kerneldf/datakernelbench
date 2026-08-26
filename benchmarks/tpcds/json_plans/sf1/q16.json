@@ -1,0 +1,288 @@
+[
+    {
+        "name": "TOP_N",
+        "children": [
+            {
+                "name": "UNGROUPED_AGGREGATE",
+                "children": [
+                    {
+                        "name": "PROJECTION",
+                        "children": [
+                            {
+                                "name": "RIGHT_DELIM_JOIN",
+                                "children": [
+                                    {
+                                        "name": "RIGHT_DELIM_JOIN",
+                                        "children": [
+                                            {
+                                                "name": "HASH_JOIN",
+                                                "children": [
+                                                    {
+                                                        "name": "FILTER",
+                                                        "children": [
+                                                            {
+                                                                "name": "SEQ_SCAN",
+                                                                "children": [],
+                                                                "extra_info": {
+                                                                    "Table": "memory.main.date_dim",
+                                                                    "Type": "Sequential Scan",
+                                                                    "Projections": "d_date_sk",
+                                                                    "Filters": "d_date>='2002-02-01'::DATE AND d_date<='2002-04-02'::DATE",
+                                                                    "Estimated Cardinality": "14609"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "extra_info": {
+                                                            "Expression": "(d_date_sk BETWEEN 2450817 AND 2452737)",
+                                                            "Estimated Cardinality": "14609"
+                                                        }
+                                                    },
+                                                    {
+                                                        "name": "HASH_JOIN",
+                                                        "children": [
+                                                            {
+                                                                "name": "HASH_JOIN",
+                                                                "children": [
+                                                                    {
+                                                                        "name": "SEQ_SCAN",
+                                                                        "children": [],
+                                                                        "extra_info": {
+                                                                            "Table": "memory.main.catalog_sales",
+                                                                            "Type": "Sequential Scan",
+                                                                            "Projections": [
+                                                                                "cs_ship_date_sk",
+                                                                                "cs_ship_addr_sk",
+                                                                                "cs_call_center_sk",
+                                                                                "cs_order_number",
+                                                                                "cs_warehouse_sk",
+                                                                                "cs_ext_ship_cost",
+                                                                                "cs_net_profit"
+                                                                            ],
+                                                                            "Estimated Cardinality": "1441548"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "name": "SEQ_SCAN",
+                                                                        "children": [],
+                                                                        "extra_info": {
+                                                                            "Table": "memory.main.customer_address",
+                                                                            "Type": "Sequential Scan",
+                                                                            "Projections": "ca_address_sk",
+                                                                            "Filters": "ca_state='GA'",
+                                                                            "Estimated Cardinality": "910"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "extra_info": {
+                                                                    "Join Type": "INNER",
+                                                                    "Conditions": "cs_ship_addr_sk = ca_address_sk",
+                                                                    "Estimated Cardinality": "34611"
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "SEQ_SCAN",
+                                                                "children": [],
+                                                                "extra_info": {
+                                                                    "Table": "memory.main.call_center",
+                                                                    "Type": "Sequential Scan",
+                                                                    "Projections": "cc_call_center_sk",
+                                                                    "Filters": "cc_county='Williamson County'",
+                                                                    "Estimated Cardinality": "1"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "extra_info": {
+                                                            "Join Type": "INNER",
+                                                            "Conditions": "cs_call_center_sk = cc_call_center_sk",
+                                                            "Estimated Cardinality": "5768"
+                                                        }
+                                                    }
+                                                ],
+                                                "extra_info": {
+                                                    "Join Type": "INNER",
+                                                    "Conditions": "d_date_sk = cs_ship_date_sk",
+                                                    "Estimated Cardinality": "1153"
+                                                }
+                                            },
+                                            {
+                                                "name": "HASH_JOIN",
+                                                "children": [
+                                                    {
+                                                        "name": "PROJECTION",
+                                                        "children": [
+                                                            {
+                                                                "name": "HASH_JOIN",
+                                                                "children": [
+                                                                    {
+                                                                        "name": "SEQ_SCAN",
+                                                                        "children": [],
+                                                                        "extra_info": {
+                                                                            "Table": "memory.main.catalog_sales",
+                                                                            "Type": "Sequential Scan",
+                                                                            "Projections": [
+                                                                                "cs_order_number",
+                                                                                "cs_warehouse_sk"
+                                                                            ],
+                                                                            "Estimated Cardinality": "1441548"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "name": "DELIM_SCAN",
+                                                                        "children": [],
+                                                                        "extra_info": {
+                                                                            "Delim Index": "1",
+                                                                            "Estimated Cardinality": "1150"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "extra_info": {
+                                                                    "Join Type": "INNER",
+                                                                    "Conditions": [
+                                                                        "cs_order_number = cs_order_number",
+                                                                        "cs_warehouse_sk != cs_warehouse_sk"
+                                                                    ],
+                                                                    "Estimated Cardinality": "16647"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "extra_info": {
+                                                            "Projections": [
+                                                                "cs_warehouse_sk",
+                                                                "cs_order_number"
+                                                            ],
+                                                            "Estimated Cardinality": "16647"
+                                                        }
+                                                    },
+                                                    {
+                                                        "name": "DUMMY_SCAN",
+                                                        "children": [],
+                                                        "extra_info": {}
+                                                    }
+                                                ],
+                                                "extra_info": {
+                                                    "Join Type": "RIGHT_SEMI",
+                                                    "Conditions": [
+                                                        "cs_warehouse_sk IS NOT DISTINCT FROM cs_warehouse_sk",
+                                                        "cs_order_number IS NOT DISTINCT FROM cs_order_number"
+                                                    ],
+                                                    "Estimated Cardinality": "230"
+                                                }
+                                            },
+                                            {
+                                                "name": "HASH_GROUP_BY",
+                                                "children": [],
+                                                "extra_info": {
+                                                    "Groups": [
+                                                        "#2",
+                                                        "#1"
+                                                    ],
+                                                    "Aggregates": "",
+                                                    "Estimated Cardinality": "1150"
+                                                }
+                                            }
+                                        ],
+                                        "extra_info": {
+                                            "Join Type": "RIGHT_SEMI",
+                                            "Conditions": [
+                                                "cs_warehouse_sk IS NOT DISTINCT FROM cs_warehouse_sk",
+                                                "cs_order_number IS NOT DISTINCT FROM cs_order_number"
+                                            ],
+                                            "Estimated Cardinality": "230",
+                                            "Delim Index": "1"
+                                        }
+                                    },
+                                    {
+                                        "name": "HASH_JOIN",
+                                        "children": [
+                                            {
+                                                "name": "PROJECTION",
+                                                "children": [
+                                                    {
+                                                        "name": "HASH_JOIN",
+                                                        "children": [
+                                                            {
+                                                                "name": "SEQ_SCAN",
+                                                                "children": [],
+                                                                "extra_info": {
+                                                                    "Table": "memory.main.catalog_returns",
+                                                                    "Type": "Sequential Scan",
+                                                                    "Projections": "cr_order_number",
+                                                                    "Estimated Cardinality": "144067"
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "DELIM_SCAN",
+                                                                "children": [],
+                                                                "extra_info": {
+                                                                    "Delim Index": "2",
+                                                                    "Estimated Cardinality": "229"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "extra_info": {
+                                                            "Join Type": "INNER",
+                                                            "Conditions": "cr_order_number = cs_order_number",
+                                                            "Estimated Cardinality": "404"
+                                                        }
+                                                    }
+                                                ],
+                                                "extra_info": {
+                                                    "Projections": "cs_order_number",
+                                                    "Estimated Cardinality": "404"
+                                                }
+                                            },
+                                            {
+                                                "name": "DUMMY_SCAN",
+                                                "children": [],
+                                                "extra_info": {}
+                                            }
+                                        ],
+                                        "extra_info": {
+                                            "Join Type": "RIGHT_ANTI",
+                                            "Conditions": "cs_order_number IS NOT DISTINCT FROM cs_order_number",
+                                            "Estimated Cardinality": "46"
+                                        }
+                                    },
+                                    {
+                                        "name": "HASH_GROUP_BY",
+                                        "children": [],
+                                        "extra_info": {
+                                            "Groups": "#0",
+                                            "Aggregates": "",
+                                            "Estimated Cardinality": "229"
+                                        }
+                                    }
+                                ],
+                                "extra_info": {
+                                    "Join Type": "RIGHT_ANTI",
+                                    "Conditions": "cs_order_number IS NOT DISTINCT FROM cs_order_number",
+                                    "Estimated Cardinality": "46",
+                                    "Delim Index": "2"
+                                }
+                            }
+                        ],
+                        "extra_info": {
+                            "Projections": [
+                                "cs_order_number",
+                                "cs_ext_ship_cost",
+                                "cs_net_profit"
+                            ],
+                            "Estimated Cardinality": "46"
+                        }
+                    }
+                ],
+                "extra_info": {
+                    "Aggregates": [
+                        "count(DISTINCT #0)",
+                        "sum(#1)",
+                        "sum(#2)"
+                    ]
+                }
+            }
+        ],
+        "extra_info": {
+            "Top": "100",
+            "Order By": "count(DISTINCT cs1.cs_order_number) ASC"
+        }
+    }
+]

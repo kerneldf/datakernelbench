@@ -1,0 +1,8 @@
+baseline eager=98.891ms compile=99.832ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=8290 out=5343
+  Error building extension 'q12_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF q12_kernel.cuda.o.d -DTORCH_EXTENSION_NAME=q12_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q12_cuda_6hw3ywbz/q12_kernel.cu -o q12_kernel.cuda.o 
+round 2: status=pass correctness=pass in=20707 out=3488
+  compile_ref=99.832ms candidate=87.789ms speedup=1.137x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/full/q12.py from round 2 (87.789ms, speedup=1.137x, best correct)
+---- q12 ---- finished 2026-05-24 02:09:47 (elapsed 1m 53.3s)
+

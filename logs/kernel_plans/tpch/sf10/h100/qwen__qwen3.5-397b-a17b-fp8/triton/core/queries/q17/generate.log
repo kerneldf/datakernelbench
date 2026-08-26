@@ -1,0 +1,23 @@
+baseline eager=9.847ms compile=8.759ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8512 out=12225
+  at 17:10:
+round 2: status=fail correctness=error_run_candidate in=12197 out=2350
+  error encountered during parsing
+round 3: status=fail correctness=error_run_candidate in=15432 out=2100
+  error encountered during parsing
+round 4: status=fail correctness=error_run_candidate in=18749 out=2189
+  error encountered during parsing
+round 5: status=fail correctness=error_run_candidate in=22043 out=2319
+  error encountered during parsing
+round 6: status=fail correctness=error_run_candidate in=25319 out=1971
+  error encountered during parsing
+round 7: status=fail correctness=error_run_candidate in=28512 out=1933
+  error encountered during parsing
+round 8: status=fail correctness=error_run_candidate in=31703 out=1952
+  error encountered during parsing
+round 9: status=fail correctness=error_run_candidate in=34293 out=1859
+  std::bad_alloc: out_of_memory: CUDA error (failed to allocate 479888416 bytes) at: /tmp/pip-build-env-2ukpgnrr/normal/lib/python3.11/site-packages/librmm/include/rmm/mr/cuda_memory_resource.hpp:51: cudaErrorMemoryAllocation out of memory
+CUDA illegal access in round 9 — stopping repair loop for q17
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/core/q17.py from round 9 (latest, no correct output)
+---- q17 ---- finished 2026-05-24 12:01:42 (elapsed 5m 18.1s)
+

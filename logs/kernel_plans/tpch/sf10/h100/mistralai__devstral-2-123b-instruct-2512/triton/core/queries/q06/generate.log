@@ -1,0 +1,10 @@
+baseline eager=10.150ms compile=9.674ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8421 out=1622
+  'Autotuner' object has no attribute 'meta'
+round 2: status=fail correctness=mismatch_values in=10692 out=1583
+  table: 1 rows x 1 columns: ['value']
+round 3: status=pass correctness=pass in=12472 out=1636
+  compile_ref=9.674ms candidate=6.022ms speedup=1.607x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/core/q06.py from round 3 (6.022ms, speedup=1.607x, best correct)
+---- q06 ---- finished 2026-05-24 15:31:17 (elapsed 1m 41.6s)
+

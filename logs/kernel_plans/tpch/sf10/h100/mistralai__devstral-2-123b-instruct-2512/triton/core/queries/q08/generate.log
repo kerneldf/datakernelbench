@@ -1,0 +1,9 @@
+baseline eager=62.009ms compile=64.430ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=9407 out=2871
+  unterminated triple-quoted string literal (detected at line 85) (q08.py, line 10)
+round 2: status=fail correctness=error_run_candidate in=12673 out=2029
+  CUDA error: an illegal memory access was encountered
+CUDA illegal access in round 2 — stopping repair loop for q08
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/core/q08.py from round 2 (latest, no correct output)
+---- q08 ---- finished 2026-05-24 15:40:43 (elapsed 1m 33.2s)
+

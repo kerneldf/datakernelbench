@@ -1,0 +1,10 @@
+baseline eager=127.969ms compile=129.895ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=8929 out=5962
+  Error building extension 'q21_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF q21_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q21_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q21_cuda_0e8tu1c6/q21_kernels.cu -o q21_kernels.cuda.o 
+round 2: status=fail correctness=error_run_candidate in=14750 out=3808
+  expected scalar type Byte but found Bool
+round 3: status=pass correctness=pass in=18402 out=3766
+  compile_ref=129.895ms candidate=123.107ms speedup=1.055x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/core/q21.py from round 3 (123.107ms, speedup=1.055x, best correct)
+---- q21 ---- finished 2026-05-24 11:35:17 (elapsed 3m 9.0s)
+

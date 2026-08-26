@@ -1,0 +1,6 @@
+column_name,column_type,min,max,approx_unique,avg,std,q25,q50,q75,count,null_percentage
+ps_partkey,BIGINT,1,200000,186412,100000.5,57735.06300266729,49994,99758,150198,800000,0.0
+ps_suppkey,BIGINT,1,10000,8565,5000.5,2886.7531357356506,2498,5000,7502,800000,0.0
+ps_availqty,BIGINT,1,9999,8565,5003.22693375,2885.557591480043,2507,5004,7499,800000,0.0
+ps_supplycost,"DECIMAL(15,2)",1.00,1000.00,96025,500.525798175,288.1479544272659,251,500,750,800000,0.0
+ps_comment,VARCHAR," Tiresias about the carefully even packages detect quickly silent packages. ironic, pending ideas about the slyly unusual dolphins wake permanently package","zzle. thinly regular deposits haggle blithely regular, regular instructions. carefully special instructions haggle final accounts. blithely special accoun",820869,,,,,,800000,0.0

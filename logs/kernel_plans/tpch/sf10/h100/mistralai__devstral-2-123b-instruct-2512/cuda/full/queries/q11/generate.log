@@ -1,0 +1,24 @@
+baseline eager=26.288ms compile=26.460ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=8480 out=1918
+  name 'double' is not defined
+round 2: status=fail correctness=error_load_candidate in=10771 out=1760
+  Error building extension 'q11_cuda_ext_v1': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q11_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q11_cuda_ext_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q11_cuda__586u7hc/_q11_kernels.cu -o _q11_kernels.cuda.o 
+round 3: status=fail correctness=error_load_candidate in=16951 out=1605
+  Error building extension 'q11_cuda_ext_v2': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q11_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q11_cuda_ext_v2 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 --default-stream=per-thread -c /tmp/q11_cuda_237nv1zr/_q11_kernels.cu -o _q11_kernels.cuda.o 
+round 4: status=fail correctness=mismatch_rows in=23000 out=1753
+  table: 0 rows x 2 columns: ['ps_partkey', 'value']
+round 5: status=fail correctness=mismatch_rows in=24882 out=1947
+  table: 0 rows x 2 columns: ['ps_partkey', 'value']
+round 6: status=fail correctness=error_run_candidate in=26958 out=1961
+  name 'INT64_MAX' is not defined
+round 7: status=fail correctness=mismatch_rows in=29519 out=1987
+  table: 0 rows x 2 columns: ['ps_partkey', 'value']
+round 8: status=fail correctness=mismatch_rows in=31635 out=1961
+  table: 0 rows x 2 columns: ['ps_partkey', 'value']
+round 9: status=fail correctness=mismatch_rows in=33725 out=1856
+  table: 0 rows x 2 columns: ['ps_partkey', 'value']
+round 10: status=fail correctness=mismatch_rows in=35710 out=1888
+  table: 0 rows x 2 columns: ['ps_partkey', 'value']
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/cuda/full/q11.py from round 10 (latest, no correct output)
+---- q11 ---- finished 2026-05-24 08:12:43 (elapsed 11m 54.7s)
+

@@ -1,0 +1,10 @@
+baseline eager=77.306ms compile=81.628ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=9143 out=9030
+  Failed to compile CUDA extension: Error building extension 'q3_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q3_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q3_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q3_cuda_2qglp7gq/_q3_kernels.cu -o _q3_kernels.cuda.o 
+round 2: status=fail correctness=mismatch_values in=15798 out=3939
+  table: 10 rows x 4 columns: ['l_orderkey', 'revenue', 'o_orderdate', 'o_shippriority']
+round 3: status=pass correctness=pass in=20267 out=4171
+  compile_ref=81.628ms candidate=67.028ms speedup=1.218x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/q03.py from round 3 (67.028ms, speedup=1.218x, best correct)
+---- q03 ---- finished 2026-05-24 01:49:27 (elapsed 4m 46.0s)
+

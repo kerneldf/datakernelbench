@@ -1,0 +1,16 @@
+baseline eager=74.967ms compile=79.207ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=9004 out=2506
+  Error building extension 'q5_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q5_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q5_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q5_cuda_t57ewlim/_q5_kernels.cu -o _q5_kernels.cuda.o 
+round 2: status=fail correctness=mismatch_values in=13975 out=2351
+  table: 5 rows x 2 columns: ['n_name', 'revenue']
+round 3: status=fail correctness=mismatch_values in=16740 out=2371
+  table: 5 rows x 2 columns: ['n_name', 'revenue']
+round 4: status=fail correctness=mismatch_values in=19521 out=2246
+  table: 5 rows x 2 columns: ['n_name', 'revenue']
+round 5: status=fail correctness=mismatch_values in=22182 out=2314
+  table: 5 rows x 2 columns: ['n_name', 'revenue']
+round 6: status=pass correctness=pass in=24910 out=2014
+  compile_ref=79.207ms candidate=64.24ms speedup=1.233x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/cuda/full/q05.py from round 6 (64.240ms, speedup=1.233x, best correct)
+---- q05 ---- finished 2026-05-24 07:22:29 (elapsed 8m 3.6s)
+

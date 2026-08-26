@@ -1,0 +1,18 @@
+baseline eager=20.644ms compile=22.816ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=8950 out=2621
+  unterminated triple-quoted string literal (detected at line 222) (q22.py, line 11)
+round 2: status=fail correctness=error_run_candidate in=11971 out=2416
+  at 21:7:
+round 3: status=fail correctness=error_run_candidate in=16154 out=2567
+  run_query exceeded correctness timeout: 65000.3ms > max(1min, 20×22.8ms)=60000.0ms (baseline_compile=22.8ms)
+round 4: status=fail correctness=error_run_candidate in=18869 out=2253
+  dynamic_func() missing 1 required positional argument: 'BLOCK_SIZE'
+round 5: status=fail correctness=mismatch_values in=21843 out=2262
+  table: 7 rows x 3 columns: ['cntrycode', 'numcust', 'totacctbal']
+round 6: status=fail correctness=mismatch_values in=24550 out=2132
+  table: 7 rows x 3 columns: ['cntrycode', 'numcust', 'totacctbal']
+round 7: status=pass correctness=pass in=27127 out=2121
+  compile_ref=22.816ms candidate=12.343ms speedup=1.849x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/q22.py from round 7 (12.343ms, speedup=1.849x, best correct)
+---- q22 ---- finished 2026-05-24 02:20:23 (elapsed 4m 24.4s)
+

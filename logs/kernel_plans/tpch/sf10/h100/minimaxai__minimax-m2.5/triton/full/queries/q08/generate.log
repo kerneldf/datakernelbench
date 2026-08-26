@@ -1,0 +1,18 @@
+baseline eager=62.009ms compile=64.430ms (from results/, reference for all rounds)
+round 1: status=fail correctness=mismatch_values in=8614 out=2816
+  table: 2 rows x 2 columns: ['o_year', 'mkt_share']
+round 2: status=fail correctness=error_load_candidate in=11172 out=3541
+  'in' expected after for-loop variables (_q8_kernels.py, line 52)
+round 3: status=fail correctness=error_run_candidate in=14499 out=2895
+  at 14:4:
+round 4: status=fail correctness=error_run_candidate in=18942 out=2918
+  at 14:4:
+round 5: status=fail correctness=mismatch_values in=23427 out=2484
+  table: 2 rows x 2 columns: ['o_year', 'mkt_share']
+round 6: status=fail correctness=error_run_candidate in=25981 out=2998
+  at 35:20:
+round 7: status=pass correctness=pass in=30366 out=2680
+  compile_ref=64.43ms candidate=52.51ms speedup=1.227x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/triton/full/q08.py from round 7 (52.510ms, speedup=1.227x, best correct)
+---- q08 ---- finished 2026-05-24 02:14:21 (elapsed 6m 56.6s)
+

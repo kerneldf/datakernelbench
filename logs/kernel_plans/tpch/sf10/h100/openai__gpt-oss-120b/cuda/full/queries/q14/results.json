@@ -1,0 +1,108 @@
+{
+  "query": "q14",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 3,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/full/q14.py",
+  "baseline": {
+    "baseline_eager_ms": 87.082,
+    "baseline_eager_spread_ms": 0.256,
+    "baseline_compile_ms": 87.85,
+    "baseline_compile_spread_ms": 6.445,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_load_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 7718,
+        "output_tokens": 3956,
+        "total_tokens": 11674
+      },
+      "timing": null,
+      "message": "[Errno 2] No such file or directory: '/tmp/tpch_q19_cuda_ir8cnns9/build/lock'",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 690, in benchmark_candidate\n    candidate_mod = load_module_from_source(candidate_source, filename=f\"{query}.py\")\n  File \"/u/gok/code/DataKernelBench/kernel_plans/utils.py\", line 429, in load_module_from_source\n    spec.loader.exec_module(mod)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 1023, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/dkb_kernel_plan_udr_rmty/q14.py\", line 165, in <module>\n    _EXT = _load_cuda_extension()\n  File \"/tmp/dkb_kernel_plan_udr_rmty/q14.py\", line 154, in _load_cuda_extension\n    return load(\n        name=\"tpch_q19_cuda_ext\",\n    ...<5 lines>...\n        build_directory=os.path.join(tmpdir, \"build\"),\n    )\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 1818, in load\n    return _jit_compile(\n        name,\n    ...<11 lines>...\n        is_standalone,\n        keep_intermediates=keep_intermediates)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2235, in _jit_compile\n    if baton.try_acquire():\n       ~~~~~~~~~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/file_baton.py\", line 34, in try_acquire\n    self.fd = os.open(self.lock_file_path, os.O_CREAT | os.O_EXCL)\n              ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/tpch_q19_cuda_ir8cnns9/build/lock'\n"
+    },
+    {
+      "round": 2,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 10801,
+        "output_tokens": 2994,
+        "total_tokens": 13795
+      },
+      "timing": {
+        "baseline_eager_ms": 87.082,
+        "baseline_eager_spread_ms": 0.256,
+        "baseline_compile_ms": 87.85,
+        "baseline_compile_spread_ms": 6.445,
+        "candidate_ms": 84.003,
+        "candidate_spread_ms": 1.571,
+        "speedup_vs_eager": 1.037,
+        "speedup_vs_compile": 1.046,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_02.py"
+    },
+    {
+      "round": 3,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 13332,
+        "output_tokens": 3856,
+        "total_tokens": 17188
+      },
+      "timing": {
+        "baseline_eager_ms": 87.082,
+        "baseline_eager_spread_ms": 0.256,
+        "baseline_compile_ms": 87.85,
+        "baseline_compile_spread_ms": 6.445,
+        "candidate_ms": 25.397,
+        "candidate_spread_ms": 0.392,
+        "speedup_vs_eager": 3.429,
+        "speedup_vs_compile": 3.459,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_03.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 3,
+    "total_input_tokens": 31851,
+    "total_output_tokens": 10806,
+    "total_tokens": 42657,
+    "last_round": {
+      "round": 3,
+      "status": "pass",
+      "input_tokens": 13332,
+      "output_tokens": 3856,
+      "total_tokens": 17188
+    },
+    "max_speedup": {
+      "value": 3.459,
+      "round": 3
+    },
+    "best_correct_ms": {
+      "value": 25.397,
+      "round": 3,
+      "speedup_vs_compile": 3.459
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 02:18:47",
+    "finished_at": "2026-05-24 02:21:26",
+    "elapsed_seconds": 159.358
+  }
+}

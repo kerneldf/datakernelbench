@@ -1,0 +1,16 @@
+baseline eager=77.306ms compile=81.628ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8588 out=5883
+  Conflicting meta-parameters: BLOCK_SIZE. Make sure that you don't re-define auto-tuned symbols.
+round 2: status=fail correctness=error_run_candidate in=12626 out=3429
+  at 47:19:
+round 3: status=fail correctness=mismatch_values in=17636 out=3621
+  table: 10 rows x 4 columns: ['l_orderkey', 'revenue', 'o_orderdate', 'o_shippriority']
+round 4: status=fail correctness=error_run_candidate in=21273 out=3860
+  at 47:19:
+round 5: status=fail correctness=error_run_candidate in=26274 out=3299
+  at 46:19:
+round 6: status=pass correctness=pass in=31299 out=3312
+  compile_ref=81.628ms candidate=66.574ms speedup=1.226x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/triton/core/q03.py from round 6 (66.574ms, speedup=1.226x, best correct)
+---- q03 ---- finished 2026-05-24 11:10:01 (elapsed 3m 26.0s)
+

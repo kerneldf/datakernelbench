@@ -1,0 +1,84 @@
+{
+  "query": "q11",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 2,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/full/q11.py",
+  "baseline": {
+    "baseline_eager_ms": 26.288,
+    "baseline_eager_spread_ms": 0.289,
+    "baseline_compile_ms": 26.46,
+    "baseline_compile_spread_ms": 10.939,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 7836,
+        "output_tokens": 5287,
+        "total_tokens": 13123
+      },
+      "timing": null,
+      "message": "expected scalar type Double but found Long",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_h52k8ins/q11.py\", line 253, in run_query\n    keys_t, values_t = _query_core(\n                       ~~~~~~~~~~~^\n        ps_partkey_t, ps_supplycost_t, ps_availqty_t, threshold_fraction\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan_h52k8ins/q11.py\", line 170, in _query_core\n    total = _EXT.agg_launcher(ps_partkey, ps_supplycost, ps_availqty, groups)\nRuntimeError: expected scalar type Double but found Long\n"
+    },
+    {
+      "round": 2,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 10505,
+        "output_tokens": 2849,
+        "total_tokens": 13354
+      },
+      "timing": {
+        "baseline_eager_ms": 26.288,
+        "baseline_eager_spread_ms": 0.289,
+        "baseline_compile_ms": 26.46,
+        "baseline_compile_spread_ms": 10.939,
+        "candidate_ms": 13.466,
+        "candidate_spread_ms": 1.857,
+        "speedup_vs_eager": 1.952,
+        "speedup_vs_compile": 1.965,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_02.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 2,
+    "total_input_tokens": 18341,
+    "total_output_tokens": 8136,
+    "total_tokens": 26477,
+    "last_round": {
+      "round": 2,
+      "status": "pass",
+      "input_tokens": 10505,
+      "output_tokens": 2849,
+      "total_tokens": 13354
+    },
+    "max_speedup": {
+      "value": 1.965,
+      "round": 2
+    },
+    "best_correct_ms": {
+      "value": 13.466,
+      "round": 2,
+      "speedup_vs_compile": 1.965
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 02:05:19",
+    "finished_at": "2026-05-24 02:07:46",
+    "elapsed_seconds": 147.001
+  }
+}

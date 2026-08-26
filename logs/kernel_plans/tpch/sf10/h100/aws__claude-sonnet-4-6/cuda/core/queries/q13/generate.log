@@ -1,0 +1,24 @@
+baseline eager=61.622ms compile=61.660ms (from results/, reference for all rounds)
+round 1: status=no_speedup correctness=pass in=9803 out=3171
+  compile_ref=61.66ms candidate=59.426ms speedup=1.038x
+round 2: status=no_speedup correctness=pass in=13144 out=3436
+  compile_ref=61.66ms candidate=58.991ms speedup=1.045x
+round 3: status=fail correctness=error_run_candidate in=16750 out=3540
+  run_query exceeded timed timeout: 276.7ms > 3×61.7ms=185.0ms (baseline_compile=61.7ms)
+round 4: status=no_speedup correctness=pass in=20438 out=2959
+  compile_ref=61.66ms candidate=59.492ms speedup=1.036x
+round 5: status=no_speedup correctness=pass in=23567 out=3423
+  compile_ref=61.66ms candidate=58.996ms speedup=1.045x
+round 6: status=no_speedup correctness=pass in=27160 out=3497
+  compile_ref=61.66ms candidate=59.754ms speedup=1.032x
+round 7: status=no_speedup correctness=pass in=30827 out=3086
+  compile_ref=61.66ms candidate=59.003ms speedup=1.045x
+round 8: status=fail correctness=error_load_candidate in=34083 out=2796
+  module 'cudf.core' has no attribute 'accessor'
+round 9: status=fail correctness=mismatch_values in=37282 out=2749
+  table: 45 rows x 2 columns: ['c_count', 'custdist']
+round 10: status=fail correctness=mismatch_values in=40345 out=2750
+  table: 45 rows x 2 columns: ['c_count', 'custdist']
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/core/q13.py from round 2 (58.991ms, speedup=1.045x, best correct)
+---- q13 ---- finished 2026-05-24 11:34:36 (elapsed 13m 11.5s)
+

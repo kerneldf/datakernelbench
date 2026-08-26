@@ -1,0 +1,182 @@
+{
+  "query": "q04",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 9,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/core/q04.py",
+  "baseline": {
+    "baseline_eager_ms": 48.305,
+    "baseline_eager_spread_ms": 4.006,
+    "baseline_compile_ms": 50.3,
+    "baseline_compile_spread_ms": 2.304,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 8892,
+        "output_tokens": 2696,
+        "total_tokens": 11588
+      },
+      "timing": null,
+      "message": "'out_exists'",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_gozddb_i/q04.py\", line 233, in run_query\n    priority_ids_t, counts_t = _query_core(\n                               ~~~~~~~~~~~^\n        o_orderkey_t,\n        ^^^^^^^^^^^^^\n    ...<7 lines>...\n        num_priorities,\n        ^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan_gozddb_i/q04.py\", line 170, in _query_core\n    _K_exists._exists_kernel[grid_exists](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        l_orderkey, l_commitdate_days, l_receiptdate_days,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        exists_arr, n_l,\n        ^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 164, in _bench\n    return self.do_bench(kernel_call, quantiles=(0.5, 0.2, 0.8))\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/testing.py\", line 149, in do_bench\n    fn()\n    ~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 148, in kernel_call\n    self.pre_hook(full_nargs)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 61, in _pre_hook\n    kwargs[name].zero_()\n    ~~~~~~^^^^^^\nKeyError: 'out_exists'\n"
+    },
+    {
+      "round": 2,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 12764,
+        "output_tokens": 2076,
+        "total_tokens": 14840
+      },
+      "timing": null,
+      "message": "table: 5 rows x 2 columns: ['o_orderpriority', 'order_count']\nmismatched: 5/10 cells (50.0%) across 1/2 columns\n  order_count: 5/5 rows\n    row 0: baseline=np.int64(105214)  candidate=np.int64(28723422)\n    row 1: baseline=np.int64(104821)  candidate=np.int64(28616133)\n    row 2: baseline=np.int64(105227)  candidate=np.int64(28726971)\n    row 3: baseline=np.int64(105422)  candidate=np.int64(28780206)\n    row 4: baseline=np.int64(105356)  candidate=np.int64(28762188)",
+      "py_file": "round_02.py"
+    },
+    {
+      "round": 3,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 15109,
+        "output_tokens": 2127,
+        "total_tokens": 17236
+      },
+      "timing": null,
+      "message": "table: 5 rows x 2 columns: ['o_orderpriority', 'order_count']\nmismatched: 5/10 cells (50.0%) across 1/2 columns\n  order_count: 5/5 rows\n    row 0: baseline=np.int64(105214)  candidate=np.int64(28723422)\n    row 1: baseline=np.int64(104821)  candidate=np.int64(28616133)\n    row 2: baseline=np.int64(105227)  candidate=np.int64(28726971)\n    row 3: baseline=np.int64(105422)  candidate=np.int64(28780206)\n    row 4: baseline=np.int64(105356)  candidate=np.int64(28762188)",
+      "py_file": "round_03.py"
+    },
+    {
+      "round": 4,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 17505,
+        "output_tokens": 2192,
+        "total_tokens": 19697
+      },
+      "timing": null,
+      "message": "table: 5 rows x 2 columns: ['o_orderpriority', 'order_count']\nmismatched: 5/10 cells (50.0%) across 1/2 columns\n  order_count: 5/5 rows\n    row 0: baseline=np.int64(105214)  candidate=np.int64(28618208)\n    row 1: baseline=np.int64(104821)  candidate=np.int64(28511312)\n    row 2: baseline=np.int64(105227)  candidate=np.int64(28621744)\n    row 3: baseline=np.int64(105422)  candidate=np.int64(28674784)\n    row 4: baseline=np.int64(105356)  candidate=np.int64(28656832)",
+      "py_file": "round_04.py"
+    },
+    {
+      "round": 5,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 19966,
+        "output_tokens": 2271,
+        "total_tokens": 22237
+      },
+      "timing": null,
+      "message": "table: 5 rows x 2 columns: ['o_orderpriority', 'order_count']\nmismatched: 5/10 cells (50.0%) across 1/2 columns\n  order_count: 5/5 rows\n    row 0: baseline=np.int64(105214)  candidate=np.int64(28723422)\n    row 1: baseline=np.int64(104821)  candidate=np.int64(28616133)\n    row 2: baseline=np.int64(105227)  candidate=np.int64(28726971)\n    row 3: baseline=np.int64(105422)  candidate=np.int64(28780206)\n    row 4: baseline=np.int64(105356)  candidate=np.int64(28762188)",
+      "py_file": "round_05.py"
+    },
+    {
+      "round": 6,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 22506,
+        "output_tokens": 2362,
+        "total_tokens": 24868
+      },
+      "timing": null,
+      "message": "table: 5 rows x 2 columns: ['o_orderpriority', 'order_count']\nmismatched: 5/10 cells (50.0%) across 1/2 columns\n  order_count: 5/5 rows\n    row 0: baseline=np.int64(105214)  candidate=np.int64(47556728)\n    row 1: baseline=np.int64(104821)  candidate=np.int64(47379092)\n    row 2: baseline=np.int64(105227)  candidate=np.int64(47562604)\n    row 3: baseline=np.int64(105422)  candidate=np.int64(47650744)\n    row 4: baseline=np.int64(105356)  candidate=np.int64(47620912)",
+      "py_file": "round_06.py"
+    },
+    {
+      "round": 7,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 25137,
+        "output_tokens": 1938,
+        "total_tokens": 27075
+      },
+      "timing": null,
+      "message": "table: 5 rows x 2 columns: ['o_orderpriority', 'order_count']\nmismatched: 5/10 cells (50.0%) across 1/2 columns\n  order_count: 5/5 rows\n    row 0: baseline=np.int64(105214)  candidate=np.int64(47451514)\n    row 1: baseline=np.int64(104821)  candidate=np.int64(47274271)\n    row 2: baseline=np.int64(105227)  candidate=np.int64(47457377)\n    row 3: baseline=np.int64(105422)  candidate=np.int64(47545322)\n    row 4: baseline=np.int64(105356)  candidate=np.int64(47515556)",
+      "py_file": "round_07.py"
+    },
+    {
+      "round": 8,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 27344,
+        "output_tokens": 2127,
+        "total_tokens": 29471
+      },
+      "timing": null,
+      "message": "table: 5 rows x 2 columns: ['o_orderpriority', 'order_count']\nmismatched: 5/10 cells (50.0%) across 1/2 columns\n  order_count: 5/5 rows\n    row 0: baseline=np.int64(105214)  candidate=np.int64(47556728)\n    row 1: baseline=np.int64(104821)  candidate=np.int64(47379092)\n    row 2: baseline=np.int64(105227)  candidate=np.int64(47562604)\n    row 3: baseline=np.int64(105422)  candidate=np.int64(47650744)\n    row 4: baseline=np.int64(105356)  candidate=np.int64(47620912)",
+      "py_file": "round_08.py"
+    },
+    {
+      "round": 9,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 29740,
+        "output_tokens": 1422,
+        "total_tokens": 31162
+      },
+      "timing": {
+        "baseline_eager_ms": 48.305,
+        "baseline_eager_spread_ms": 4.006,
+        "baseline_compile_ms": 50.3,
+        "baseline_compile_spread_ms": 2.304,
+        "candidate_ms": 44.396,
+        "candidate_spread_ms": 2.568,
+        "speedup_vs_eager": 1.088,
+        "speedup_vs_compile": 1.133,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_09.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 9,
+    "total_input_tokens": 178963,
+    "total_output_tokens": 19211,
+    "total_tokens": 198174,
+    "last_round": {
+      "round": 9,
+      "status": "pass",
+      "input_tokens": 29740,
+      "output_tokens": 1422,
+      "total_tokens": 31162
+    },
+    "max_speedup": {
+      "value": 1.133,
+      "round": 9
+    },
+    "best_correct_ms": {
+      "value": 44.396,
+      "round": 9,
+      "speedup_vs_compile": 1.133
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 11:10:22",
+    "finished_at": "2026-05-24 11:14:43",
+    "elapsed_seconds": 261.442
+  }
+}

@@ -1,0 +1,23 @@
+baseline eager=62.009ms compile=64.430ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=9315 out=2688
+  Error building extension 'q8_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q8_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q8_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q8_cuda_xa9u43u_/_q8_kernels.cu -o _q8_kernels.cuda.o 
+round 2: status=fail correctness=mismatch_values in=14593 out=2296
+  table: 2 rows x 2 columns: ['o_year', 'mkt_share']
+round 3: status=fail correctness=error_load_candidate in=17157 out=2631
+  Error building extension 'q8_cuda_ext_v2': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q8_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q8_cuda_ext_v2 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q8_cuda_5v1336xx/_q8_kernels.cu -o _q8_kernels.cuda.o 
+round 4: status=fail correctness=mismatch_values in=22404 out=2215
+  table: 2 rows x 2 columns: ['o_year', 'mkt_share']
+round 5: status=fail correctness=error_run_candidate in=24887 out=2332
+  Expected year_idx.scalar_type() == torch::kInt32 to be true, but got false.  (Could this error message be improved?  If so, please report an enhancement request to PyTorch.)
+round 6: status=fail correctness=error_load_candidate in=27780 out=2359
+  Error building extension 'q8_cuda_ext_v5': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q8_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q8_cuda_ext_v5 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q8_cuda_u_ijqwvc/_q8_kernels.cu -o _q8_kernels.cuda.o 
+round 7: status=fail correctness=mismatch_values in=32624 out=2319
+  table: 2 rows x 2 columns: ['o_year', 'mkt_share']
+round 8: status=fail correctness=mismatch_values in=35212 out=2340
+  table: 2 rows x 2 columns: ['o_year', 'mkt_share']
+round 9: status=fail correctness=error_run_candidate in=37821 out=2056
+  CUDA error: an illegal memory access was encountered
+CUDA illegal access in round 9 — stopping repair loop for q08
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/cuda/full/q08.py from round 9 (latest, no correct output)
+---- q08 ---- finished 2026-05-24 07:40:44 (elapsed 11m 27.0s)
+

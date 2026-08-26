@@ -1,0 +1,12 @@
+baseline eager=74.967ms compile=79.207ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9096 out=1925
+  name 'triton' is not defined
+round 2: status=fail correctness=mismatch_values in=12372 out=1818
+  table: 5 rows x 2 columns: ['n_name', 'revenue']
+round 3: status=fail correctness=mismatch_values in=14607 out=1936
+  table: 5 rows x 2 columns: ['n_name', 'revenue']
+round 4: status=pass correctness=pass in=16957 out=1883
+  compile_ref=79.207ms candidate=66.582ms speedup=1.19x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/core/q05.py from round 4 (66.582ms, speedup=1.190x, best correct)
+---- q05 ---- finished 2026-05-24 15:29:28 (elapsed 2m 24.8s)
+

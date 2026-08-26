@@ -1,0 +1,1917 @@
+{
+  "gpu": "h100",
+  "framework": "cuda",
+  "level": "core",
+  "benchmark": "tpch",
+  "scale_factor": 10,
+  "llm_provider": "rits",
+  "model": "openai/gpt-oss-120b",
+  "max_rounds": 10,
+  "max_output_tokens": 16384,
+  "min_speedup": 1.05,
+  "resume": false,
+  "timing": {
+    "started_at": "2026-05-24 10:55:12",
+    "finished_at": "2026-05-24 11:39:10",
+    "elapsed_seconds": 2637.869
+  },
+  "aggregate": {
+    "total_input_tokens": 335770,
+    "total_output_tokens": 134501,
+    "passed": 21,
+    "written": 22,
+    "total_tokens": 470271,
+    "summary": {
+      "queries_total": 22,
+      "passed": 21,
+      "correct_below_speedup": 0,
+      "failed": 1,
+      "passed_queries": [
+        "q01",
+        "q02",
+        "q03",
+        "q04",
+        "q05",
+        "q06",
+        "q07",
+        "q08",
+        "q09",
+        "q10",
+        "q11",
+        "q12",
+        "q13",
+        "q15",
+        "q16",
+        "q17",
+        "q18",
+        "q19",
+        "q20",
+        "q21",
+        "q22"
+      ],
+      "correct_below_speedup_queries": [],
+      "failed_queries": [
+        "q14"
+      ],
+      "overview": [
+        {
+          "query": "q01",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 14943,
+          "best_speedup": 1.374,
+          "best_ms": 215.615
+        },
+        {
+          "query": "q02",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 13120,
+          "best_speedup": 1.202,
+          "best_ms": 37.869
+        },
+        {
+          "query": "q03",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 13278,
+          "best_speedup": 1.249,
+          "best_ms": 65.347
+        },
+        {
+          "query": "q04",
+          "passed": true,
+          "correct": true,
+          "rounds": 2,
+          "tokens": 30963,
+          "best_speedup": 1.349,
+          "best_ms": 37.276
+        },
+        {
+          "query": "q05",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 12181,
+          "best_speedup": 1.2,
+          "best_ms": 66.005
+        },
+        {
+          "query": "q06",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 10825,
+          "best_speedup": 1.577,
+          "best_ms": 6.133
+        },
+        {
+          "query": "q07",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 16246,
+          "best_speedup": 1.189,
+          "best_ms": 39.21
+        },
+        {
+          "query": "q08",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 12789,
+          "best_speedup": 1.276,
+          "best_ms": 50.51
+        },
+        {
+          "query": "q09",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 11300,
+          "best_speedup": 1.11,
+          "best_ms": 95.387
+        },
+        {
+          "query": "q10",
+          "passed": true,
+          "correct": true,
+          "rounds": 2,
+          "tokens": 32888,
+          "best_speedup": 1.304,
+          "best_ms": 55.462
+        },
+        {
+          "query": "q11",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 11229,
+          "best_speedup": 2.061,
+          "best_ms": 12.836
+        },
+        {
+          "query": "q12",
+          "passed": true,
+          "correct": true,
+          "rounds": 2,
+          "tokens": 36800,
+          "best_speedup": 1.151,
+          "best_ms": 86.74
+        },
+        {
+          "query": "q13",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 11279,
+          "best_speedup": 1.055,
+          "best_ms": 58.436
+        },
+        {
+          "query": "q14",
+          "passed": false,
+          "correct": false,
+          "rounds": 1,
+          "tokens": 11922,
+          "best_speedup": null,
+          "best_ms": null
+        },
+        {
+          "query": "q15",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 14523,
+          "best_speedup": 1.281,
+          "best_ms": 10.123
+        },
+        {
+          "query": "q16",
+          "passed": true,
+          "correct": true,
+          "rounds": 2,
+          "tokens": 29950,
+          "best_speedup": 1.36,
+          "best_ms": 41.173
+        },
+        {
+          "query": "q17",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 12612,
+          "best_speedup": 1.343,
+          "best_ms": 6.524
+        },
+        {
+          "query": "q18",
+          "passed": true,
+          "correct": true,
+          "rounds": 2,
+          "tokens": 24762,
+          "best_speedup": 1.074,
+          "best_ms": 19.725
+        },
+        {
+          "query": "q19",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 12780,
+          "best_speedup": 1.761,
+          "best_ms": 38.961
+        },
+        {
+          "query": "q20",
+          "passed": true,
+          "correct": true,
+          "rounds": 1,
+          "tokens": 16274,
+          "best_speedup": 1.548,
+          "best_ms": 38.639
+        },
+        {
+          "query": "q21",
+          "passed": true,
+          "correct": true,
+          "rounds": 3,
+          "tokens": 55617,
+          "best_speedup": 1.055,
+          "best_ms": 123.107
+        },
+        {
+          "query": "q22",
+          "passed": true,
+          "correct": true,
+          "rounds": 3,
+          "tokens": 63990,
+          "best_speedup": 1.536,
+          "best_ms": 14.852
+        }
+      ],
+      "distribution": [
+        {
+          "cohort": "queries with best_speedup",
+          "count": 21.0,
+          "mean": 1.336,
+          "std": 0.249,
+          "min": 1.055,
+          "25%": 1.189,
+          "50%": 1.281,
+          "75%": 1.374,
+          "max": 2.061
+        }
+      ],
+      "overall_speedup_vs_torch_compile": 1.248,
+      "suite_timing": {
+        "query_count": 22,
+        "compile_total_ms": 1507.58,
+        "effective_total_ms": 1207.78
+      }
+    }
+  },
+  "queries": {
+    "q01": {
+      "query": "q01",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/core/q01.py",
+      "baseline": {
+        "baseline_eager_ms": 521.457,
+        "baseline_eager_spread_ms": 6.784,
+        "baseline_compile_ms": 296.175,
+        "baseline_compile_spread_ms": 31.54,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 8611,
+            "output_tokens": 6332,
+            "total_tokens": 14943
+          },
+          "timing": {
+            "baseline_eager_ms": 521.457,
+            "baseline_eager_spread_ms": 6.784,
+            "baseline_compile_ms": 296.175,
+            "baseline_compile_spread_ms": 31.54,
+            "candidate_ms": 215.615,
+            "candidate_spread_ms": 25.268,
+            "speedup_vs_eager": 2.418,
+            "speedup_vs_compile": 1.374,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 8611,
+        "total_output_tokens": 6332,
+        "total_tokens": 14943,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 8611,
+          "output_tokens": 6332,
+          "total_tokens": 14943
+        },
+        "max_speedup": {
+          "value": 1.374,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 215.615,
+          "round": 1,
+          "speedup_vs_compile": 1.374
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 10:55:22",
+        "finished_at": "2026-05-24 10:56:54",
+        "elapsed_seconds": 92.359
+      }
+    },
+    "q02": {
+      "query": "q02",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/core/q02.py",
+      "baseline": {
+        "baseline_eager_ms": 45.245,
+        "baseline_eager_spread_ms": 0.604,
+        "baseline_compile_ms": 45.512,
+        "baseline_compile_spread_ms": 1.851,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 9369,
+            "output_tokens": 3751,
+            "total_tokens": 13120
+          },
+          "timing": {
+            "baseline_eager_ms": 45.245,
+            "baseline_eager_spread_ms": 0.604,
+            "baseline_compile_ms": 45.512,
+            "baseline_compile_spread_ms": 1.851,
+            "candidate_ms": 37.869,
+            "candidate_spread_ms": 1.434,
+            "speedup_vs_eager": 1.195,
+            "speedup_vs_compile": 1.202,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 9369,
+        "total_output_tokens": 3751,
+        "total_tokens": 13120,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 9369,
+          "output_tokens": 3751,
+          "total_tokens": 13120
+        },
+        "max_speedup": {
+          "value": 1.202,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 37.869,
+          "round": 1,
+          "speedup_vs_compile": 1.202
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 10:57:12",
+        "finished_at": "2026-05-24 10:58:25",
+        "elapsed_seconds": 72.947
+      }
+    },
+    "q03": {
+      "query": "q03",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/core/q03.py",
+      "baseline": {
+        "baseline_eager_ms": 77.306,
+        "baseline_eager_spread_ms": 2.03,
+        "baseline_compile_ms": 81.628,
+        "baseline_compile_spread_ms": 47.221,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 8628,
+            "output_tokens": 4650,
+            "total_tokens": 13278
+          },
+          "timing": {
+            "baseline_eager_ms": 77.306,
+            "baseline_eager_spread_ms": 2.03,
+            "baseline_compile_ms": 81.628,
+            "baseline_compile_spread_ms": 47.221,
+            "candidate_ms": 65.347,
+            "candidate_spread_ms": 2.225,
+            "speedup_vs_eager": 1.183,
+            "speedup_vs_compile": 1.249,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 8628,
+        "total_output_tokens": 4650,
+        "total_tokens": 13278,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 8628,
+          "output_tokens": 4650,
+          "total_tokens": 13278
+        },
+        "max_speedup": {
+          "value": 1.249,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 65.347,
+          "round": 1,
+          "speedup_vs_compile": 1.249
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 10:58:45",
+        "finished_at": "2026-05-24 11:00:07",
+        "elapsed_seconds": 81.754
+      }
+    },
+    "q04": {
+      "query": "q04",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 2,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/core/q04.py",
+      "baseline": {
+        "baseline_eager_ms": 48.305,
+        "baseline_eager_spread_ms": 4.006,
+        "baseline_compile_ms": 50.3,
+        "baseline_compile_spread_ms": 2.304,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "fail",
+          "correctness": "error_load_candidate",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 8197,
+            "output_tokens": 4859,
+            "total_tokens": 13056
+          },
+          "timing": null,
+          "message": "Error building extension 'q4_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF q4_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q4_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q4_cuda_6tvppxnl/q4_kernels.cu -o q4_kernels.cuda.o \nFAILED: [code=2] q4_kernels.cuda.o \n/usr/local/cuda/bin/nvcc -MD -MF q4_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q4_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q4_cuda_6tvppxnl/q4_kernels.cu -o q4_kernels.cuda.o \n/tmp/q4_cuda_6tvppxnl/q4_kernels.cu(50): error: no instance of overloaded function \"atomicAdd\" matches the argument list\n            argument types are: (int64_t *, int)\n              atomicAdd(&counts[p], 1);\n              ^\n/usr/local/cuda/include/cuda_bf16.hpp(3824): note #3326-D: function \"atomicAdd(__nv_bfloat16 *, __nv_bfloat16)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat16 atomicAdd(__nv_bfloat16 *const address, const __nv_bfloat16 val)\n                                                          ^\n/usr/local/cuda/include/cuda_bf16.hpp(3802): note #3326-D: function \"atomicAdd(__nv_bfloat162 *, __nv_bfloat162)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat162 atomicAdd(__nv_bfloat162 *const address, const __nv_bfloat162 val)\n                                                           ^\n/usr/local/cuda/include/cuda_fp16.hpp(3447): note #3326-D: function \"atomicAdd(__half *, __half)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half atomicAdd(__half *const address, const __half val) {\n                                                   ^\n/usr/local/cuda/include/cuda_fp16.hpp(3426): note #3326-D: function \"atomicAdd(__half2 *, __half2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half2 atomicAdd(__half2 *const address, const __half2 val) {\n                                                    ^\n/usr/local/cuda/include/crt/sm_90_rt.h(112): note #3326-D: function \"atomicAdd(float4 *, float4)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float4 atomicAdd(float4 *__address, float4 val) { }\n                                                   ^\n/usr/local/cuda/include/crt/sm_90_rt.h(109): note #3326-D: function \"atomicAdd(float2 *, float2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float2 atomicAdd(float2 *__address, float2 val) { }\n                                                   ^\n/usr/local/cuda/include/sm_60_atomic_functions.h(93): note #3326-D: function \"atomicAdd(double *, double)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) double atomicAdd(double *address, double val) { }\n                                                   ^\n/usr/local/cuda/include/sm_20_atomic_functions.h(88): note #3326-D: function \"atomicAdd(float *, float)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) float atomicAdd(float *address, float val) { }\n                                                  ^\n/usr/local/cuda/include/device_atomic_functions.h(169): note #3326-D: function \"atomicAdd(unsigned long long *, unsigned long long)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned long long int atomicAdd(unsigned long long int *address, unsigned long long int val) { }\n                                                                   ^\n/usr/local/cuda/include/device_atomic_functions.h(91): note #3326-D: function \"atomicAdd(unsigned int *, unsigned int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned int atomicAdd(unsigned int *address, unsigned int val) { }\n                                                         ^\n/usr/local/cuda/include/device_atomic_functions.h(89): note #3326-D: function \"atomicAdd(int *, int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) int atomicAdd(int *address, int val) { }\n                                                ^\n\n1 error detected in the compilation of \"/tmp/q4_cuda_6tvppxnl/q4_kernels.cu\".\nninja: build stopped: subcommand failed.\n",
+          "py_file": "round_01.py",
+          "traceback": "Traceback (most recent call last):\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2782, in _run_ninja_build\n    subprocess.run(\n    ~~~~~~~~~~~~~~^\n        command,\n        ^^^^^^^^\n    ...<4 lines>...\n        check=True,\n        ^^^^^^^^^^^\n        env=env)\n        ^^^^^^^^\n  File \"/u/gok/miniconda3/lib/python3.13/subprocess.py\", line 577, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['ninja', '-v']' returned non-zero exit status 2.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 690, in benchmark_candidate\n    candidate_mod = load_module_from_source(candidate_source, filename=f\"{query}.py\")\n  File \"/u/gok/code/DataKernelBench/kernel_plans/utils.py\", line 429, in load_module_from_source\n    spec.loader.exec_module(mod)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 1023, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/dkb_kernel_plan_ft1thshp/q04.py\", line 175, in <module>\n    _EXT = _load_cuda()\n  File \"/tmp/dkb_kernel_plan_ft1thshp/q04.py\", line 163, in _load_cuda\n    return load(\n        name=\"q4_cuda_ext\",\n    ...<5 lines>...\n        verbose=False,\n    )\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 1818, in load\n    return _jit_compile(\n        name,\n    ...<11 lines>...\n        is_standalone,\n        keep_intermediates=keep_intermediates)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2271, in _jit_compile\n    _write_ninja_file_and_build_library(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        name=name,\n        ^^^^^^^^^^\n    ...<9 lines>...\n        with_sycl=with_sycl,\n        ^^^^^^^^^^^^^^^^^^^^\n        is_standalone=is_standalone)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2432, in _write_ninja_file_and_build_library\n    _run_ninja_build(\n    ~~~~~~~~~~~~~~~~^\n        build_directory,\n        ^^^^^^^^^^^^^^^^\n        verbose,\n        ^^^^^^^^\n        error_prefix=f\"Error building extension '{name}'\")\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2799, in _run_ninja_build\n    raise RuntimeError(message) from e\nRuntimeError: Error building extension 'q4_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF q4_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q4_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q4_cuda_6tvppxnl/q4_kernels.cu -o q4_kernels.cuda.o \nFAILED: [code=2] q4_kernels.cuda.o \n/usr/local/cuda/bin/nvcc -MD -MF q4_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q4_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q4_cuda_6tvppxnl/q4_kernels.cu -o q4_kernels.cuda.o \n/tmp/q4_cuda_6tvppxnl/q4_kernels.cu(50): error: no instance of overloaded function \"atomicAdd\" matches the argument list\n            argument types are: (int64_t *, int)\n              atomicAdd(&counts[p], 1);\n              ^\n/usr/local/cuda/include/cuda_bf16.hpp(3824): note #3326-D: function \"atomicAdd(__nv_bfloat16 *, __nv_bfloat16)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat16 atomicAdd(__nv_bfloat16 *const address, const __nv_bfloat16 val)\n                                                          ^\n/usr/local/cuda/include/cuda_bf16.hpp(3802): note #3326-D: function \"atomicAdd(__nv_bfloat162 *, __nv_bfloat162)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat162 atomicAdd(__nv_bfloat162 *const address, const __nv_bfloat162 val)\n                                                           ^\n/usr/local/cuda/include/cuda_fp16.hpp(3447): note #3326-D: function \"atomicAdd(__half *, __half)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half atomicAdd(__half *const address, const __half val) {\n                                                   ^\n/usr/local/cuda/include/cuda_fp16.hpp(3426): note #3326-D: function \"atomicAdd(__half2 *, __half2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half2 atomicAdd(__half2 *const address, const __half2 val) {\n                                                    ^\n/usr/local/cuda/include/crt/sm_90_rt.h(112): note #3326-D: function \"atomicAdd(float4 *, float4)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float4 atomicAdd(float4 *__address, float4 val) { }\n                                                   ^\n/usr/local/cuda/include/crt/sm_90_rt.h(109): note #3326-D: function \"atomicAdd(float2 *, float2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float2 atomicAdd(float2 *__address, float2 val) { }\n                                                   ^\n/usr/local/cuda/include/sm_60_atomic_functions.h(93): note #3326-D: function \"atomicAdd(double *, double)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) double atomicAdd(double *address, double val) { }\n                                                   ^\n/usr/local/cuda/include/sm_20_atomic_functions.h(88): note #3326-D: function \"atomicAdd(float *, float)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) float atomicAdd(float *address, float val) { }\n                                                  ^\n/usr/local/cuda/include/device_atomic_functions.h(169): note #3326-D: function \"atomicAdd(unsigned long long *, unsigned long long)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned long long int atomicAdd(unsigned long long int *address, unsigned long long int val) { }\n                                                                   ^\n/usr/local/cuda/include/device_atomic_functions.h(91): note #3326-D: function \"atomicAdd(unsigned int *, unsigned int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned int atomicAdd(unsigned int *address, unsigned int val) { }\n                                                         ^\n/usr/local/cuda/include/device_atomic_functions.h(89): note #3326-D: function \"atomicAdd(int *, int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) int atomicAdd(int *address, int val) { }\n                                                ^\n\n1 error detected in the compilation of \"/tmp/q4_cuda_6tvppxnl/q4_kernels.cu\".\nninja: build stopped: subcommand failed.\n\n"
+        },
+        {
+          "round": 2,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 14715,
+            "output_tokens": 3192,
+            "total_tokens": 17907
+          },
+          "timing": {
+            "baseline_eager_ms": 48.305,
+            "baseline_eager_spread_ms": 4.006,
+            "baseline_compile_ms": 50.3,
+            "baseline_compile_spread_ms": 2.304,
+            "candidate_ms": 37.276,
+            "candidate_spread_ms": 2.713,
+            "speedup_vs_eager": 1.296,
+            "speedup_vs_compile": 1.349,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_02.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 2,
+        "total_input_tokens": 22912,
+        "total_output_tokens": 8051,
+        "total_tokens": 30963,
+        "last_round": {
+          "round": 2,
+          "status": "pass",
+          "input_tokens": 14715,
+          "output_tokens": 3192,
+          "total_tokens": 17907
+        },
+        "max_speedup": {
+          "value": 1.349,
+          "round": 2
+        },
+        "best_correct_ms": {
+          "value": 37.276,
+          "round": 2,
+          "speedup_vs_compile": 1.349
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:00:25",
+        "finished_at": "2026-05-24 11:02:21",
+        "elapsed_seconds": 115.725
+      }
+    },
+    "q05": {
+      "query": "q05",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/core/q05.py",
+      "baseline": {
+        "baseline_eager_ms": 74.967,
+        "baseline_eager_spread_ms": 1.598,
+        "baseline_compile_ms": 79.207,
+        "baseline_compile_spread_ms": 5.05,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 8487,
+            "output_tokens": 3694,
+            "total_tokens": 12181
+          },
+          "timing": {
+            "baseline_eager_ms": 74.967,
+            "baseline_eager_spread_ms": 1.598,
+            "baseline_compile_ms": 79.207,
+            "baseline_compile_spread_ms": 5.05,
+            "candidate_ms": 66.005,
+            "candidate_spread_ms": 3.049,
+            "speedup_vs_eager": 1.136,
+            "speedup_vs_compile": 1.2,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 8487,
+        "total_output_tokens": 3694,
+        "total_tokens": 12181,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 8487,
+          "output_tokens": 3694,
+          "total_tokens": 12181
+        },
+        "max_speedup": {
+          "value": 1.2,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 66.005,
+          "round": 1,
+          "speedup_vs_compile": 1.2
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:02:38",
+        "finished_at": "2026-05-24 11:03:54",
+        "elapsed_seconds": 76.184
+      }
+    },
+    "q06": {
+      "query": "q06",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/core/q06.py",
+      "baseline": {
+        "baseline_eager_ms": 10.15,
+        "baseline_eager_spread_ms": 0.903,
+        "baseline_compile_ms": 9.674,
+        "baseline_compile_spread_ms": 0.871,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 7788,
+            "output_tokens": 3037,
+            "total_tokens": 10825
+          },
+          "timing": {
+            "baseline_eager_ms": 10.15,
+            "baseline_eager_spread_ms": 0.903,
+            "baseline_compile_ms": 9.674,
+            "baseline_compile_spread_ms": 0.871,
+            "candidate_ms": 6.133,
+            "candidate_spread_ms": 0.775,
+            "speedup_vs_eager": 1.655,
+            "speedup_vs_compile": 1.577,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 7788,
+        "total_output_tokens": 3037,
+        "total_tokens": 10825,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 7788,
+          "output_tokens": 3037,
+          "total_tokens": 10825
+        },
+        "max_speedup": {
+          "value": 1.577,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 6.133,
+          "round": 1,
+          "speedup_vs_compile": 1.577
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:04:14",
+        "finished_at": "2026-05-24 11:05:25",
+        "elapsed_seconds": 71.578
+      }
+    },
+    "q07": {
+      "query": "q07",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/core/q07.py",
+      "baseline": {
+        "baseline_eager_ms": 46.062,
+        "baseline_eager_spread_ms": 1.909,
+        "baseline_compile_ms": 46.615,
+        "baseline_compile_spread_ms": 5.328,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 9544,
+            "output_tokens": 6702,
+            "total_tokens": 16246
+          },
+          "timing": {
+            "baseline_eager_ms": 46.062,
+            "baseline_eager_spread_ms": 1.909,
+            "baseline_compile_ms": 46.615,
+            "baseline_compile_spread_ms": 5.328,
+            "candidate_ms": 39.21,
+            "candidate_spread_ms": 2.19,
+            "speedup_vs_eager": 1.175,
+            "speedup_vs_compile": 1.189,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 9544,
+        "total_output_tokens": 6702,
+        "total_tokens": 16246,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 9544,
+          "output_tokens": 6702,
+          "total_tokens": 16246
+        },
+        "max_speedup": {
+          "value": 1.189,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 39.21,
+          "round": 1,
+          "speedup_vs_compile": 1.189
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:05:44",
+        "finished_at": "2026-05-24 11:07:22",
+        "elapsed_seconds": 98.051
+      }
+    },
+    "q08": {
+      "query": "q08",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/core/q08.py",
+      "baseline": {
+        "baseline_eager_ms": 62.009,
+        "baseline_eager_spread_ms": 1.545,
+        "baseline_compile_ms": 64.43,
+        "baseline_compile_spread_ms": 2.696,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 8768,
+            "output_tokens": 4021,
+            "total_tokens": 12789
+          },
+          "timing": {
+            "baseline_eager_ms": 62.009,
+            "baseline_eager_spread_ms": 1.545,
+            "baseline_compile_ms": 64.43,
+            "baseline_compile_spread_ms": 2.696,
+            "candidate_ms": 50.51,
+            "candidate_spread_ms": 2.37,
+            "speedup_vs_eager": 1.228,
+            "speedup_vs_compile": 1.276,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 8768,
+        "total_output_tokens": 4021,
+        "total_tokens": 12789,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 8768,
+          "output_tokens": 4021,
+          "total_tokens": 12789
+        },
+        "max_speedup": {
+          "value": 1.276,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 50.51,
+          "round": 1,
+          "speedup_vs_compile": 1.276
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:07:41",
+        "finished_at": "2026-05-24 11:08:58",
+        "elapsed_seconds": 77.794
+      }
+    },
+    "q09": {
+      "query": "q09",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/core/q09.py",
+      "baseline": {
+        "baseline_eager_ms": 101.279,
+        "baseline_eager_spread_ms": 3.426,
+        "baseline_compile_ms": 105.868,
+        "baseline_compile_spread_ms": 7.777,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 8144,
+            "output_tokens": 3156,
+            "total_tokens": 11300
+          },
+          "timing": {
+            "baseline_eager_ms": 101.279,
+            "baseline_eager_spread_ms": 3.426,
+            "baseline_compile_ms": 105.868,
+            "baseline_compile_spread_ms": 7.777,
+            "candidate_ms": 95.387,
+            "candidate_spread_ms": 97.954,
+            "speedup_vs_eager": 1.062,
+            "speedup_vs_compile": 1.11,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 8144,
+        "total_output_tokens": 3156,
+        "total_tokens": 11300,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 8144,
+          "output_tokens": 3156,
+          "total_tokens": 11300
+        },
+        "max_speedup": {
+          "value": 1.11,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 95.387,
+          "round": 1,
+          "speedup_vs_compile": 1.11
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:09:17",
+        "finished_at": "2026-05-24 11:10:32",
+        "elapsed_seconds": 74.555
+      }
+    },
+    "q10": {
+      "query": "q10",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 2,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/core/q10.py",
+      "baseline": {
+        "baseline_eager_ms": 71.267,
+        "baseline_eager_spread_ms": 0.17,
+        "baseline_compile_ms": 72.337,
+        "baseline_compile_spread_ms": 6.534,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "fail",
+          "correctness": "error_load_candidate",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 8425,
+            "output_tokens": 4213,
+            "total_tokens": 12638
+          },
+          "timing": null,
+          "message": "Error building extension 'q10_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF q10_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q10_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q10_cuda_fboplvnr/q10_kernels.cu -o q10_kernels.cuda.o \nFAILED: [code=2] q10_kernels.cuda.o \n/usr/local/cuda/bin/nvcc -MD -MF q10_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q10_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q10_cuda_fboplvnr/q10_kernels.cu -o q10_kernels.cuda.o \n/tmp/q10_cuda_fboplvnr/q10_kernels.cu(49): error: no instance of overloaded function \"std::get\" matches the argument list\n            argument types are: (at::Tensor)\n      auto max_key_tensor = std::get<0>(torch::max(custkey));\n                            ^\n/usr/include/c++/11/bits/ranges_util.h(370): note #3327-D: candidate function template \"std::ranges::get<_Num,_It,_Sent,_Kind>(const std::ranges::subrange<_It, _Sent, _Kind> &)\" failed deduction\n      get(const subrange<_It, _Sent, _Kind>& __r)\n      ^\n/usr/include/c++/11/bits/ranges_util.h(381): note #3327-D: candidate function template \"std::ranges::get<_Num,_It,_Sent,_Kind>(std::ranges::subrange<_It, _Sent, _Kind> &&)\" failed deduction\n      get(subrange<_It, _Sent, _Kind>&& __r)\n      ^\n/usr/include/c++/11/variant(1145): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get<_Tp,_Types...>(const std::variant<_Types...> &&)\" failed\n      constexpr const _Tp&& get(const variant<_Types...>&& __v)\n                            ^\n/usr/include/c++/11/variant(1136): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get<_Tp,_Types...>(const std::variant<_Types...> &)\" failed\n      constexpr const _Tp& get(const variant<_Types...>& __v)\n                           ^\n/usr/include/c++/11/variant(1126): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get<_Tp,_Types...>(std::variant<_Types...> &&)\" failed\n      constexpr _Tp&& get(variant<_Types...>&& __v)\n                      ^\n/usr/include/c++/11/variant(1117): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get<_Tp,_Types...>(std::variant<_Types...> &)\" failed\n      constexpr _Tp& get(variant<_Types...>& __v)\n                     ^\n/usr/include/c++/11/variant(1709): note #3327-D: candidate function template \"std::get<_Np,_Types...>(const std::variant<_Types...> &&)\" failed deduction\n      get(const variant<_Types...>&& __v)\n      ^\n/usr/include/c++/11/variant(1698): note #3327-D: candidate function template \"std::get<_Np,_Types...>(const std::variant<_Types...> &)\" failed deduction\n      get(const variant<_Types...>& __v)\n      ^\n/usr/include/c++/11/variant(1687): note #3327-D: candidate function template \"std::get<_Np,_Types...>(std::variant<_Types...> &&)\" failed deduction\n      get(variant<_Types...>&& __v)\n      ^\n/usr/include/c++/11/variant(1676): note #3327-D: candidate function template \"std::get<_Np,_Types...>(std::variant<_Types...> &)\" failed deduction\n      get(variant<_Types...>& __v)\n      ^\n/usr/include/c++/11/tuple(1497): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get<_Tp,_Types...>(const std::tuple<_Types...> &&) noexcept\" failed\n      get(const tuple<_Types...>&& __t) noexcept\n      ^\n/usr/include/c++/11/tuple(1485): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get<_Tp,_Types...>(const std::tuple<_Types...> &) noexcept\" failed\n      get(const tuple<_Types...>& __t) noexcept\n      ^\n/usr/include/c++/11/tuple(1474): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get<_Tp,_Types...>(std::tuple<_Types...> &&) noexcept\" failed\n      get(tuple<_Types...>&& __t) noexcept\n      ^\n/usr/include/c++/11/tuple(1463): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get<_Tp,_Types...>(std::tuple<_Types...> &) noexcept\" failed\n      get(tuple<_Types...>& __t) noexcept\n      ^\n/usr/include/c++/11/tuple(1428): note #3327-D: candidate function template \"std::get<__i,_Elements...>(const std::tuple<_Elements...> &&) noexcept\" failed deduction\n      get(const tuple<_Elements...>&& __t) noexcept\n      ^\n/usr/include/c++/11/tuple(1419): note #3327-D: candidate function template \"std::get<__i,_Elements...>(std::tuple<_Elements...> &&) noexcept\" failed deduction\n      get(tuple<_Elements...>&& __t) noexcept\n      ^\n/usr/include/c++/11/tuple(1413): note #3327-D: candidate function template \"std::get<__i,_Elements...>(const std::tuple<_Elements...> &) noexcept\" failed deduction\n      get(const tuple<_Elements...>& __t) noexcept\n      ^\n/usr/include/c++/11/tuple(1407): note #3327-D: candidate function template \"std::get<__i,_Elements...>(std::tuple<_Elements...> &) noexcept\" failed deduction\n      get(tuple<_Elements...>& __t) noexcept\n      ^\n/usr/include/c++/11/array(385): note #3327-D: candidate function template \"std::get<_Int,_Tp,_Nm>(const std::array<_Tp, _Nm> &&) noexcept\" failed deduction\n      get(const array<_Tp, _Nm>&& __arr) noexcept\n      ^\n/usr/include/c++/11/array(377): note #3327-D: candidate function template \"std::get<_Int,_Tp,_Nm>(const std::array<_Tp, _Nm> &) noexcept\" failed deduction\n      get(const array<_Tp, _Nm>& __arr) noexcept\n      ^\n/usr/include/c++/11/array(369): note #3327-D: candidate function template \"std::get<_Int,_Tp,_Nm>(std::array<_Tp, _Nm> &&) noexcept\" failed deduction\n      get(array<_Tp, _Nm>&& __arr) noexcept\n      ^\n/usr/include/c++/11/array(361): note #3327-D: candidate function template \"std::get<_Int,_Tp,_Nm>(std::array<_Tp, _Nm> &) noexcept\" failed deduction\n      get(array<_Tp, _Nm>& __arr) noexcept\n      ^\n/usr/include/c++/11/utility(282): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get(const std::pair<_Up, _Tp> &&) noexcept\" failed\n      get(const pair<_Up, _Tp>&& __p) noexcept\n      ^\n/usr/include/c++/11/utility(277): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get(std::pair<_Up, _Tp> &&) noexcept\" failed\n      get(pair<_Up, _Tp>&& __p) noexcept\n      ^\n/usr/include/c++/11/utility(272): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get(const std::pair<_Up, _Tp> &) noexcept\" failed\n      get(const pair<_Up, _Tp>& __p) noexcept\n      ^\n/usr/include/c++/11/utility(267): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get(std::pair<_Up, _Tp> &) noexcept\" failed\n      get(pair<_Up, _Tp>& __p) noexcept\n      ^\n/usr/include/c++/11/utility(262): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get(const std::pair<_Tp, _Up> &&) noexcept\" failed\n      get(const pair<_Tp, _Up>&& __p) noexcept\n      ^\n/usr/include/c++/11/utility(257): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get(std::pair<_Tp, _Up> &&) noexcept\" failed\n      get(pair<_Tp, _Up>&& __p) noexcept\n      ^\n/usr/include/c++/11/utility(252): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get(const std::pair<_Tp, _Up> &) noexcept\" failed\n      get(const pair<_Tp, _Up>& __p) noexcept\n      ^\n/usr/include/c++/11/utility(247): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get(std::pair<_Tp, _Up> &) noexcept\" failed\n      get(pair<_Tp, _Up>& __p) noexcept\n      ^\n/usr/include/c++/11/utility(238): note #3327-D: candidate function template \"std::get<_Int,_Tp1,_Tp2>(const std::pair<_Tp1, _Tp2> &&) noexcept\" failed deduction\n      get(const pair<_Tp1, _Tp2>&& __in) noexcept\n      ^\n/usr/include/c++/11/utility(233): note #3327-D: candidate function template \"std::get<_Int,_Tp1,_Tp2>(const std::pair<_Tp1, _Tp2> &) noexcept\" failed deduction\n      get(const pair<_Tp1, _Tp2>& __in) noexcept\n      ^\n/usr/include/c++/11/utility(228): note #3327-D: candidate function template \"std::get<_Int,_Tp1,_Tp2>(std::pair<_Tp1, _Tp2> &&) noexcept\" failed deduction\n      get(pair<_Tp1, _Tp2>&& __in) noexcept\n      ^\n/usr/include/c++/11/utility(223): note #3327-D: candidate function template \"std::get<_Int,_Tp1,_Tp2>(std::pair<_Tp1, _Tp2> &) noexcept\" failed deduction\n      get(pair<_Tp1, _Tp2>& __in) noexcept\n      ^\n\n1 error detected in the compilation of \"/tmp/q10_cuda_fboplvnr/q10_kernels.cu\".\nninja: build stopped: subcommand failed.\n",
+          "py_file": "round_01.py",
+          "traceback": "Traceback (most recent call last):\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2782, in _run_ninja_build\n    subprocess.run(\n    ~~~~~~~~~~~~~~^\n        command,\n        ^^^^^^^^\n    ...<4 lines>...\n        check=True,\n        ^^^^^^^^^^^\n        env=env)\n        ^^^^^^^^\n  File \"/u/gok/miniconda3/lib/python3.13/subprocess.py\", line 577, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['ninja', '-v']' returned non-zero exit status 2.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 690, in benchmark_candidate\n    candidate_mod = load_module_from_source(candidate_source, filename=f\"{query}.py\")\n  File \"/u/gok/code/DataKernelBench/kernel_plans/utils.py\", line 429, in load_module_from_source\n    spec.loader.exec_module(mod)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 1023, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/dkb_kernel_plan_l5tjpzpm/q10.py\", line 112, in <module>\n    _EXT = _load_cuda()\n  File \"/tmp/dkb_kernel_plan_l5tjpzpm/q10.py\", line 101, in _load_cuda\n    return load(\n        name=\"q10_cuda_ext\",\n    ...<5 lines>...\n        verbose=False,\n    )\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 1818, in load\n    return _jit_compile(\n        name,\n    ...<11 lines>...\n        is_standalone,\n        keep_intermediates=keep_intermediates)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2271, in _jit_compile\n    _write_ninja_file_and_build_library(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        name=name,\n        ^^^^^^^^^^\n    ...<9 lines>...\n        with_sycl=with_sycl,\n        ^^^^^^^^^^^^^^^^^^^^\n        is_standalone=is_standalone)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2432, in _write_ninja_file_and_build_library\n    _run_ninja_build(\n    ~~~~~~~~~~~~~~~~^\n        build_directory,\n        ^^^^^^^^^^^^^^^^\n        verbose,\n        ^^^^^^^^\n        error_prefix=f\"Error building extension '{name}'\")\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2799, in _run_ninja_build\n    raise RuntimeError(message) from e\nRuntimeError: Error building extension 'q10_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF q10_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q10_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q10_cuda_fboplvnr/q10_kernels.cu -o q10_kernels.cuda.o \nFAILED: [code=2] q10_kernels.cuda.o \n/usr/local/cuda/bin/nvcc -MD -MF q10_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q10_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q10_cuda_fboplvnr/q10_kernels.cu -o q10_kernels.cuda.o \n/tmp/q10_cuda_fboplvnr/q10_kernels.cu(49): error: no instance of overloaded function \"std::get\" matches the argument list\n            argument types are: (at::Tensor)\n      auto max_key_tensor = std::get<0>(torch::max(custkey));\n                            ^\n/usr/include/c++/11/bits/ranges_util.h(370): note #3327-D: candidate function template \"std::ranges::get<_Num,_It,_Sent,_Kind>(const std::ranges::subrange<_It, _Sent, _Kind> &)\" failed deduction\n      get(const subrange<_It, _Sent, _Kind>& __r)\n      ^\n/usr/include/c++/11/bits/ranges_util.h(381): note #3327-D: candidate function template \"std::ranges::get<_Num,_It,_Sent,_Kind>(std::ranges::subrange<_It, _Sent, _Kind> &&)\" failed deduction\n      get(subrange<_It, _Sent, _Kind>&& __r)\n      ^\n/usr/include/c++/11/variant(1145): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get<_Tp,_Types...>(const std::variant<_Types...> &&)\" failed\n      constexpr const _Tp&& get(const variant<_Types...>&& __v)\n                            ^\n/usr/include/c++/11/variant(1136): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get<_Tp,_Types...>(const std::variant<_Types...> &)\" failed\n      constexpr const _Tp& get(const variant<_Types...>& __v)\n                           ^\n/usr/include/c++/11/variant(1126): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get<_Tp,_Types...>(std::variant<_Types...> &&)\" failed\n      constexpr _Tp&& get(variant<_Types...>&& __v)\n                      ^\n/usr/include/c++/11/variant(1117): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get<_Tp,_Types...>(std::variant<_Types...> &)\" failed\n      constexpr _Tp& get(variant<_Types...>& __v)\n                     ^\n/usr/include/c++/11/variant(1709): note #3327-D: candidate function template \"std::get<_Np,_Types...>(const std::variant<_Types...> &&)\" failed deduction\n      get(const variant<_Types...>&& __v)\n      ^\n/usr/include/c++/11/variant(1698): note #3327-D: candidate function template \"std::get<_Np,_Types...>(const std::variant<_Types...> &)\" failed deduction\n      get(const variant<_Types...>& __v)\n      ^\n/usr/include/c++/11/variant(1687): note #3327-D: candidate function template \"std::get<_Np,_Types...>(std::variant<_Types...> &&)\" failed deduction\n      get(variant<_Types...>&& __v)\n      ^\n/usr/include/c++/11/variant(1676): note #3327-D: candidate function template \"std::get<_Np,_Types...>(std::variant<_Types...> &)\" failed deduction\n      get(variant<_Types...>& __v)\n      ^\n/usr/include/c++/11/tuple(1497): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get<_Tp,_Types...>(const std::tuple<_Types...> &&) noexcept\" failed\n      get(const tuple<_Types...>&& __t) noexcept\n      ^\n/usr/include/c++/11/tuple(1485): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get<_Tp,_Types...>(const std::tuple<_Types...> &) noexcept\" failed\n      get(const tuple<_Types...>& __t) noexcept\n      ^\n/usr/include/c++/11/tuple(1474): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get<_Tp,_Types...>(std::tuple<_Types...> &&) noexcept\" failed\n      get(tuple<_Types...>&& __t) noexcept\n      ^\n/usr/include/c++/11/tuple(1463): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get<_Tp,_Types...>(std::tuple<_Types...> &) noexcept\" failed\n      get(tuple<_Types...>& __t) noexcept\n      ^\n/usr/include/c++/11/tuple(1428): note #3327-D: candidate function template \"std::get<__i,_Elements...>(const std::tuple<_Elements...> &&) noexcept\" failed deduction\n      get(const tuple<_Elements...>&& __t) noexcept\n      ^\n/usr/include/c++/11/tuple(1419): note #3327-D: candidate function template \"std::get<__i,_Elements...>(std::tuple<_Elements...> &&) noexcept\" failed deduction\n      get(tuple<_Elements...>&& __t) noexcept\n      ^\n/usr/include/c++/11/tuple(1413): note #3327-D: candidate function template \"std::get<__i,_Elements...>(const std::tuple<_Elements...> &) noexcept\" failed deduction\n      get(const tuple<_Elements...>& __t) noexcept\n      ^\n/usr/include/c++/11/tuple(1407): note #3327-D: candidate function template \"std::get<__i,_Elements...>(std::tuple<_Elements...> &) noexcept\" failed deduction\n      get(tuple<_Elements...>& __t) noexcept\n      ^\n/usr/include/c++/11/array(385): note #3327-D: candidate function template \"std::get<_Int,_Tp,_Nm>(const std::array<_Tp, _Nm> &&) noexcept\" failed deduction\n      get(const array<_Tp, _Nm>&& __arr) noexcept\n      ^\n/usr/include/c++/11/array(377): note #3327-D: candidate function template \"std::get<_Int,_Tp,_Nm>(const std::array<_Tp, _Nm> &) noexcept\" failed deduction\n      get(const array<_Tp, _Nm>& __arr) noexcept\n      ^\n/usr/include/c++/11/array(369): note #3327-D: candidate function template \"std::get<_Int,_Tp,_Nm>(std::array<_Tp, _Nm> &&) noexcept\" failed deduction\n      get(array<_Tp, _Nm>&& __arr) noexcept\n      ^\n/usr/include/c++/11/array(361): note #3327-D: candidate function template \"std::get<_Int,_Tp,_Nm>(std::array<_Tp, _Nm> &) noexcept\" failed deduction\n      get(array<_Tp, _Nm>& __arr) noexcept\n      ^\n/usr/include/c++/11/utility(282): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get(const std::pair<_Up, _Tp> &&) noexcept\" failed\n      get(const pair<_Up, _Tp>&& __p) noexcept\n      ^\n/usr/include/c++/11/utility(277): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get(std::pair<_Up, _Tp> &&) noexcept\" failed\n      get(pair<_Up, _Tp>&& __p) noexcept\n      ^\n/usr/include/c++/11/utility(272): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get(const std::pair<_Up, _Tp> &) noexcept\" failed\n      get(const pair<_Up, _Tp>& __p) noexcept\n      ^\n/usr/include/c++/11/utility(267): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get(std::pair<_Up, _Tp> &) noexcept\" failed\n      get(pair<_Up, _Tp>& __p) noexcept\n      ^\n/usr/include/c++/11/utility(262): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get(const std::pair<_Tp, _Up> &&) noexcept\" failed\n      get(const pair<_Tp, _Up>&& __p) noexcept\n      ^\n/usr/include/c++/11/utility(257): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get(std::pair<_Tp, _Up> &&) noexcept\" failed\n      get(pair<_Tp, _Up>&& __p) noexcept\n      ^\n/usr/include/c++/11/utility(252): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get(const std::pair<_Tp, _Up> &) noexcept\" failed\n      get(const pair<_Tp, _Up>& __p) noexcept\n      ^\n/usr/include/c++/11/utility(247): note #3323-D: substituting explicit template arguments \"<0>\" for function template \"std::get(std::pair<_Tp, _Up> &) noexcept\" failed\n      get(pair<_Tp, _Up>& __p) noexcept\n      ^\n/usr/include/c++/11/utility(238): note #3327-D: candidate function template \"std::get<_Int,_Tp1,_Tp2>(const std::pair<_Tp1, _Tp2> &&) noexcept\" failed deduction\n      get(const pair<_Tp1, _Tp2>&& __in) noexcept\n      ^\n/usr/include/c++/11/utility(233): note #3327-D: candidate function template \"std::get<_Int,_Tp1,_Tp2>(const std::pair<_Tp1, _Tp2> &) noexcept\" failed deduction\n      get(const pair<_Tp1, _Tp2>& __in) noexcept\n      ^\n/usr/include/c++/11/utility(228): note #3327-D: candidate function template \"std::get<_Int,_Tp1,_Tp2>(std::pair<_Tp1, _Tp2> &&) noexcept\" failed deduction\n      get(pair<_Tp1, _Tp2>&& __in) noexcept\n      ^\n/usr/include/c++/11/utility(223): note #3327-D: candidate function template \"std::get<_Int,_Tp1,_Tp2>(std::pair<_Tp1, _Tp2> &) noexcept\" failed deduction\n      get(pair<_Tp1, _Tp2>& __in) noexcept\n      ^\n\n1 error detected in the compilation of \"/tmp/q10_cuda_fboplvnr/q10_kernels.cu\".\nninja: build stopped: subcommand failed.\n\n"
+        },
+        {
+          "round": 2,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 17462,
+            "output_tokens": 2788,
+            "total_tokens": 20250
+          },
+          "timing": {
+            "baseline_eager_ms": 71.267,
+            "baseline_eager_spread_ms": 0.17,
+            "baseline_compile_ms": 72.337,
+            "baseline_compile_spread_ms": 6.534,
+            "candidate_ms": 55.462,
+            "candidate_spread_ms": 2.454,
+            "speedup_vs_eager": 1.285,
+            "speedup_vs_compile": 1.304,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_02.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 2,
+        "total_input_tokens": 25887,
+        "total_output_tokens": 7001,
+        "total_tokens": 32888,
+        "last_round": {
+          "round": 2,
+          "status": "pass",
+          "input_tokens": 17462,
+          "output_tokens": 2788,
+          "total_tokens": 20250
+        },
+        "max_speedup": {
+          "value": 1.304,
+          "round": 2
+        },
+        "best_correct_ms": {
+          "value": 55.462,
+          "round": 2,
+          "speedup_vs_compile": 1.304
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:10:51",
+        "finished_at": "2026-05-24 11:12:38",
+        "elapsed_seconds": 106.754
+      }
+    },
+    "q11": {
+      "query": "q11",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/core/q11.py",
+      "baseline": {
+        "baseline_eager_ms": 26.288,
+        "baseline_eager_spread_ms": 0.289,
+        "baseline_compile_ms": 26.46,
+        "baseline_compile_spread_ms": 10.939,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 7983,
+            "output_tokens": 3246,
+            "total_tokens": 11229
+          },
+          "timing": {
+            "baseline_eager_ms": 26.288,
+            "baseline_eager_spread_ms": 0.289,
+            "baseline_compile_ms": 26.46,
+            "baseline_compile_spread_ms": 10.939,
+            "candidate_ms": 12.836,
+            "candidate_spread_ms": 3.456,
+            "speedup_vs_eager": 2.048,
+            "speedup_vs_compile": 2.061,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 7983,
+        "total_output_tokens": 3246,
+        "total_tokens": 11229,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 7983,
+          "output_tokens": 3246,
+          "total_tokens": 11229
+        },
+        "max_speedup": {
+          "value": 2.061,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 12.836,
+          "round": 1,
+          "speedup_vs_compile": 2.061
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:13:00",
+        "finished_at": "2026-05-24 11:14:11",
+        "elapsed_seconds": 71.651
+      }
+    },
+    "q12": {
+      "query": "q12",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 2,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/core/q12.py",
+      "baseline": {
+        "baseline_eager_ms": 98.891,
+        "baseline_eager_spread_ms": 62.415,
+        "baseline_compile_ms": 99.832,
+        "baseline_compile_spread_ms": 0.94,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "fail",
+          "correctness": "error_load_candidate",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 8437,
+            "output_tokens": 4784,
+            "total_tokens": 13221
+          },
+          "timing": null,
+          "message": "Error building extension 'q12_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF q12_kernel.cuda.o.d -DTORCH_EXTENSION_NAME=q12_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q12_cuda_qzoy6d4e/q12_kernel.cu -o q12_kernel.cuda.o \nFAILED: [code=2] q12_kernel.cuda.o \n/usr/local/cuda/bin/nvcc -MD -MF q12_kernel.cuda.o.d -DTORCH_EXTENSION_NAME=q12_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q12_cuda_qzoy6d4e/q12_kernel.cu -o q12_kernel.cuda.o \n/tmp/q12_cuda_qzoy6d4e/q12_kernel.cu(59): error: no instance of overloaded function \"atomicAdd\" matches the argument list\n            argument types are: (int64_t *, int64_t)\n              atomicAdd(&block_high[mode], (int64_t)high);\n              ^\n/usr/local/cuda/include/cuda_bf16.hpp(3824): note #3326-D: function \"atomicAdd(__nv_bfloat16 *, __nv_bfloat16)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat16 atomicAdd(__nv_bfloat16 *const address, const __nv_bfloat16 val)\n                                                          ^\n/usr/local/cuda/include/cuda_bf16.hpp(3802): note #3326-D: function \"atomicAdd(__nv_bfloat162 *, __nv_bfloat162)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat162 atomicAdd(__nv_bfloat162 *const address, const __nv_bfloat162 val)\n                                                           ^\n/usr/local/cuda/include/cuda_fp16.hpp(3447): note #3326-D: function \"atomicAdd(__half *, __half)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half atomicAdd(__half *const address, const __half val) {\n                                                   ^\n/usr/local/cuda/include/cuda_fp16.hpp(3426): note #3326-D: function \"atomicAdd(__half2 *, __half2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half2 atomicAdd(__half2 *const address, const __half2 val) {\n                                                    ^\n/usr/local/cuda/include/crt/sm_90_rt.h(112): note #3326-D: function \"atomicAdd(float4 *, float4)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float4 atomicAdd(float4 *__address, float4 val) { }\n                                                   ^\n/usr/local/cuda/include/crt/sm_90_rt.h(109): note #3326-D: function \"atomicAdd(float2 *, float2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float2 atomicAdd(float2 *__address, float2 val) { }\n                                                   ^\n/usr/local/cuda/include/sm_60_atomic_functions.h(93): note #3326-D: function \"atomicAdd(double *, double)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) double atomicAdd(double *address, double val) { }\n                                                   ^\n/usr/local/cuda/include/sm_20_atomic_functions.h(88): note #3326-D: function \"atomicAdd(float *, float)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) float atomicAdd(float *address, float val) { }\n                                                  ^\n/usr/local/cuda/include/device_atomic_functions.h(169): note #3326-D: function \"atomicAdd(unsigned long long *, unsigned long long)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned long long int atomicAdd(unsigned long long int *address, unsigned long long int val) { }\n                                                                   ^\n/usr/local/cuda/include/device_atomic_functions.h(91): note #3326-D: function \"atomicAdd(unsigned int *, unsigned int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned int atomicAdd(unsigned int *address, unsigned int val) { }\n                                                         ^\n/usr/local/cuda/include/device_atomic_functions.h(89): note #3326-D: function \"atomicAdd(int *, int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) int atomicAdd(int *address, int val) { }\n                                                ^\n\n/tmp/q12_cuda_qzoy6d4e/q12_kernel.cu(60): error: no instance of overloaded function \"atomicAdd\" matches the argument list\n            argument types are: (int64_t *, int64_t)\n              atomicAdd(&block_low[mode], (int64_t)low);\n              ^\n/usr/local/cuda/include/cuda_bf16.hpp(3824): note #3326-D: function \"atomicAdd(__nv_bfloat16 *, __nv_bfloat16)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat16 atomicAdd(__nv_bfloat16 *const address, const __nv_bfloat16 val)\n                                                          ^\n/usr/local/cuda/include/cuda_bf16.hpp(3802): note #3326-D: function \"atomicAdd(__nv_bfloat162 *, __nv_bfloat162)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat162 atomicAdd(__nv_bfloat162 *const address, const __nv_bfloat162 val)\n                                                           ^\n/usr/local/cuda/include/cuda_fp16.hpp(3447): note #3326-D: function \"atomicAdd(__half *, __half)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half atomicAdd(__half *const address, const __half val) {\n                                                   ^\n/usr/local/cuda/include/cuda_fp16.hpp(3426): note #3326-D: function \"atomicAdd(__half2 *, __half2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half2 atomicAdd(__half2 *const address, const __half2 val) {\n                                                    ^\n/usr/local/cuda/include/crt/sm_90_rt.h(112): note #3326-D: function \"atomicAdd(float4 *, float4)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float4 atomicAdd(float4 *__address, float4 val) { }\n                                                   ^\n/usr/local/cuda/include/crt/sm_90_rt.h(109): note #3326-D: function \"atomicAdd(float2 *, float2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float2 atomicAdd(float2 *__address, float2 val) { }\n                                                   ^\n/usr/local/cuda/include/sm_60_atomic_functions.h(93): note #3326-D: function \"atomicAdd(double *, double)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) double atomicAdd(double *address, double val) { }\n                                                   ^\n/usr/local/cuda/include/sm_20_atomic_functions.h(88): note #3326-D: function \"atomicAdd(float *, float)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) float atomicAdd(float *address, float val) { }\n                                                  ^\n/usr/local/cuda/include/device_atomic_functions.h(169): note #3326-D: function \"atomicAdd(unsigned long long *, unsigned long long)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned long long int atomicAdd(unsigned long long int *address, unsigned long long int val) { }\n                                                                   ^\n/usr/local/cuda/include/device_atomic_functions.h(91): note #3326-D: function \"atomicAdd(unsigned int *, unsigned int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned int atomicAdd(unsigned int *address, unsigned int val) { }\n                                                         ^\n/usr/local/cuda/include/device_atomic_functions.h(89): note #3326-D: function \"atomicAdd(int *, int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) int atomicAdd(int *address, int val) { }\n                                                ^\n\n/tmp/q12_cuda_qzoy6d4e/q12_kernel.cu(67): error: no instance of overloaded function \"atomicAdd\" matches the argument list\n            argument types are: (int64_t *, int64_t)\n          atomicAdd(&high_counts[threadIdx.x], block_high[threadIdx.x]);\n          ^\n/usr/local/cuda/include/cuda_bf16.hpp(3824): note #3326-D: function \"atomicAdd(__nv_bfloat16 *, __nv_bfloat16)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat16 atomicAdd(__nv_bfloat16 *const address, const __nv_bfloat16 val)\n                                                          ^\n/usr/local/cuda/include/cuda_bf16.hpp(3802): note #3326-D: function \"atomicAdd(__nv_bfloat162 *, __nv_bfloat162)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat162 atomicAdd(__nv_bfloat162 *const address, const __nv_bfloat162 val)\n                                                           ^\n/usr/local/cuda/include/cuda_fp16.hpp(3447): note #3326-D: function \"atomicAdd(__half *, __half)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half atomicAdd(__half *const address, const __half val) {\n                                                   ^\n/usr/local/cuda/include/cuda_fp16.hpp(3426): note #3326-D: function \"atomicAdd(__half2 *, __half2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half2 atomicAdd(__half2 *const address, const __half2 val) {\n                                                    ^\n/usr/local/cuda/include/crt/sm_90_rt.h(112): note #3326-D: function \"atomicAdd(float4 *, float4)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float4 atomicAdd(float4 *__address, float4 val) { }\n                                                   ^\n/usr/local/cuda/include/crt/sm_90_rt.h(109): note #3326-D: function \"atomicAdd(float2 *, float2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float2 atomicAdd(float2 *__address, float2 val) { }\n                                                   ^\n/usr/local/cuda/include/sm_60_atomic_functions.h(93): note #3326-D: function \"atomicAdd(double *, double)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) double atomicAdd(double *address, double val) { }\n                                                   ^\n/usr/local/cuda/include/sm_20_atomic_functions.h(88): note #3326-D: function \"atomicAdd(float *, float)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) float atomicAdd(float *address, float val) { }\n                                                  ^\n/usr/local/cuda/include/device_atomic_functions.h(169): note #3326-D: function \"atomicAdd(unsigned long long *, unsigned long long)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned long long int atomicAdd(unsigned long long int *address, unsigned long long int val) { }\n                                                                   ^\n/usr/local/cuda/include/device_atomic_functions.h(91): note #3326-D: function \"atomicAdd(unsigned int *, unsigned int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned int atomicAdd(unsigned int *address, unsigned int val) { }\n                                                         ^\n/usr/local/cuda/include/device_atomic_functions.h(89): note #3326-D: function \"atomicAdd(int *, int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) int atomicAdd(int *address, int val) { }\n                                                ^\n\n/tmp/q12_cuda_qzoy6d4e/q12_kernel.cu(68): error: no instance of overloaded function \"atomicAdd\" matches the argument list\n            argument types are: (int64_t *, int64_t)\n          atomicAdd(&low_counts[threadIdx.x], block_low[threadIdx.x]);\n          ^\n/usr/local/cuda/include/cuda_bf16.hpp(3824): note #3326-D: function \"atomicAdd(__nv_bfloat16 *, __nv_bfloat16)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat16 atomicAdd(__nv_bfloat16 *const address, const __nv_bfloat16 val)\n                                                          ^\n/usr/local/cuda/include/cuda_bf16.hpp(3802): note #3326-D: function \"atomicAdd(__nv_bfloat162 *, __nv_bfloat162)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat162 atomicAdd(__nv_bfloat162 *const address, const __nv_bfloat162 val)\n                                                           ^\n/usr/local/cuda/include/cuda_fp16.hpp(3447): note #3326-D: function \"atomicAdd(__half *, __half)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half atomicAdd(__half *const address, const __half val) {\n                                                   ^\n/usr/local/cuda/include/cuda_fp16.hpp(3426): note #3326-D: function \"atomicAdd(__half2 *, __half2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half2 atomicAdd(__half2 *const address, const __half2 val) {\n                                                    ^\n/usr/local/cuda/include/crt/sm_90_rt.h(112): note #3326-D: function \"atomicAdd(float4 *, float4)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float4 atomicAdd(float4 *__address, float4 val) { }\n                                                   ^\n/usr/local/cuda/include/crt/sm_90_rt.h(109): note #3326-D: function \"atomicAdd(float2 *, float2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float2 atomicAdd(float2 *__address, float2 val) { }\n                                                   ^\n/usr/local/cuda/include/sm_60_atomic_functions.h(93): note #3326-D: function \"atomicAdd(double *, double)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) double atomicAdd(double *address, double val) { }\n                                                   ^\n/usr/local/cuda/include/sm_20_atomic_functions.h(88): note #3326-D: function \"atomicAdd(float *, float)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) float atomicAdd(float *address, float val) { }\n                                                  ^\n/usr/local/cuda/include/device_atomic_functions.h(169): note #3326-D: function \"atomicAdd(unsigned long long *, unsigned long long)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned long long int atomicAdd(unsigned long long int *address, unsigned long long int val) { }\n                                                                   ^\n/usr/local/cuda/include/device_atomic_functions.h(91): note #3326-D: function \"atomicAdd(unsigned int *, unsigned int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned int atomicAdd(unsigned int *address, unsigned int val) { }\n                                                         ^\n/usr/local/cuda/include/device_atomic_functions.h(89): note #3326-D: function \"atomicAdd(int *, int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) int atomicAdd(int *address, int val) { }\n                                                ^\n\n4 errors detected in the compilation of \"/tmp/q12_cuda_qzoy6d4e/q12_kernel.cu\".\nninja: build stopped: subcommand failed.\n",
+          "py_file": "round_01.py",
+          "traceback": "Traceback (most recent call last):\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2782, in _run_ninja_build\n    subprocess.run(\n    ~~~~~~~~~~~~~~^\n        command,\n        ^^^^^^^^\n    ...<4 lines>...\n        check=True,\n        ^^^^^^^^^^^\n        env=env)\n        ^^^^^^^^\n  File \"/u/gok/miniconda3/lib/python3.13/subprocess.py\", line 577, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['ninja', '-v']' returned non-zero exit status 2.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 690, in benchmark_candidate\n    candidate_mod = load_module_from_source(candidate_source, filename=f\"{query}.py\")\n  File \"/u/gok/code/DataKernelBench/kernel_plans/utils.py\", line 429, in load_module_from_source\n    spec.loader.exec_module(mod)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 1023, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/dkb_kernel_plan_ythr_bu0/q12.py\", line 171, in <module>\n    _EXT = _load_cuda()\n  File \"/tmp/dkb_kernel_plan_ythr_bu0/q12.py\", line 160, in _load_cuda\n    return load(\n        name=\"q12_cuda_ext\",\n    ...<5 lines>...\n        verbose=False,\n    )\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 1818, in load\n    return _jit_compile(\n        name,\n    ...<11 lines>...\n        is_standalone,\n        keep_intermediates=keep_intermediates)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2271, in _jit_compile\n    _write_ninja_file_and_build_library(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        name=name,\n        ^^^^^^^^^^\n    ...<9 lines>...\n        with_sycl=with_sycl,\n        ^^^^^^^^^^^^^^^^^^^^\n        is_standalone=is_standalone)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2432, in _write_ninja_file_and_build_library\n    _run_ninja_build(\n    ~~~~~~~~~~~~~~~~^\n        build_directory,\n        ^^^^^^^^^^^^^^^^\n        verbose,\n        ^^^^^^^^\n        error_prefix=f\"Error building extension '{name}'\")\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2799, in _run_ninja_build\n    raise RuntimeError(message) from e\nRuntimeError: Error building extension 'q12_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF q12_kernel.cuda.o.d -DTORCH_EXTENSION_NAME=q12_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q12_cuda_qzoy6d4e/q12_kernel.cu -o q12_kernel.cuda.o \nFAILED: [code=2] q12_kernel.cuda.o \n/usr/local/cuda/bin/nvcc -MD -MF q12_kernel.cuda.o.d -DTORCH_EXTENSION_NAME=q12_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q12_cuda_qzoy6d4e/q12_kernel.cu -o q12_kernel.cuda.o \n/tmp/q12_cuda_qzoy6d4e/q12_kernel.cu(59): error: no instance of overloaded function \"atomicAdd\" matches the argument list\n            argument types are: (int64_t *, int64_t)\n              atomicAdd(&block_high[mode], (int64_t)high);\n              ^\n/usr/local/cuda/include/cuda_bf16.hpp(3824): note #3326-D: function \"atomicAdd(__nv_bfloat16 *, __nv_bfloat16)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat16 atomicAdd(__nv_bfloat16 *const address, const __nv_bfloat16 val)\n                                                          ^\n/usr/local/cuda/include/cuda_bf16.hpp(3802): note #3326-D: function \"atomicAdd(__nv_bfloat162 *, __nv_bfloat162)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat162 atomicAdd(__nv_bfloat162 *const address, const __nv_bfloat162 val)\n                                                           ^\n/usr/local/cuda/include/cuda_fp16.hpp(3447): note #3326-D: function \"atomicAdd(__half *, __half)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half atomicAdd(__half *const address, const __half val) {\n                                                   ^\n/usr/local/cuda/include/cuda_fp16.hpp(3426): note #3326-D: function \"atomicAdd(__half2 *, __half2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half2 atomicAdd(__half2 *const address, const __half2 val) {\n                                                    ^\n/usr/local/cuda/include/crt/sm_90_rt.h(112): note #3326-D: function \"atomicAdd(float4 *, float4)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float4 atomicAdd(float4 *__address, float4 val) { }\n                                                   ^\n/usr/local/cuda/include/crt/sm_90_rt.h(109): note #3326-D: function \"atomicAdd(float2 *, float2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float2 atomicAdd(float2 *__address, float2 val) { }\n                                                   ^\n/usr/local/cuda/include/sm_60_atomic_functions.h(93): note #3326-D: function \"atomicAdd(double *, double)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) double atomicAdd(double *address, double val) { }\n                                                   ^\n/usr/local/cuda/include/sm_20_atomic_functions.h(88): note #3326-D: function \"atomicAdd(float *, float)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) float atomicAdd(float *address, float val) { }\n                                                  ^\n/usr/local/cuda/include/device_atomic_functions.h(169): note #3326-D: function \"atomicAdd(unsigned long long *, unsigned long long)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned long long int atomicAdd(unsigned long long int *address, unsigned long long int val) { }\n                                                                   ^\n/usr/local/cuda/include/device_atomic_functions.h(91): note #3326-D: function \"atomicAdd(unsigned int *, unsigned int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned int atomicAdd(unsigned int *address, unsigned int val) { }\n                                                         ^\n/usr/local/cuda/include/device_atomic_functions.h(89): note #3326-D: function \"atomicAdd(int *, int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) int atomicAdd(int *address, int val) { }\n                                                ^\n\n/tmp/q12_cuda_qzoy6d4e/q12_kernel.cu(60): error: no instance of overloaded function \"atomicAdd\" matches the argument list\n            argument types are: (int64_t *, int64_t)\n              atomicAdd(&block_low[mode], (int64_t)low);\n              ^\n/usr/local/cuda/include/cuda_bf16.hpp(3824): note #3326-D: function \"atomicAdd(__nv_bfloat16 *, __nv_bfloat16)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat16 atomicAdd(__nv_bfloat16 *const address, const __nv_bfloat16 val)\n                                                          ^\n/usr/local/cuda/include/cuda_bf16.hpp(3802): note #3326-D: function \"atomicAdd(__nv_bfloat162 *, __nv_bfloat162)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat162 atomicAdd(__nv_bfloat162 *const address, const __nv_bfloat162 val)\n                                                           ^\n/usr/local/cuda/include/cuda_fp16.hpp(3447): note #3326-D: function \"atomicAdd(__half *, __half)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half atomicAdd(__half *const address, const __half val) {\n                                                   ^\n/usr/local/cuda/include/cuda_fp16.hpp(3426): note #3326-D: function \"atomicAdd(__half2 *, __half2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half2 atomicAdd(__half2 *const address, const __half2 val) {\n                                                    ^\n/usr/local/cuda/include/crt/sm_90_rt.h(112): note #3326-D: function \"atomicAdd(float4 *, float4)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float4 atomicAdd(float4 *__address, float4 val) { }\n                                                   ^\n/usr/local/cuda/include/crt/sm_90_rt.h(109): note #3326-D: function \"atomicAdd(float2 *, float2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float2 atomicAdd(float2 *__address, float2 val) { }\n                                                   ^\n/usr/local/cuda/include/sm_60_atomic_functions.h(93): note #3326-D: function \"atomicAdd(double *, double)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) double atomicAdd(double *address, double val) { }\n                                                   ^\n/usr/local/cuda/include/sm_20_atomic_functions.h(88): note #3326-D: function \"atomicAdd(float *, float)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) float atomicAdd(float *address, float val) { }\n                                                  ^\n/usr/local/cuda/include/device_atomic_functions.h(169): note #3326-D: function \"atomicAdd(unsigned long long *, unsigned long long)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned long long int atomicAdd(unsigned long long int *address, unsigned long long int val) { }\n                                                                   ^\n/usr/local/cuda/include/device_atomic_functions.h(91): note #3326-D: function \"atomicAdd(unsigned int *, unsigned int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned int atomicAdd(unsigned int *address, unsigned int val) { }\n                                                         ^\n/usr/local/cuda/include/device_atomic_functions.h(89): note #3326-D: function \"atomicAdd(int *, int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) int atomicAdd(int *address, int val) { }\n                                                ^\n\n/tmp/q12_cuda_qzoy6d4e/q12_kernel.cu(67): error: no instance of overloaded function \"atomicAdd\" matches the argument list\n            argument types are: (int64_t *, int64_t)\n          atomicAdd(&high_counts[threadIdx.x], block_high[threadIdx.x]);\n          ^\n/usr/local/cuda/include/cuda_bf16.hpp(3824): note #3326-D: function \"atomicAdd(__nv_bfloat16 *, __nv_bfloat16)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat16 atomicAdd(__nv_bfloat16 *const address, const __nv_bfloat16 val)\n                                                          ^\n/usr/local/cuda/include/cuda_bf16.hpp(3802): note #3326-D: function \"atomicAdd(__nv_bfloat162 *, __nv_bfloat162)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat162 atomicAdd(__nv_bfloat162 *const address, const __nv_bfloat162 val)\n                                                           ^\n/usr/local/cuda/include/cuda_fp16.hpp(3447): note #3326-D: function \"atomicAdd(__half *, __half)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half atomicAdd(__half *const address, const __half val) {\n                                                   ^\n/usr/local/cuda/include/cuda_fp16.hpp(3426): note #3326-D: function \"atomicAdd(__half2 *, __half2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half2 atomicAdd(__half2 *const address, const __half2 val) {\n                                                    ^\n/usr/local/cuda/include/crt/sm_90_rt.h(112): note #3326-D: function \"atomicAdd(float4 *, float4)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float4 atomicAdd(float4 *__address, float4 val) { }\n                                                   ^\n/usr/local/cuda/include/crt/sm_90_rt.h(109): note #3326-D: function \"atomicAdd(float2 *, float2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float2 atomicAdd(float2 *__address, float2 val) { }\n                                                   ^\n/usr/local/cuda/include/sm_60_atomic_functions.h(93): note #3326-D: function \"atomicAdd(double *, double)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) double atomicAdd(double *address, double val) { }\n                                                   ^\n/usr/local/cuda/include/sm_20_atomic_functions.h(88): note #3326-D: function \"atomicAdd(float *, float)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) float atomicAdd(float *address, float val) { }\n                                                  ^\n/usr/local/cuda/include/device_atomic_functions.h(169): note #3326-D: function \"atomicAdd(unsigned long long *, unsigned long long)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned long long int atomicAdd(unsigned long long int *address, unsigned long long int val) { }\n                                                                   ^\n/usr/local/cuda/include/device_atomic_functions.h(91): note #3326-D: function \"atomicAdd(unsigned int *, unsigned int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned int atomicAdd(unsigned int *address, unsigned int val) { }\n                                                         ^\n/usr/local/cuda/include/device_atomic_functions.h(89): note #3326-D: function \"atomicAdd(int *, int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) int atomicAdd(int *address, int val) { }\n                                                ^\n\n/tmp/q12_cuda_qzoy6d4e/q12_kernel.cu(68): error: no instance of overloaded function \"atomicAdd\" matches the argument list\n            argument types are: (int64_t *, int64_t)\n          atomicAdd(&low_counts[threadIdx.x], block_low[threadIdx.x]);\n          ^\n/usr/local/cuda/include/cuda_bf16.hpp(3824): note #3326-D: function \"atomicAdd(__nv_bfloat16 *, __nv_bfloat16)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat16 atomicAdd(__nv_bfloat16 *const address, const __nv_bfloat16 val)\n                                                          ^\n/usr/local/cuda/include/cuda_bf16.hpp(3802): note #3326-D: function \"atomicAdd(__nv_bfloat162 *, __nv_bfloat162)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat162 atomicAdd(__nv_bfloat162 *const address, const __nv_bfloat162 val)\n                                                           ^\n/usr/local/cuda/include/cuda_fp16.hpp(3447): note #3326-D: function \"atomicAdd(__half *, __half)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half atomicAdd(__half *const address, const __half val) {\n                                                   ^\n/usr/local/cuda/include/cuda_fp16.hpp(3426): note #3326-D: function \"atomicAdd(__half2 *, __half2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half2 atomicAdd(__half2 *const address, const __half2 val) {\n                                                    ^\n/usr/local/cuda/include/crt/sm_90_rt.h(112): note #3326-D: function \"atomicAdd(float4 *, float4)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float4 atomicAdd(float4 *__address, float4 val) { }\n                                                   ^\n/usr/local/cuda/include/crt/sm_90_rt.h(109): note #3326-D: function \"atomicAdd(float2 *, float2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float2 atomicAdd(float2 *__address, float2 val) { }\n                                                   ^\n/usr/local/cuda/include/sm_60_atomic_functions.h(93): note #3326-D: function \"atomicAdd(double *, double)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) double atomicAdd(double *address, double val) { }\n                                                   ^\n/usr/local/cuda/include/sm_20_atomic_functions.h(88): note #3326-D: function \"atomicAdd(float *, float)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) float atomicAdd(float *address, float val) { }\n                                                  ^\n/usr/local/cuda/include/device_atomic_functions.h(169): note #3326-D: function \"atomicAdd(unsigned long long *, unsigned long long)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned long long int atomicAdd(unsigned long long int *address, unsigned long long int val) { }\n                                                                   ^\n/usr/local/cuda/include/device_atomic_functions.h(91): note #3326-D: function \"atomicAdd(unsigned int *, unsigned int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned int atomicAdd(unsigned int *address, unsigned int val) { }\n                                                         ^\n/usr/local/cuda/include/device_atomic_functions.h(89): note #3326-D: function \"atomicAdd(int *, int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) int atomicAdd(int *address, int val) { }\n                                                ^\n\n4 errors detected in the compilation of \"/tmp/q12_cuda_qzoy6d4e/q12_kernel.cu\".\nninja: build stopped: subcommand failed.\n\n"
+        },
+        {
+          "round": 2,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 20396,
+            "output_tokens": 3183,
+            "total_tokens": 23579
+          },
+          "timing": {
+            "baseline_eager_ms": 98.891,
+            "baseline_eager_spread_ms": 62.415,
+            "baseline_compile_ms": 99.832,
+            "baseline_compile_spread_ms": 0.94,
+            "candidate_ms": 86.74,
+            "candidate_spread_ms": 1.977,
+            "speedup_vs_eager": 1.14,
+            "speedup_vs_compile": 1.151,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_02.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 2,
+        "total_input_tokens": 28833,
+        "total_output_tokens": 7967,
+        "total_tokens": 36800,
+        "last_round": {
+          "round": 2,
+          "status": "pass",
+          "input_tokens": 20396,
+          "output_tokens": 3183,
+          "total_tokens": 23579
+        },
+        "max_speedup": {
+          "value": 1.151,
+          "round": 2
+        },
+        "best_correct_ms": {
+          "value": 86.74,
+          "round": 2,
+          "speedup_vs_compile": 1.151
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:14:30",
+        "finished_at": "2026-05-24 11:16:24",
+        "elapsed_seconds": 114.727
+      }
+    },
+    "q13": {
+      "query": "q13",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/core/q13.py",
+      "baseline": {
+        "baseline_eager_ms": 61.622,
+        "baseline_eager_spread_ms": 0.697,
+        "baseline_compile_ms": 61.66,
+        "baseline_compile_spread_ms": 1.085,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 7948,
+            "output_tokens": 3331,
+            "total_tokens": 11279
+          },
+          "timing": {
+            "baseline_eager_ms": 61.622,
+            "baseline_eager_spread_ms": 0.697,
+            "baseline_compile_ms": 61.66,
+            "baseline_compile_spread_ms": 1.085,
+            "candidate_ms": 58.436,
+            "candidate_spread_ms": 0.872,
+            "speedup_vs_eager": 1.055,
+            "speedup_vs_compile": 1.055,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 7948,
+        "total_output_tokens": 3331,
+        "total_tokens": 11279,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 7948,
+          "output_tokens": 3331,
+          "total_tokens": 11279
+        },
+        "max_speedup": {
+          "value": 1.055,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 58.436,
+          "round": 1,
+          "speedup_vs_compile": 1.055
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:16:45",
+        "finished_at": "2026-05-24 11:17:57",
+        "elapsed_seconds": 72.011
+      }
+    },
+    "q14": {
+      "query": "q14",
+      "passed": false,
+      "correct": false,
+      "output_source": "latest",
+      "output_round": 1,
+      "final_status": "fail",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/core/q14.py",
+      "baseline": {
+        "baseline_eager_ms": 87.082,
+        "baseline_eager_spread_ms": 0.256,
+        "baseline_compile_ms": 87.85,
+        "baseline_compile_spread_ms": 6.445,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "fail",
+          "correctness": "error_run_candidate",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 7865,
+            "output_tokens": 4057,
+            "total_tokens": 11922
+          },
+          "timing": null,
+          "message": "expected scalar type Byte but found Bool",
+          "py_file": "round_01.py",
+          "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan__sw5r6fd/q14.py\", line 254, in run_query\n    res = _query_core(\n        l_extendedprice_t,\n    ...<4 lines>...\n        shipdate_hi_days,\n    )\n  File \"/tmp/dkb_kernel_plan__sw5r6fd/q14.py\", line 203, in _query_core\n    return _launch_promo(\n        l_extendedprice,\n    ...<4 lines>...\n        shipdate_hi_days,\n    )\n  File \"/tmp/dkb_kernel_plan__sw5r6fd/q14.py\", line 177, in _launch_promo\n    ratio = _EXT.promo_launcher(\n        l_extendedprice,\n    ...<4 lines>...\n        shipdate_hi_days,\n    )\nRuntimeError: expected scalar type Byte but found Bool\n"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 7865,
+        "total_output_tokens": 4057,
+        "total_tokens": 11922,
+        "last_round": {
+          "round": 1,
+          "status": "fail",
+          "input_tokens": 7865,
+          "output_tokens": 4057,
+          "total_tokens": 11922
+        },
+        "max_speedup": {
+          "value": null,
+          "round": null
+        },
+        "best_correct_ms": {
+          "value": null,
+          "round": null,
+          "speedup_vs_compile": null
+        }
+      },
+      "incomplete": true
+    },
+    "q15": {
+      "query": "q15",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/core/q15.py",
+      "baseline": {
+        "baseline_eager_ms": 13.262,
+        "baseline_eager_spread_ms": 0.146,
+        "baseline_compile_ms": 12.966,
+        "baseline_compile_spread_ms": 0.297,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 8460,
+            "output_tokens": 6063,
+            "total_tokens": 14523
+          },
+          "timing": {
+            "baseline_eager_ms": 13.262,
+            "baseline_eager_spread_ms": 0.146,
+            "baseline_compile_ms": 12.966,
+            "baseline_compile_spread_ms": 0.297,
+            "candidate_ms": 10.123,
+            "candidate_spread_ms": 1.624,
+            "speedup_vs_eager": 1.31,
+            "speedup_vs_compile": 1.281,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 8460,
+        "total_output_tokens": 6063,
+        "total_tokens": 14523,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 8460,
+          "output_tokens": 6063,
+          "total_tokens": 14523
+        },
+        "max_speedup": {
+          "value": 1.281,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 10.123,
+          "round": 1,
+          "speedup_vs_compile": 1.281
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:20:55",
+        "finished_at": "2026-05-24 11:22:21",
+        "elapsed_seconds": 85.963
+      }
+    },
+    "q16": {
+      "query": "q16",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 2,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/core/q16.py",
+      "baseline": {
+        "baseline_eager_ms": 55.871,
+        "baseline_eager_spread_ms": 1.079,
+        "baseline_compile_ms": 56.0,
+        "baseline_compile_spread_ms": 2.783,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "fail",
+          "correctness": "error_load_candidate",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 8428,
+            "output_tokens": 4348,
+            "total_tokens": 12776
+          },
+          "timing": null,
+          "message": "Error building extension 'tpch_q16_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF q16_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=tpch_q16_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/tpch_q16_cuda_uhqm1_pl/q16_kernels.cu -o q16_kernels.cuda.o \nFAILED: [code=2] q16_kernels.cuda.o \n/usr/local/cuda/bin/nvcc -MD -MF q16_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=tpch_q16_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/tpch_q16_cuda_uhqm1_pl/q16_kernels.cu -o q16_kernels.cuda.o \n/tmp/tpch_q16_cuda_uhqm1_pl/q16_kernels.cu(36): error: no instance of overloaded function \"atomicAdd\" matches the argument list\n            argument types are: (int64_t *, int)\n          atomicAdd(&out[group[idx]], 1);\n          ^\n/usr/local/cuda/include/cuda_bf16.hpp(3824): note #3326-D: function \"atomicAdd(__nv_bfloat16 *, __nv_bfloat16)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat16 atomicAdd(__nv_bfloat16 *const address, const __nv_bfloat16 val)\n                                                          ^\n/usr/local/cuda/include/cuda_bf16.hpp(3802): note #3326-D: function \"atomicAdd(__nv_bfloat162 *, __nv_bfloat162)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat162 atomicAdd(__nv_bfloat162 *const address, const __nv_bfloat162 val)\n                                                           ^\n/usr/local/cuda/include/cuda_fp16.hpp(3447): note #3326-D: function \"atomicAdd(__half *, __half)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half atomicAdd(__half *const address, const __half val) {\n                                                   ^\n/usr/local/cuda/include/cuda_fp16.hpp(3426): note #3326-D: function \"atomicAdd(__half2 *, __half2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half2 atomicAdd(__half2 *const address, const __half2 val) {\n                                                    ^\n/usr/local/cuda/include/crt/sm_90_rt.h(112): note #3326-D: function \"atomicAdd(float4 *, float4)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float4 atomicAdd(float4 *__address, float4 val) { }\n                                                   ^\n/usr/local/cuda/include/crt/sm_90_rt.h(109): note #3326-D: function \"atomicAdd(float2 *, float2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float2 atomicAdd(float2 *__address, float2 val) { }\n                                                   ^\n/usr/local/cuda/include/sm_60_atomic_functions.h(93): note #3326-D: function \"atomicAdd(double *, double)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) double atomicAdd(double *address, double val) { }\n                                                   ^\n/usr/local/cuda/include/sm_20_atomic_functions.h(88): note #3326-D: function \"atomicAdd(float *, float)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) float atomicAdd(float *address, float val) { }\n                                                  ^\n/usr/local/cuda/include/device_atomic_functions.h(169): note #3326-D: function \"atomicAdd(unsigned long long *, unsigned long long)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned long long int atomicAdd(unsigned long long int *address, unsigned long long int val) { }\n                                                                   ^\n/usr/local/cuda/include/device_atomic_functions.h(91): note #3326-D: function \"atomicAdd(unsigned int *, unsigned int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned int atomicAdd(unsigned int *address, unsigned int val) { }\n                                                         ^\n/usr/local/cuda/include/device_atomic_functions.h(89): note #3326-D: function \"atomicAdd(int *, int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) int atomicAdd(int *address, int val) { }\n                                                ^\n\n1 error detected in the compilation of \"/tmp/tpch_q16_cuda_uhqm1_pl/q16_kernels.cu\".\nninja: build stopped: subcommand failed.\n",
+          "py_file": "round_01.py",
+          "traceback": "Traceback (most recent call last):\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2782, in _run_ninja_build\n    subprocess.run(\n    ~~~~~~~~~~~~~~^\n        command,\n        ^^^^^^^^\n    ...<4 lines>...\n        check=True,\n        ^^^^^^^^^^^\n        env=env)\n        ^^^^^^^^\n  File \"/u/gok/miniconda3/lib/python3.13/subprocess.py\", line 577, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['ninja', '-v']' returned non-zero exit status 2.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 690, in benchmark_candidate\n    candidate_mod = load_module_from_source(candidate_source, filename=f\"{query}.py\")\n  File \"/u/gok/code/DataKernelBench/kernel_plans/utils.py\", line 429, in load_module_from_source\n    spec.loader.exec_module(mod)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 1023, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/dkb_kernel_plan_eelxo_h7/q16.py\", line 129, in <module>\n    _EXT = _load_cuda()\n  File \"/tmp/dkb_kernel_plan_eelxo_h7/q16.py\", line 119, in _load_cuda\n    return load(\n        name=\"tpch_q16_cuda_ext\",\n    ...<4 lines>...\n        build_directory=build_dir,\n    )\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 1818, in load\n    return _jit_compile(\n        name,\n    ...<11 lines>...\n        is_standalone,\n        keep_intermediates=keep_intermediates)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2271, in _jit_compile\n    _write_ninja_file_and_build_library(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        name=name,\n        ^^^^^^^^^^\n    ...<9 lines>...\n        with_sycl=with_sycl,\n        ^^^^^^^^^^^^^^^^^^^^\n        is_standalone=is_standalone)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2432, in _write_ninja_file_and_build_library\n    _run_ninja_build(\n    ~~~~~~~~~~~~~~~~^\n        build_directory,\n        ^^^^^^^^^^^^^^^^\n        verbose,\n        ^^^^^^^^\n        error_prefix=f\"Error building extension '{name}'\")\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2799, in _run_ninja_build\n    raise RuntimeError(message) from e\nRuntimeError: Error building extension 'tpch_q16_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF q16_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=tpch_q16_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/tpch_q16_cuda_uhqm1_pl/q16_kernels.cu -o q16_kernels.cuda.o \nFAILED: [code=2] q16_kernels.cuda.o \n/usr/local/cuda/bin/nvcc -MD -MF q16_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=tpch_q16_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/tpch_q16_cuda_uhqm1_pl/q16_kernels.cu -o q16_kernels.cuda.o \n/tmp/tpch_q16_cuda_uhqm1_pl/q16_kernels.cu(36): error: no instance of overloaded function \"atomicAdd\" matches the argument list\n            argument types are: (int64_t *, int)\n          atomicAdd(&out[group[idx]], 1);\n          ^\n/usr/local/cuda/include/cuda_bf16.hpp(3824): note #3326-D: function \"atomicAdd(__nv_bfloat16 *, __nv_bfloat16)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat16 atomicAdd(__nv_bfloat16 *const address, const __nv_bfloat16 val)\n                                                          ^\n/usr/local/cuda/include/cuda_bf16.hpp(3802): note #3326-D: function \"atomicAdd(__nv_bfloat162 *, __nv_bfloat162)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat162 atomicAdd(__nv_bfloat162 *const address, const __nv_bfloat162 val)\n                                                           ^\n/usr/local/cuda/include/cuda_fp16.hpp(3447): note #3326-D: function \"atomicAdd(__half *, __half)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half atomicAdd(__half *const address, const __half val) {\n                                                   ^\n/usr/local/cuda/include/cuda_fp16.hpp(3426): note #3326-D: function \"atomicAdd(__half2 *, __half2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half2 atomicAdd(__half2 *const address, const __half2 val) {\n                                                    ^\n/usr/local/cuda/include/crt/sm_90_rt.h(112): note #3326-D: function \"atomicAdd(float4 *, float4)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float4 atomicAdd(float4 *__address, float4 val) { }\n                                                   ^\n/usr/local/cuda/include/crt/sm_90_rt.h(109): note #3326-D: function \"atomicAdd(float2 *, float2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float2 atomicAdd(float2 *__address, float2 val) { }\n                                                   ^\n/usr/local/cuda/include/sm_60_atomic_functions.h(93): note #3326-D: function \"atomicAdd(double *, double)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) double atomicAdd(double *address, double val) { }\n                                                   ^\n/usr/local/cuda/include/sm_20_atomic_functions.h(88): note #3326-D: function \"atomicAdd(float *, float)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) float atomicAdd(float *address, float val) { }\n                                                  ^\n/usr/local/cuda/include/device_atomic_functions.h(169): note #3326-D: function \"atomicAdd(unsigned long long *, unsigned long long)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned long long int atomicAdd(unsigned long long int *address, unsigned long long int val) { }\n                                                                   ^\n/usr/local/cuda/include/device_atomic_functions.h(91): note #3326-D: function \"atomicAdd(unsigned int *, unsigned int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned int atomicAdd(unsigned int *address, unsigned int val) { }\n                                                         ^\n/usr/local/cuda/include/device_atomic_functions.h(89): note #3326-D: function \"atomicAdd(int *, int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) int atomicAdd(int *address, int val) { }\n                                                ^\n\n1 error detected in the compilation of \"/tmp/tpch_q16_cuda_uhqm1_pl/q16_kernels.cu\".\nninja: build stopped: subcommand failed.\n\n"
+        },
+        {
+          "round": 2,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 14440,
+            "output_tokens": 2734,
+            "total_tokens": 17174
+          },
+          "timing": {
+            "baseline_eager_ms": 55.871,
+            "baseline_eager_spread_ms": 1.079,
+            "baseline_compile_ms": 56.0,
+            "baseline_compile_spread_ms": 2.783,
+            "candidate_ms": 41.173,
+            "candidate_spread_ms": 3.351,
+            "speedup_vs_eager": 1.357,
+            "speedup_vs_compile": 1.36,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_02.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 2,
+        "total_input_tokens": 22868,
+        "total_output_tokens": 7082,
+        "total_tokens": 29950,
+        "last_round": {
+          "round": 2,
+          "status": "pass",
+          "input_tokens": 14440,
+          "output_tokens": 2734,
+          "total_tokens": 17174
+        },
+        "max_speedup": {
+          "value": 1.36,
+          "round": 2
+        },
+        "best_correct_ms": {
+          "value": 41.173,
+          "round": 2,
+          "speedup_vs_compile": 1.36
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:22:41",
+        "finished_at": "2026-05-24 11:24:32",
+        "elapsed_seconds": 111.402
+      }
+    },
+    "q17": {
+      "query": "q17",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/core/q17.py",
+      "baseline": {
+        "baseline_eager_ms": 9.847,
+        "baseline_eager_spread_ms": 1.54,
+        "baseline_compile_ms": 8.759,
+        "baseline_compile_spread_ms": 2.837,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 7986,
+            "output_tokens": 4626,
+            "total_tokens": 12612
+          },
+          "timing": {
+            "baseline_eager_ms": 9.847,
+            "baseline_eager_spread_ms": 1.54,
+            "baseline_compile_ms": 8.759,
+            "baseline_compile_spread_ms": 2.837,
+            "candidate_ms": 6.524,
+            "candidate_spread_ms": 0.665,
+            "speedup_vs_eager": 1.509,
+            "speedup_vs_compile": 1.343,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 7986,
+        "total_output_tokens": 4626,
+        "total_tokens": 12612,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 7986,
+          "output_tokens": 4626,
+          "total_tokens": 12612
+        },
+        "max_speedup": {
+          "value": 1.343,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 6.524,
+          "round": 1,
+          "speedup_vs_compile": 1.343
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:24:49",
+        "finished_at": "2026-05-24 11:26:07",
+        "elapsed_seconds": 77.816
+      }
+    },
+    "q18": {
+      "query": "q18",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 2,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/core/q18.py",
+      "baseline": {
+        "baseline_eager_ms": 20.921,
+        "baseline_eager_spread_ms": 0.1,
+        "baseline_compile_ms": 21.181,
+        "baseline_compile_spread_ms": 0.072,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "fail",
+          "correctness": "mismatch_rows",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 8075,
+            "output_tokens": 3726,
+            "total_tokens": 11801
+          },
+          "timing": null,
+          "message": "table: 100 rows x 6 columns: ['c_name', 'c_custkey', 'o_orderkey', 'o_orderdate', 'o_totalprice', 'sum(l_quantity)']\nrow count differs: baseline=100 candidate=0",
+          "py_file": "round_01.py"
+        },
+        {
+          "round": 2,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 10081,
+            "output_tokens": 2880,
+            "total_tokens": 12961
+          },
+          "timing": {
+            "baseline_eager_ms": 20.921,
+            "baseline_eager_spread_ms": 0.1,
+            "baseline_compile_ms": 21.181,
+            "baseline_compile_spread_ms": 0.072,
+            "candidate_ms": 19.725,
+            "candidate_spread_ms": 1.764,
+            "speedup_vs_eager": 1.061,
+            "speedup_vs_compile": 1.074,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_02.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 2,
+        "total_input_tokens": 18156,
+        "total_output_tokens": 6606,
+        "total_tokens": 24762,
+        "last_round": {
+          "round": 2,
+          "status": "pass",
+          "input_tokens": 10081,
+          "output_tokens": 2880,
+          "total_tokens": 12961
+        },
+        "max_speedup": {
+          "value": 1.074,
+          "round": 2
+        },
+        "best_correct_ms": {
+          "value": 19.725,
+          "round": 2,
+          "speedup_vs_compile": 1.074
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:26:27",
+        "finished_at": "2026-05-24 11:28:06",
+        "elapsed_seconds": 99.21
+      }
+    },
+    "q19": {
+      "query": "q19",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/core/q19.py",
+      "baseline": {
+        "baseline_eager_ms": 69.059,
+        "baseline_eager_spread_ms": 1.959,
+        "baseline_compile_ms": 68.594,
+        "baseline_compile_spread_ms": 1.062,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 8816,
+            "output_tokens": 3964,
+            "total_tokens": 12780
+          },
+          "timing": {
+            "baseline_eager_ms": 69.059,
+            "baseline_eager_spread_ms": 1.959,
+            "baseline_compile_ms": 68.594,
+            "baseline_compile_spread_ms": 1.062,
+            "candidate_ms": 38.961,
+            "candidate_spread_ms": 43.982,
+            "speedup_vs_eager": 1.773,
+            "speedup_vs_compile": 1.761,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 8816,
+        "total_output_tokens": 3964,
+        "total_tokens": 12780,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 8816,
+          "output_tokens": 3964,
+          "total_tokens": 12780
+        },
+        "max_speedup": {
+          "value": 1.761,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 38.961,
+          "round": 1,
+          "speedup_vs_compile": 1.761
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:28:27",
+        "finished_at": "2026-05-24 11:29:43",
+        "elapsed_seconds": 76.134
+      }
+    },
+    "q20": {
+      "query": "q20",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 1,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/core/q20.py",
+      "baseline": {
+        "baseline_eager_ms": 60.342,
+        "baseline_eager_spread_ms": 0.378,
+        "baseline_compile_ms": 59.821,
+        "baseline_compile_spread_ms": 2.584,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 9020,
+            "output_tokens": 7254,
+            "total_tokens": 16274
+          },
+          "timing": {
+            "baseline_eager_ms": 60.342,
+            "baseline_eager_spread_ms": 0.378,
+            "baseline_compile_ms": 59.821,
+            "baseline_compile_spread_ms": 2.584,
+            "candidate_ms": 38.639,
+            "candidate_spread_ms": 2.638,
+            "speedup_vs_eager": 1.562,
+            "speedup_vs_compile": 1.548,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_01.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 1,
+        "total_input_tokens": 9020,
+        "total_output_tokens": 7254,
+        "total_tokens": 16274,
+        "last_round": {
+          "round": 1,
+          "status": "pass",
+          "input_tokens": 9020,
+          "output_tokens": 7254,
+          "total_tokens": 16274
+        },
+        "max_speedup": {
+          "value": 1.548,
+          "round": 1
+        },
+        "best_correct_ms": {
+          "value": 38.639,
+          "round": 1,
+          "speedup_vs_compile": 1.548
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:30:07",
+        "finished_at": "2026-05-24 11:31:50",
+        "elapsed_seconds": 102.868
+      }
+    },
+    "q21": {
+      "query": "q21",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 3,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/core/q21.py",
+      "baseline": {
+        "baseline_eager_ms": 127.969,
+        "baseline_eager_spread_ms": 67.37,
+        "baseline_compile_ms": 129.895,
+        "baseline_compile_spread_ms": 2.166,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "fail",
+          "correctness": "error_load_candidate",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 8929,
+            "output_tokens": 5962,
+            "total_tokens": 14891
+          },
+          "timing": null,
+          "message": "Error building extension 'q21_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF q21_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q21_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q21_cuda_0e8tu1c6/q21_kernels.cu -o q21_kernels.cuda.o \nFAILED: [code=2] q21_kernels.cuda.o \n/usr/local/cuda/bin/nvcc -MD -MF q21_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q21_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q21_cuda_0e8tu1c6/q21_kernels.cu -o q21_kernels.cuda.o \n/tmp/q21_cuda_0e8tu1c6/q21_kernels.cu(107): error: argument of type \"int64_t *\" (aka \"signed long *\") is incompatible with parameter of type \"const long long *\"\n          l1_orderkey.data_ptr<int64_t>(),\n          ^\n\n/tmp/q21_cuda_0e8tu1c6/q21_kernels.cu(109): error: argument of type \"int64_t *\" (aka \"signed long *\") is incompatible with parameter of type \"const long long *\"\n          supp_ids.data_ptr<int64_t>(),\n          ^\n\n/tmp/q21_cuda_0e8tu1c6/q21_kernels.cu(110): error: argument of type \"int64_t *\" (aka \"signed long *\") is incompatible with parameter of type \"const long long *\"\n          lo_orderkeys.data_ptr<int64_t>(),\n          ^\n\n/tmp/q21_cuda_0e8tu1c6/q21_kernels.cu(111): error: argument of type \"int64_t *\" (aka \"signed long *\") is incompatible with parameter of type \"const long long *\"\n          lo_distinct_supp.data_ptr<int64_t>(),\n          ^\n\n/tmp/q21_cuda_0e8tu1c6/q21_kernels.cu(112): error: argument of type \"int64_t *\" (aka \"signed long *\") is incompatible with parameter of type \"const long long *\"\n          lo_late_distinct_supp.data_ptr<int64_t>(),\n          ^\n\n5 errors detected in the compilation of \"/tmp/q21_cuda_0e8tu1c6/q21_kernels.cu\".\nninja: build stopped: subcommand failed.\n",
+          "py_file": "round_01.py",
+          "traceback": "Traceback (most recent call last):\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2782, in _run_ninja_build\n    subprocess.run(\n    ~~~~~~~~~~~~~~^\n        command,\n        ^^^^^^^^\n    ...<4 lines>...\n        check=True,\n        ^^^^^^^^^^^\n        env=env)\n        ^^^^^^^^\n  File \"/u/gok/miniconda3/lib/python3.13/subprocess.py\", line 577, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['ninja', '-v']' returned non-zero exit status 2.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 690, in benchmark_candidate\n    candidate_mod = load_module_from_source(candidate_source, filename=f\"{query}.py\")\n  File \"/u/gok/code/DataKernelBench/kernel_plans/utils.py\", line 429, in load_module_from_source\n    spec.loader.exec_module(mod)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 1023, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/dkb_kernel_plan_fbpb5sba/q21.py\", line 162, in <module>\n    _EXT = _load_cuda()\n  File \"/tmp/dkb_kernel_plan_fbpb5sba/q21.py\", line 152, in _load_cuda\n    return load(\n        name=\"q21_cuda_ext\",\n    ...<4 lines>...\n        build_directory=build_dir,\n    )\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 1818, in load\n    return _jit_compile(\n        name,\n    ...<11 lines>...\n        is_standalone,\n        keep_intermediates=keep_intermediates)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2271, in _jit_compile\n    _write_ninja_file_and_build_library(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        name=name,\n        ^^^^^^^^^^\n    ...<9 lines>...\n        with_sycl=with_sycl,\n        ^^^^^^^^^^^^^^^^^^^^\n        is_standalone=is_standalone)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2432, in _write_ninja_file_and_build_library\n    _run_ninja_build(\n    ~~~~~~~~~~~~~~~~^\n        build_directory,\n        ^^^^^^^^^^^^^^^^\n        verbose,\n        ^^^^^^^^\n        error_prefix=f\"Error building extension '{name}'\")\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2799, in _run_ninja_build\n    raise RuntimeError(message) from e\nRuntimeError: Error building extension 'q21_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF q21_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q21_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q21_cuda_0e8tu1c6/q21_kernels.cu -o q21_kernels.cuda.o \nFAILED: [code=2] q21_kernels.cuda.o \n/usr/local/cuda/bin/nvcc -MD -MF q21_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q21_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q21_cuda_0e8tu1c6/q21_kernels.cu -o q21_kernels.cuda.o \n/tmp/q21_cuda_0e8tu1c6/q21_kernels.cu(107): error: argument of type \"int64_t *\" (aka \"signed long *\") is incompatible with parameter of type \"const long long *\"\n          l1_orderkey.data_ptr<int64_t>(),\n          ^\n\n/tmp/q21_cuda_0e8tu1c6/q21_kernels.cu(109): error: argument of type \"int64_t *\" (aka \"signed long *\") is incompatible with parameter of type \"const long long *\"\n          supp_ids.data_ptr<int64_t>(),\n          ^\n\n/tmp/q21_cuda_0e8tu1c6/q21_kernels.cu(110): error: argument of type \"int64_t *\" (aka \"signed long *\") is incompatible with parameter of type \"const long long *\"\n          lo_orderkeys.data_ptr<int64_t>(),\n          ^\n\n/tmp/q21_cuda_0e8tu1c6/q21_kernels.cu(111): error: argument of type \"int64_t *\" (aka \"signed long *\") is incompatible with parameter of type \"const long long *\"\n          lo_distinct_supp.data_ptr<int64_t>(),\n          ^\n\n/tmp/q21_cuda_0e8tu1c6/q21_kernels.cu(112): error: argument of type \"int64_t *\" (aka \"signed long *\") is incompatible with parameter of type \"const long long *\"\n          lo_late_distinct_supp.data_ptr<int64_t>(),\n          ^\n\n5 errors detected in the compilation of \"/tmp/q21_cuda_0e8tu1c6/q21_kernels.cu\".\nninja: build stopped: subcommand failed.\n\n"
+        },
+        {
+          "round": 2,
+          "status": "fail",
+          "correctness": "error_run_candidate",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 14750,
+            "output_tokens": 3808,
+            "total_tokens": 18558
+          },
+          "timing": null,
+          "message": "expected scalar type Byte but found Bool",
+          "py_file": "round_02.py",
+          "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_llqatjt1/q21.py\", line 286, in run_query\n    supp_idx_t, counts_t = _query_core(\n                           ~~~~~~~~~~~^\n        l1_orderkey_t,\n        ^^^^^^^^^^^^^^\n    ...<6 lines>...\n        num_suppliers,\n        ^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan_llqatjt1/q21.py\", line 205, in _query_core\n    counts = _launch_q21_core(\n        l1_orderkey,\n    ...<5 lines>...\n        num_suppliers,\n    )\n  File \"/tmp/dkb_kernel_plan_llqatjt1/q21.py\", line 175, in _launch_q21_core\n    _EXT.q21_launcher(\n    ~~~~~~~~~~~~~~~~~^\n        l1_orderkey,\n        ^^^^^^^^^^^^\n    ...<5 lines>...\n        counts,\n        ^^^^^^^\n    )\n    ^\nRuntimeError: expected scalar type Byte but found Bool\n"
+        },
+        {
+          "round": 3,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 18402,
+            "output_tokens": 3766,
+            "total_tokens": 22168
+          },
+          "timing": {
+            "baseline_eager_ms": 127.969,
+            "baseline_eager_spread_ms": 67.37,
+            "baseline_compile_ms": 129.895,
+            "baseline_compile_spread_ms": 2.166,
+            "candidate_ms": 123.107,
+            "candidate_spread_ms": 69.623,
+            "speedup_vs_eager": 1.039,
+            "speedup_vs_compile": 1.055,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_03.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 3,
+        "total_input_tokens": 42081,
+        "total_output_tokens": 13536,
+        "total_tokens": 55617,
+        "last_round": {
+          "round": 3,
+          "status": "pass",
+          "input_tokens": 18402,
+          "output_tokens": 3766,
+          "total_tokens": 22168
+        },
+        "max_speedup": {
+          "value": 1.055,
+          "round": 3
+        },
+        "best_correct_ms": {
+          "value": 123.107,
+          "round": 3,
+          "speedup_vs_compile": 1.055
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:32:08",
+        "finished_at": "2026-05-24 11:35:17",
+        "elapsed_seconds": 188.965
+      }
+    },
+    "q22": {
+      "query": "q22",
+      "passed": true,
+      "correct": true,
+      "output_source": "best_correct",
+      "output_round": 3,
+      "final_status": "pass",
+      "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/core/q22.py",
+      "baseline": {
+        "baseline_eager_ms": 20.644,
+        "baseline_eager_spread_ms": 0.244,
+        "baseline_compile_ms": 22.816,
+        "baseline_compile_spread_ms": 9.138,
+        "baseline_timing_source": "results"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "status": "fail",
+          "correctness": "error_load_candidate",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 8466,
+            "output_tokens": 7177,
+            "total_tokens": 15643
+          },
+          "timing": null,
+          "message": "Error building extension 'q22_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q22_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q22_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q22_cuda_pfv5skbu/_q22_kernels.cu -o _q22_kernels.cuda.o \nFAILED: [code=2] _q22_kernels.cuda.o \n/usr/local/cuda/bin/nvcc -MD -MF _q22_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q22_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q22_cuda_pfv5skbu/_q22_kernels.cu -o _q22_kernels.cuda.o \n/tmp/q22_cuda_pfv5skbu/_q22_kernels.cu(46): error: no instance of overloaded function \"atomicAdd\" matches the argument list\n            argument types are: (int64_t *__restrict__, unsigned long long)\n          atomicAdd(out_cnt, (unsigned long long)s_cnt[0]);\n          ^\n/usr/local/cuda/include/cuda_bf16.hpp(3824): note #3326-D: function \"atomicAdd(__nv_bfloat16 *, __nv_bfloat16)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat16 atomicAdd(__nv_bfloat16 *const address, const __nv_bfloat16 val)\n                                                          ^\n/usr/local/cuda/include/cuda_bf16.hpp(3802): note #3326-D: function \"atomicAdd(__nv_bfloat162 *, __nv_bfloat162)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat162 atomicAdd(__nv_bfloat162 *const address, const __nv_bfloat162 val)\n                                                           ^\n/usr/local/cuda/include/cuda_fp16.hpp(3447): note #3326-D: function \"atomicAdd(__half *, __half)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half atomicAdd(__half *const address, const __half val) {\n                                                   ^\n/usr/local/cuda/include/cuda_fp16.hpp(3426): note #3326-D: function \"atomicAdd(__half2 *, __half2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half2 atomicAdd(__half2 *const address, const __half2 val) {\n                                                    ^\n/usr/local/cuda/include/crt/sm_90_rt.h(112): note #3326-D: function \"atomicAdd(float4 *, float4)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float4 atomicAdd(float4 *__address, float4 val) { }\n                                                   ^\n/usr/local/cuda/include/crt/sm_90_rt.h(109): note #3326-D: function \"atomicAdd(float2 *, float2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float2 atomicAdd(float2 *__address, float2 val) { }\n                                                   ^\n/usr/local/cuda/include/sm_60_atomic_functions.h(93): note #3326-D: function \"atomicAdd(double *, double)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) double atomicAdd(double *address, double val) { }\n                                                   ^\n/usr/local/cuda/include/sm_20_atomic_functions.h(88): note #3326-D: function \"atomicAdd(float *, float)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) float atomicAdd(float *address, float val) { }\n                                                  ^\n/usr/local/cuda/include/device_atomic_functions.h(169): note #3326-D: function \"atomicAdd(unsigned long long *, unsigned long long)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned long long int atomicAdd(unsigned long long int *address, unsigned long long int val) { }\n                                                                   ^\n/usr/local/cuda/include/device_atomic_functions.h(91): note #3326-D: function \"atomicAdd(unsigned int *, unsigned int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned int atomicAdd(unsigned int *address, unsigned int val) { }\n                                                         ^\n/usr/local/cuda/include/device_atomic_functions.h(89): note #3326-D: function \"atomicAdd(int *, int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) int atomicAdd(int *address, int val) { }\n                                                ^\n\n/tmp/q22_cuda_pfv5skbu/_q22_kernels.cu(101): error: function \"agg_kernel\" has already been defined (previous definition at line 72)\n            void agg_kernel(\n                 ^\n\n/tmp/q22_cuda_pfv5skbu/_q22_kernels.cu(128): error: no instance of overloaded function \"atomicAdd\" matches the argument list\n            argument types are: (int64_t *, long long)\n      atomicAdd(&out_cnt[code], 1LL);\n      ^\n/usr/local/cuda/include/cuda_bf16.hpp(3824): note #3326-D: function \"atomicAdd(__nv_bfloat16 *, __nv_bfloat16)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat16 atomicAdd(__nv_bfloat16 *const address, const __nv_bfloat16 val)\n                                                          ^\n/usr/local/cuda/include/cuda_bf16.hpp(3802): note #3326-D: function \"atomicAdd(__nv_bfloat162 *, __nv_bfloat162)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat162 atomicAdd(__nv_bfloat162 *const address, const __nv_bfloat162 val)\n                                                           ^\n/usr/local/cuda/include/cuda_fp16.hpp(3447): note #3326-D: function \"atomicAdd(__half *, __half)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half atomicAdd(__half *const address, const __half val) {\n                                                   ^\n/usr/local/cuda/include/cuda_fp16.hpp(3426): note #3326-D: function \"atomicAdd(__half2 *, __half2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half2 atomicAdd(__half2 *const address, const __half2 val) {\n                                                    ^\n/usr/local/cuda/include/crt/sm_90_rt.h(112): note #3326-D: function \"atomicAdd(float4 *, float4)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float4 atomicAdd(float4 *__address, float4 val) { }\n                                                   ^\n/usr/local/cuda/include/crt/sm_90_rt.h(109): note #3326-D: function \"atomicAdd(float2 *, float2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float2 atomicAdd(float2 *__address, float2 val) { }\n                                                   ^\n/usr/local/cuda/include/sm_60_atomic_functions.h(93): note #3326-D: function \"atomicAdd(double *, double)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) double atomicAdd(double *address, double val) { }\n                                                   ^\n/usr/local/cuda/include/sm_20_atomic_functions.h(88): note #3326-D: function \"atomicAdd(float *, float)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) float atomicAdd(float *address, float val) { }\n                                                  ^\n/usr/local/cuda/include/device_atomic_functions.h(169): note #3326-D: function \"atomicAdd(unsigned long long *, unsigned long long)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned long long int atomicAdd(unsigned long long int *address, unsigned long long int val) { }\n                                                                   ^\n/usr/local/cuda/include/device_atomic_functions.h(91): note #3326-D: function \"atomicAdd(unsigned int *, unsigned int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned int atomicAdd(unsigned int *address, unsigned int val) { }\n                                                         ^\n/usr/local/cuda/include/device_atomic_functions.h(89): note #3326-D: function \"atomicAdd(int *, int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) int atomicAdd(int *address, int val) { }\n                                                ^\n\n3 errors detected in the compilation of \"/tmp/q22_cuda_pfv5skbu/_q22_kernels.cu\".\nninja: build stopped: subcommand failed.\n",
+          "py_file": "round_01.py",
+          "traceback": "Traceback (most recent call last):\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2782, in _run_ninja_build\n    subprocess.run(\n    ~~~~~~~~~~~~~~^\n        command,\n        ^^^^^^^^\n    ...<4 lines>...\n        check=True,\n        ^^^^^^^^^^^\n        env=env)\n        ^^^^^^^^\n  File \"/u/gok/miniconda3/lib/python3.13/subprocess.py\", line 577, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['ninja', '-v']' returned non-zero exit status 2.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 690, in benchmark_candidate\n    candidate_mod = load_module_from_source(candidate_source, filename=f\"{query}.py\")\n  File \"/u/gok/code/DataKernelBench/kernel_plans/utils.py\", line 429, in load_module_from_source\n    spec.loader.exec_module(mod)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 1023, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/dkb_kernel_plan_cp_q022k/q22.py\", line 248, in <module>\n    _EXT = _load_cuda()\n  File \"/tmp/dkb_kernel_plan_cp_q022k/q22.py\", line 239, in _load_cuda\n    return load(\n        name=\"q22_cuda_ext\",\n    ...<4 lines>...\n        build_directory=build_dir,\n    )\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 1818, in load\n    return _jit_compile(\n        name,\n    ...<11 lines>...\n        is_standalone,\n        keep_intermediates=keep_intermediates)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2271, in _jit_compile\n    _write_ninja_file_and_build_library(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        name=name,\n        ^^^^^^^^^^\n    ...<9 lines>...\n        with_sycl=with_sycl,\n        ^^^^^^^^^^^^^^^^^^^^\n        is_standalone=is_standalone)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2432, in _write_ninja_file_and_build_library\n    _run_ninja_build(\n    ~~~~~~~~~~~~~~~~^\n        build_directory,\n        ^^^^^^^^^^^^^^^^\n        verbose,\n        ^^^^^^^^\n        error_prefix=f\"Error building extension '{name}'\")\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/utils/cpp_extension.py\", line 2799, in _run_ninja_build\n    raise RuntimeError(message) from e\nRuntimeError: Error building extension 'q22_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q22_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q22_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q22_cuda_pfv5skbu/_q22_kernels.cu -o _q22_kernels.cuda.o \nFAILED: [code=2] _q22_kernels.cuda.o \n/usr/local/cuda/bin/nvcc -MD -MF _q22_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q22_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q22_cuda_pfv5skbu/_q22_kernels.cu -o _q22_kernels.cuda.o \n/tmp/q22_cuda_pfv5skbu/_q22_kernels.cu(46): error: no instance of overloaded function \"atomicAdd\" matches the argument list\n            argument types are: (int64_t *__restrict__, unsigned long long)\n          atomicAdd(out_cnt, (unsigned long long)s_cnt[0]);\n          ^\n/usr/local/cuda/include/cuda_bf16.hpp(3824): note #3326-D: function \"atomicAdd(__nv_bfloat16 *, __nv_bfloat16)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat16 atomicAdd(__nv_bfloat16 *const address, const __nv_bfloat16 val)\n                                                          ^\n/usr/local/cuda/include/cuda_bf16.hpp(3802): note #3326-D: function \"atomicAdd(__nv_bfloat162 *, __nv_bfloat162)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat162 atomicAdd(__nv_bfloat162 *const address, const __nv_bfloat162 val)\n                                                           ^\n/usr/local/cuda/include/cuda_fp16.hpp(3447): note #3326-D: function \"atomicAdd(__half *, __half)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half atomicAdd(__half *const address, const __half val) {\n                                                   ^\n/usr/local/cuda/include/cuda_fp16.hpp(3426): note #3326-D: function \"atomicAdd(__half2 *, __half2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half2 atomicAdd(__half2 *const address, const __half2 val) {\n                                                    ^\n/usr/local/cuda/include/crt/sm_90_rt.h(112): note #3326-D: function \"atomicAdd(float4 *, float4)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float4 atomicAdd(float4 *__address, float4 val) { }\n                                                   ^\n/usr/local/cuda/include/crt/sm_90_rt.h(109): note #3326-D: function \"atomicAdd(float2 *, float2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float2 atomicAdd(float2 *__address, float2 val) { }\n                                                   ^\n/usr/local/cuda/include/sm_60_atomic_functions.h(93): note #3326-D: function \"atomicAdd(double *, double)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) double atomicAdd(double *address, double val) { }\n                                                   ^\n/usr/local/cuda/include/sm_20_atomic_functions.h(88): note #3326-D: function \"atomicAdd(float *, float)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) float atomicAdd(float *address, float val) { }\n                                                  ^\n/usr/local/cuda/include/device_atomic_functions.h(169): note #3326-D: function \"atomicAdd(unsigned long long *, unsigned long long)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned long long int atomicAdd(unsigned long long int *address, unsigned long long int val) { }\n                                                                   ^\n/usr/local/cuda/include/device_atomic_functions.h(91): note #3326-D: function \"atomicAdd(unsigned int *, unsigned int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned int atomicAdd(unsigned int *address, unsigned int val) { }\n                                                         ^\n/usr/local/cuda/include/device_atomic_functions.h(89): note #3326-D: function \"atomicAdd(int *, int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) int atomicAdd(int *address, int val) { }\n                                                ^\n\n/tmp/q22_cuda_pfv5skbu/_q22_kernels.cu(101): error: function \"agg_kernel\" has already been defined (previous definition at line 72)\n            void agg_kernel(\n                 ^\n\n/tmp/q22_cuda_pfv5skbu/_q22_kernels.cu(128): error: no instance of overloaded function \"atomicAdd\" matches the argument list\n            argument types are: (int64_t *, long long)\n      atomicAdd(&out_cnt[code], 1LL);\n      ^\n/usr/local/cuda/include/cuda_bf16.hpp(3824): note #3326-D: function \"atomicAdd(__nv_bfloat16 *, __nv_bfloat16)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat16 atomicAdd(__nv_bfloat16 *const address, const __nv_bfloat16 val)\n                                                          ^\n/usr/local/cuda/include/cuda_bf16.hpp(3802): note #3326-D: function \"atomicAdd(__nv_bfloat162 *, __nv_bfloat162)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __nv_bfloat162 atomicAdd(__nv_bfloat162 *const address, const __nv_bfloat162 val)\n                                                           ^\n/usr/local/cuda/include/cuda_fp16.hpp(3447): note #3326-D: function \"atomicAdd(__half *, __half)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half atomicAdd(__half *const address, const __half val) {\n                                                   ^\n/usr/local/cuda/include/cuda_fp16.hpp(3426): note #3326-D: function \"atomicAdd(__half2 *, __half2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ __half2 atomicAdd(__half2 *const address, const __half2 val) {\n                                                    ^\n/usr/local/cuda/include/crt/sm_90_rt.h(112): note #3326-D: function \"atomicAdd(float4 *, float4)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float4 atomicAdd(float4 *__address, float4 val) { }\n                                                   ^\n/usr/local/cuda/include/crt/sm_90_rt.h(109): note #3326-D: function \"atomicAdd(float2 *, float2)\" does not match because argument #1 does not match parameter\n  static __attribute__((device)) __inline__ float2 atomicAdd(float2 *__address, float2 val) { }\n                                                   ^\n/usr/local/cuda/include/sm_60_atomic_functions.h(93): note #3326-D: function \"atomicAdd(double *, double)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) double atomicAdd(double *address, double val) { }\n                                                   ^\n/usr/local/cuda/include/sm_20_atomic_functions.h(88): note #3326-D: function \"atomicAdd(float *, float)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) float atomicAdd(float *address, float val) { }\n                                                  ^\n/usr/local/cuda/include/device_atomic_functions.h(169): note #3326-D: function \"atomicAdd(unsigned long long *, unsigned long long)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned long long int atomicAdd(unsigned long long int *address, unsigned long long int val) { }\n                                                                   ^\n/usr/local/cuda/include/device_atomic_functions.h(91): note #3326-D: function \"atomicAdd(unsigned int *, unsigned int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) unsigned int atomicAdd(unsigned int *address, unsigned int val) { }\n                                                         ^\n/usr/local/cuda/include/device_atomic_functions.h(89): note #3326-D: function \"atomicAdd(int *, int)\" does not match because argument #1 does not match parameter\n  static __inline__ __attribute__((device)) int atomicAdd(int *address, int val) { }\n                                                ^\n\n3 errors detected in the compilation of \"/tmp/q22_cuda_pfv5skbu/_q22_kernels.cu\".\nninja: build stopped: subcommand failed.\n\n"
+        },
+        {
+          "round": 2,
+          "status": "fail",
+          "correctness": "mismatch_values",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 17741,
+            "output_tokens": 5215,
+            "total_tokens": 22956
+          },
+          "timing": null,
+          "message": "table: 7 rows x 3 columns: ['cntrycode', 'numcust', 'totacctbal']\nmismatched: 14/21 cells (66.7%) across 2/3 columns\n  numcust: 7/7 rows\n    row 0: baseline=np.int64(9025)  candidate=np.int64(27095)\n    row 1: baseline=np.int64(9067)  candidate=np.int64(27238)\n    row 2: baseline=np.int64(9210)  candidate=np.int64(27293)\n    row 3: baseline=np.int64(8984)  candidate=np.int64(27248)\n    row 4: baseline=np.int64(9199)  candidate=np.int64(27179)\n    ... showing 5/7 rows\n  totacctbal: 7/7 rows\n    row 0: baseline=np.float64(67592468.28000012)  candidate=np.float64(203334585.3899986)\n    row 1: baseline=np.float64(68084663.33999978)  candidate=np.float64(204318793.17999873)\n    row 2: baseline=np.float64(69312783.60999994)  candidate=np.float64(205200277.64999783)\n    row 3: baseline=np.float64(67607771.31999996)  candidate=np.float64(204513740.41999844)\n    row 4: baseline=np.float64(69015438.26000044)  candidate=np.float64(203756990.92999947)\n    ... showing 5/7 rows",
+          "py_file": "round_02.py"
+        },
+        {
+          "round": 3,
+          "status": "pass",
+          "correctness": "pass",
+          "extract_ok": true,
+          "tokens": {
+            "input_tokens": 21409,
+            "output_tokens": 3982,
+            "total_tokens": 25391
+          },
+          "timing": {
+            "baseline_eager_ms": 20.644,
+            "baseline_eager_spread_ms": 0.244,
+            "baseline_compile_ms": 22.816,
+            "baseline_compile_spread_ms": 9.138,
+            "candidate_ms": 14.852,
+            "candidate_spread_ms": 0.661,
+            "speedup_vs_eager": 1.39,
+            "speedup_vs_compile": 1.536,
+            "min_speedup": 1.05
+          },
+          "message": "",
+          "py_file": "round_03.py"
+        }
+      ],
+      "aggregate": {
+        "num_rounds": 3,
+        "total_input_tokens": 47616,
+        "total_output_tokens": 16374,
+        "total_tokens": 63990,
+        "last_round": {
+          "round": 3,
+          "status": "pass",
+          "input_tokens": 21409,
+          "output_tokens": 3982,
+          "total_tokens": 25391
+        },
+        "max_speedup": {
+          "value": 1.536,
+          "round": 3
+        },
+        "best_correct_ms": {
+          "value": 14.852,
+          "round": 3,
+          "speedup_vs_compile": 1.536
+        }
+      },
+      "timing": {
+        "started_at": "2026-05-24 11:35:29",
+        "finished_at": "2026-05-24 11:39:07",
+        "elapsed_seconds": 218.223
+      }
+    }
+  }
+}

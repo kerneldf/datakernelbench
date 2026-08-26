@@ -1,0 +1,15 @@
+baseline eager=61.622ms compile=61.660ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=7774 out=3093
+  'int' object has no attribute 'zero_'
+round 2: status=fail correctness=error_run_candidate in=11399 out=2280
+  at 23:14:
+round 3: status=fail correctness=error_run_candidate in=14876 out=2372
+  at 39:22:
+round 4: status=fail correctness=error_run_candidate in=18527 out=1959
+  at 23:14:
+round 5: status=fail correctness=error_run_candidate in=21790 out=2262
+  std::bad_alloc: out_of_memory: CUDA error (failed to allocate 225000000 bytes) at: /tmp/pip-build-env-2ukpgnrr/normal/lib/python3.11/site-packages/librmm/include/rmm/mr/cuda_memory_resource.hpp:51: cudaErrorMemoryAllocation out of memory
+CUDA illegal access in round 5 — stopping repair loop for q13
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/triton/full/q13.py from round 5 (latest, no correct output)
+---- q13 ---- finished 2026-05-24 02:30:40 (elapsed 3m 40.7s)
+

@@ -1,0 +1,137 @@
+[
+    {
+        "name": "TOP_N",
+        "children": [
+            {
+                "name": "PROJECTION",
+                "children": [
+                    {
+                        "name": "HASH_GROUP_BY",
+                        "children": [
+                            {
+                                "name": "PROJECTION",
+                                "children": [
+                                    {
+                                        "name": "PROJECTION",
+                                        "children": [
+                                            {
+                                                "name": "PROJECTION",
+                                                "children": [
+                                                    {
+                                                        "name": "HASH_JOIN",
+                                                        "children": [
+                                                            {
+                                                                "name": "HASH_JOIN",
+                                                                "children": [
+                                                                    {
+                                                                        "name": "SEQ_SCAN",
+                                                                        "children": [],
+                                                                        "extra_info": {
+                                                                            "Table": "memory.main.store_sales",
+                                                                            "Type": "Sequential Scan",
+                                                                            "Projections": [
+                                                                                "ss_item_sk",
+                                                                                "ss_ticket_number",
+                                                                                "ss_customer_sk",
+                                                                                "ss_quantity",
+                                                                                "ss_sales_price"
+                                                                            ],
+                                                                            "Estimated Cardinality": "2880404"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "name": "SEQ_SCAN",
+                                                                        "children": [],
+                                                                        "extra_info": {
+                                                                            "Table": "memory.main.store_returns",
+                                                                            "Type": "Sequential Scan",
+                                                                            "Projections": [
+                                                                                "sr_item_sk",
+                                                                                "sr_ticket_number",
+                                                                                "sr_reason_sk",
+                                                                                "sr_return_quantity"
+                                                                            ],
+                                                                            "Estimated Cardinality": "287867"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "extra_info": {
+                                                                    "Join Type": "LEFT",
+                                                                    "Conditions": [
+                                                                        "ss_item_sk = sr_item_sk",
+                                                                        "ss_ticket_number = sr_ticket_number"
+                                                                    ],
+                                                                    "Estimated Cardinality": "2880404"
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "SEQ_SCAN",
+                                                                "children": [],
+                                                                "extra_info": {
+                                                                    "Table": "memory.main.reason",
+                                                                    "Type": "Sequential Scan",
+                                                                    "Projections": "r_reason_sk",
+                                                                    "Filters": "r_reason_desc='reason 28'",
+                                                                    "Estimated Cardinality": "2"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "extra_info": {
+                                                            "Join Type": "INNER",
+                                                            "Conditions": "sr_reason_sk = r_reason_sk",
+                                                            "Estimated Cardinality": "106"
+                                                        }
+                                                    }
+                                                ],
+                                                "extra_info": {
+                                                    "Projections": [
+                                                        "ss_customer_sk",
+                                                        "act_sales"
+                                                    ],
+                                                    "Estimated Cardinality": "106"
+                                                }
+                                            }
+                                        ],
+                                        "extra_info": {
+                                            "Projections": [
+                                                "__internal_compress_integral_uinteger(#0, 1)",
+                                                "#1"
+                                            ],
+                                            "Estimated Cardinality": "106"
+                                        }
+                                    }
+                                ],
+                                "extra_info": {
+                                    "Projections": [
+                                        "ss_customer_sk",
+                                        "act_sales"
+                                    ],
+                                    "Estimated Cardinality": "106"
+                                }
+                            }
+                        ],
+                        "extra_info": {
+                            "Groups": "#0",
+                            "Aggregates": "sum(#1)",
+                            "Estimated Cardinality": "105"
+                        }
+                    }
+                ],
+                "extra_info": {
+                    "Projections": [
+                        "__internal_decompress_integral_bigint(#0, 1)",
+                        "#1"
+                    ],
+                    "Estimated Cardinality": "105"
+                }
+            }
+        ],
+        "extra_info": {
+            "Top": "100",
+            "Order By": [
+                "sum(t.act_sales) ASC",
+                "t.ss_customer_sk ASC"
+            ]
+        }
+    }
+]

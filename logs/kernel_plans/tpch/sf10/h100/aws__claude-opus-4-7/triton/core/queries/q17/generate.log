@@ -1,0 +1,16 @@
+baseline eager=9.847ms compile=8.759ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=13198 out=3431
+  run_query exceeded correctness timeout: 65000.4ms > max(1min, 20×8.8ms)=60000.0ms (baseline_compile=8.8ms)
+round 2: status=no_speedup correctness=pass in=16847 out=3067
+  compile_ref=8.759ms candidate=8.686ms speedup=1.008x
+round 3: status=fail correctness=error_run_candidate in=20147 out=5238
+  "mul_cuda" not implemented for 'UInt64'
+round 4: status=fail correctness=error_run_candidate in=26499 out=3871
+  error encountered during parsing
+round 5: status=fail correctness=error_run_candidate in=32165 out=4351
+  run_query exceeded timed timeout: 35.2ms > 3×8.8ms=26.3ms (baseline_compile=8.8ms)
+round 6: status=pass correctness=pass in=36725 out=3307
+  compile_ref=8.759ms candidate=6.4ms speedup=1.369x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/q17.py from round 6 (6.400ms, speedup=1.369x, best correct)
+---- q17 ---- finished 2026-05-24 11:20:55 (elapsed 4m 35.2s)
+

@@ -1,0 +1,4 @@
+column_name,column_type,min,max,approx_unique,avg,std,q25,q50,q75,count,null_percentage
+ib_income_band_sk,BIGINT,1,20,21,10.5,5.916079783099616,6,10,16,20,0.0
+ib_lower_bound,BIGINT,0,190001,20,95000.95,59160.88234678384,45001,95001,145001,20,0.0
+ib_upper_bound,INTEGER,10000,200000,20,105000.0,59160.79783099616,55000,105000,155000,20,0.0

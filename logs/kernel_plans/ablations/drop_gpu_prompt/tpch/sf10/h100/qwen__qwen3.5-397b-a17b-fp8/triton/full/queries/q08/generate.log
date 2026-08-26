@@ -1,0 +1,12 @@
+baseline eager=62.009ms compile=64.430ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8642 out=11768
+  at 28:17:
+round 2: status=fail correctness=error_run_candidate in=13498 out=3087
+  at 53:45:
+round 3: status=fail correctness=error_run_candidate in=18339 out=3289
+  run_query exceeded timed timeout: 258.4ms > 3×64.4ms=193.3ms (baseline_compile=64.4ms)
+round 4: status=pass correctness=pass in=21262 out=3115
+  compile_ref=64.43ms candidate=50.834ms speedup=1.267x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/q08.py from round 4 (50.834ms, speedup=1.267x, best correct)
+---- q08 ---- finished 2026-05-24 06:49:09 (elapsed 4m 10.1s)
+

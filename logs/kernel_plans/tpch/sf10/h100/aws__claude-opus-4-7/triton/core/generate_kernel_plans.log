@@ -1,0 +1,146 @@
+run started: 2026-05-24 10:53:33 resume=False
+gpu=h100 framework=triton level=core
+benchmark=tpch scale_factor=10
+llm_provider=litellm model=aws/claude-opus-4-7
+max_rounds=10 max_output_tokens=16384 min_speedup=1.05
+warmup=2 runs=5 max_diffs=5 limit=None load_baseline_timing=True
+baseline timing: using results/ (22 queries)
+baseline validation: using results/ (22 queries, 0 failed references — skip those)
+candidate timeouts: correctness+warmup=20× compile (floor 1min), timed=3× compile (-1=off), query_wall_timeout_min=15
+isolate_queries=True (fresh CUDA subprocess per query)
+per-query details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/queries/<q>/generate.log
+
+---- per-query ----
+
+---- q01 ---- started 2026-05-24 10:53:33
+q01 results.json: 2 rounds passed=True incomplete=False
+---- q01 ---- parent waited 2m 57.7s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/queries/q01/generate.log)
+
+---- q02 ---- started 2026-05-24 10:56:30
+q02 results.json: 3 rounds passed=True incomplete=False
+---- q02 ---- parent waited 1m 31.3s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/queries/q02/generate.log)
+
+---- q03 ---- started 2026-05-24 10:58:02
+q03 worker exited with code 1
+q03 results.json: 1 rounds passed=False incomplete=False
+---- q03 ---- parent waited 49.8s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/queries/q03/generate.log)
+
+---- q04 ---- started 2026-05-24 10:58:51
+q04 results.json: 1 rounds passed=True incomplete=False
+---- q04 ---- parent waited 52.5s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/queries/q04/generate.log)
+
+---- q05 ---- started 2026-05-24 10:59:44
+q05 results.json: 2 rounds passed=True incomplete=False
+---- q05 ---- parent waited 1m 18.6s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/queries/q05/generate.log)
+
+---- q06 ---- started 2026-05-24 11:01:03
+q06 results.json: 1 rounds passed=True incomplete=False
+---- q06 ---- parent waited 47.0s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/queries/q06/generate.log)
+
+---- q07 ---- started 2026-05-24 11:01:50
+q07 results.json: 1 rounds passed=True incomplete=False
+---- q07 ---- parent waited 1m 23.3s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/queries/q07/generate.log)
+
+---- q08 ---- started 2026-05-24 11:03:13
+q08 results.json: 3 rounds passed=True incomplete=False
+---- q08 ---- parent waited 2m 8.8s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/queries/q08/generate.log)
+
+---- q09 ---- started 2026-05-24 11:05:22
+q09 results.json: 1 rounds passed=True incomplete=False
+---- q09 ---- parent waited 41.8s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/queries/q09/generate.log)
+
+---- q10 ---- started 2026-05-24 11:06:04
+q10 results.json: 1 rounds passed=True incomplete=False
+---- q10 ---- parent waited 48.3s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/queries/q10/generate.log)
+
+---- q11 ---- started 2026-05-24 11:06:52
+q11 results.json: 1 rounds passed=True incomplete=False
+---- q11 ---- parent waited 52.3s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/queries/q11/generate.log)
+
+---- q12 ---- started 2026-05-24 11:07:44
+q12 results.json: 1 rounds passed=True incomplete=False
+---- q12 ---- parent waited 51.3s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/queries/q12/generate.log)
+
+---- q13 ---- started 2026-05-24 11:08:35
+q13 results.json: 8 rounds passed=True incomplete=False
+---- q13 ---- parent waited 3m 45.4s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/queries/q13/generate.log)
+
+---- q14 ---- started 2026-05-24 11:12:21
+q14 results.json: 1 rounds passed=True incomplete=False
+---- q14 ---- parent waited 49.6s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/queries/q14/generate.log)
+
+---- q15 ---- started 2026-05-24 11:13:10
+q15 results.json: 2 rounds passed=True incomplete=False
+---- q15 ---- parent waited 2m 7.1s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/queries/q15/generate.log)
+
+---- q16 ---- started 2026-05-24 11:15:18
+q16 results.json: 1 rounds passed=True incomplete=False
+---- q16 ---- parent waited 48.3s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/queries/q16/generate.log)
+
+---- q17 ---- started 2026-05-24 11:16:06
+q17 results.json: 6 rounds passed=True incomplete=False
+---- q17 ---- parent waited 4m 51.8s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/queries/q17/generate.log)
+
+---- q18 ---- started 2026-05-24 11:20:58
+q18 results.json: 1 rounds passed=True incomplete=False
+---- q18 ---- parent waited 48.5s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/queries/q18/generate.log)
+
+---- q19 ---- started 2026-05-24 11:21:46
+q19 results.json: 1 rounds passed=True incomplete=False
+---- q19 ---- parent waited 52.0s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/queries/q19/generate.log)
+
+---- q20 ---- started 2026-05-24 11:22:38
+q20 results.json: 5 rounds passed=True incomplete=False
+---- q20 ---- parent waited 4m 26.4s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/queries/q20/generate.log)
+
+---- q21 ---- started 2026-05-24 11:27:05
+q21 results.json: 7 rounds passed=True incomplete=False
+---- q21 ---- parent waited 8m 53.4s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/queries/q21/generate.log)
+
+---- q22 ---- started 2026-05-24 11:35:58
+q22 results.json: 1 rounds passed=True incomplete=False
+---- q22 ---- parent waited 1m 36.4s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/queries/q22/generate.log)
+
+run finished: 2026-05-24 11:37:34 (elapsed 44m 1.9s)
+---- summary ----
+
+queries total: 22
+passed (correct + speedup): 21/22 — q01, q02, q04, q05, q06, q07, q08, q09, q10, q11, q12, q13, q14, q15, q16, q17, q18, q19, q20, q21, q22
+failed: 1/22 — q03
+written (best correct, else latest): 22
+total tokens: 1271366
+
+log: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/generate_kernel_plans.log
+json: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/generate_kernel_plans.json
+outputs: /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core
+
+per-query overview:
+  query  passed  correct  rounds  tokens  best_speedup  best_ms
+    q01    True     True       2   43569         1.805  164.130
+    q02    True     True       3   67541         1.922   23.685
+    q03   False    False       1   19012           NaN      NaN
+    q04    True     True       1   17427         1.378   36.505
+    q05    True     True       2   37784         1.214   65.249
+    q06    True     True       1   15589         1.706    5.672
+    q07    True     True       1   19763         1.161   40.145
+    q08    True     True       3   68204         1.323   48.685
+    q09    True     True       1   16103         1.089   97.185
+    q10    True     True       1   16963         1.298   55.710
+    q11    True     True       1   16298         2.043   12.951
+    q12    True     True       1   17477         1.148   86.938
+    q13    True     True       8  216021         2.344   26.300
+    q14    True     True       1   15372         1.061   82.779
+    q15    True     True       2   37764         1.348    9.620
+    q16    True     True       1   16846         1.401   39.974
+    q17    True     True       6  168846         1.369    6.400
+    q18    True     True       1   16133         1.588   13.342
+    q19    True     True       1   18074         1.249   54.901
+    q20    True     True       5  184182         1.183   50.575
+    q21    True     True       7  223170         1.067  121.747
+    q22    True     True       1   19228         1.858   12.280
+
+best speedup vs compile — distribution (non-null best_speedup only):
+                     cohort  count  mean   std   min   25%   50%   75%   max
+  queries with best_speedup   21.0 1.455 0.359 1.061 1.183 1.348 1.706 2.344
+
+overall_speedup_vs_torch_compile: 1.327x (22 queries; below min speedup or no candidate time → torch.compile baseline)

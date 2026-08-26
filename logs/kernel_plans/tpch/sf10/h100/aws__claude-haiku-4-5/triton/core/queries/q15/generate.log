@@ -1,0 +1,10 @@
+baseline eager=13.262ms compile=12.966ms (from results/, reference for all rounds)
+round 1: status=fail correctness=mismatch_values in=10470 out=2509
+  table: 1 rows x 5 columns: ['s_suppkey', 's_name', 's_address', 's_phone', 'total_revenue']
+round 2: status=fail correctness=error_run_candidate in=13338 out=2534
+  run_query exceeded timed timeout: 2168.5ms > 3×13.0ms=38.9ms (baseline_compile=13.0ms)
+round 3: status=pass correctness=pass in=16021 out=2352
+  compile_ref=12.966ms candidate=8.726ms speedup=1.486x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-haiku-4-5/triton/core/q15.py from round 3 (8.726ms, speedup=1.486x, best correct)
+---- q15 ---- finished 2026-05-24 11:10:57 (elapsed 1m 34.1s)
+

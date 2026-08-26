@@ -1,0 +1,24 @@
+baseline eager=26.288ms compile=26.460ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8572 out=1471
+  at 23:8:
+round 2: status=fail correctness=error_load_candidate in=11929 out=1493
+  invalid syntax. Perhaps you forgot a comma? (q11.py, line 83)
+round 3: status=fail correctness=error_run_candidate in=13826 out=1459
+  The shape of the mask [1999992] at index 0 does not match the shape of the indexed tensor [304775] at index 0
+round 4: status=fail correctness=error_run_candidate in=15944 out=1411
+  The shape of the mask [1999992] at index 0 does not match the shape of the indexed tensor [304774] at index 0
+round 5: status=fail correctness=mismatch_rows in=18010 out=1445
+  table: 0 rows x 2 columns: ['ps_partkey', 'value']
+round 6: status=fail correctness=mismatch_rows in=19587 out=1438
+  table: 0 rows x 2 columns: ['ps_partkey', 'value']
+round 7: status=fail correctness=mismatch_rows in=21157 out=1461
+  table: 0 rows x 2 columns: ['ps_partkey', 'value']
+round 8: status=fail correctness=mismatch_rows in=22750 out=1534
+  table: 0 rows x 2 columns: ['ps_partkey', 'value']
+round 9: status=fail correctness=mismatch_rows in=24416 out=1522
+  table: 0 rows x 2 columns: ['ps_partkey', 'value']
+round 10: status=fail correctness=mismatch_rows in=26070 out=1531
+  table: 0 rows x 2 columns: ['ps_partkey', 'value']
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/core/q11.py from round 10 (latest, no correct output)
+---- q11 ---- finished 2026-05-24 15:51:19 (elapsed 4m 37.7s)
+

@@ -1,0 +1,14 @@
+baseline eager=101.279ms compile=105.868ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8691 out=4145
+  run_query exceeded timed timeout: 5171.0ms > 3×105.9ms=317.6ms (baseline_compile=105.9ms)
+round 2: status=fail correctness=error_run_candidate in=12978 out=1784
+  run_query exceeded timed timeout: 4864.4ms > 3×105.9ms=317.6ms (baseline_compile=105.9ms)
+round 3: status=fail correctness=error_run_candidate in=14904 out=1823
+  run_query exceeded timed timeout: 4847.6ms > 3×105.9ms=317.6ms (baseline_compile=105.9ms)
+round 4: status=fail correctness=error_run_candidate in=16869 out=1800
+  run_query exceeded timed timeout: 4907.2ms > 3×105.9ms=317.6ms (baseline_compile=105.9ms)
+round 5: status=pass correctness=pass in=18811 out=1557
+  compile_ref=105.868ms candidate=96.582ms speedup=1.096x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/cuda/full/q09.py from round 5 (96.582ms, speedup=1.096x, best correct)
+---- q09 ---- finished 2026-05-24 02:06:04 (elapsed 7m 54.5s)
+

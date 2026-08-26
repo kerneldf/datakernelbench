@@ -1,0 +1,117 @@
+[
+    {
+        "name": "TOP_N",
+        "children": [
+            {
+                "name": "UNGROUPED_AGGREGATE",
+                "children": [
+                    {
+                        "name": "HASH_JOIN",
+                        "children": [
+                            {
+                                "name": "HASH_JOIN",
+                                "children": [
+                                    {
+                                        "name": "HASH_JOIN",
+                                        "children": [
+                                            {
+                                                "name": "SEQ_SCAN",
+                                                "children": [],
+                                                "extra_info": {
+                                                    "Table": "memory.main.store_sales",
+                                                    "Type": "Sequential Scan",
+                                                    "Projections": [
+                                                        "ss_sold_time_sk",
+                                                        "ss_hdemo_sk",
+                                                        "ss_store_sk"
+                                                    ],
+                                                    "Estimated Cardinality": "2880404"
+                                                }
+                                            },
+                                            {
+                                                "name": "FILTER",
+                                                "children": [
+                                                    {
+                                                        "name": "SEQ_SCAN",
+                                                        "children": [],
+                                                        "extra_info": {
+                                                            "Table": "memory.main.time_dim",
+                                                            "Type": "Sequential Scan",
+                                                            "Projections": "t_time_sk",
+                                                            "Filters": [
+                                                                "t_hour=20",
+                                                                "t_minute>=30"
+                                                            ],
+                                                            "Estimated Cardinality": "3600"
+                                                        }
+                                                    }
+                                                ],
+                                                "extra_info": {
+                                                    "Expression": "(t_time_sk BETWEEN 28800 AND 75599)",
+                                                    "Estimated Cardinality": "3600"
+                                                }
+                                            }
+                                        ],
+                                        "extra_info": {
+                                            "Join Type": "INNER",
+                                            "Conditions": "ss_sold_time_sk = t_time_sk",
+                                            "Estimated Cardinality": "140492"
+                                        }
+                                    },
+                                    {
+                                        "name": "SEQ_SCAN",
+                                        "children": [],
+                                        "extra_info": {
+                                            "Table": "memory.main.household_demographics",
+                                            "Type": "Sequential Scan",
+                                            "Projections": "hd_demo_sk",
+                                            "Filters": "hd_dep_count=7",
+                                            "Estimated Cardinality": "655"
+                                        }
+                                    }
+                                ],
+                                "extra_info": {
+                                    "Join Type": "INNER",
+                                    "Conditions": "ss_hdemo_sk = hd_demo_sk",
+                                    "Estimated Cardinality": "12780"
+                                }
+                            },
+                            {
+                                "name": "FILTER",
+                                "children": [
+                                    {
+                                        "name": "SEQ_SCAN",
+                                        "children": [],
+                                        "extra_info": {
+                                            "Table": "memory.main.store",
+                                            "Type": "Sequential Scan",
+                                            "Projections": "s_store_sk",
+                                            "Filters": "s_store_name='ese'",
+                                            "Estimated Cardinality": "2"
+                                        }
+                                    }
+                                ],
+                                "extra_info": {
+                                    "Expression": "(s_store_sk <= 10)",
+                                    "Estimated Cardinality": "2"
+                                }
+                            }
+                        ],
+                        "extra_info": {
+                            "Join Type": "INNER",
+                            "Conditions": "ss_store_sk = s_store_sk",
+                            "Estimated Cardinality": "2130"
+                        }
+                    }
+                ],
+                "extra_info": {
+                    "Aggregates": "count_star()"
+                }
+            }
+        ],
+        "extra_info": {
+            "Top": "100",
+            "Order By": "count_star() ASC"
+        }
+    }
+]

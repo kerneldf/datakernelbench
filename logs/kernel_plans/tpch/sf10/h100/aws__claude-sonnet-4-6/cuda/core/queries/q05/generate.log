@@ -1,0 +1,8 @@
+baseline eager=74.967ms compile=79.207ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=10461 out=3314
+  run_query exceeded timed timeout: 271.9ms > 3×79.2ms=237.6ms (baseline_compile=79.2ms)
+round 2: status=pass correctness=pass in=13923 out=2892
+  compile_ref=79.207ms candidate=66.06ms speedup=1.199x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/core/q05.py from round 2 (66.060ms, speedup=1.199x, best correct)
+---- q05 ---- finished 2026-05-24 11:05:36 (elapsed 2m 48.9s)
+

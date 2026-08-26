@@ -1,0 +1,24 @@
+baseline eager=20.921ms compile=21.181ms (from results/, reference for all rounds)
+round 1: status=no_speedup correctness=pass in=8449 out=8179
+  compile_ref=21.181ms candidate=20.413ms speedup=1.038x
+round 2: status=fail correctness=error_run_candidate in=10485 out=3307
+  at 17:11:
+round 3: status=no_speedup correctness=pass in=14868 out=2006
+  compile_ref=21.181ms candidate=20.629ms speedup=1.027x
+round 4: status=no_speedup correctness=pass in=16917 out=3183
+  compile_ref=21.181ms candidate=20.343ms speedup=1.041x
+round 5: status=fail correctness=error_run_candidate in=19487 out=2921
+  dynamic_func() missing 1 required positional argument: 'BLOCK_SIZE'
+round 6: status=no_speedup correctness=pass in=22554 out=2344
+  compile_ref=21.181ms candidate=20.364ms speedup=1.04x
+round 7: status=fail correctness=error_run_candidate in=24591 out=2264
+  'c_custkey'
+round 8: status=no_speedup correctness=pass in=27080 out=1778
+  compile_ref=21.181ms candidate=20.552ms speedup=1.031x
+round 9: status=no_speedup correctness=pass in=28953 out=2222
+  compile_ref=21.181ms candidate=20.492ms speedup=1.034x
+round 10: status=no_speedup correctness=pass in=30880 out=2501
+  compile_ref=21.181ms candidate=20.562ms speedup=1.03x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/q18.py from round 4 (20.343ms, speedup=1.041x, best correct)
+---- q18 ---- finished 2026-05-24 02:35:16 (elapsed 6m 21.6s)
+

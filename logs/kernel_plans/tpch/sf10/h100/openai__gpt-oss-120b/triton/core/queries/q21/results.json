@@ -1,0 +1,84 @@
+{
+  "query": "q21",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 2,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/triton/core/q21.py",
+  "baseline": {
+    "baseline_eager_ms": 127.969,
+    "baseline_eager_spread_ms": 67.37,
+    "baseline_compile_ms": 129.895,
+    "baseline_compile_spread_ms": 2.166,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 8889,
+        "output_tokens": 4640,
+        "total_tokens": 13529
+      },
+      "timing": null,
+      "message": "Conflicting meta-parameters: BLOCK_SIZE. Make sure that you don't re-define auto-tuned symbols.",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_iocb2kdf/q21.py\", line 220, in run_query\n    supp_idx_t, counts_t = _query_core(\n                           ~~~~~~~~~~~^\n        l1_orderkey_t,\n        ^^^^^^^^^^^^^^\n    ...<6 lines>...\n        num_suppliers,\n        ^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan_iocb2kdf/q21.py\", line 139, in _query_core\n    counts = _launch_count_kernel(\n        l1_late,\n    ...<3 lines>...\n        num_suppliers,\n    )\n  File \"/tmp/dkb_kernel_plan_iocb2kdf/q21.py\", line 95, in _launch_count_kernel\n    _K._count_kernel[grid](\n    ~~~~~~~~~~~~~~~~~~~~~~^\n        l1_late,\n        ^^^^^^^^\n    ...<5 lines>...\n        BLOCK_SIZE=BLOCK_SIZE,\n        ^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 139, in _bench\n    raise ValueError(f\"Conflicting meta-parameters: {', '.join(conflicts)}.\"\n                     \" Make sure that you don't re-define auto-tuned symbols.\")\nValueError: Conflicting meta-parameters: BLOCK_SIZE. Make sure that you don't re-define auto-tuned symbols.\n"
+    },
+    {
+      "round": 2,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 12302,
+        "output_tokens": 3196,
+        "total_tokens": 15498
+      },
+      "timing": {
+        "baseline_eager_ms": 127.969,
+        "baseline_eager_spread_ms": 67.37,
+        "baseline_compile_ms": 129.895,
+        "baseline_compile_spread_ms": 2.166,
+        "candidate_ms": 119.06,
+        "candidate_spread_ms": 2.097,
+        "speedup_vs_eager": 1.075,
+        "speedup_vs_compile": 1.091,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_02.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 2,
+    "total_input_tokens": 21191,
+    "total_output_tokens": 7836,
+    "total_tokens": 29027,
+    "last_round": {
+      "round": 2,
+      "status": "pass",
+      "input_tokens": 12302,
+      "output_tokens": 3196,
+      "total_tokens": 15498
+    },
+    "max_speedup": {
+      "value": 1.091,
+      "round": 2
+    },
+    "best_correct_ms": {
+      "value": 119.06,
+      "round": 2,
+      "speedup_vs_compile": 1.091
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 11:44:42",
+    "finished_at": "2026-05-24 11:45:38",
+    "elapsed_seconds": 55.565
+  }
+}

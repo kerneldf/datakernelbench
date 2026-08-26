@@ -1,0 +1,24 @@
+baseline eager=60.342ms compile=59.821ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=11010 out=4382
+  Error building extension 'q20_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q20_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q20_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q20_cuda_ktcp3qsh/_q20_kernels.cu -o _q20_kernels.cuda.o 
+round 2: status=fail correctness=error_load_candidate in=22655 out=4322
+  /tmp/q20_cuda_4ei1gb8p/build/q20_cuda_ext_v1.so: undefined symbol: _ZNK2at10TensorBase8data_ptrIyEEPT_v
+round 3: status=fail correctness=error_run_candidate in=27864 out=4322
+  run_query exceeded timed timeout: 494.5ms > 3×59.8ms=179.5ms (baseline_compile=59.8ms)
+round 4: status=fail correctness=error_run_candidate in=32334 out=4117
+  run_query exceeded timed timeout: 495.3ms > 3×59.8ms=179.5ms (baseline_compile=59.8ms)
+round 5: status=fail correctness=error_run_candidate in=36599 out=3420
+  run_query exceeded timed timeout: 23100.6ms > 3×59.8ms=179.5ms (baseline_compile=59.8ms)
+round 6: status=fail correctness=error_run_candidate in=40168 out=3654
+  run_query exceeded timed timeout: 771.5ms > 3×59.8ms=179.5ms (baseline_compile=59.8ms)
+round 7: status=fail correctness=error_run_candidate in=43970 out=3510
+  run_query exceeded timed timeout: 775.5ms > 3×59.8ms=179.5ms (baseline_compile=59.8ms)
+round 8: status=fail correctness=error_run_candidate in=47628 out=2980
+  run_query exceeded timed timeout: 761.7ms > 3×59.8ms=179.5ms (baseline_compile=59.8ms)
+round 9: status=fail correctness=error_run_candidate in=50756 out=2910
+  run_query exceeded timed timeout: 759.9ms > 3×59.8ms=179.5ms (baseline_compile=59.8ms)
+round 10: status=fail correctness=error_run_candidate in=53814 out=2955
+  run_query exceeded timed timeout: 759.4ms > 3×59.8ms=179.5ms (baseline_compile=59.8ms)
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-haiku-4-5/cuda/full/q20.py from round 10 (latest, no correct output)
+---- q20 ---- finished 2026-05-24 02:25:08 (elapsed 12m 25.2s)
+

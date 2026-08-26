@@ -1,0 +1,15 @@
+baseline eager=74.967ms compile=79.207ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8938 out=1947
+  'out_ptr'
+round 2: status=fail correctness=error_run_candidate in=12042 out=1852
+  Series object is not iterable. Consider using `.to_arrow()`, `.to_pandas()` or `.to_numpy()` if you wish to iterate over the values.
+round 3: status=fail correctness=error_run_candidate in=14521 out=1834
+  name 'triton' is not defined
+round 4: status=fail correctness=mismatch_values in=17591 out=1842
+  table: 5 rows x 2 columns: ['n_name', 'revenue']
+round 5: status=fail correctness=error_run_candidate in=19782 out=1873
+  CUDA error: an illegal memory access was encountered
+CUDA illegal access in round 5 — stopping repair loop for q05
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/full/q05.py from round 5 (latest, no correct output)
+---- q05 ---- finished 2026-05-24 06:58:12 (elapsed 2m 50.9s)
+

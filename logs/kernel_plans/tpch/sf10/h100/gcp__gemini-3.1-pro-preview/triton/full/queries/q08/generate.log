@@ -1,0 +1,10 @@
+baseline eager=62.009ms compile=64.430ms (from results/, reference for all rounds)
+round 1: status=error_extract correctness=None in=10196 out=16380
+  No ```python ... ``` code block in the response.
+round 2: status=fail correctness=error_run_candidate in=10961 out=11821
+  run_query exceeded timed timeout: 261.9ms > 3×64.4ms=193.3ms (baseline_compile=64.4ms)
+round 3: status=pass correctness=pass in=13642 out=12348
+  compile_ref=64.43ms candidate=51.71ms speedup=1.246x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/gcp__gemini-3.1-pro-preview/triton/full/q08.py from round 3 (51.710ms, speedup=1.246x, best correct)
+---- q08 ---- finished 2026-05-24 07:01:00 (elapsed 5m 24.4s)
+

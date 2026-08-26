@@ -1,0 +1,10 @@
+column_name,column_type,min,max,approx_unique,avg,std,q25,q50,q75,count,null_percentage
+cp_catalog_page_sk,BIGINT,1,11718,10388,5859.5,3382.8395616700477,2930,5860,8789,11718,0.0
+cp_catalog_page_id,VARCHAR,AAAAAAAAAAABAAAA,AAAAAAAAPPPBAAAA,11914,,,,,,11718,0.0
+cp_start_date_sk,BIGINT,2450815,2453005,110,2451882.888783679,635.1942253179186,2451346,2451894,2452445,11718,0.86
+cp_end_date_sk,BIGINT,2450844,2453186,74,2451942.887683032,636.3236953381282,2451383,2451934,2452483,11718,0.92
+cp_department,VARCHAR,DEPARTMENT,DEPARTMENT,1,,,,,,11718,0.87
+cp_catalog_number,BIGINT,1,109,110,54.7319365407829,31.317244753961077,28,55,82,11718,1.02
+cp_catalog_page_number,BIGINT,1,108,105,54.42672636473222,31.183936309624396,27,54,81,11718,0.89
+cp_description,VARCHAR,"A bit important centres obtain so letters. Very, thin musicians require ","Youngsters must provide other, intermediate clouds. Yesterday whole cars h",10957,,,,,,11718,0.99
+cp_type,VARCHAR,bi-annual,quarterly,3,,,,,,11718,0.93

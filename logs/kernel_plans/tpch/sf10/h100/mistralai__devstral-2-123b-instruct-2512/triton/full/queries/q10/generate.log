@@ -1,0 +1,24 @@
+baseline eager=71.267ms compile=72.337ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8875 out=1639
+  'c_custkey'
+round 2: status=fail correctness=error_run_candidate in=11346 out=1664
+  name 'triton' is not defined
+round 3: status=fail correctness=mismatch_values in=14237 out=1667
+  table: 20 rows x 8 columns: ['c_custkey', 'c_name', 'revenue', 'c_acctbal', 'n_name', 'c_address', 'c_phone', 'c_comment']
+round 4: status=fail correctness=mismatch_values in=17786 out=1833
+  table: 20 rows x 8 columns: ['c_custkey', 'c_name', 'revenue', 'c_acctbal', 'n_name', 'c_address', 'c_phone', 'c_comment']
+round 5: status=fail correctness=error_run_candidate in=21537 out=1937
+  at 17:7:
+round 6: status=fail correctness=error_run_candidate in=25417 out=2058
+  at 26:14:
+round 7: status=fail correctness=error_run_candidate in=29838 out=1922
+  at 20:4:
+round 8: status=fail correctness=mismatch_values in=33597 out=1975
+  table: 20 rows x 8 columns: ['c_custkey', 'c_name', 'revenue', 'c_acctbal', 'n_name', 'c_address', 'c_phone', 'c_comment']
+round 9: status=fail correctness=mismatch_values in=37470 out=1767
+  table: 20 rows x 8 columns: ['c_custkey', 'c_name', 'revenue', 'c_acctbal', 'n_name', 'c_address', 'c_phone', 'c_comment']
+round 10: status=fail correctness=mismatch_values in=41151 out=1563
+  table: 20 rows x 8 columns: ['c_custkey', 'c_name', 'revenue', 'c_acctbal', 'n_name', 'c_address', 'c_phone', 'c_comment']
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/full/q10.py from round 10 (latest, no correct output)
+---- q10 ---- finished 2026-05-24 07:20:58 (elapsed 5m 45.0s)
+

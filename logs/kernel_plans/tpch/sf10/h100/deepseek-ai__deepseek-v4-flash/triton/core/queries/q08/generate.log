@@ -1,0 +1,14 @@
+baseline eager=62.009ms compile=64.430ms (from results/, reference for all rounds)
+round 1: status=fail correctness=mismatch_values in=9464 out=2980
+  table: 2 rows x 2 columns: ['o_year', 'mkt_share']
+round 2: status=fail correctness=mismatch_values in=12669 out=2436
+  table: 2 rows x 2 columns: ['o_year', 'mkt_share']
+round 3: status=fail correctness=mismatch_values in=15330 out=2436
+  table: 2 rows x 2 columns: ['o_year', 'mkt_share']
+round 4: status=fail correctness=mismatch_values in=17991 out=2436
+  table: 2 rows x 2 columns: ['o_year', 'mkt_share']
+round 5: status=pass correctness=pass in=20652 out=2420
+  compile_ref=64.43ms candidate=56.721ms speedup=1.136x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/core/q08.py from round 5 (56.721ms, speedup=1.136x, best correct)
+---- q08 ---- finished 2026-05-24 11:22:23 (elapsed 2m 31.6s)
+

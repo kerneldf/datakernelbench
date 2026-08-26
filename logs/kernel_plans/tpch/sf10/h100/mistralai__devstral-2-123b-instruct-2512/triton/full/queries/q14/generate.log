@@ -1,0 +1,8 @@
+baseline eager=87.082ms compile=87.850ms (from results/, reference for all rounds)
+round 1: status=no_speedup correctness=pass in=8330 out=1414
+  compile_ref=87.85ms candidate=97.187ms speedup=0.904x
+round 2: status=pass correctness=pass in=9910 out=1430
+  compile_ref=87.85ms candidate=47.47ms speedup=1.851x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/full/q14.py from round 2 (47.470ms, speedup=1.851x, best correct)
+---- q14 ---- finished 2026-05-24 07:29:31 (elapsed 1m 9.2s)
+

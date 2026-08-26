@@ -1,0 +1,23 @@
+baseline eager=13.262ms compile=12.966ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8862 out=10464
+  run_query exceeded timed timeout: 111.4ms > 3×13.0ms=38.9ms (baseline_compile=13.0ms)
+round 2: status=fail correctness=error_run_candidate in=11305 out=2767
+  run_query exceeded timed timeout: 110.7ms > 3×13.0ms=38.9ms (baseline_compile=13.0ms)
+round 3: status=fail correctness=error_run_candidate in=13553 out=2335
+  run_query exceeded timed timeout: 110.6ms > 3×13.0ms=38.9ms (baseline_compile=13.0ms)
+round 4: status=fail correctness=mismatch_values in=15510 out=2336
+  table: 1 rows x 5 columns: ['s_suppkey', 's_name', 's_address', 's_phone', 'total_revenue']
+round 5: status=fail correctness=error_run_candidate in=17784 out=2804
+  run_query exceeded timed timeout: 111.0ms > 3×13.0ms=38.9ms (baseline_compile=13.0ms)
+round 6: status=fail correctness=error_run_candidate in=20061 out=2544
+  run_query exceeded timed timeout: 113.9ms > 3×13.0ms=38.9ms (baseline_compile=13.0ms)
+round 7: status=fail correctness=error_run_candidate in=21830 out=2446
+  run_query exceeded timed timeout: 110.9ms > 3×13.0ms=38.9ms (baseline_compile=13.0ms)
+round 8: status=no_speedup correctness=pass in=23845 out=2137
+  compile_ref=12.966ms candidate=14.14ms speedup=0.917x
+round 9: status=fail correctness=error_load_candidate in=25553 out=2108
+  CUDA error: an illegal memory access was encountered
+CUDA illegal access in round 9 — stopping repair loop for q15
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/q15.py from round 8 (14.140ms, speedup=0.917x, best correct)
+---- q15 ---- finished 2026-05-24 02:23:30 (elapsed 5m 35.5s)
+

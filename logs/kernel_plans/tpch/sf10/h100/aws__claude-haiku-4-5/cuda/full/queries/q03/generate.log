@@ -1,0 +1,15 @@
+baseline eager=77.306ms compile=81.628ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=10586 out=4338
+  'bool' object is not callable
+round 2: status=fail correctness=error_run_candidate in=15628 out=4382
+  'bool' object is not callable
+round 3: status=fail correctness=mismatch_values in=20691 out=4321
+  table: 10 rows x 4 columns: ['l_orderkey', 'revenue', 'o_orderdate', 'o_shippriority']
+round 4: status=fail correctness=error_run_candidate in=25795 out=4194
+  stack expects each tensor to be equal size, but got [302114] at entry 0 and [2881] at entry 1
+round 5: status=fail correctness=error_run_candidate in=30754 out=4193
+  CUDA error at: /__w/rmm/rmm/cpp/src/cuda_stream_view.cpp:45: cudaErrorAssert device-side assert triggered
+CUDA illegal access in round 5 — stopping repair loop for q03
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-haiku-4-5/cuda/full/q03.py from round 5 (latest, no correct output)
+---- q03 ---- finished 2026-05-24 01:34:00 (elapsed 5m 56.0s)
+

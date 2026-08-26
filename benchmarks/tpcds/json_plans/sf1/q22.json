@@ -1,0 +1,117 @@
+[
+    {
+        "name": "TOP_N",
+        "children": [
+            {
+                "name": "HASH_GROUP_BY",
+                "children": [
+                    {
+                        "name": "PROJECTION",
+                        "children": [
+                            {
+                                "name": "HASH_JOIN",
+                                "children": [
+                                    {
+                                        "name": "HASH_JOIN",
+                                        "children": [
+                                            {
+                                                "name": "SEQ_SCAN",
+                                                "children": [],
+                                                "extra_info": {
+                                                    "Table": "memory.main.inventory",
+                                                    "Type": "Sequential Scan",
+                                                    "Projections": [
+                                                        "inv_date_sk",
+                                                        "inv_item_sk",
+                                                        "inv_quantity_on_hand"
+                                                    ],
+                                                    "Estimated Cardinality": "11745000"
+                                                }
+                                            },
+                                            {
+                                                "name": "FILTER",
+                                                "children": [
+                                                    {
+                                                        "name": "SEQ_SCAN",
+                                                        "children": [],
+                                                        "extra_info": {
+                                                            "Table": "memory.main.date_dim",
+                                                            "Type": "Sequential Scan",
+                                                            "Projections": "d_date_sk",
+                                                            "Filters": "d_month_seq>=1200 AND d_month_seq<=1211",
+                                                            "Estimated Cardinality": "14609"
+                                                        }
+                                                    }
+                                                ],
+                                                "extra_info": {
+                                                    "Expression": "(d_date_sk BETWEEN 2450815 AND 2452635)",
+                                                    "Estimated Cardinality": "14609"
+                                                }
+                                            }
+                                        ],
+                                        "extra_info": {
+                                            "Join Type": "INNER",
+                                            "Conditions": "inv_date_sk = d_date_sk",
+                                            "Estimated Cardinality": "2348871"
+                                        }
+                                    },
+                                    {
+                                        "name": "SEQ_SCAN",
+                                        "children": [],
+                                        "extra_info": {
+                                            "Table": "memory.main.item",
+                                            "Type": "Sequential Scan",
+                                            "Projections": [
+                                                "i_item_sk",
+                                                "i_product_name",
+                                                "i_brand",
+                                                "i_class",
+                                                "i_category"
+                                            ],
+                                            "Estimated Cardinality": "18000"
+                                        }
+                                    }
+                                ],
+                                "extra_info": {
+                                    "Join Type": "INNER",
+                                    "Conditions": "inv_item_sk = i_item_sk",
+                                    "Estimated Cardinality": "2498799"
+                                }
+                            }
+                        ],
+                        "extra_info": {
+                            "Projections": [
+                                "i_product_name",
+                                "i_brand",
+                                "i_class",
+                                "i_category",
+                                "inv_quantity_on_hand"
+                            ],
+                            "Estimated Cardinality": "2498799"
+                        }
+                    }
+                ],
+                "extra_info": {
+                    "Groups": [
+                        "#0",
+                        "#1",
+                        "#2",
+                        "#3"
+                    ],
+                    "Aggregates": "avg(#4)",
+                    "Estimated Cardinality": "2498798"
+                }
+            }
+        ],
+        "extra_info": {
+            "Top": "100",
+            "Order By": [
+                "avg(memory.main.inventory.inv_quantity_on_hand) ASC",
+                "memory.main.item.i_product_name ASC",
+                "memory.main.item.i_brand ASC",
+                "memory.main.item.i_class ASC",
+                "memory.main.item.i_category ASC"
+            ]
+        }
+    }
+]

@@ -1,0 +1,16 @@
+baseline eager=46.062ms compile=46.615ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9504 out=5342
+  at 28:19:
+round 2: status=fail correctness=error_run_candidate in=14035 out=3322
+  at 31:43:
+round 3: status=fail correctness=error_run_candidate in=18574 out=3087
+  at 35:17:
+round 4: status=fail correctness=error_run_candidate in=23088 out=3187
+  name 'triton' is not defined
+round 5: status=fail correctness=error_run_candidate in=27026 out=2991
+  run_query exceeded timed timeout: 224.3ms > 3×46.6ms=139.8ms (baseline_compile=46.6ms)
+round 6: status=pass correctness=pass in=29913 out=3033
+  compile_ref=46.615ms candidate=41.68ms speedup=1.118x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/triton/core/q07.py from round 6 (41.680ms, speedup=1.118x, best correct)
+---- q07 ---- finished 2026-05-24 11:15:18 (elapsed 2m 29.7s)
+

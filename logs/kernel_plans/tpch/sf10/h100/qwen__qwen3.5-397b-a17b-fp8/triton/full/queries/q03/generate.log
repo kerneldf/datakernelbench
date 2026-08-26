@@ -1,0 +1,10 @@
+baseline eager=77.306ms compile=81.628ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9083 out=13386
+  Conflicting meta-parameters: BLOCK_SIZE. Make sure that you don't re-define auto-tuned symbols.
+round 2: status=fail correctness=error_run_candidate in=15193 out=5167
+  module 'torch' has no attribute 'lexsort'
+round 3: status=pass correctness=pass in=19215 out=3527
+  compile_ref=81.628ms candidate=66.575ms speedup=1.226x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/q03.py from round 3 (66.575ms, speedup=1.226x, best correct)
+---- q03 ---- finished 2026-05-24 01:42:44 (elapsed 3m 46.1s)
+

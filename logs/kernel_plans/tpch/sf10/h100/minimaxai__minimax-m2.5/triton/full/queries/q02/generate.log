@@ -1,0 +1,8 @@
+baseline eager=45.245ms compile=45.512ms (from results/, reference for all rounds)
+round 1: status=error_extract correctness=None in=9242 out=16384
+  Response hit max_output_tokens=16384 before a complete ```python ... ``` block (output truncated).
+round 2: status=pass correctness=pass in=9364 out=4102
+  compile_ref=45.512ms candidate=39.8ms speedup=1.144x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/triton/full/q02.py from round 2 (39.800ms, speedup=1.144x, best correct)
+---- q02 ---- finished 2026-05-24 01:40:23 (elapsed 6m 49.8s)
+

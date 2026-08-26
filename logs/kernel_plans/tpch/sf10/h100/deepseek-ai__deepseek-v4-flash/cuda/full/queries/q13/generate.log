@@ -1,0 +1,24 @@
+baseline eager=61.622ms compile=61.660ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=8452 out=2647
+  Error building extension 'q13_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q13_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q13_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++17 -c /tmp/q13_cuda_n_af76hn/_q13_kernels.cu -o _q13_kernels.cuda.o 
+round 2: status=no_speedup correctness=pass in=17108 out=2155
+  compile_ref=61.66ms candidate=60.065ms speedup=1.027x
+round 3: status=no_speedup correctness=pass in=19424 out=2375
+  compile_ref=61.66ms candidate=60.504ms speedup=1.019x
+round 4: status=fail correctness=error_run_candidate in=21960 out=2624
+  run_query exceeded timed timeout: 232.2ms > 3×61.7ms=185.0ms (baseline_compile=61.7ms)
+round 5: status=no_speedup correctness=pass in=24725 out=1730
+  compile_ref=61.66ms candidate=103.013ms speedup=0.599x
+round 6: status=no_speedup correctness=pass in=26616 out=2048
+  compile_ref=61.66ms candidate=102.226ms speedup=0.603x
+round 7: status=no_speedup correctness=pass in=28825 out=1684
+  compile_ref=61.66ms candidate=102.349ms speedup=0.602x
+round 8: status=no_speedup correctness=pass in=30670 out=1375
+  compile_ref=61.66ms candidate=103.171ms speedup=0.598x
+round 9: status=no_speedup correctness=pass in=32206 out=1394
+  compile_ref=61.66ms candidate=103.662ms speedup=0.595x
+round 10: status=no_speedup correctness=pass in=33761 out=1368
+  compile_ref=61.66ms candidate=102.915ms speedup=0.599x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/cuda/full/q13.py from round 2 (60.065ms, speedup=1.027x, best correct)
+---- q13 ---- finished 2026-05-24 02:28:24 (elapsed 10m 35.2s)
+

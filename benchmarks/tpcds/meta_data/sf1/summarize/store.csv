@@ -1,0 +1,30 @@
+column_name,column_type,min,max,approx_unique,avg,std,q25,q50,q75,count,null_percentage
+s_store_sk,BIGINT,1,12,13,6.5,3.605551275463989,4,6,10,12,0.0
+s_store_id,VARCHAR,AAAAAAAABAAAAAAA,AAAAAAAAKAAAAAAA,5,,,,,,12,0.0
+s_rec_start_date,DATE,1997-03-13,2001-03-13,4,1998-09-12 00:00:00,,1997-03-13,1998-03-13,2000-03-13,12,0.0
+s_rec_end_date,DATE,1999-03-13,2001-03-12,3,2000-03-12 00:00:00,,1999-03-13,2000-03-12,2001-03-12,12,50.0
+s_closed_date_sk,BIGINT,2450910,2451189,3,2451047.6666666665,139.53613629923007,2450944,2451044,2451153,12,75.0
+s_store_name,VARCHAR,able,ought,7,,,,,,12,0.0
+s_number_employees,BIGINT,218,297,10,265.0,29.951475908390712,236,274,294,12,0.0
+s_floor_space,BIGINT,5219562,9341467,10,7691318.666666667,1705632.6414058125,6140972,8256421,9186459,12,0.0
+s_hours,VARCHAR,8AM-12AM,8AM-4PM,2,,,,,,12,0.0
+s_manager,VARCHAR,Brett Yates,William Ward,5,,,,,,12,0.0
+s_market_id,BIGINT,2,10,7,6.0,2.860387767736777,3,6,8,12,0.0
+s_geography_class,VARCHAR,Unknown,Unknown,1,,,,,,12,0.0
+s_market_desc,VARCHAR,"At all african females might not become able aims. Good, final men tell; cas",Results would face m,10,,,,,,12,0.0
+s_market_manager,VARCHAR,Charles Bartley,Thomas Pollack,6,,,,,,12,0.0
+s_division_id,BIGINT,1,1,1,1.0,0.0,1,1,1,12,0.0
+s_division_name,VARCHAR,Unknown,Unknown,1,,,,,,12,0.0
+s_company_id,BIGINT,1,1,1,1.0,0.0,1,1,1,12,0.0
+s_company_name,VARCHAR,Unknown,Unknown,1,,,,,,12,0.0
+s_street_number,VARCHAR,175,877,10,,,,,,12,0.0
+s_street_name,VARCHAR,12th ,Sycamore ,12,,,,,,12,0.0
+s_street_type,VARCHAR,Boulevard,Wy,7,,,,,,12,0.0
+s_suite_number,VARCHAR,Suite 100,Suite T,11,,,,,,12,0.0
+s_city,VARCHAR,Fairview,Midway,2,,,,,,12,0.0
+s_county,VARCHAR,Williamson County,Williamson County,1,,,,,,12,0.0
+s_state,VARCHAR,TN,TN,1,,,,,,12,0.0
+s_zip,VARCHAR,31904,35709,2,,,,,,12,0.0
+s_country,VARCHAR,United States,United States,1,,,,,,12,0.0
+s_gmt_offset,"DECIMAL(5,2)",-5.00,-5.00,1,-5.0,0.0,-5,-5,-5,12,0.0
+s_tax_percentage,"DECIMAL(5,2)",0.01,0.11,5,0.04416666666666667,0.031176428547376893,0,0,0,12,0.0

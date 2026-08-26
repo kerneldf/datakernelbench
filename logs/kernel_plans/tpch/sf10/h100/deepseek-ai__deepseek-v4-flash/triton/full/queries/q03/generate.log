@@ -1,0 +1,18 @@
+baseline eager=77.306ms compile=81.628ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9174 out=2746
+  run_query exceeded timed timeout: 740.6ms > 3×81.6ms=244.9ms (baseline_compile=81.6ms)
+round 2: status=fail correctness=error_run_candidate in=12061 out=2209
+  run_query exceeded timed timeout: 285.0ms > 3×81.6ms=244.9ms (baseline_compile=81.6ms)
+round 3: status=fail correctness=mismatch_rows in=14411 out=2493
+  table: 10 rows x 4 columns: ['l_orderkey', 'revenue', 'o_orderdate', 'o_shippriority']
+round 4: status=fail correctness=error_run_candidate in=17050 out=2679
+  at 31:18:
+round 5: status=fail correctness=error_run_candidate in=21431 out=2623
+  at 31:33:
+round 6: status=fail correctness=error_run_candidate in=25835 out=2236
+  dynamic_func() missing 1 required positional argument: 'BLOCK_SIZE'
+round 7: status=pass correctness=pass in=28806 out=2241
+  compile_ref=81.628ms candidate=65.71ms speedup=1.242x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/q03.py from round 7 (65.710ms, speedup=1.242x, best correct)
+---- q03 ---- finished 2026-05-24 01:40:41 (elapsed 3m 44.9s)
+

@@ -1,0 +1,8 @@
+baseline eager=45.245ms compile=45.512ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9942 out=7202
+  dynamic_func() got multiple values for argument 'n_elements'
+round 2: status=pass correctness=pass in=14172 out=3311
+  compile_ref=45.512ms candidate=41.42ms speedup=1.099x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/core/q02.py from round 2 (41.420ms, speedup=1.099x, best correct)
+---- q02 ---- finished 2026-05-24 11:17:27 (elapsed 2m 29.6s)
+

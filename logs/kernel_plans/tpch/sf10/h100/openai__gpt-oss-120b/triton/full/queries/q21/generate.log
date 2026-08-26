@@ -1,0 +1,24 @@
+baseline eager=127.969ms compile=129.895ms (from results/, reference for all rounds)
+round 1: status=no_speedup correctness=pass in=8742 out=5230
+  compile_ref=129.895ms candidate=129.312ms speedup=1.005x
+round 2: status=fail correctness=error_run_candidate in=11679 out=4556
+  at 32:4:
+round 3: status=no_speedup correctness=pass in=16397 out=3313
+  compile_ref=129.895ms candidate=128.447ms speedup=1.011x
+round 4: status=fail correctness=error_run_candidate in=19172 out=3690
+  at 34:4:
+round 5: status=no_speedup correctness=pass in=23899 out=6019
+  compile_ref=129.895ms candidate=129.008ms speedup=1.007x
+round 6: status=fail correctness=error_run_candidate in=26757 out=3653
+  at 31:4:
+round 7: status=no_speedup correctness=pass in=31063 out=4324
+  compile_ref=129.895ms candidate=131.792ms speedup=0.986x
+round 8: status=fail correctness=error_run_candidate in=33892 out=4016
+  at 47:53:
+round 9: status=error_extract correctness=None in=38465 out=1679
+  Response hit max_output_tokens=16384 before a complete ```python ... ``` block (output truncated).
+round 10: status=error_extract correctness=None in=39794 out=350
+  Response hit max_output_tokens=16384 before a complete ```python ... ``` block (output truncated).
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/triton/full/q21.py from round 3 (128.447ms, speedup=1.011x, best correct)
+---- q21 ---- finished 2026-05-24 02:07:37 (elapsed 4m 7.1s)
+

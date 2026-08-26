@@ -1,0 +1,8 @@
+column_name,column_type,min,max,approx_unique,avg,std,q25,q50,q75,count,null_percentage
+s_suppkey,BIGINT,1,100000,96025,50000.5,28867.65779668774,25000,50000,75000,100000,0.0
+s_name,VARCHAR,Supplier#000000001,Supplier#000100000,114951,,,,,,100000,0.0
+s_address,VARCHAR,  3TLxhVMgyjeZyud,zzzqXhTdKxT0RAR8yxbcSW8jB5SwfH7wz,105552,,,,,,100000,0.0
+s_nationkey,INTEGER,0,24,26,12.00123,7.204830850407005,6,12,18,100000,0.0
+s_phone,VARCHAR,10-100-166-6237,34-998-900-4911,116132,,,,,,100000,0.0
+s_acctbal,"DECIMAL(15,2)",-999.92,9999.93,105581,4518.2517428,3177.3204022292266,1767,4521,7281,100000,0.0
+s_comment,VARCHAR," Customer ent paRecommendssy,",zzle? carefully regular dinos detect furiously. furiously slow requests afte,116243,,,,,,100000,0.0

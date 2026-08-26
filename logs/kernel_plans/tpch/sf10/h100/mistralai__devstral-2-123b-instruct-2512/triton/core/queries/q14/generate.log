@@ -1,0 +1,24 @@
+baseline eager=87.082ms compile=87.850ms (from results/, reference for all rounds)
+round 1: status=fail correctness=mismatch_values in=8488 out=1505
+  table: 1 rows x 1 columns: ['value']
+round 2: status=fail correctness=mismatch_values in=10176 out=1492
+  table: 1 rows x 1 columns: ['value']
+round 3: status=fail correctness=mismatch_values in=11851 out=1563
+  table: 1 rows x 1 columns: ['value']
+round 4: status=fail correctness=mismatch_values in=13597 out=1504
+  table: 1 rows x 1 columns: ['value']
+round 5: status=fail correctness=mismatch_values in=15284 out=1500
+  table: 1 rows x 1 columns: ['value']
+round 6: status=fail correctness=mismatch_values in=16967 out=1496
+  table: 1 rows x 1 columns: ['value']
+round 7: status=fail correctness=mismatch_values in=18646 out=1513
+  table: 1 rows x 1 columns: ['value']
+round 8: status=fail correctness=mismatch_values in=20342 out=1547
+  table: 1 rows x 1 columns: ['value']
+round 9: status=fail correctness=mismatch_values in=22072 out=1503
+  table: 1 rows x 1 columns: ['value']
+round 10: status=fail correctness=mismatch_values in=23758 out=1564
+  table: 1 rows x 1 columns: ['value']
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/core/q14.py from round 10 (latest, no correct output)
+---- q14 ---- finished 2026-05-24 16:03:13 (elapsed 5m 11.9s)
+

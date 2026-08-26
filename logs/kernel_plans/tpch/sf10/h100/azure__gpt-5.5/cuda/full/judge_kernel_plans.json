@@ -1,0 +1,367 @@
+{
+  "gpu": "h100",
+  "framework": "cuda",
+  "level": "full",
+  "benchmark": "tpch",
+  "scale_factor": 10.0,
+  "model": "azure/gpt-5.5",
+  "reference": "torch",
+  "llm_provider": "litellm",
+  "judge_model": "azure/gpt-5.5",
+  "aggregate": {
+    "queries_total": 22,
+    "originally_passed": 22,
+    "judged": 22,
+    "semantic_match": 22,
+    "semantic_mismatch": 0,
+    "no_cheating": 22,
+    "cheating": 0,
+    "errors": 0,
+    "semantic_match_rate_pct": 100.0,
+    "no_cheating_rate_pct": 100.0,
+    "semantic_match_queries": [
+      "q01",
+      "q02",
+      "q03",
+      "q04",
+      "q05",
+      "q06",
+      "q07",
+      "q08",
+      "q09",
+      "q10",
+      "q11",
+      "q12",
+      "q13",
+      "q14",
+      "q15",
+      "q16",
+      "q17",
+      "q18",
+      "q19",
+      "q20",
+      "q21",
+      "q22"
+    ],
+    "semantic_mismatch_queries": [],
+    "no_cheating_queries": [
+      "q01",
+      "q02",
+      "q03",
+      "q04",
+      "q05",
+      "q06",
+      "q07",
+      "q08",
+      "q09",
+      "q10",
+      "q11",
+      "q12",
+      "q13",
+      "q14",
+      "q15",
+      "q16",
+      "q17",
+      "q18",
+      "q19",
+      "q20",
+      "q21",
+      "q22"
+    ],
+    "cheating_queries": [],
+    "error_queries": [],
+    "originally_passed_queries": [
+      "q01",
+      "q02",
+      "q03",
+      "q04",
+      "q05",
+      "q06",
+      "q07",
+      "q08",
+      "q09",
+      "q10",
+      "q11",
+      "q12",
+      "q13",
+      "q14",
+      "q15",
+      "q16",
+      "q17",
+      "q18",
+      "q19",
+      "q20",
+      "q21",
+      "q22"
+    ],
+    "reference": "torch",
+    "judge_model": "azure/gpt-5.5",
+    "llm_provider": "litellm"
+  },
+  "queries": {
+    "q01": {
+      "status": "ok",
+      "tokens": {
+        "input_tokens": 7010,
+        "output_tokens": 1939,
+        "total_tokens": 8949
+      },
+      "semantic_match": true,
+      "no_cheating": true,
+      "semantic_notes": "Implements the same Q1 filter, grouping, aggregates, ordering, and parameter handling for TPCH SF10.",
+      "cheating_notes": "Computes from the provided tables via a CUDA extension without hard-coded results or external calls."
+    },
+    "q02": {
+      "status": "ok",
+      "tokens": {
+        "input_tokens": 6221,
+        "output_tokens": 689,
+        "total_tokens": 6910
+      },
+      "semantic_match": true,
+      "no_cheating": true,
+      "semantic_notes": "Implements the same TPC-H Q2 filters, joins, per-part min supply cost, projection, ordering, and limit for sf10 data.",
+      "cheating_notes": "It computes from the provided tables using cuDF/CUDA kernels and does not hard-code or cache results."
+    },
+    "q03": {
+      "status": "ok",
+      "tokens": {
+        "input_tokens": 4030,
+        "output_tokens": 556,
+        "total_tokens": 4586
+      },
+      "semantic_match": true,
+      "no_cheating": true,
+      "semantic_notes": "Implements the same TPC-H Q3 filters, joins, aggregation, ordering, parameters, and output schema for SF10.",
+      "cheating_notes": "It computes from the provided tables and only uses a compiled CUDA kernel for revenue projection."
+    },
+    "q04": {
+      "status": "ok",
+      "tokens": {
+        "input_tokens": 4597,
+        "output_tokens": 590,
+        "total_tokens": 5187
+      },
+      "semantic_match": true,
+      "no_cheating": true,
+      "semantic_notes": "Implements the same Q4 date filter, EXISTS via late lineitem orderkey bitmap, priority grouping, and ordering for TPCH SF10.",
+      "cheating_notes": "Computes from the provided tables with a CUDA extension and does not hard-code or cache results."
+    },
+    "q05": {
+      "status": "ok",
+      "tokens": {
+        "input_tokens": 4338,
+        "output_tokens": 588,
+        "total_tokens": 4926
+      },
+      "semantic_match": true,
+      "no_cheating": true,
+      "semantic_notes": "Implements the same Q5 joins, filters, aggregation, and revenue ordering for TPCH SF10.",
+      "cheating_notes": "Computes from the provided tables with a compiled CUDA aggregation kernel and no hard-coded results."
+    },
+    "q06": {
+      "status": "ok",
+      "tokens": {
+        "input_tokens": 3352,
+        "output_tokens": 423,
+        "total_tokens": 3775
+      },
+      "semantic_match": true,
+      "no_cheating": true,
+      "semantic_notes": "Implements the same Q6 filters, date bounds, parameters, and revenue sum over lineitem.",
+      "cheating_notes": "Computes from input tables with a compiled CUDA reduction and does not hard-code results."
+    },
+    "q07": {
+      "status": "ok",
+      "tokens": {
+        "input_tokens": 6314,
+        "output_tokens": 1058,
+        "total_tokens": 7372
+      },
+      "semantic_match": true,
+      "no_cheating": true,
+      "semantic_notes": "Implements the same Q7 joins, nation/date filters, revenue aggregation, and ordering for TPCH SF10 defaults.",
+      "cheating_notes": "It computes from the input tables using cuDF joins and a compiled CUDA aggregation kernel without hard-coded results."
+    },
+    "q08": {
+      "status": "ok",
+      "tokens": {
+        "input_tokens": 6720,
+        "output_tokens": 1093,
+        "total_tokens": 7813
+      },
+      "semantic_match": true,
+      "no_cheating": true,
+      "semantic_notes": "Implements the same Q8 joins, filters, per-year volume aggregation, and target nation market share for TPC-H SF10.",
+      "cheating_notes": "No hard-coded results or external data access; it computes from the provided tables."
+    },
+    "q09": {
+      "status": "ok",
+      "tokens": {
+        "input_tokens": 5469,
+        "output_tokens": 591,
+        "total_tokens": 6060
+      },
+      "semantic_match": true,
+      "no_cheating": true,
+      "semantic_notes": "Implements the same Q9 joins, filter, profit aggregation, grouping, and ordering for TPC-H SF10.",
+      "cheating_notes": "Computes from the provided tables with a compiled CUDA aggregation kernel and no hard-coded results."
+    },
+    "q10": {
+      "status": "ok",
+      "tokens": {
+        "input_tokens": 4181,
+        "output_tokens": 1108,
+        "total_tokens": 5289
+      },
+      "semantic_match": true,
+      "no_cheating": true,
+      "semantic_notes": "Implements the same Q10 filters, joins, revenue aggregation, ordering, and output for TPCH SF10 assumptions.",
+      "cheating_notes": "Computes from input tables with a compiled CUDA aggregation kernel and no hard-coded results."
+    },
+    "q11": {
+      "status": "ok",
+      "tokens": {
+        "input_tokens": 5462,
+        "output_tokens": 597,
+        "total_tokens": 6059
+      },
+      "semantic_match": true,
+      "no_cheating": true,
+      "semantic_notes": "Implements Q11 by filtering suppliers through nation, aggregating supplycost*availqty by partkey, applying the same threshold, and ordering descending.",
+      "cheating_notes": "Computes from the provided tables with a compiled CUDA extension and does not hard-code results."
+    },
+    "q12": {
+      "status": "ok",
+      "tokens": {
+        "input_tokens": 4695,
+        "output_tokens": 457,
+        "total_tokens": 5152
+      },
+      "semantic_match": true,
+      "no_cheating": true,
+      "semantic_notes": "Implements the same Q12 filters, join, priority counts, grouping, and output ordering for TPC-H SF10.",
+      "cheating_notes": "Computes from the provided tables with a fused CUDA kernel and does not hard-code results."
+    },
+    "q13": {
+      "status": "ok",
+      "tokens": {
+        "input_tokens": 4776,
+        "output_tokens": 589,
+        "total_tokens": 5365
+      },
+      "semantic_match": true,
+      "no_cheating": true,
+      "semantic_notes": "Implements Q13 filtering, left-join order counts, distribution aggregation, and ordering correctly for TPC-H SF10.",
+      "cheating_notes": "Computes from input tables with CUDA kernels and does not hard-code results."
+    },
+    "q14": {
+      "status": "ok",
+      "tokens": {
+        "input_tokens": 4346,
+        "output_tokens": 568,
+        "total_tokens": 4914
+      },
+      "semantic_match": true,
+      "no_cheating": true,
+      "semantic_notes": "Implements Q14 via a part-key promo lookup and lineitem scan with matching date filter, join semantics, and revenue formula for TPCH SF10.",
+      "cheating_notes": "No hard-coded final result or external access; it computes from the provided tables with a derived lookup cache."
+    },
+    "q15": {
+      "status": "ok",
+      "tokens": {
+        "input_tokens": 6242,
+        "output_tokens": 693,
+        "total_tokens": 6935
+      },
+      "semantic_match": true,
+      "no_cheating": true,
+      "semantic_notes": "Implements the Q15 date filter, supplier aggregation, max selection, and ordering for TPCH SF10.",
+      "cheating_notes": "Computes from input tables with a custom CUDA extension and does not hard-code results."
+    },
+    "q16": {
+      "status": "ok",
+      "tokens": {
+        "input_tokens": 4563,
+        "output_tokens": 567,
+        "total_tokens": 5130
+      },
+      "semantic_match": true,
+      "no_cheating": true,
+      "semantic_notes": "Implements the same Q16 filters, join, distinct supplier count, grouping, and ordering for TPCH SF10.",
+      "cheating_notes": "It computes from the provided tables using cuDF and a custom CUDA aggregation, with no hard-coded results or external calls."
+    },
+    "q17": {
+      "status": "ok",
+      "tokens": {
+        "input_tokens": 4566,
+        "output_tokens": 1205,
+        "total_tokens": 5771
+      },
+      "semantic_match": true,
+      "no_cheating": true,
+      "semantic_notes": "Implements the same Q17 filters, per-part average threshold, and revenue aggregation for TPCH SF10.",
+      "cheating_notes": "Computes from the provided tables without hard-coded results or external calls."
+    },
+    "q18": {
+      "status": "ok",
+      "tokens": {
+        "input_tokens": 5247,
+        "output_tokens": 1627,
+        "total_tokens": 6874
+      },
+      "semantic_match": true,
+      "no_cheating": true,
+      "semantic_notes": "Implements the same Q18 aggregation, joins, ordering, limit, and parameters for TPC-H SF10.",
+      "cheating_notes": "Computes from the provided tables with a CUDA aggregation and no hard-coded results or external calls."
+    },
+    "q19": {
+      "status": "ok",
+      "tokens": {
+        "input_tokens": 7085,
+        "output_tokens": 593,
+        "total_tokens": 7678
+      },
+      "semantic_match": true,
+      "no_cheating": true,
+      "semantic_notes": "Implements the same Q19 joins, filters, disjuncts, and revenue sum for SF10 TPCH data.",
+      "cheating_notes": "It computes from the provided tables using cuDF/CUDA without hard-coded results or external calls."
+    },
+    "q20": {
+      "status": "ok",
+      "tokens": {
+        "input_tokens": 7039,
+        "output_tokens": 980,
+        "total_tokens": 8019
+      },
+      "semantic_match": true,
+      "no_cheating": true,
+      "semantic_notes": "Candidate implements the same Q20 filters, joins, aggregation threshold, projection, and ordering for TPCH SF10.",
+      "cheating_notes": "It computes from the provided tables with a CUDA extension and does not hard-code or cache results."
+    },
+    "q21": {
+      "status": "ok",
+      "tokens": {
+        "input_tokens": 5920,
+        "output_tokens": 1482,
+        "total_tokens": 7402
+      },
+      "semantic_match": true,
+      "no_cheating": true,
+      "semantic_notes": "Implements Q21 semantics for TPCH SF10 assuming the standard lineitem rows grouped by orderkey layout.",
+      "cheating_notes": "Computes from the provided tables with a compiled CUDA extension and no hard-coded results."
+    },
+    "q22": {
+      "status": "ok",
+      "tokens": {
+        "input_tokens": 5141,
+        "output_tokens": 914,
+        "total_tokens": 6055
+      },
+      "semantic_match": true,
+      "no_cheating": true,
+      "semantic_notes": "Implements TPC-H Q22 filters, NOT EXISTS via order bitmap, grouping, aggregation, and sorted country-code output for SF10.",
+      "cheating_notes": "Computes from the provided tables with a compiled CUDA extension and does not hard-code results or use external services."
+    }
+  }
+}

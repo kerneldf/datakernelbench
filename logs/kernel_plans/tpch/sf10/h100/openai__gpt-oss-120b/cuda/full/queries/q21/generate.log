@@ -1,0 +1,14 @@
+baseline eager=127.969ms compile=129.895ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8782 out=6204
+  expected scalar type Int but found Long
+round 2: status=no_speedup correctness=pass in=12692 out=3684
+  compile_ref=129.895ms candidate=187.503ms speedup=0.693x
+round 3: status=no_speedup correctness=pass in=16221 out=3671
+  compile_ref=129.895ms candidate=128.519ms speedup=1.011x
+round 4: status=no_speedup correctness=pass in=19207 out=3789
+  compile_ref=129.895ms candidate=130.092ms speedup=0.998x
+round 5: status=pass correctness=pass in=22208 out=5445
+  compile_ref=129.895ms candidate=120.373ms speedup=1.079x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/full/q21.py from round 5 (120.373ms, speedup=1.079x, best correct)
+---- q21 ---- finished 2026-05-24 02:45:38 (elapsed 6m 15.4s)
+

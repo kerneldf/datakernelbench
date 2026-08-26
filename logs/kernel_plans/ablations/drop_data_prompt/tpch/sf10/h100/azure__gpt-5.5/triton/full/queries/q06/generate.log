@@ -1,0 +1,6 @@
+baseline eager=10.150ms compile=9.674ms (from results/, reference for all rounds)
+round 1: status=pass correctness=pass in=6933 out=3375
+  compile_ref=9.674ms candidate=5.787ms speedup=1.672x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/q06.py from round 1 (5.787ms, speedup=1.672x, best correct)
+---- q06 ---- finished 2026-05-24 06:41:07 (elapsed 1m 17.0s)
+

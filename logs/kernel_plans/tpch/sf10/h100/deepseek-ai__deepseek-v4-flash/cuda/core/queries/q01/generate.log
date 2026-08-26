@@ -1,0 +1,24 @@
+baseline eager=521.457ms compile=296.175ms (from results/, reference for all rounds)
+round 1: status=no_speedup correctness=pass in=9483 out=3701
+  compile_ref=296.175ms candidate=517.661ms speedup=0.572x
+round 2: status=fail correctness=error_load_candidate in=13345 out=3412
+  Error building extension 'q1_cuda_ext_v1': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q1_cuda_ext_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q1_cuda_mxuruvl5/_kernels.cu -o _kernels.cuda.o 
+round 3: status=no_speedup correctness=pass in=19261 out=3321
+  compile_ref=296.175ms candidate=520.671ms speedup=0.569x
+round 4: status=fail correctness=error_load_candidate in=22743 out=3387
+  Error building extension 'q1_cuda_ext_v3': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q1_cuda_ext_v3 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q1_cuda_z920wuep/_kernels.cu -o _kernels.cuda.o 
+round 5: status=no_speedup correctness=pass in=28536 out=3316
+  compile_ref=296.175ms candidate=517.644ms speedup=0.572x
+round 6: status=fail correctness=mismatch_rows in=32013 out=3526
+  table: 4 rows x 10 columns: ['l_returnflag', 'l_linestatus', 'sum_qty', 'sum_base_price', 'sum_disc_price', 'sum_charge', 'avg_qty', 'avg_price', 'avg_disc', 'count_order']
+round 7: status=fail correctness=mismatch_values in=35716 out=3429
+  table: 4 rows x 10 columns: ['l_returnflag', 'l_linestatus', 'sum_qty', 'sum_base_price', 'sum_disc_price', 'sum_charge', 'avg_qty', 'avg_price', 'avg_disc', 'count_order']
+round 8: status=fail correctness=error_load_candidate in=40380 out=3499
+  Error building extension 'q1_cuda_ext_v7': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q1_cuda_ext_v7 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q1_cuda_pe42xy0h/_kernels.cu -o _kernels.cuda.o 
+round 9: status=no_speedup correctness=pass in=46310 out=3333
+  compile_ref=296.175ms candidate=517.392ms speedup=0.572x
+round 10: status=no_speedup correctness=pass in=49804 out=3292
+  compile_ref=296.175ms candidate=517.583ms speedup=0.572x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/cuda/core/q01.py from round 9 (517.392ms, speedup=0.572x, best correct)
+---- q01 ---- finished 2026-05-24 11:09:55 (elapsed 12m 27.3s)
+

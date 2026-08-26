@@ -1,0 +1,24 @@
+baseline eager=61.622ms compile=61.660ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=9623 out=2771
+  Error building extension 'q13_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q13_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q13_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q13_cuda_9fbkymtp/_q13_kernels.cu -o _q13_kernels.cuda.o 
+round 2: status=fail correctness=error_load_candidate in=17335 out=2851
+  Error building extension 'q13_cuda_ext_v1': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q13_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q13_cuda_ext_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q13_cuda_mivx6gni/_q13_kernels.cu -o _q13_kernels.cuda.o 
+round 3: status=fail correctness=error_run_candidate in=23039 out=2784
+  cupy does not support object
+round 4: status=fail correctness=error_run_candidate in=26535 out=2879
+  run_query exceeded correctness timeout: 65000.3ms > max(1min, 20×61.7ms)=60000.0ms (baseline_compile=61.7ms)
+round 5: status=fail correctness=mismatch_rows in=29570 out=2179
+  table: 45 rows x 2 columns: ['c_count', 'custdist']
+round 6: status=fail correctness=mismatch_rows in=31897 out=2186
+  table: 45 rows x 2 columns: ['c_count', 'custdist']
+round 7: status=fail correctness=mismatch_rows in=34231 out=2186
+  table: 45 rows x 2 columns: ['c_count', 'custdist']
+round 8: status=fail correctness=error_run_candidate in=36565 out=2225
+  module 'torch' has no attribute 'lexsort'
+round 9: status=fail correctness=mismatch_rows in=39541 out=2261
+  table: 45 rows x 2 columns: ['c_count', 'custdist']
+round 10: status=no_speedup correctness=pass in=41950 out=976
+  compile_ref=61.66ms candidate=64.069ms speedup=0.962x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-haiku-4-5/cuda/full/q13.py from round 10 (64.069ms, speedup=0.962x, best correct)
+---- q13 ---- finished 2026-05-24 02:00:16 (elapsed 9m 32.1s)
+

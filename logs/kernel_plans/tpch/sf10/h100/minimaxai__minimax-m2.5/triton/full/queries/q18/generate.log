@@ -1,0 +1,16 @@
+baseline eager=20.921ms compile=21.181ms (from results/, reference for all rounds)
+round 1: status=no_speedup correctness=pass in=7911 out=3086
+  compile_ref=21.181ms candidate=22.059ms speedup=0.96x
+round 2: status=no_speedup correctness=pass in=9899 out=2623
+  compile_ref=21.181ms candidate=24.826ms speedup=0.853x
+round 3: status=fail correctness=error_run_candidate in=11799 out=2178
+  at 12:53:
+round 4: status=no_speedup correctness=pass in=14783 out=1544
+  compile_ref=21.181ms candidate=22.787ms speedup=0.93x
+round 5: status=fail correctness=mismatch_values in=16376 out=2209
+  table: 100 rows x 6 columns: ['c_name', 'c_custkey', 'o_orderkey', 'o_orderdate', 'o_totalprice', 'sum(l_quantity)']
+round 6: status=pass correctness=pass in=19215 out=1812
+  compile_ref=21.181ms candidate=20.101ms speedup=1.054x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/triton/full/q18.py from round 6 (20.101ms, speedup=1.054x, best correct)
+---- q18 ---- finished 2026-05-24 03:02:42 (elapsed 3m 56.0s)
+

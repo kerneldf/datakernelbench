@@ -1,0 +1,19 @@
+baseline eager=9.847ms compile=8.759ms (from results/, reference for all rounds)
+round 1: status=error_extract correctness=None in=7834 out=16384
+  Response hit max_output_tokens=16384 before a complete ```python ... ``` block (output truncated).
+round 2: status=fail correctness=error_run_candidate in=7956 out=2524
+  at 17:10:
+round 3: status=fail correctness=error_run_candidate in=11304 out=2174
+  at 27:12:
+round 4: status=fail correctness=error_run_candidate in=14922 out=2142
+  at 19:4:
+round 5: status=fail correctness=error_run_candidate in=18241 out=2091
+  error encountered during parsing
+round 6: status=fail correctness=error_run_candidate in=21359 out=2129
+  at 25:8:
+round 7: status=fail correctness=error_run_candidate in=24866 out=2054
+  std::bad_alloc: out_of_memory: CUDA error (failed to allocate 479888416 bytes) at: /tmp/pip-build-env-2ukpgnrr/normal/lib/python3.11/site-packages/librmm/include/rmm/mr/cuda_memory_resource.hpp:51: cudaErrorMemoryAllocation out of memory
+CUDA illegal access in round 7 — stopping repair loop for q17
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/triton/full/q17.py from round 7 (latest, no correct output)
+---- q17 ---- finished 2026-05-24 02:58:24 (elapsed 9m 15.3s)
+

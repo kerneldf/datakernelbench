@@ -1,0 +1,22 @@
+defaults:
+  - _self_
+  - override hydra/job_logging: none
+  - override hydra/hydra_logging: none
+
+benchmarks:
+  - tpch
+results_prefix: query_timing
+output_dir: results
+logs_dir: logs/kernel_plans
+baseline_db_logs_dir: logs/baseline_db
+include_duckdb: true  # merge logs/baseline_db DuckDB CPU timings into query_timing CSVs and leaderboards
+include_sirius: true  # merge logs/baseline_db Sirius GPU timings into query_timing CSVs and leaderboards
+model_pricing_csv: kernel_plans/conf/model_pricing.csv  # USD per 1M tokens; used for leaderboard cost columns
+speedup_pass_levels: [5, 10, 20, 50, 100]  # percent above torch.compile; rate = share of queries meeting threshold
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .
+  job:
+    chdir: false

@@ -1,0 +1,3 @@
+baseline eager=87.082ms compile=87.850ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=7865 out=4057
+  expected scalar type Byte but found Bool

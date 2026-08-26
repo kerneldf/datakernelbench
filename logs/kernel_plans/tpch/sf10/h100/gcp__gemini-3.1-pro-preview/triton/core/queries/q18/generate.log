@@ -1,0 +1,8 @@
+baseline eager=20.921ms compile=21.181ms (from results/, reference for all rounds)
+round 1: status=fail correctness=mismatch_values in=9534 out=12467
+  table: 100 rows x 6 columns: ['c_name', 'c_custkey', 'o_orderkey', 'o_orderdate', 'o_totalprice', 'sum(l_quantity)']
+round 2: status=pass correctness=pass in=13123 out=9322
+  compile_ref=21.181ms candidate=13.103ms speedup=1.616x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/gcp__gemini-3.1-pro-preview/triton/core/q18.py from round 2 (13.103ms, speedup=1.616x, best correct)
+---- q18 ---- finished 2026-05-24 16:06:01 (elapsed 3m 32.7s)
+

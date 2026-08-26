@@ -1,0 +1,12 @@
+baseline eager=13.262ms compile=12.966ms (from results/, reference for all rounds)
+round 1: status=error_extract correctness=None in=9016 out=16384
+  Response hit max_output_tokens=16384 before a complete ```python ... ``` block (output truncated).
+round 2: status=fail correctness=error_run_candidate in=9139 out=2447
+  at 21:11:
+round 3: status=fail correctness=error_run_candidate in=13094 out=2807
+  at 19:10:
+round 4: status=pass correctness=pass in=16963 out=3026
+  compile_ref=12.966ms candidate=10.908ms speedup=1.189x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/core/q15.py from round 4 (10.908ms, speedup=1.189x, best correct)
+---- q15 ---- finished 2026-05-24 11:52:52 (elapsed 4m 13.8s)
+

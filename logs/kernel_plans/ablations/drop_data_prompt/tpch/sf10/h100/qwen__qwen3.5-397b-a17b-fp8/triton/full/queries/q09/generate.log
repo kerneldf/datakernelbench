@@ -1,0 +1,24 @@
+baseline eager=101.279ms compile=105.868ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=7848 out=7849
+  'ndarray' object has no attribute 'to_cupy'
+round 2: status=no_speedup correctness=pass in=10769 out=2838
+  compile_ref=105.868ms candidate=109.033ms speedup=0.971x
+round 3: status=no_speedup correctness=pass in=13432 out=4044
+  compile_ref=105.868ms candidate=108.095ms speedup=0.979x
+round 4: status=no_speedup correctness=pass in=17060 out=3534
+  compile_ref=105.868ms candidate=108.446ms speedup=0.976x
+round 5: status=fail correctness=error_run_candidate in=20260 out=2540
+  'ndarray' object has no attribute 'to_cupy'
+round 6: status=no_speedup correctness=pass in=22751 out=2121
+  compile_ref=105.868ms candidate=108.105ms speedup=0.979x
+round 7: status=no_speedup correctness=pass in=24977 out=2824
+  compile_ref=105.868ms candidate=108.606ms speedup=0.975x
+round 8: status=no_speedup correctness=pass in=27242 out=3029
+  compile_ref=105.868ms candidate=110.792ms speedup=0.956x
+round 9: status=no_speedup correctness=pass in=29603 out=1816
+  compile_ref=105.868ms candidate=107.062ms speedup=0.989x
+round 10: status=no_speedup correctness=pass in=31275 out=2720
+  compile_ref=105.868ms candidate=107.039ms speedup=0.989x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/q09.py from round 10 (107.039ms, speedup=0.989x, best correct)
+---- q09 ---- finished 2026-05-24 07:05:01 (elapsed 6m 24.5s)
+

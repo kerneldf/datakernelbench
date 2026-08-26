@@ -1,0 +1,6 @@
+baseline eager=62.009ms compile=64.430ms (from results/, reference for all rounds)
+round 1: status=pass correctness=pass in=10647 out=3875
+  compile_ref=64.43ms candidate=41.906ms speedup=1.537x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/q08.py from round 1 (41.906ms, speedup=1.537x, best correct)
+---- q08 ---- finished 2026-05-24 01:29:16 (elapsed 1m 41.1s)
+

@@ -1,0 +1,8 @@
+baseline eager=74.967ms compile=79.207ms (from results/, reference for all rounds)
+round 1: status=fail correctness=mismatch_values in=8426 out=6010
+  table: 5 rows x 2 columns: ['n_name', 'revenue']
+round 2: status=pass correctness=pass in=11341 out=2801
+  compile_ref=79.207ms candidate=65.297ms speedup=1.213x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/q05.py from round 2 (65.297ms, speedup=1.213x, best correct)
+---- q05 ---- finished 2026-05-24 06:48:01 (elapsed 3m 16.0s)
+

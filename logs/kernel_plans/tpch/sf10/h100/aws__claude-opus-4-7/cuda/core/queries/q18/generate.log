@@ -1,0 +1,6 @@
+baseline eager=20.921ms compile=21.181ms (from results/, reference for all rounds)
+round 1: status=pass correctness=pass in=13604 out=4931
+  compile_ref=21.181ms candidate=15.555ms speedup=1.362x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/cuda/core/q18.py from round 1 (15.555ms, speedup=1.362x, best correct)
+---- q18 ---- finished 2026-05-24 11:31:50 (elapsed 1m 30.1s)
+

@@ -1,0 +1,10 @@
+baseline eager=62.009ms compile=64.430ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9243 out=9316
+  cannot access local variable 'torch' where it is not associated with a value
+round 2: status=fail correctness=mismatch_values in=15293 out=3110
+  table: 2 rows x 2 columns: ['o_year', 'mkt_share']
+round 3: status=pass correctness=pass in=18562 out=6914
+  compile_ref=64.43ms candidate=52.969ms speedup=1.216x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/full/q08.py from round 3 (52.969ms, speedup=1.216x, best correct)
+---- q08 ---- finished 2026-05-24 02:08:01 (elapsed 5m 33.3s)
+

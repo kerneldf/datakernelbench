@@ -1,0 +1,8 @@
+column_name,column_type,min,max,approx_unique,avg,std,q25,q50,q75,count,null_percentage
+s_suppkey,BIGINT,1,10000,8565,5000.5,2886.8956799071675,2500,5000,7500,10000,0.0
+s_name,VARCHAR,Supplier#000000001,Supplier#000010000,9106,,,,,,10000,0.0
+s_address,VARCHAR,  3TLxhVMgyjeZyud,zzeiHvqsHBhiLpxcRfnNDLw2SBc5EPaWKjgzw,12519,,,,,,10000,0.0
+s_nationkey,INTEGER,0,24,26,11.9353,7.240756643174572,6,12,18,10000,0.0
+s_phone,VARCHAR,10-102-116-6785,34-998-900-4911,10793,,,,,,10000,0.0
+s_acctbal,"DECIMAL(15,2)",-998.22,9999.72,8088,4510.354865,3168.079218448372,1769,4541,7266,10000,0.0
+s_comment,VARCHAR, Tiresias cajole final excuses. c,"zzle-- final, unusual platelets above the c",12308,,,,,,10000,0.0

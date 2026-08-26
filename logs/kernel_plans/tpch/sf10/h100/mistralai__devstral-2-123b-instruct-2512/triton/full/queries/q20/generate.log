@@ -1,0 +1,24 @@
+baseline eager=60.342ms compile=59.821ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=9532 out=3460
+  unterminated triple-quoted string literal (detected at line 52) (q20.py, line 10)
+round 2: status=fail correctness=error_run_candidate in=13389 out=2206
+  at 17:31:
+round 3: status=fail correctness=error_run_candidate in=17657 out=2074
+  at 23:44:
+round 4: status=fail correctness=error_run_candidate in=21985 out=2083
+  at 23:64:
+round 5: status=fail correctness=error_run_candidate in=26135 out=2059
+  at 23:44:
+round 6: status=fail correctness=error_run_candidate in=30448 out=2135
+  at 25:4:
+round 7: status=fail correctness=error_run_candidate in=34877 out=2097
+  at 25:4:
+round 8: status=fail correctness=error_load_candidate in=39407 out=2078
+  name '_KERNEL_SOURCES' is not defined
+round 9: status=fail correctness=error_run_candidate in=41881 out=2076
+  at 25:4:
+round 10: status=fail correctness=error_run_candidate in=46254 out=2143
+  at 28:13:
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/full/q20.py from round 10 (latest, no correct output)
+---- q20 ---- finished 2026-05-24 07:55:09 (elapsed 6m 38.7s)
+

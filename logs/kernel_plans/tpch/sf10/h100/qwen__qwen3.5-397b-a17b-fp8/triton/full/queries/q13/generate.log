@@ -1,0 +1,24 @@
+baseline eager=61.622ms compile=61.660ms (from results/, reference for all rounds)
+round 1: status=error_extract correctness=None in=8277 out=16384
+  Response hit max_output_tokens=16384 before a complete ```python ... ``` block (output truncated).
+round 2: status=fail correctness=error_run_candidate in=8400 out=3743
+  at 13:45:
+round 3: status=no_speedup correctness=pass in=12043 out=2216
+  compile_ref=61.66ms candidate=60.089ms speedup=1.026x
+round 4: status=fail correctness=error_run_candidate in=13962 out=2149
+  at 13:11:
+round 5: status=fail correctness=error_run_candidate in=17320 out=1832
+  run_query exceeded timed timeout: 312.2ms > 3×61.7ms=185.0ms (baseline_compile=61.7ms)
+round 6: status=no_speedup correctness=pass in=18973 out=1902
+  compile_ref=61.66ms candidate=58.898ms speedup=1.047x
+round 7: status=fail correctness=error_run_candidate in=20566 out=1927
+  module 'torch' has no attribute 'lexsort'
+round 8: status=no_speedup correctness=pass in=22593 out=2216
+  compile_ref=61.66ms candidate=58.932ms speedup=1.046x
+round 9: status=no_speedup correctness=pass in=24210 out=2175
+  compile_ref=61.66ms candidate=59.071ms speedup=1.044x
+round 10: status=no_speedup correctness=pass in=25895 out=2216
+  compile_ref=61.66ms candidate=59.353ms speedup=1.039x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/q13.py from round 6 (58.898ms, speedup=1.047x, best correct)
+---- q13 ---- finished 2026-05-24 02:16:08 (elapsed 6m 28.3s)
+

@@ -1,0 +1,32 @@
+column_name,column_type,min,max,approx_unique,avg,std,q25,q50,q75,count,null_percentage
+cc_call_center_sk,BIGINT,1,6,6,3.5,1.8708286933869707,2,4,5,6,0.0
+cc_call_center_id,VARCHAR,AAAAAAAABAAAAAAA,AAAAAAAAEAAAAAAA,3,,,,,,6,0.0
+cc_rec_start_date,DATE,1998-01-01,2002-01-01,4,1999-07-03 00:00:00,,1998-01-01,1999-01-01,2001-01-01,6,0.0
+cc_rec_end_date,DATE,2000-01-01,2001-12-31,3,2000-12-31 00:00:00,,2000-04-01,2000-12-31,2001-10-01,6,50.0
+cc_closed_date_sk,BIGINT,,,0,,,,,,6,100.0
+cc_open_date_sk,BIGINT,2450952,2451136,3,2451056.8333333335,69.96975537092104,2451039,2451039,2451136,6,0.0
+cc_name,VARCHAR,Mid Atlantic,North Midwest,3,,,,,,6,0.0
+cc_class,VARCHAR,large,medium,2,,,,,,6,0.0
+cc_employees,BIGINT,1,7,5,4.166666666666667,2.48327740429189,2,4,6,6,0.0
+cc_sq_ft,BIGINT,649,4134,5,2083.0,1476.2731454578452,795,1703,3514,6,0.0
+cc_hours,VARCHAR,8AM-4PM,8AM-8AM,2,,,,,,6,0.0
+cc_manager,VARCHAR,Bob Belcher,Mark Hightower,4,,,,,,6,0.0
+cc_mkt_id,BIGINT,2,6,3,3.1666666666666665,1.8348478592697182,2,2,5,6,0.0
+cc_mkt_class,VARCHAR,Instead male prospects would make old images. M,Rational ways will cultivate significant a,5,,,,,,6,0.0
+cc_mkt_desc,VARCHAR,Nowhere certain tourists cannot help only. Retail terms wake at a panels; largely blank years put s,Wrong members must get compatibl,3,,,,,,6,0.0
+cc_market_manager,VARCHAR,Gary Colburn,Matthew Clifton,4,,,,,,6,0.0
+cc_division,BIGINT,1,5,4,3.6666666666666665,1.505545305418162,3,4,5,6,0.0
+cc_division_name,VARCHAR,anti,pri,4,,,,,,6,0.0
+cc_company,BIGINT,1,6,4,3.0,1.6733200530681511,2,3,3,6,0.0
+cc_company_name,VARCHAR,able,pri,4,,,,,,6,0.0
+cc_street_number,VARCHAR,121,730,3,,,,,,6,0.0
+cc_street_name,VARCHAR,14th ,Franklin ,3,,,,,,6,0.0
+cc_street_type,VARCHAR,Boulevard,Wy,3,,,,,,6,0.0
+cc_suite_number,VARCHAR,Suite 0,Suite 60,2,,,,,,6,0.0
+cc_city,VARCHAR,Fairview,Midway,2,,,,,,6,0.0
+cc_county,VARCHAR,Williamson County,Williamson County,1,,,,,,6,0.0
+cc_state,VARCHAR,TN,TN,1,,,,,,6,0.0
+cc_zip,VARCHAR,31904,35709,2,,,,,,6,0.0
+cc_country,VARCHAR,United States,United States,1,,,,,,6,0.0
+cc_gmt_offset,"DECIMAL(5,2)",-5.00,-5.00,1,-5.0,0.0,-5,-5,-5,6,0.0
+cc_tax_percentage,"DECIMAL(5,2)",0.01,0.12,4,0.08666666666666667,0.04589843860815602,0,0,0,6,0.0

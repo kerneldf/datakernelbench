@@ -1,0 +1,17 @@
+baseline eager=20.921ms compile=21.181ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8536 out=4518
+  dynamic_func() missing 1 required positional argument: 'BLOCK_SIZE'
+round 2: status=fail correctness=error_run_candidate in=13907 out=2273
+  error encountered during parsing
+round 3: status=fail correctness=error_run_candidate in=17278 out=1884
+  error encountered during parsing
+round 4: status=fail correctness=error_run_candidate in=20260 out=1884
+  error encountered during parsing
+round 5: status=fail correctness=error_run_candidate in=23248 out=2080
+  at 27:21:
+round 6: status=fail correctness=error_run_candidate in=26709 out=2176
+  std::bad_alloc: out_of_memory: CUDA error (failed to allocate 479888416 bytes) at: /tmp/pip-build-env-2ukpgnrr/normal/lib/python3.11/site-packages/librmm/include/rmm/mr/cuda_memory_resource.hpp:51: cudaErrorMemoryAllocation out of memory
+CUDA illegal access in round 6 — stopping repair loop for q18
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/full/q18.py from round 6 (latest, no correct output)
+---- q18 ---- finished 2026-05-24 02:06:29 (elapsed 2m 34.6s)
+

@@ -1,0 +1,8 @@
+baseline eager=127.969ms compile=129.895ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=10317 out=16380
+  name 'df_supp' is not defined
+round 2: status=pass correctness=pass in=11351 out=15729
+  compile_ref=129.895ms candidate=34.023ms speedup=3.818x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/gcp__gemini-3.1-pro-preview/triton/full/q21.py from round 2 (34.023ms, speedup=3.818x, best correct)
+---- q21 ---- finished 2026-05-24 07:57:42 (elapsed 4m 20.0s)
+

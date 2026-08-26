@@ -1,0 +1,10 @@
+baseline eager=60.342ms compile=59.821ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8307 out=10432
+  error encountered during parsing
+round 2: status=fail correctness=error_run_candidate in=12805 out=4997
+  error encountered during parsing
+round 3: status=pass correctness=pass in=17398 out=3968
+  compile_ref=59.821ms candidate=39.362ms speedup=1.52x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/q20.py from round 3 (39.362ms, speedup=1.520x, best correct)
+---- q20 ---- finished 2026-05-24 07:34:16 (elapsed 6m 18.9s)
+

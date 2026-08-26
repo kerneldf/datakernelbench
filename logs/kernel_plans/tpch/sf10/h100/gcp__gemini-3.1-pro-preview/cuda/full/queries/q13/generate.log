@@ -1,0 +1,12 @@
+baseline eager=61.622ms compile=61.660ms (from results/, reference for all rounds)
+round 1: status=error_extract correctness=None in=9227 out=16380
+  No ```python ... ``` code block in the response.
+round 2: status=fail correctness=error_run_candidate in=9991 out=7067
+  run_query exceeded timed timeout: 197.1ms > 3×61.7ms=185.0ms (baseline_compile=61.7ms)
+round 3: status=no_speedup correctness=pass in=12065 out=11637
+  compile_ref=61.66ms candidate=58.859ms speedup=1.048x
+round 4: status=pass correctness=pass in=14545 out=11081
+  compile_ref=61.66ms candidate=34.996ms speedup=1.762x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/gcp__gemini-3.1-pro-preview/cuda/full/q13.py from round 4 (34.996ms, speedup=1.762x, best correct)
+---- q13 ---- finished 2026-05-24 07:28:16 (elapsed 8m 42.9s)
+

@@ -1,0 +1,28 @@
+defaults:
+  - _self_
+  - override hydra/job_logging: none
+  - override hydra/hydra_logging: none
+
+benchmark: tpch
+scale_factor: 10
+gpu: h100
+cpu: intel_r_xeon_r_platinum_8468
+results_dir: results
+baseline_db_logs_dir: logs/baseline_db
+output_dir: results/baseline_db
+# Explicit model/framework/level triplets. When empty, uses cartesian product of
+# models × frameworks × levels below.
+combinations: []
+models: ["azure/gpt-5.5"]
+frameworks: ["cuda", "triton"]
+levels: ["full"]
+include_duckdb: true
+include_sirius: true
+include_torch: true
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .
+  job:
+    chdir: false

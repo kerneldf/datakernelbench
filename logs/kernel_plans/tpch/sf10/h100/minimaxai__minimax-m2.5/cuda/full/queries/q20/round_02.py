@@ -1,0 +1,364 @@
+import os
+import tempfile
+
+import cudf
+import pandas as pd
+import torch
+from torch.utils.cpp_extension import load
+
+_CUDA_SOURCE = r'''
+#include <torch/extension.h>
+#include <cuda_runtime.h>
+#include <cstdint>
+
+#define BLOCK_SIZE 256
+
+// Build a hash table (key -> sum of quantities) from the filtered lineitem.
+// key = (partkey << 20) | suppkey  (suppkey fits in <2^20)
+__global__ void build_hash_kernel(
+    const int64_t* __restrict__ partkey_in,
+    const int64_t* __restrict__ suppkey_in,
+    const double* __restrict__ qty_in,
+    uint64_t* __restrict__ hash_keys,
+    double* __restrict__ hash_sums,
+    int64_t n,
+    uint64_t mask) {
+    int64_t i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i >= n) return;
+
+    int64_t pk = partkey_in[i];
+    int64_t sk = suppkey_in[i];
+    double qty = qty_in[i];
+
+    uint64_t key = ((uint64_t)pk << 20) | (uint64_t)sk;
+    uint64_t idx = key & mask;
+
+    // Linear probing with atomicCAS for insert / atomicAdd for accumulate
+    while (true) {
+        uint64_t expected = 0ULL;
+        uint64_t found = atomicCAS(&hash_keys[idx], expected, key);
+        if (found == expected) {
+            // slot was empty – we inserted the key, initialise sum
+            hash_sums[idx] = qty;
+            break;
+        } else if (found == key) {
+            // key already present – accumulate quantity
+            atomicAdd(&hash_sums[idx], qty);
+            break;
+        } else {
+            // collision – probe next slot
+            idx = (idx + 1ULL) & mask;
+        }
+    }
+}
+
+// For each partsupp row, look up the sum of quantities for its (partkey,suppkey)
+// and keep the suppkey if ps_availqty > 0.5 * sum_qty and sum_qty > 0.
+__global__ void lookup_filter_kernel(
+    const int64_t* __restrict__ ps_partkey,
+    const int64_t* __restrict__ ps_suppkey,
+    const int64_t* __restrict__ ps_availqty,
+    const uint64_t* __restrict__ hash_keys,
+    const double* __restrict__ hash_sums,
+    int64_t* __restrict__ out_suppkeys,
+    int64_t n_ps,
+    uint64_t mask) {
+    int64_t i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i >= n_ps) {
+        out_suppkeys[i] = -1LL;           // sentinel meaning "does not qualify"
+        return;
+    }
+
+    int64_t pk = ps_partkey[i];
+    int64_t sk = ps_suppkey[i];
+    int64_t avail = ps_availqty[i];
+
+    uint64_t key = ((uint64_t)pk << 20) | (uint64_t)sk;
+    uint64_t idx = key & mask;
+
+    double sum_qty = 0.0;
+    bool found = false;
+    // bound the probe to avoid infinite loops
+    for (int it = 0; it < 128; ++it) {
+        uint64_t k = hash_keys[idx];
+        if (k == 0ULL) {
+            break;                     // empty slot → key not present
+        } else if (k == key) {
+            sum_qty = hash_sums[idx];
+            found = true;
+            break;
+        }
+        idx = (idx + 1ULL) & mask;
+    }
+
+    if (found && sum_qty > 0.0 && (double)avail > 0.5 * sum_qty) {
+        out_suppkeys[i] = sk;          // qualifying supplier key
+    } else {
+        out_suppkeys[i] = -1LL;        // does not qualify
+    }
+}
+
+// Wrapper exposed to Python: builds hash table, scans partsupp, returns unique qualifying suppkeys.
+torch::Tensor q20_process(
+    torch::Tensor l_partkey,
+    torch::Tensor l_suppkey,
+    torch::Tensor l_quantity,
+    torch::Tensor ps_partkey,
+    torch::Tensor ps_suppkey,
+    torch::Tensor ps_availqty) {
+
+    TORCH_CHECK(l_partkey.is_cuda());
+    TORCH_CHECK(l_suppkey.is_cuda());
+    TORCH_CHECK(l_quantity.is_cuda());
+    TORCH_CHECK(ps_partkey.is_cuda());
+    TORCH_CHECK(ps_suppkey.is_cuda());
+    TORCH_CHECK(ps_availqty.is_cuda());
+
+    // make sure data is contiguous
+    l_partkey = l_partkey.contiguous();
+    l_suppkey = l_suppkey.contiguous();
+    l_quantity = l_quantity.contiguous();
+    ps_partkey = ps_partkey.contiguous();
+    ps_suppkey = ps_suppkey.contiguous();
+    ps_availqty = ps_availqty.contiguous();
+
+    int64_t n_line = l_partkey.size(0);
+    int64_t n_ps   = ps_partkey.size(0);
+
+    // table size: smallest power of two >= 2 * n_line (load factor <= 0.5)
+    uint64_t size = 256ULL;
+    while (size < (uint64_t)2 * (uint64_t)n_line) size <<= 1;
+    uint64_t mask = size - 1ULL;
+
+    // allocate hash table (key + sum)
+    auto hash_keys = torch::empty({static_cast<int64_t>(size)}, torch::kUInt64).cuda();
+    auto hash_sums = torch::empty({static_cast<int64_t>(size)}, torch::kFloat64).cuda();
+    hash_keys.zero_();
+    hash_sums.zero_();
+
+    // ---------- build hash table ----------
+    int blocks = (n_line + BLOCK_SIZE - 1) / BLOCK_SIZE;
+    build_hash_kernel<<<blocks, BLOCK_SIZE>>>(
+        l_partkey.data_ptr<int64_t>(),
+        l_suppkey.data_ptr<int64_t>(),
+        l_quantity.data_ptr<double>(),
+        hash_keys.data_ptr<uint64_t>(),
+        hash_sums.data_ptr<double>(),
+        n_line,
+        mask);
+    cudaDeviceSynchronize();
+
+    // ---------- lookup & filter ----------
+    auto out_suppkeys = torch::full({n_ps}, -1LL, torch::kInt64).cuda();
+
+    blocks = (n_ps + BLOCK_SIZE - 1) / BLOCK_SIZE;
+    lookup_filter_kernel<<<blocks, BLOCK_SIZE>>>(
+        ps_partkey.data_ptr<int64_t>(),
+        ps_suppkey.data_ptr<int64_t>(),
+        ps_availqty.data_ptr<int64_t>(),
+        hash_keys.data_ptr<uint64_t>(),
+        hash_sums.data_ptr<double>(),
+        out_suppkeys.data_ptr<int64_t>(),
+        n_ps,
+        mask);
+    cudaDeviceSynchronize();
+
+    // keep only qualifying suppkeys (sentinel != -1)
+    auto mask_tensor = torch::ne(out_suppkeys, -1LL);
+    auto qual_suppkeys = out_suppkeys.index({mask_tensor});
+
+    // unique supplier keys
+    auto unique_result = torch::unique(qual_suppkeys);
+    auto unique_suppkeys = std::get<0>(unique_result);   // first element of the tuple
+    return unique_suppkeys;
+}
+
+PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
+    m.def("q20_process", &q20_process,
+          "TPC-H Q20: find qualifying supplier keys using a GPU hash table");
+}
+'''
+
+
+def _load_cuda():
+    tmpdir = tempfile.mkdtemp(prefix="q20_cuda_")
+    cu_path = os.path.join(tmpdir, "_kernels.cu")
+    build_dir = os.path.join(tmpdir, "build")
+    os.makedirs(build_dir, exist_ok=True)
+    with open(cu_path, "w") as f:
+        f.write(_CUDA_SOURCE)
+    return load(
+        name="q20_cuda_ext",
+        sources=[cu_path],
+        extra_cflags=["-O3"],
+        extra_cuda_cflags=["-O3", "-arch=sm_90"],
+        with_cuda=True,
+        build_directory=build_dir,
+    )
+
+
+_EXT = _load_cuda()
+
+
+def _process_q20(
+    l_partkey: torch.Tensor,
+    l_suppkey: torch.Tensor,
+    l_quantity: torch.Tensor,
+    ps_partkey: torch.Tensor,
+    ps_suppkey: torch.Tensor,
+    ps_availqty: torch.Tensor,
+) -> torch.Tensor:
+    """Drive the CUDA kernels: build hash table, filter partsupp, return unique suppkeys."""
+    # Ensure tensors are on the GPU (they may already be, but force to be safe)
+    l_partkey = l_partkey.cuda()
+    l_suppkey = l_suppkey.cuda()
+    l_quantity = l_quantity.cuda()
+    ps_partkey = ps_partkey.cuda()
+    ps_suppkey = ps_suppkey.cuda()
+    ps_availqty = ps_availqty.cuda()
+    return _EXT.q20_process(
+        l_partkey, l_suppkey, l_quantity,
+        ps_partkey, ps_suppkey, ps_availqty,
+    )
+
+
+def run_query(
+    tables: dict[str, cudf.DataFrame],
+    name_prefix: str = "forest",
+    nation_name: str = "CANADA",
+    shipdate_lo: str = "1994-01-01",
+    shipdate_hi: str = "1995-01-01",
+) -> cudf.DataFrame:
+    """
+    SQL (TPC-H Q20):
+        SELECT s_name, s_address
+        FROM supplier, nation
+        WHERE s_suppkey IN (
+            SELECT ps_suppkey
+            FROM partsupp
+            WHERE ps_partkey IN (SELECT p_partkey FROM part WHERE p_name LIKE 'forest%')
+              AND ps_availqty > (SELECT 0.5 * sum(l_quantity) FROM lineitem
+                                 WHERE l_partkey = ps_partkey
+                                   AND l_suppkey = ps_suppkey
+                                   AND l_shipdate >= DATE '1994-01-01'
+                                   AND l_shipdate <  DATE '1995-01-01')
+        )
+          AND s_nationkey = n_nationkey
+          AND n_name = 'CANADA'
+        ORDER BY s_name;
+
+    Description:
+        - cuDF handles string filtering (part name prefix), joins (part->partsupp, supplier->nation)
+          and date-range filtering on lineitem.
+        - The heavy aggregation (sum of l_quantity per (partkey,suppkey) and the subsequent
+          partsupp filter) is offloaded to a hand-written CUDA kernel that builds a
+          GPU hash table in a single pass, then scans the filtered partsupp rows.
+        - The resulting unique supplier keys are used to mask the supplier table,
+          yielding the final result set which is sorted by s_name.
+
+    Parameters
+    ----------
+    tables : dict[str, cudf.DataFrame]
+        Input tables (customer, lineitem, nation, orders, part, partsupp, region, supplier).
+    name_prefix : str, optional
+        Prefix for p_name (default 'forest').
+    nation_name : str, optional
+        Nation name for supplier (default 'CANADA').
+    shipdate_lo : str, optional
+        Lower bound (inclusive) for l_shipdate as ISO string (default '1994-01-01').
+    shipdate_hi : str, optional
+        Upper bound (exclusive) for l_shipdate as ISO string (default '1995-01-01').
+
+    Returns
+    -------
+    cudf.DataFrame
+        Columns: s_name, s_address, sorted by s_name.
+    """
+    # -----------------------------------------------------------------
+    # cuDF side: filtering and joins
+    # -----------------------------------------------------------------
+    df_supplier = tables["supplier"]
+    df_nation = tables["nation"]
+    df_partsupp = tables["partsupp"]
+    df_part = tables["part"]
+    df_lineitem = tables["lineitem"]
+
+    # Convert date bounds to integer epoch days (int32) – matches reference
+    shipdate_lo_days = int(pd.to_datetime(shipdate_lo).timestamp() // 86400)
+    shipdate_hi_days = int(pd.to_datetime(shipdate_hi).timestamp() // 86400)
+
+    # 1) part rows with name starting with `name_prefix`
+    part_mask = df_part["p_name"].str.startswith(name_prefix)
+    filtered_part = df_part[part_mask][["p_partkey"]]
+
+    # 2) partsupp rows whose ps_partkey is in the filtered part set
+    filtered_partsupp = df_partsupp.merge(
+        filtered_part, left_on="ps_partkey", right_on="p_partkey", how="inner"
+    )[["ps_partkey", "ps_suppkey", "ps_availqty"]]
+
+    # 3) lineitem rows with shipdate in the given range
+    l_shipdate_days = (df_lineitem["l_shipdate"].astype("int64") // 86400).astype("int32")
+    li_mask = (l_shipdate_days >= shipdate_lo_days) & (l_shipdate_days < shipdate_hi_days)
+    filtered_lineitem = df_lineitem[li_mask][["l_partkey", "l_suppkey", "l_quantity"]]
+
+    # 4) suppliers whose nation is the requested one
+    nation_filtered = df_nation[df_nation["n_name"] == nation_name][["n_nationkey"]]
+    supplier_in_nation = df_supplier.merge(
+        nation_filtered, left_on="s_nationkey", right_on="n_nationkey", how="inner"
+    ).reset_index(drop=True)
+
+    # -----------------------------------------------------------------
+    # Convert filtered columns to GPU tensors (float64 for quantities)
+    # -----------------------------------------------------------------
+    l_partkey_t = torch.as_tensor(
+        filtered_lineitem["l_partkey"].to_cupy(), dtype=torch.int64
+    )
+    l_suppkey_t = torch.as_tensor(
+        filtered_lineitem["l_suppkey"].to_cupy(), dtype=torch.int64
+    )
+    l_quantity_t = torch.as_tensor(
+        filtered_lineitem["l_quantity"].to_cupy(), dtype=torch.float64
+    )
+
+    ps_partkey_t = torch.as_tensor(
+        filtered_partsupp["ps_partkey"].to_cupy(), dtype=torch.int64
+    )
+    ps_suppkey_t = torch.as_tensor(
+        filtered_partsupp["ps_suppkey"].to_cupy(), dtype=torch.int64
+    )
+    ps_availqty_t = torch.as_tensor(
+        filtered_partsupp["ps_availqty"].to_cupy(), dtype=torch.int64
+    )
+
+    # -----------------------------------------------------------------
+    # CUDA hot path: hash-table aggregation + partsupp filter
+    # -----------------------------------------------------------------
+    unique_qual_supp = _process_q20(
+        l_partkey_t,
+        l_suppkey_t,
+        l_quantity_t,
+        ps_partkey_t,
+        ps_suppkey_t,
+        ps_availqty_t,
+    )  # shape: (num_unique_supkeys,)
+
+    # -----------------------------------------------------------------
+    # Supplier filtering using the qualifying suppkeys
+    # -----------------------------------------------------------------
+    # Bring supplier suppkeys to GPU
+    s_suppkey_t = torch.as_tensor(
+        supplier_in_nation["s_suppkey"].to_cupy(), dtype=torch.int64
+    ).cuda()
+
+    # Boolean mask: which supplier rows have a suppkey in the qualifying set
+    supp_mask = torch.isin(s_suppkey_t, unique_qual_supp)  # both on GPU
+
+    # Move mask to CPU for cuDF boolean indexing
+    supp_mask_cpu = supp_mask.cpu().numpy()
+    mask_series = cudf.Series(supp_mask_cpu)
+
+    # Apply mask, keep only needed columns, sort by s_name
+    result = supplier_in_nation[mask_series][["s_name", "s_address"]]
+    result = result.sort_values("s_name").reset_index(drop=True)
+
+    return result

@@ -1,0 +1,84 @@
+{
+  "query": "q01",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 2,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/triton/full/q01.py",
+  "baseline": {
+    "baseline_eager_ms": 521.457,
+    "baseline_eager_spread_ms": 6.784,
+    "baseline_compile_ms": 296.175,
+    "baseline_compile_spread_ms": 31.54,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 8511,
+        "output_tokens": 10028,
+        "total_tokens": 18539
+      },
+      "timing": null,
+      "message": "at 37:21:\n\n    # compute projected values only for kept rows (zero otherwise)\n    qty_agg = tl.where(keep, qty, 0.0)\n    price_agg = tl.where(keep, price, 0.0)\n    discount_agg = tl.where(keep, discount, 0.0)\n    # derived values\n    disc_price_agg = tl.where(keep, price * (1.0 - discount), 0.0)\n    charge_agg = tl.where(keep, disc_price_agg * (1.0 + tax), 0.0)\n    count_agg = tl.where(keep, 1, 0)\n\n    # group key = returnflag_code * 256 + linestatus_code\n    group_key = rf * _GROUP_MULT + ls\n                     ^\nNameError(\"Cannot access global variable _GROUP_MULT from within @jit'ed function. Triton kernels can only access global variables that are instanstiated as constexpr (`x = triton.language.constexpr(42)`). Note that this is different from annotating a variable as constexpr (`x: triton.language.constexpr = 42`), which is not supported.  Alternatively, set the envvar TRITON_ALLOW_NON_CONSTEXPR_GLOBALS=1, but we do not promise to support this forever.\")",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_smtf4v_a/q01.py\", line 204, in run_query\n    ) = _run_fused_aggregation(\n        ~~~~~~~~~~~~~~~~~~~~~~^\n        rf_t, ls_t,\n        ^^^^^^^^^^^\n    ...<3 lines>...\n        max_groups,\n        ^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan_smtf4v_a/q01.py\", line 124, in _run_fused_aggregation\n    _K._q1_kernel[grid](\n    ~~~~~~~~~~~~~~~~~~~^\n        rf, ls,\n        ^^^^^^^\n    ...<4 lines>...\n        n,\n        ^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 164, in _bench\n    return self.do_bench(kernel_call, quantiles=(0.5, 0.2, 0.8))\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/testing.py\", line 149, in do_bench\n    fn()\n    ~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 150, in kernel_call\n    self.fn.run(\n    ~~~~~~~~~~~^\n        *args,\n        ^^^^^^\n        **current,\n        ^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 739, in run\n    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 884, in _do_compile\n    kernel = self.compile(src, target=target, options=options.__dict__)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 307, in compile\n    module = src.make_ir(target, options, codegen_fns, module_map, context)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 80, in make_ir\n    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,\n                       module_map=module_map)\ntriton.compiler.errors.CompilationError: at 37:21:\n\n    # compute projected values only for kept rows (zero otherwise)\n    qty_agg = tl.where(keep, qty, 0.0)\n    price_agg = tl.where(keep, price, 0.0)\n    discount_agg = tl.where(keep, discount, 0.0)\n    # derived values\n    disc_price_agg = tl.where(keep, price * (1.0 - discount), 0.0)\n    charge_agg = tl.where(keep, disc_price_agg * (1.0 + tax), 0.0)\n    count_agg = tl.where(keep, 1, 0)\n\n    # group key = returnflag_code * 256 + linestatus_code\n    group_key = rf * _GROUP_MULT + ls\n                     ^\nNameError(\"Cannot access global variable _GROUP_MULT from within @jit'ed function. Triton kernels can only access global variables that are instanstiated as constexpr (`x = triton.language.constexpr(42)`). Note that this is different from annotating a variable as constexpr (`x: triton.language.constexpr = 42`), which is not supported.  Alternatively, set the envvar TRITON_ALLOW_NON_CONSTEXPR_GLOBALS=1, but we do not promise to support this forever.\")\n"
+    },
+    {
+      "round": 2,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 12891,
+        "output_tokens": 2688,
+        "total_tokens": 15579
+      },
+      "timing": {
+        "baseline_eager_ms": 521.457,
+        "baseline_eager_spread_ms": 6.784,
+        "baseline_compile_ms": 296.175,
+        "baseline_compile_spread_ms": 31.54,
+        "candidate_ms": 219.103,
+        "candidate_spread_ms": 48.038,
+        "speedup_vs_eager": 2.38,
+        "speedup_vs_compile": 1.352,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_02.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 2,
+    "total_input_tokens": 21402,
+    "total_output_tokens": 12716,
+    "total_tokens": 34118,
+    "last_round": {
+      "round": 2,
+      "status": "pass",
+      "input_tokens": 12891,
+      "output_tokens": 2688,
+      "total_tokens": 15579
+    },
+    "max_speedup": {
+      "value": 1.352,
+      "round": 2
+    },
+    "best_correct_ms": {
+      "value": 219.103,
+      "round": 2,
+      "speedup_vs_compile": 1.352
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 01:29:00",
+    "finished_at": "2026-05-24 01:33:24",
+    "elapsed_seconds": 264.339
+  }
+}

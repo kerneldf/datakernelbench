@@ -1,0 +1,5 @@
+column_name,column_type,min,max,approx_unique,avg,std,q25,q50,q75,count,null_percentage
+n_nationkey,BIGINT,0,24,26,12.0,7.359800721939872,6,12,18,25,0.0
+n_name,VARCHAR,ALGERIA,VIETNAM,30,,,,,,25,0.0
+n_regionkey,BIGINT,0,4,5,2.0,1.4433756729740645,1,2,3,25,0.0
+n_comment,VARCHAR, beans after the carefully regular accounts r,"usly ironic, pending foxes. even, special instructions nag. sly, final foxes detect slyly fluffily ",23,,,,,,25,0.0

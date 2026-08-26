@@ -1,0 +1,182 @@
+{
+  "query": "q15",
+  "passed": false,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 8,
+  "final_status": "fail",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/q15.py",
+  "baseline": {
+    "baseline_eager_ms": 13.262,
+    "baseline_eager_spread_ms": 0.146,
+    "baseline_compile_ms": 12.966,
+    "baseline_compile_spread_ms": 0.297,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 8862,
+        "output_tokens": 10464,
+        "total_tokens": 19326
+      },
+      "timing": null,
+      "message": "run_query exceeded timed timeout: 111.4ms > 3\u00d713.0ms=38.9ms (baseline_compile=13.0ms)",
+      "py_file": "round_01.py"
+    },
+    {
+      "round": 2,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 11305,
+        "output_tokens": 2767,
+        "total_tokens": 14072
+      },
+      "timing": null,
+      "message": "run_query exceeded timed timeout: 110.7ms > 3\u00d713.0ms=38.9ms (baseline_compile=13.0ms)",
+      "py_file": "round_02.py"
+    },
+    {
+      "round": 3,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 13553,
+        "output_tokens": 2335,
+        "total_tokens": 15888
+      },
+      "timing": null,
+      "message": "run_query exceeded timed timeout: 110.6ms > 3\u00d713.0ms=38.9ms (baseline_compile=13.0ms)",
+      "py_file": "round_03.py"
+    },
+    {
+      "round": 4,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 15510,
+        "output_tokens": 2336,
+        "total_tokens": 17846
+      },
+      "timing": null,
+      "message": "table: 1 rows x 5 columns: ['s_suppkey', 's_name', 's_address', 's_phone', 'total_revenue']\nmismatched: 4/5 cells (80.0%) across 4/5 columns\n  s_suppkey: 1/1 rows\n    row 0: baseline=np.int64(69998)  candidate=np.int64(69997)\n  s_name: 1/1 rows\n    row 0: baseline='Supplier#000069998'  candidate='Supplier#000069997'\n  s_address: 1/1 rows\n    row 0: baseline='117W54YtKASNfzkZRS8P32856BMj0HKf895vdukw'  candidate='QKU0oSW1YkOmh7CDZXuBl9zva'\n  s_phone: 1/1 rows\n    row 0: baseline='16-386-278-9829'  candidate='27-466-418-8558'",
+      "py_file": "round_04.py"
+    },
+    {
+      "round": 5,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 17784,
+        "output_tokens": 2804,
+        "total_tokens": 20588
+      },
+      "timing": null,
+      "message": "run_query exceeded timed timeout: 111.0ms > 3\u00d713.0ms=38.9ms (baseline_compile=13.0ms)",
+      "py_file": "round_05.py"
+    },
+    {
+      "round": 6,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 20061,
+        "output_tokens": 2544,
+        "total_tokens": 22605
+      },
+      "timing": null,
+      "message": "run_query exceeded timed timeout: 113.9ms > 3\u00d713.0ms=38.9ms (baseline_compile=13.0ms)",
+      "py_file": "round_06.py"
+    },
+    {
+      "round": 7,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 21830,
+        "output_tokens": 2446,
+        "total_tokens": 24276
+      },
+      "timing": null,
+      "message": "run_query exceeded timed timeout: 110.9ms > 3\u00d713.0ms=38.9ms (baseline_compile=13.0ms)",
+      "py_file": "round_07.py"
+    },
+    {
+      "round": 8,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 23845,
+        "output_tokens": 2137,
+        "total_tokens": 25982
+      },
+      "timing": {
+        "baseline_eager_ms": 13.262,
+        "baseline_eager_spread_ms": 0.146,
+        "baseline_compile_ms": 12.966,
+        "baseline_compile_spread_ms": 0.297,
+        "candidate_ms": 14.14,
+        "candidate_spread_ms": 0.311,
+        "speedup_vs_eager": 0.938,
+        "speedup_vs_compile": 0.917,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_08.py"
+    },
+    {
+      "round": 9,
+      "status": "fail",
+      "correctness": "error_load_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 25553,
+        "output_tokens": 2108,
+        "total_tokens": 27661
+      },
+      "timing": null,
+      "message": "CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n",
+      "py_file": "round_09.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 690, in benchmark_candidate\n    candidate_mod = load_module_from_source(candidate_source, filename=f\"{query}.py\")\n  File \"/u/gok/code/DataKernelBench/kernel_plans/utils.py\", line 429, in load_module_from_source\n    spec.loader.exec_module(mod)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 1023, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/dkb_kernel_plan_58qy_eav/q15.py\", line 75, in <module>\n    _K = _load_kernels()\n  File \"/tmp/dkb_kernel_plan_58qy_eav/q15.py\", line 71, in _load_kernels\n    torch.cuda.synchronize()\n    ~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/cuda/__init__.py\", line 1181, in synchronize\n    return torch._C._cuda_synchronize()\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^\ntorch.AcceleratorError: CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n\n"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 9,
+    "total_input_tokens": 158303,
+    "total_output_tokens": 29941,
+    "total_tokens": 188244,
+    "last_round": {
+      "round": 9,
+      "status": "fail",
+      "input_tokens": 25553,
+      "output_tokens": 2108,
+      "total_tokens": 27661
+    },
+    "max_speedup": {
+      "value": 0.917,
+      "round": 8
+    },
+    "best_correct_ms": {
+      "value": 14.14,
+      "round": 8,
+      "speedup_vs_compile": 0.917
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 02:17:55",
+    "finished_at": "2026-05-24 02:23:30",
+    "elapsed_seconds": 335.463
+  }
+}

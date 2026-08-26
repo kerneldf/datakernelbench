@@ -1,0 +1,8 @@
+baseline eager=71.267ms compile=72.337ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9156 out=2330
+  expected scalar type Double but found Long
+round 2: status=pass correctness=pass in=12158 out=2247
+  compile_ref=72.337ms candidate=58.148ms speedup=1.244x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/cuda/core/q10.py from round 2 (58.148ms, speedup=1.244x, best correct)
+---- q10 ---- finished 2026-05-24 11:34:58 (elapsed 2m 26.2s)
+

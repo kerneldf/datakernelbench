@@ -1,0 +1,13 @@
+baseline eager=13.262ms compile=12.966ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9076 out=15514
+  run_query exceeded timed timeout: 77.0ms > 3×13.0ms=38.9ms (baseline_compile=13.0ms)
+round 2: status=no_speedup correctness=pass in=11860 out=3198
+  compile_ref=12.966ms candidate=14.049ms speedup=0.923x
+round 3: status=fail correctness=error_run_candidate in=14655 out=3148
+  run_query exceeded timed timeout: 208.0ms > 3×13.0ms=38.9ms (baseline_compile=13.0ms)
+round 4: status=fail correctness=error_run_candidate in=16999 out=2549
+  CUDA error: an illegal memory access was encountered
+CUDA illegal access in round 4 — stopping repair loop for q15
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/cuda/core/q15.py from round 2 (14.049ms, speedup=0.923x, best correct)
+---- q15 ---- finished 2026-05-24 11:57:19 (elapsed 7m 12.4s)
+

@@ -1,0 +1,98 @@
+{
+  "query": "q20",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 3,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/q20.py",
+  "baseline": {
+    "baseline_eager_ms": 60.342,
+    "baseline_eager_spread_ms": 0.378,
+    "baseline_compile_ms": 59.821,
+    "baseline_compile_spread_ms": 2.584,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 9433,
+        "output_tokens": 10767,
+        "total_tokens": 20200
+      },
+      "timing": null,
+      "message": "\"fill_cuda\" not implemented for 'Int1'",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_yxv1lr18/q20.py\", line 262, in run_query\n    selected_idx_t = _query_core(\n        l_partkey_t, l_suppkey_t, l_quantity_t,\n        ps_partkey_t, ps_suppkey_t, ps_availqty_t,\n        s_suppkey_t, s_row_idx_t,\n    )\n  File \"/tmp/dkb_kernel_plan_yxv1lr18/q20.py\", line 154, in _query_core\n    out_mask = torch.zeros(n_ps, dtype=torch.int1, device=ps_availqty.device)\nNotImplementedError: \"fill_cuda\" not implemented for 'Int1'\n"
+    },
+    {
+      "round": 2,
+      "status": "fail",
+      "correctness": "mismatch_rows",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 13076,
+        "output_tokens": 3064,
+        "total_tokens": 16140
+      },
+      "timing": null,
+      "message": "table: 1804 rows x 2 columns: ['s_name', 's_address']\nrow count differs: baseline=1804 candidate=1813",
+      "py_file": "round_02.py"
+    },
+    {
+      "round": 3,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 15956,
+        "output_tokens": 3493,
+        "total_tokens": 19449
+      },
+      "timing": {
+        "baseline_eager_ms": 60.342,
+        "baseline_eager_spread_ms": 0.378,
+        "baseline_compile_ms": 59.821,
+        "baseline_compile_spread_ms": 2.584,
+        "candidate_ms": 51.492,
+        "candidate_spread_ms": 1.379,
+        "speedup_vs_eager": 1.172,
+        "speedup_vs_compile": 1.162,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_03.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 3,
+    "total_input_tokens": 38465,
+    "total_output_tokens": 17324,
+    "total_tokens": 55789,
+    "last_round": {
+      "round": 3,
+      "status": "pass",
+      "input_tokens": 15956,
+      "output_tokens": 3493,
+      "total_tokens": 19449
+    },
+    "max_speedup": {
+      "value": 1.162,
+      "round": 3
+    },
+    "best_correct_ms": {
+      "value": 51.492,
+      "round": 3,
+      "speedup_vs_compile": 1.162
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 02:38:54",
+    "finished_at": "2026-05-24 02:41:56",
+    "elapsed_seconds": 181.879
+  }
+}

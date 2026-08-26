@@ -1,0 +1,93 @@
+{
+  "query": "q14",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 2,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/full/q14.py",
+  "baseline": {
+    "baseline_eager_ms": 87.082,
+    "baseline_eager_spread_ms": 0.256,
+    "baseline_compile_ms": 87.85,
+    "baseline_compile_spread_ms": 6.445,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 8330,
+        "output_tokens": 1414,
+        "total_tokens": 9744
+      },
+      "timing": {
+        "baseline_eager_ms": 87.082,
+        "baseline_eager_spread_ms": 0.256,
+        "baseline_compile_ms": 87.85,
+        "baseline_compile_spread_ms": 6.445,
+        "candidate_ms": 97.187,
+        "candidate_spread_ms": 2.068,
+        "speedup_vs_eager": 0.896,
+        "speedup_vs_compile": 0.904,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_01.py"
+    },
+    {
+      "round": 2,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 9910,
+        "output_tokens": 1430,
+        "total_tokens": 11340
+      },
+      "timing": {
+        "baseline_eager_ms": 87.082,
+        "baseline_eager_spread_ms": 0.256,
+        "baseline_compile_ms": 87.85,
+        "baseline_compile_spread_ms": 6.445,
+        "candidate_ms": 47.47,
+        "candidate_spread_ms": 0.434,
+        "speedup_vs_eager": 1.834,
+        "speedup_vs_compile": 1.851,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_02.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 2,
+    "total_input_tokens": 18240,
+    "total_output_tokens": 2844,
+    "total_tokens": 21084,
+    "last_round": {
+      "round": 2,
+      "status": "pass",
+      "input_tokens": 9910,
+      "output_tokens": 1430,
+      "total_tokens": 11340
+    },
+    "max_speedup": {
+      "value": 1.851,
+      "round": 2
+    },
+    "best_correct_ms": {
+      "value": 47.47,
+      "round": 2,
+      "speedup_vs_compile": 1.851
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 07:28:22",
+    "finished_at": "2026-05-24 07:29:31",
+    "elapsed_seconds": 69.245
+  }
+}

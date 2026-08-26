@@ -1,0 +1,24 @@
+baseline eager=60.342ms compile=59.821ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8833 out=7450
+  'hash_sum_ptr'
+round 2: status=fail correctness=error_run_candidate in=13657 out=4151
+  at 42:11:
+round 3: status=fail correctness=error_run_candidate in=18919 out=4593
+  error encountered during parsing
+round 4: status=fail correctness=error_run_candidate in=23804 out=5772
+  error encountered during parsing
+round 5: status=fail correctness=error_run_candidate in=28732 out=4577
+  error encountered during parsing
+round 6: status=fail correctness=error_run_candidate in=33660 out=4393
+  at 41:39:
+round 7: status=error_extract correctness=None in=38830 out=1314
+  Response hit max_output_tokens=16384 before a complete ```python ... ``` block (output truncated).
+round 8: status=error_extract correctness=None in=39869 out=275
+  Response hit max_output_tokens=16384 before a complete ```python ... ``` block (output truncated).
+round 9: status=error_extract correctness=None in=39989 out=155
+  Response hit max_output_tokens=16384 before a complete ```python ... ``` block (output truncated).
+round 10: status=error_extract correctness=None in=40109 out=35
+  Response hit max_output_tokens=16384 before a complete ```python ... ``` block (output truncated).
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/triton/full/q20.py from round 6 (latest, no correct output)
+---- q20 ---- finished 2026-05-24 02:03:21 (elapsed 3m 21.1s)
+

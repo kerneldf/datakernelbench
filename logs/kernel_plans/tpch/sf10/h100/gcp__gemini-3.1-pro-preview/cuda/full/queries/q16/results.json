@@ -1,0 +1,84 @@
+{
+  "query": "q16",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 2,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/gcp__gemini-3.1-pro-preview/cuda/full/q16.py",
+  "baseline": {
+    "baseline_eager_ms": 55.871,
+    "baseline_eager_spread_ms": 1.079,
+    "baseline_compile_ms": 56.0,
+    "baseline_compile_spread_ms": 2.783,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_load_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 9875,
+        "output_tokens": 16380,
+        "total_tokens": 26255
+      },
+      "timing": null,
+      "message": "unterminated string literal (detected at line 3) (q16.py, line 3)",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 690, in benchmark_candidate\n    candidate_mod = load_module_from_source(candidate_source, filename=f\"{query}.py\")\n  File \"/u/gok/code/DataKernelBench/kernel_plans/utils.py\", line 429, in load_module_from_source\n    spec.loader.exec_module(mod)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 1019, in exec_module\n  File \"<frozen importlib._bootstrap_external>\", line 1157, in get_code\n  File \"<frozen importlib._bootstrap_external>\", line 1087, in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/dkb_kernel_plan_kos86ru0/q16.py\", line 3\n    Let's confirm the `sizes` argument type in `run_query`.\n       ^\nSyntaxError: unterminated string literal (detected at line 3)\n"
+    },
+    {
+      "round": 2,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 10948,
+        "output_tokens": 7645,
+        "total_tokens": 18593
+      },
+      "timing": {
+        "baseline_eager_ms": 55.871,
+        "baseline_eager_spread_ms": 1.079,
+        "baseline_compile_ms": 56.0,
+        "baseline_compile_spread_ms": 2.783,
+        "candidate_ms": 31.993,
+        "candidate_spread_ms": 1.488,
+        "speedup_vs_eager": 1.746,
+        "speedup_vs_compile": 1.75,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_02.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 2,
+    "total_input_tokens": 20823,
+    "total_output_tokens": 24025,
+    "total_tokens": 44848,
+    "last_round": {
+      "round": 2,
+      "status": "pass",
+      "input_tokens": 10948,
+      "output_tokens": 7645,
+      "total_tokens": 18593
+    },
+    "max_speedup": {
+      "value": 1.75,
+      "round": 2
+    },
+    "best_correct_ms": {
+      "value": 31.993,
+      "round": 2,
+      "speedup_vs_compile": 1.75
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 07:40:24",
+    "finished_at": "2026-05-24 07:44:38",
+    "elapsed_seconds": 254.639
+  }
+}

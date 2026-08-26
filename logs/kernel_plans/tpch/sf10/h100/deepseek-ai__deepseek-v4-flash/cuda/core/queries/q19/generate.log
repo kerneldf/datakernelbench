@@ -1,0 +1,6 @@
+baseline eager=69.059ms compile=68.594ms (from results/, reference for all rounds)
+round 1: status=pass correctness=pass in=9615 out=2902
+  compile_ref=68.594ms candidate=57.691ms speedup=1.189x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/cuda/core/q19.py from round 1 (57.691ms, speedup=1.189x, best correct)
+---- q19 ---- finished 2026-05-24 12:25:48 (elapsed 1m 19.7s)
+

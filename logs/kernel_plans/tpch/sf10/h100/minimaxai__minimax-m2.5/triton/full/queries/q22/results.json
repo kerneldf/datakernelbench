@@ -1,0 +1,98 @@
+{
+  "query": "q22",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 3,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/triton/full/q22.py",
+  "baseline": {
+    "baseline_eager_ms": 20.644,
+    "baseline_eager_spread_ms": 0.244,
+    "baseline_compile_ms": 22.816,
+    "baseline_compile_spread_ms": 9.138,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "error_extract",
+      "correctness": null,
+      "extract_ok": false,
+      "tokens": {
+        "input_tokens": 8295,
+        "output_tokens": 16384,
+        "total_tokens": 24679
+      },
+      "timing": null,
+      "message": "Response hit max_output_tokens=16384 before a complete ```python ... ``` block (output truncated).",
+      "py_file": null
+    },
+    {
+      "round": 2,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 8417,
+        "output_tokens": 3536,
+        "total_tokens": 11953
+      },
+      "timing": null,
+      "message": "at 23:29:\n    has_order = tl.load(has_order_ptr + offs, mask=mask, other=1)  # 1 = has order\n\n    # Load acctbal\n    acctbal = tl.load(acctbal_ptr + offs, mask=mask, other=0.0)\n\n    # Load cntrycode (int32)\n    cntrycode = tl.load(cntrycode_ptr + offs, mask=mask, other=0)\n\n    # Full predicate: in_mask AND acctbal > avg AND NOT has_order\n    # has_order == 0 means no order (our mask: 1=has order, 0=no order)\n    no_order = (has_order == 0)\n    keep = (in_mask != 0) & (acctbal > avg_val) & no_order\n                             ^\nIncompatibleTypeErrorImpl('invalid operands of type pointer<fp64> and triton.language.float64')",
+      "py_file": "round_02.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_gpe8fb65/q22.py\", line 260, in run_query\n    numcust_t, totacctbal_t = _filter_groupby_gpu(\n                              ~~~~~~~~~~~~~~~~~~~^\n        c_acctbal_t, cntrycode_t, in_mask_t, has_order_t, avg_val\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/dkb_kernel_plan_gpe8fb65/q22.py\", line 203, in _filter_groupby_gpu\n    _K._filter_groupby_kernel[grid](\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        c_acctbal, cntrycode, in_mask, has_order,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        avg_tensor, numcust, totacctbal, n,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 164, in _bench\n    return self.do_bench(kernel_call, quantiles=(0.5, 0.2, 0.8))\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/testing.py\", line 149, in do_bench\n    fn()\n    ~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 150, in kernel_call\n    self.fn.run(\n    ~~~~~~~~~~~^\n        *args,\n        ^^^^^^\n        **current,\n        ^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 739, in run\n    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 884, in _do_compile\n    kernel = self.compile(src, target=target, options=options.__dict__)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 307, in compile\n    module = src.make_ir(target, options, codegen_fns, module_map, context)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 80, in make_ir\n    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,\n                       module_map=module_map)\ntriton.compiler.errors.CompilationError: at 23:29:\n    has_order = tl.load(has_order_ptr + offs, mask=mask, other=1)  # 1 = has order\n\n    # Load acctbal\n    acctbal = tl.load(acctbal_ptr + offs, mask=mask, other=0.0)\n\n    # Load cntrycode (int32)\n    cntrycode = tl.load(cntrycode_ptr + offs, mask=mask, other=0)\n\n    # Full predicate: in_mask AND acctbal > avg AND NOT has_order\n    # has_order == 0 means no order (our mask: 1=has order, 0=no order)\n    no_order = (has_order == 0)\n    keep = (in_mask != 0) & (acctbal > avg_val) & no_order\n                             ^\nIncompatibleTypeErrorImpl('invalid operands of type pointer<fp64> and triton.language.float64')\n"
+    },
+    {
+      "round": 3,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 13125,
+        "output_tokens": 3437,
+        "total_tokens": 16562
+      },
+      "timing": {
+        "baseline_eager_ms": 20.644,
+        "baseline_eager_spread_ms": 0.244,
+        "baseline_compile_ms": 22.816,
+        "baseline_compile_spread_ms": 9.138,
+        "candidate_ms": 12.183,
+        "candidate_spread_ms": 0.451,
+        "speedup_vs_eager": 1.694,
+        "speedup_vs_compile": 1.873,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_03.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 3,
+    "total_input_tokens": 29837,
+    "total_output_tokens": 23357,
+    "total_tokens": 53194,
+    "last_round": {
+      "round": 3,
+      "status": "pass",
+      "input_tokens": 13125,
+      "output_tokens": 3437,
+      "total_tokens": 16562
+    },
+    "max_speedup": {
+      "value": 1.873,
+      "round": 3
+    },
+    "best_correct_ms": {
+      "value": 12.183,
+      "round": 3,
+      "speedup_vs_compile": 1.873
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 03:19:57",
+    "finished_at": "2026-05-24 03:28:06",
+    "elapsed_seconds": 489.898
+  }
+}

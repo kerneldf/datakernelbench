@@ -1,0 +1,20 @@
+baseline eager=61.622ms compile=61.660ms (from results/, reference for all rounds)
+round 1: status=fail correctness=mismatch_rows in=13056 out=2981
+  table: 45 rows x 2 columns: ['c_count', 'custdist']
+round 2: status=fail correctness=mismatch_values in=16242 out=2601
+  table: 45 rows x 2 columns: ['c_count', 'custdist']
+round 3: status=no_speedup correctness=pass in=19418 out=2522
+  compile_ref=61.66ms candidate=59.817ms speedup=1.031x
+round 4: status=no_speedup correctness=pass in=22173 out=2513
+  compile_ref=61.66ms candidate=59.945ms speedup=1.029x
+round 5: status=no_speedup correctness=pass in=24919 out=3644
+  compile_ref=61.66ms candidate=59.704ms speedup=1.033x
+round 6: status=fail correctness=mismatch_values in=28796 out=3140
+  table: 45 rows x 2 columns: ['c_count', 'custdist']
+round 7: status=no_speedup correctness=pass in=32329 out=2677
+  compile_ref=61.66ms candidate=60.575ms speedup=1.018x
+round 8: status=pass correctness=pass in=35239 out=3771
+  compile_ref=61.66ms candidate=26.3ms speedup=2.344x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/q13.py from round 8 (26.300ms, speedup=2.344x, best correct)
+---- q13 ---- finished 2026-05-24 11:12:18 (elapsed 3m 31.7s)
+

@@ -1,0 +1,8 @@
+baseline eager=101.279ms compile=105.868ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=7957 out=3000
+  name 'triton' is not defined
+round 2: status=pass correctness=pass in=11034 out=2090
+  compile_ref=105.868ms candidate=98.898ms speedup=1.07x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/triton/full/q09.py from round 2 (98.898ms, speedup=1.070x, best correct)
+---- q09 ---- finished 2026-05-24 01:42:13 (elapsed 36.9s)
+

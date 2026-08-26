@@ -1,0 +1,18 @@
+baseline eager=77.306ms compile=81.628ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9143 out=3244
+  dynamic_func() got multiple values for argument 'BLOCK_SIZE'
+round 2: status=fail correctness=error_load_candidate in=13787 out=2815
+  closing parenthesis ')' does not match opening parenthesis '[' on line 6 (_kernels.py, line 10)
+round 3: status=fail correctness=error_run_candidate in=17163 out=2712
+  dynamic_func() got multiple values for argument 'BLOCK_SIZE'
+round 4: status=fail correctness=error_run_candidate in=21268 out=2635
+  dynamic_func() got multiple values for argument 'BLOCK_SIZE'
+round 5: status=fail correctness=error_run_candidate in=25300 out=1876
+  at 10:30:
+round 6: status=fail correctness=mismatch_values in=28843 out=1889
+  table: 10 rows x 4 columns: ['l_orderkey', 'revenue', 'o_orderdate', 'o_shippriority']
+round 7: status=pass correctness=pass in=31672 out=2169
+  compile_ref=81.628ms candidate=75.337ms speedup=1.084x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/full/q03.py from round 7 (75.337ms, speedup=1.084x, best correct)
+---- q03 ---- finished 2026-05-24 06:53:45 (elapsed 5m 16.6s)
+

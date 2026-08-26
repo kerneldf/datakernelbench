@@ -1,0 +1,207 @@
+{
+  "query": "q13",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 8,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/core/q13.py",
+  "baseline": {
+    "baseline_eager_ms": 61.622,
+    "baseline_eager_spread_ms": 0.697,
+    "baseline_compile_ms": 61.66,
+    "baseline_compile_spread_ms": 1.085,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "mismatch_rows",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 13056,
+        "output_tokens": 2981,
+        "total_tokens": 16037
+      },
+      "timing": null,
+      "message": "table: 45 rows x 2 columns: ['c_count', 'custdist']\nrow count differs: baseline=45 candidate=1",
+      "py_file": "round_01.py"
+    },
+    {
+      "round": 2,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 16242,
+        "output_tokens": 2601,
+        "total_tokens": 18843
+      },
+      "timing": null,
+      "message": "table: 45 rows x 2 columns: ['c_count', 'custdist']\nmismatched: 89/90 cells (98.9%) across 2/2 columns\n  custdist: 45/45 rows\n    row 0: baseline=np.int64(500019)  candidate=np.int64(2151081738)\n    row 1: baseline=np.int64(232)  candidate=np.int64(998064)\n    row 2: baseline=np.int64(1216)  candidate=np.int64(5231232)\n    row 3: baseline=np.int64(3974)  candidate=np.int64(17096148)\n    row 4: baseline=np.int64(9929)  candidate=np.int64(42714558)\n    ... showing 5/45 rows\n  c_count: 44/45 rows\n    row 1: baseline=np.int64(1)  candidate=np.int64(4722)\n    row 2: baseline=np.int64(2)  candidate=np.int64(9444)\n    row 3: baseline=np.int64(3)  candidate=np.int64(14166)\n    row 4: baseline=np.int64(4)  candidate=np.int64(18888)\n    row 5: baseline=np.int64(5)  candidate=np.int64(23610)\n    ... showing 5/44 rows",
+      "py_file": "round_02.py"
+    },
+    {
+      "round": 3,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 19418,
+        "output_tokens": 2522,
+        "total_tokens": 21940
+      },
+      "timing": {
+        "baseline_eager_ms": 61.622,
+        "baseline_eager_spread_ms": 0.697,
+        "baseline_compile_ms": 61.66,
+        "baseline_compile_spread_ms": 1.085,
+        "candidate_ms": 59.817,
+        "candidate_spread_ms": 0.573,
+        "speedup_vs_eager": 1.03,
+        "speedup_vs_compile": 1.031,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_03.py"
+    },
+    {
+      "round": 4,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 22173,
+        "output_tokens": 2513,
+        "total_tokens": 24686
+      },
+      "timing": {
+        "baseline_eager_ms": 61.622,
+        "baseline_eager_spread_ms": 0.697,
+        "baseline_compile_ms": 61.66,
+        "baseline_compile_spread_ms": 1.085,
+        "candidate_ms": 59.945,
+        "candidate_spread_ms": 0.663,
+        "speedup_vs_eager": 1.028,
+        "speedup_vs_compile": 1.029,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_04.py"
+    },
+    {
+      "round": 5,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 24919,
+        "output_tokens": 3644,
+        "total_tokens": 28563
+      },
+      "timing": {
+        "baseline_eager_ms": 61.622,
+        "baseline_eager_spread_ms": 0.697,
+        "baseline_compile_ms": 61.66,
+        "baseline_compile_spread_ms": 1.085,
+        "candidate_ms": 59.704,
+        "candidate_spread_ms": 0.649,
+        "speedup_vs_eager": 1.032,
+        "speedup_vs_compile": 1.033,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_05.py"
+    },
+    {
+      "round": 6,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 28796,
+        "output_tokens": 3140,
+        "total_tokens": 31936
+      },
+      "timing": null,
+      "message": "table: 45 rows x 2 columns: ['c_count', 'custdist']\nmismatched: 38/90 cells (42.2%) across 1/2 columns\n  custdist: 38/45 rows\n    row 1: baseline=np.int64(232)  candidate=np.int64(231)\n    row 2: baseline=np.int64(1216)  candidate=np.int64(1213)\n    row 3: baseline=np.int64(3974)  candidate=np.int64(3966)\n    row 4: baseline=np.int64(9929)  candidate=np.int64(9895)\n    row 5: baseline=np.int64(19745)  candidate=np.int64(19706)\n    ... showing 5/38 rows",
+      "py_file": "round_06.py"
+    },
+    {
+      "round": 7,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 32329,
+        "output_tokens": 2677,
+        "total_tokens": 35006
+      },
+      "timing": {
+        "baseline_eager_ms": 61.622,
+        "baseline_eager_spread_ms": 0.697,
+        "baseline_compile_ms": 61.66,
+        "baseline_compile_spread_ms": 1.085,
+        "candidate_ms": 60.575,
+        "candidate_spread_ms": 1.696,
+        "speedup_vs_eager": 1.017,
+        "speedup_vs_compile": 1.018,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_07.py"
+    },
+    {
+      "round": 8,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 35239,
+        "output_tokens": 3771,
+        "total_tokens": 39010
+      },
+      "timing": {
+        "baseline_eager_ms": 61.622,
+        "baseline_eager_spread_ms": 0.697,
+        "baseline_compile_ms": 61.66,
+        "baseline_compile_spread_ms": 1.085,
+        "candidate_ms": 26.3,
+        "candidate_spread_ms": 2.991,
+        "speedup_vs_eager": 2.343,
+        "speedup_vs_compile": 2.344,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_08.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 8,
+    "total_input_tokens": 192172,
+    "total_output_tokens": 23849,
+    "total_tokens": 216021,
+    "last_round": {
+      "round": 8,
+      "status": "pass",
+      "input_tokens": 35239,
+      "output_tokens": 3771,
+      "total_tokens": 39010
+    },
+    "max_speedup": {
+      "value": 2.344,
+      "round": 8
+    },
+    "best_correct_ms": {
+      "value": 26.3,
+      "round": 8,
+      "speedup_vs_compile": 2.344
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 11:08:47",
+    "finished_at": "2026-05-24 11:12:18",
+    "elapsed_seconds": 211.729
+  }
+}

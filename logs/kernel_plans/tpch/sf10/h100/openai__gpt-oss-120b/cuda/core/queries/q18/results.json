@@ -1,0 +1,83 @@
+{
+  "query": "q18",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 2,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/core/q18.py",
+  "baseline": {
+    "baseline_eager_ms": 20.921,
+    "baseline_eager_spread_ms": 0.1,
+    "baseline_compile_ms": 21.181,
+    "baseline_compile_spread_ms": 0.072,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "mismatch_rows",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 8075,
+        "output_tokens": 3726,
+        "total_tokens": 11801
+      },
+      "timing": null,
+      "message": "table: 100 rows x 6 columns: ['c_name', 'c_custkey', 'o_orderkey', 'o_orderdate', 'o_totalprice', 'sum(l_quantity)']\nrow count differs: baseline=100 candidate=0",
+      "py_file": "round_01.py"
+    },
+    {
+      "round": 2,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 10081,
+        "output_tokens": 2880,
+        "total_tokens": 12961
+      },
+      "timing": {
+        "baseline_eager_ms": 20.921,
+        "baseline_eager_spread_ms": 0.1,
+        "baseline_compile_ms": 21.181,
+        "baseline_compile_spread_ms": 0.072,
+        "candidate_ms": 19.725,
+        "candidate_spread_ms": 1.764,
+        "speedup_vs_eager": 1.061,
+        "speedup_vs_compile": 1.074,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_02.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 2,
+    "total_input_tokens": 18156,
+    "total_output_tokens": 6606,
+    "total_tokens": 24762,
+    "last_round": {
+      "round": 2,
+      "status": "pass",
+      "input_tokens": 10081,
+      "output_tokens": 2880,
+      "total_tokens": 12961
+    },
+    "max_speedup": {
+      "value": 1.074,
+      "round": 2
+    },
+    "best_correct_ms": {
+      "value": 19.725,
+      "round": 2,
+      "speedup_vs_compile": 1.074
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 11:26:27",
+    "finished_at": "2026-05-24 11:28:06",
+    "elapsed_seconds": 99.21
+  }
+}

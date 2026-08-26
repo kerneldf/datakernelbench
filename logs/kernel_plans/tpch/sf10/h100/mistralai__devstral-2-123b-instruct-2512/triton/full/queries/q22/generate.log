@@ -1,0 +1,19 @@
+baseline eager=20.644ms compile=22.816ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8918 out=2790
+  'out_ptr'
+round 2: status=fail correctness=error_run_candidate in=13115 out=2748
+  'out_ptr'
+round 3: status=fail correctness=error_load_candidate in=17283 out=2701
+  unterminated triple-quoted string literal (detected at line 216) (q22.py, line 10)
+round 4: status=fail correctness=error_run_candidate in=20382 out=2695
+  'out_ptr'
+round 5: status=fail correctness=error_run_candidate in=24494 out=2271
+  'out_ptr'
+round 6: status=fail correctness=error_run_candidate in=28099 out=2271
+  'out_ptr'
+round 7: status=fail correctness=error_run_candidate in=31707 out=2337
+  std::bad_alloc: out_of_memory: CUDA error (failed to allocate 479888416 bytes) at: /tmp/pip-build-env-2ukpgnrr/normal/lib/python3.11/site-packages/librmm/include/rmm/mr/cuda_memory_resource.hpp:51: cudaErrorMemoryAllocation out of memory
+CUDA illegal access in round 7 — stopping repair loop for q22
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/full/q22.py from round 7 (latest, no correct output)
+---- q22 ---- finished 2026-05-24 08:05:58 (elapsed 5m 10.2s)
+

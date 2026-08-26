@@ -1,0 +1,14 @@
+baseline eager=55.871ms compile=56.000ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=8281 out=7011
+  Error building extension 'q16_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF q16_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q16_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q16_cuda_nhjdbm_f/q16_kernels.cu -o q16_kernels.cuda.o 
+round 2: status=no_speedup correctness=pass in=13503 out=3481
+  compile_ref=56.0ms candidate=69.53ms speedup=0.805x
+round 3: status=fail correctness=error_run_candidate in=16600 out=1604
+  run_query exceeded timed timeout: 251.4ms > 3×56.0ms=168.0ms (baseline_compile=56.0ms)
+round 4: status=no_speedup correctness=pass in=17759 out=4094
+  compile_ref=56.0ms candidate=74.139ms speedup=0.755x
+round 5: status=pass correctness=pass in=19410 out=1305
+  compile_ref=56.0ms candidate=45.935ms speedup=1.219x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/full/q16.py from round 5 (45.935ms, speedup=1.219x, best correct)
+---- q16 ---- finished 2026-05-24 02:25:59 (elapsed 2m 58.7s)
+

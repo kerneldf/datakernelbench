@@ -1,0 +1,6 @@
+baseline eager=98.891ms compile=99.832ms (from results/, reference for all rounds)
+round 1: status=pass correctness=pass in=9981 out=14645
+  compile_ref=99.832ms candidate=87.098ms speedup=1.146x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/gcp__gemini-3.1-pro-preview/triton/core/q12.py from round 1 (87.098ms, speedup=1.146x, best correct)
+---- q12 ---- finished 2026-05-24 15:28:10 (elapsed 2m 9.2s)
+

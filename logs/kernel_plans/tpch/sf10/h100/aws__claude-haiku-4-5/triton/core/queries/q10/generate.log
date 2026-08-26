@@ -1,0 +1,12 @@
+baseline eager=71.267ms compile=72.337ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=10432 out=2685
+  'out_ptr'
+round 2: status=fail correctness=error_load_candidate in=14515 out=2439
+  No module named 'importfile'
+round 3: status=fail correctness=error_run_candidate in=17313 out=2439
+  run_query exceeded timed timeout: 254.8ms > 3×72.3ms=217.0ms (baseline_compile=72.3ms)
+round 4: status=pass correctness=pass in=19900 out=2389
+  compile_ref=72.337ms candidate=55.276ms speedup=1.309x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-haiku-4-5/triton/core/q10.py from round 4 (55.276ms, speedup=1.309x, best correct)
+---- q10 ---- finished 2026-05-24 11:02:53 (elapsed 1m 37.5s)
+

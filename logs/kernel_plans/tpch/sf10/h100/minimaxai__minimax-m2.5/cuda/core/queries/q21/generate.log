@@ -1,0 +1,12 @@
+baseline eager=127.969ms compile=129.895ms (from results/, reference for all rounds)
+round 1: status=error_extract correctness=None in=8990 out=16384
+  Response hit max_output_tokens=16384 before a complete ```python ... ``` block (output truncated).
+round 2: status=fail correctness=error_load_candidate in=10598 out=1592
+  Error building extension 'q21_cuda': [1/2] /usr/local/cuda/bin/nvcc -MD -MF k.cuda.o.d -DTORCH_EXTENSION_NAME=q21_cuda -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/tmp8474w134/k.cu -o k.cuda.o 
+round 3: status=fail correctness=error_run_candidate in=15887 out=1545
+  launch(): incompatible function arguments. The following argument types are supported:
+round 4: status=pass correctness=pass in=18430 out=1545
+  compile_ref=129.895ms candidate=119.438ms speedup=1.088x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/cuda/core/q21.py from round 4 (119.438ms, speedup=1.088x, best correct)
+---- q21 ---- finished 2026-05-24 13:43:48 (elapsed 7m 16.0s)
+

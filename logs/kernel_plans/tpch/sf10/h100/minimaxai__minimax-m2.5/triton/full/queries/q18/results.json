@@ -1,0 +1,170 @@
+{
+  "query": "q18",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 6,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/triton/full/q18.py",
+  "baseline": {
+    "baseline_eager_ms": 20.921,
+    "baseline_eager_spread_ms": 0.1,
+    "baseline_compile_ms": 21.181,
+    "baseline_compile_spread_ms": 0.072,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 7911,
+        "output_tokens": 3086,
+        "total_tokens": 10997
+      },
+      "timing": {
+        "baseline_eager_ms": 20.921,
+        "baseline_eager_spread_ms": 0.1,
+        "baseline_compile_ms": 21.181,
+        "baseline_compile_spread_ms": 0.072,
+        "candidate_ms": 22.059,
+        "candidate_spread_ms": 3.11,
+        "speedup_vs_eager": 0.948,
+        "speedup_vs_compile": 0.96,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_01.py"
+    },
+    {
+      "round": 2,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 9899,
+        "output_tokens": 2623,
+        "total_tokens": 12522
+      },
+      "timing": {
+        "baseline_eager_ms": 20.921,
+        "baseline_eager_spread_ms": 0.1,
+        "baseline_compile_ms": 21.181,
+        "baseline_compile_spread_ms": 0.072,
+        "candidate_ms": 24.826,
+        "candidate_spread_ms": 1.376,
+        "speedup_vs_eager": 0.843,
+        "speedup_vs_compile": 0.853,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_02.py"
+    },
+    {
+      "round": 3,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 11799,
+        "output_tokens": 2178,
+        "total_tokens": 13977
+      },
+      "timing": null,
+      "message": "at 12:53:\ndef _filter_threshold_kernel(\n    sums_ptr, threshold, out_ptr, n_elements, BLOCK_SIZE: tl.constexpr,\n):\n    pid = tl.program_id(0)\n    offs = pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)\n    mask = offs < n_elements\n\n    sums = tl.load(sums_ptr + offs, mask=mask, other=0.0)\n    keep = mask & (sums > threshold)\n\n    # Store 1 where valid, 0 elsewhere  \n    result = tl.where(keep, tl.cast(keep, tl.int32), tl.int32(0))\n                                                     ^\nTypeError(\"'dtype' object is not callable\")",
+      "py_file": "round_03.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_o4tq5oas/q18.py\", line 123, in run_query\n    big_keys_t, big_sums_t, _ = _query_core(l_orderkey_t, l_quantity_t, float(qty_threshold))\n                                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/dkb_kernel_plan_o4tq5oas/q18.py\", line 76, in _query_core\n    _K._filter_threshold_kernel[grid](sums, float(qty_threshold), valid_mask, n)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 240, in run\n    benchmark()\n    ~~~~~~~~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 229, in benchmark\n    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 164, in _bench\n    return self.do_bench(kernel_call, quantiles=(0.5, 0.2, 0.8))\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/testing.py\", line 149, in do_bench\n    fn()\n    ~~^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/autotuner.py\", line 150, in kernel_call\n    self.fn.run(\n    ~~~~~~~~~~~^\n        *args,\n        ^^^^^^\n        **current,\n        ^^^^^^^^^^\n    )\n    ^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 739, in run\n    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/runtime/jit.py\", line 884, in _do_compile\n    kernel = self.compile(src, target=target, options=options.__dict__)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 307, in compile\n    module = src.make_ir(target, options, codegen_fns, module_map, context)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/triton/compiler/compiler.py\", line 80, in make_ir\n    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,\n                       module_map=module_map)\ntriton.compiler.errors.CompilationError: at 12:53:\ndef _filter_threshold_kernel(\n    sums_ptr, threshold, out_ptr, n_elements, BLOCK_SIZE: tl.constexpr,\n):\n    pid = tl.program_id(0)\n    offs = pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)\n    mask = offs < n_elements\n\n    sums = tl.load(sums_ptr + offs, mask=mask, other=0.0)\n    keep = mask & (sums > threshold)\n\n    # Store 1 where valid, 0 elsewhere  \n    result = tl.where(keep, tl.cast(keep, tl.int32), tl.int32(0))\n                                                     ^\nTypeError(\"'dtype' object is not callable\")\n"
+    },
+    {
+      "round": 4,
+      "status": "no_speedup",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 14783,
+        "output_tokens": 1544,
+        "total_tokens": 16327
+      },
+      "timing": {
+        "baseline_eager_ms": 20.921,
+        "baseline_eager_spread_ms": 0.1,
+        "baseline_compile_ms": 21.181,
+        "baseline_compile_spread_ms": 0.072,
+        "candidate_ms": 22.787,
+        "candidate_spread_ms": 0.548,
+        "speedup_vs_eager": 0.918,
+        "speedup_vs_compile": 0.93,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_04.py"
+    },
+    {
+      "round": 5,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 16376,
+        "output_tokens": 2209,
+        "total_tokens": 18585
+      },
+      "timing": null,
+      "message": "table: 100 rows x 6 columns: ['c_name', 'c_custkey', 'o_orderkey', 'o_orderdate', 'o_totalprice', 'sum(l_quantity)']\nmismatched: 593/600 cells (98.8%) across 6/6 columns\n  c_name: 100/100 rows\n    row 0: baseline='Customer#000008782'  candidate='Customer#000017971'\n    row 1: baseline='Customer#000015127'  candidate='Customer#000022142'\n    row 2: baseline='Customer#000018472'  candidate='Customer#000058066'\n    row 3: baseline='Customer#000024484'  candidate='Customer#000070529'\n    row 4: baseline='Customer#000027808'  candidate='Customer#000079693'\n    ... showing 5/100 rows\n  c_custkey: 100/100 rows\n    row 0: baseline=np.int64(8782)  candidate=np.int64(17971)\n    row 1: baseline=np.int64(15127)  candidate=np.int64(22142)\n    row 2: baseline=np.int64(18472)  candidate=np.int64(58066)\n    row 3: baseline=np.int64(24484)  candidate=np.int64(70529)\n    row 4: baseline=np.int64(27808)  candidate=np.int64(79693)\n    ... showing 5/100 rows\n  o_orderkey: 100/100 rows\n    row 0: baseline=np.int64(29294434)  candidate=np.int64(45968359)\n    row 1: baseline=np.int64(34551296)  candidate=np.int64(19628160)\n    row 2: baseline=np.int64(22291718)  candidate=np.int64(28092903)\n    row 3: baseline=np.int64(41588929)  candidate=np.int64(7165027)\n    row 4: baseline=np.int64(32161635)  candidate=np.int64(56968865)\n    ... showing 5/100 rows\n  o_orderdate: 100/100 rows\n    row 0: baseline=np.datetime64('1993-01-05T00:00:00')  candidate=np.datetime64('1992-03-04T00:00:00')\n    row 1: baseline=np.datetime64('1998-04-12T00:00:00')  candidate=np.datetime64('1995-08-19T00:00:00')\n    row 2: baseline=np.datetime64('1992-09-03T00:00:00')  candidate=np.datetime64('1993-09-17T00:00:00')\n    row 3: baseline=np.datetime64('1998-03-28T00:00:00')  candidate=np.datetime64('1995-05-20T00:00:00')\n    row 4: baseline=np.datetime64('1992-08-06T00:00:00')  candidate=np.datetime64('1996-03-10T00:00:00')\n    ... showing 5/100 rows\n  o_totalprice: 100/100 rows\n    row 0: baseline=np.float64(518140.85)  candidate=np.float64(276068.94)\n    row 1: baseline=np.float64(508442.04)  candidate=np.float64(248407.62)\n    row 2: baseline=np.float64(500694.69)  candidate=np.float64(256754.58)\n    row 3: baseline=np.float64(509719.48000000004)  candidate=np.float64(383504.64999999997)\n    row 4: baseline=np.float64(496173.99000000005)  candidate=np.float64(294708.36)\n    ... showing 5/100 rows\n  sum(l_quantity): 93/100 rows\n    row 0: baseline=np.float64(322.0)  candidate=np.float64(307.0)\n    row 1: baseline=np.float64(312.0)  candidate=np.float64(315.0)\n    row 3: baseline=np.float64(303.0)  candidate=np.float64(304.0)\n    row 4: baseline=np.float64(309.0)  candidate=np.float64(303.0)\n    row 5: baseline=np.float64(304.0)  candidate=np.float64(313.0)\n    ... showing 5/93 rows",
+      "py_file": "round_05.py"
+    },
+    {
+      "round": 6,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 19215,
+        "output_tokens": 1812,
+        "total_tokens": 21027
+      },
+      "timing": {
+        "baseline_eager_ms": 20.921,
+        "baseline_eager_spread_ms": 0.1,
+        "baseline_compile_ms": 21.181,
+        "baseline_compile_spread_ms": 0.072,
+        "candidate_ms": 20.101,
+        "candidate_spread_ms": 0.214,
+        "speedup_vs_eager": 1.041,
+        "speedup_vs_compile": 1.054,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_06.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 6,
+    "total_input_tokens": 79983,
+    "total_output_tokens": 13452,
+    "total_tokens": 93435,
+    "last_round": {
+      "round": 6,
+      "status": "pass",
+      "input_tokens": 19215,
+      "output_tokens": 1812,
+      "total_tokens": 21027
+    },
+    "max_speedup": {
+      "value": 1.054,
+      "round": 6
+    },
+    "best_correct_ms": {
+      "value": 20.101,
+      "round": 6,
+      "speedup_vs_compile": 1.054
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 02:58:46",
+    "finished_at": "2026-05-24 03:02:42",
+    "elapsed_seconds": 236.039
+  }
+}

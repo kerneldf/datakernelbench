@@ -1,0 +1,146 @@
+run started: 2026-05-24 06:23:24 resume=False
+gpu=h100 framework=triton level=full
+benchmark=tpch scale_factor=10
+llm_provider=litellm model=azure/gpt-5.5
+max_rounds=10 max_output_tokens=16384 min_speedup=1.05
+warmup=2 runs=5 max_diffs=5 limit=None load_baseline_timing=True
+baseline timing: using results/ (22 queries)
+baseline validation: using results/ (22 queries, 0 failed references — skip those)
+candidate timeouts: correctness+warmup=20× compile (floor 1min), timed=3× compile (-1=off), query_wall_timeout_min=15
+isolate_queries=True (fresh CUDA subprocess per query)
+ablation=drop_data_prompt (outputs/logs under ablations/drop_data_prompt/...)
+per-query details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/queries/<q>/generate.log
+
+---- per-query ----
+
+---- q01 ---- started 2026-05-24 06:23:24
+q01 results.json: 1 rounds passed=True incomplete=False
+---- q01 ---- parent waited 2m 42.4s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/queries/q01/generate.log)
+
+---- q02 ---- started 2026-05-24 06:26:06
+q02 results.json: 1 rounds passed=True incomplete=False
+---- q02 ---- parent waited 2m 35.6s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/queries/q02/generate.log)
+
+---- q03 ---- started 2026-05-24 06:28:42
+q03 results.json: 2 rounds passed=True incomplete=False
+---- q03 ---- parent waited 5m 5.8s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/queries/q03/generate.log)
+
+---- q04 ---- started 2026-05-24 06:33:48
+q04 results.json: 1 rounds passed=True incomplete=False
+---- q04 ---- parent waited 2m 47.1s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/queries/q04/generate.log)
+
+---- q05 ---- started 2026-05-24 06:36:35
+q05 results.json: 1 rounds passed=True incomplete=False
+---- q05 ---- parent waited 3m 0.6s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/queries/q05/generate.log)
+
+---- q06 ---- started 2026-05-24 06:39:36
+q06 results.json: 1 rounds passed=True incomplete=False
+---- q06 ---- parent waited 1m 33.8s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/queries/q06/generate.log)
+
+---- q07 ---- started 2026-05-24 06:41:09
+q07 results.json: 2 rounds passed=True incomplete=False
+---- q07 ---- parent waited 4m 46.2s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/queries/q07/generate.log)
+
+---- q08 ---- started 2026-05-24 06:45:56
+q08 results.json: 1 rounds passed=True incomplete=False
+---- q08 ---- parent waited 2m 38.6s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/queries/q08/generate.log)
+
+---- q09 ---- started 2026-05-24 06:48:34
+q09 results.json: 1 rounds passed=True incomplete=False
+---- q09 ---- parent waited 3m 17.1s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/queries/q09/generate.log)
+
+---- q10 ---- started 2026-05-24 06:51:51
+q10 results.json: 1 rounds passed=True incomplete=False
+---- q10 ---- parent waited 4m 0.5s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/queries/q10/generate.log)
+
+---- q11 ---- started 2026-05-24 06:55:52
+q11 results.json: 1 rounds passed=True incomplete=False
+---- q11 ---- parent waited 3m 0.4s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/queries/q11/generate.log)
+
+---- q12 ---- started 2026-05-24 06:58:52
+q12 results.json: 1 rounds passed=True incomplete=False
+---- q12 ---- parent waited 2m 28.6s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/queries/q12/generate.log)
+
+---- q13 ---- started 2026-05-24 07:01:21
+q13 results.json: 1 rounds passed=True incomplete=False
+---- q13 ---- parent waited 2m 55.4s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/queries/q13/generate.log)
+
+---- q14 ---- started 2026-05-24 07:04:16
+q14 results.json: 1 rounds passed=True incomplete=False
+---- q14 ---- parent waited 2m 49.6s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/queries/q14/generate.log)
+
+---- q15 ---- started 2026-05-24 07:07:06
+q15 results.json: 2 rounds passed=True incomplete=False
+---- q15 ---- parent waited 5m 36.7s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/queries/q15/generate.log)
+
+---- q16 ---- started 2026-05-24 07:12:43
+q16 results.json: 1 rounds passed=True incomplete=False
+---- q16 ---- parent waited 2m 16.4s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/queries/q16/generate.log)
+
+---- q17 ---- started 2026-05-24 07:14:59
+q17 results.json: 1 rounds passed=True incomplete=False
+---- q17 ---- parent waited 3m 14.4s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/queries/q17/generate.log)
+
+---- q18 ---- started 2026-05-24 07:18:13
+q18 results.json: 1 rounds passed=True incomplete=False
+---- q18 ---- parent waited 3m 35.7s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/queries/q18/generate.log)
+
+---- q19 ---- started 2026-05-24 07:21:49
+q19 results.json: 1 rounds passed=True incomplete=False
+---- q19 ---- parent waited 2m 24.4s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/queries/q19/generate.log)
+
+---- q20 ---- started 2026-05-24 07:24:13
+q20 results.json: 2 rounds passed=True incomplete=False
+---- q20 ---- parent waited 5m 11.2s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/queries/q20/generate.log)
+
+---- q21 ---- started 2026-05-24 07:29:25
+q21 results.json: 1 rounds passed=True incomplete=False
+---- q21 ---- parent waited 2m 40.4s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/queries/q21/generate.log)
+
+---- q22 ---- started 2026-05-24 07:32:05
+q22 results.json: 1 rounds passed=True incomplete=False
+---- q22 ---- parent waited 2m 40.1s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/queries/q22/generate.log)
+
+run finished: 2026-05-24 07:34:45 (elapsed 1h 11m 21.1s)
+---- summary ----
+
+queries total: 22
+passed (correct + speedup): 22/22 — q01, q02, q03, q04, q05, q06, q07, q08, q09, q10, q11, q12, q13, q14, q15, q16, q17, q18, q19, q20, q21, q22
+failed: 0/22
+written (best correct, else latest): 22
+total tokens: 415236
+
+log: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/generate_kernel_plans.log
+json: /u/gok/code/DataKernelBench/logs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full/generate_kernel_plans.json
+outputs: /u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/azure__gpt-5.5/triton/full
+
+per-query overview:
+  query  passed  correct  rounds  tokens  best_speedup  best_ms
+    q01    True     True       1   14232         1.713  172.946
+    q02    True     True       1   15937         1.408   32.316
+    q03    True     True       2   33663         2.277   35.848
+    q04    True     True       1   14606         1.337   37.622
+    q05    True     True       1   16506         1.930   41.047
+    q06    True     True       1   10308         1.672    5.787
+    q07    True     True       2   36276         4.954    9.409
+    q08    True     True       1   16578         1.230   52.368
+    q09    True     True       1   16832         1.957   54.099
+    q10    True     True       1   17717         1.533   47.178
+    q11    True     True       1   14794         5.219    5.070
+    q12    True     True       1   14638         2.314   43.146
+    q13    True     True       1   15454         1.628   37.884
+    q14    True     True       1   14926         7.879   11.149
+    q15    True     True       2   33585         2.724    4.760
+    q16    True     True       1   13649         1.821   30.746
+    q17    True     True       1   14970         1.576    5.558
+    q18    True     True       1   17489         1.429   14.821
+    q19    True     True       1   15469         1.737   39.487
+    q20    True     True       2   36599         1.277   46.837
+    q21    True     True       1   16150         1.505   86.294
+    q22    True     True       1   14858         2.059   11.082
+
+best speedup vs compile — distribution (non-null best_speedup only):
+                     cohort  count  mean   std  min   25%   50%   75%   max
+  queries with best_speedup   22.0 2.326 1.623 1.23 1.512 1.725 2.222 7.879
+
+overall_speedup_vs_torch_compile: 1.826x (22 queries; below min speedup or no candidate time → torch.compile baseline)

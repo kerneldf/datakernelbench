@@ -1,0 +1,8 @@
+baseline eager=13.262ms compile=12.966ms (from results/, reference for all rounds)
+round 1: status=error_extract correctness=None in=10038 out=16380
+  No ```python ... ``` code block in the response.
+round 2: status=pass correctness=pass in=10803 out=9002
+  compile_ref=12.966ms candidate=9.707ms speedup=1.336x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/gcp__gemini-3.1-pro-preview/triton/core/q15.py from round 2 (9.707ms, speedup=1.336x, best correct)
+---- q15 ---- finished 2026-05-24 15:55:13 (elapsed 14m 16.7s)
+

@@ -1,0 +1,8 @@
+baseline eager=521.457ms compile=296.175ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=14646 out=6179
+  Error building extension 'q1_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q1_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q1_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 --use_fast_math -std=c++20 -c /tmp/q1_cuda_0wy7muyo/_q1_kernels.cu -o _q1_kernels.cuda.o 
+round 2: status=pass correctness=pass in=24741 out=5967
+  compile_ref=296.175ms candidate=161.302ms speedup=1.836x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/cuda/core/q01.py from round 2 (161.302ms, speedup=1.836x, best correct)
+---- q01 ---- finished 2026-05-24 10:54:57 (elapsed 2m 57.3s)
+

@@ -1,0 +1,12 @@
+baseline eager=20.644ms compile=22.816ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=10283 out=3261
+  at 32:41:
+round 2: status=fail correctness=error_load_candidate in=15780 out=3747
+  No module named 'importfile'
+round 3: status=fail correctness=mismatch_values in=19886 out=3682
+  table: 7 rows x 3 columns: ['cntrycode', 'numcust', 'totacctbal']
+round 4: status=pass correctness=pass in=24108 out=3665
+  compile_ref=22.816ms candidate=12.125ms speedup=1.882x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-haiku-4-5/triton/full/q22.py from round 4 (12.125ms, speedup=1.882x, best correct)
+---- q22 ---- finished 2026-05-24 01:49:09 (elapsed 1m 42.4s)
+

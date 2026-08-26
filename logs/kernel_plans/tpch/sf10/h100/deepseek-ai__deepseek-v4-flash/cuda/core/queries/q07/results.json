@@ -1,0 +1,83 @@
+{
+  "query": "q07",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 2,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/cuda/core/q07.py",
+  "baseline": {
+    "baseline_eager_ms": 46.062,
+    "baseline_eager_spread_ms": 1.909,
+    "baseline_compile_ms": 46.615,
+    "baseline_compile_spread_ms": 5.328,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "mismatch_values",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 10327,
+        "output_tokens": 3552,
+        "total_tokens": 13879
+      },
+      "timing": null,
+      "message": "table: 4 rows x 4 columns: ['supp_nation', 'cust_nation', 'l_year', 'revenue']\nmismatched: 4/16 cells (25.0%) across 1/4 columns\n  revenue: 4/4 rows\n    row 0: baseline=np.float64(521960141.7003046)  candidate=np.float64(28080093032.797295)\n    row 1: baseline=np.float64(524796110.38420236)  candidate=np.float64(24370780399.9939)\n    row 2: baseline=np.float64(542199700.0545993)  candidate=np.float64(33899901351.934494)\n    row 3: baseline=np.float64(533640926.2613999)  candidate=np.float64(35087270981.6867)",
+      "py_file": "round_01.py"
+    },
+    {
+      "round": 2,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 14169,
+        "output_tokens": 3291,
+        "total_tokens": 17460
+      },
+      "timing": {
+        "baseline_eager_ms": 46.062,
+        "baseline_eager_spread_ms": 1.909,
+        "baseline_compile_ms": 46.615,
+        "baseline_compile_spread_ms": 5.328,
+        "candidate_ms": 39.718,
+        "candidate_spread_ms": 3.306,
+        "speedup_vs_eager": 1.16,
+        "speedup_vs_compile": 1.174,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_02.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 2,
+    "total_input_tokens": 24496,
+    "total_output_tokens": 6843,
+    "total_tokens": 31339,
+    "last_round": {
+      "round": 2,
+      "status": "pass",
+      "input_tokens": 14169,
+      "output_tokens": 3291,
+      "total_tokens": 17460
+    },
+    "max_speedup": {
+      "value": 1.174,
+      "round": 2
+    },
+    "best_correct_ms": {
+      "value": 39.718,
+      "round": 2,
+      "speedup_vs_compile": 1.174
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 11:25:47",
+    "finished_at": "2026-05-24 11:28:32",
+    "elapsed_seconds": 165.515
+  }
+}

@@ -1,0 +1,41 @@
+defaults:
+  - _self_
+  - override hydra/job_logging: none
+  - override hydra/hydra_logging: none
+
+query: null  # set by parent when isolate_queries spawns a per-query worker
+
+# Run dimensions
+framework: cuda
+level: full
+benchmark: tpch
+scale_factor: 10
+gpu: null  # auto-detect H100/A100/V100 when null
+
+# Generation
+llm_provider: litellm  # litellm | rits (RITS: RITS_API_KEY, RITS_BASE_URL in .env)
+model: azure/gpt-5.5
+max_rounds: 10
+max_output_tokens: 16384
+min_speedup: 1.05
+max_diffs: 5
+warmup: 2
+runs: 5
+load_baseline_timing: true  # use results/<benchmark>/<sf>/<gpu>/baseline_torch_{eager,compile}/timing.csv
+warmup_timeout_coef: 20  # correctness + bench warmup: max(floor, coef × baseline_compile_ms); -1 = off
+warmup_timeout_floor_min: 1  # at least 1 min per correctness / warmup run_query (× coef × baseline compile)
+run_timeout_coef: 3  # bench timed runs: coef × baseline_compile_ms; -1 = off
+query_wall_timeout_min: 15  # max wall time per query worker subprocess (LLM + nvcc + bench); then kill
+resume: false  # keep outputs/logs; skip any query with terminal results.json; re-run only incomplete
+limit: null
+debug: false
+drop_data_prompt: false  # ablation: omit data/*.md → .../ablations/drop_data_prompt/...
+drop_gpu_prompt: false  # ablation: omit gpus/*.md → .../ablations/drop_gpu_prompt/... (both true → drop_data_and_gpu_prompt)
+isolate_queries: true  # one subprocess per query → fresh CUDA context after bad kernels
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .
+  job:
+    chdir: false

@@ -1,0 +1,74 @@
+{
+  "query": "q05",
+  "passed": false,
+  "correct": false,
+  "output_source": "latest",
+  "output_round": 1,
+  "final_status": "error_llm",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/gcp__gemini-3.1-pro-preview/triton/full/q05.py",
+  "baseline": {
+    "baseline_eager_ms": 74.967,
+    "baseline_eager_spread_ms": 1.598,
+    "baseline_compile_ms": 79.207,
+    "baseline_compile_spread_ms": 5.05,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_load_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 9853,
+        "output_tokens": 16380,
+        "total_tokens": 26233
+      },
+      "timing": null,
+      "message": "unexpected indent (q05.py, line 5)",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 690, in benchmark_candidate\n    candidate_mod = load_module_from_source(candidate_source, filename=f\"{query}.py\")\n  File \"/u/gok/code/DataKernelBench/kernel_plans/utils.py\", line 429, in load_module_from_source\n    spec.loader.exec_module(mod)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 1019, in exec_module\n  File \"<frozen importlib._bootstrap_external>\", line 1157, in get_code\n  File \"<frozen importlib._bootstrap_external>\", line 1087, in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/dkb_kernel_plan_5t64mqzo/q05.py\", line 5\n    cols = cols[cols[\"c_nationkey\"] == cols[\"s_nationkey\"]]\nIndentationError: unexpected indent\n"
+    },
+    {
+      "round": 2,
+      "status": "error_llm",
+      "correctness": null,
+      "extract_ok": false,
+      "tokens": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null
+      },
+      "timing": null,
+      "message": "TypeError: sequence item 0: expected str instance, NoneType found",
+      "py_file": null
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 2,
+    "total_input_tokens": 9853,
+    "total_output_tokens": 16380,
+    "total_tokens": 26233,
+    "last_round": {
+      "round": 2,
+      "status": "error_llm",
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null
+    },
+    "max_speedup": {
+      "value": null,
+      "round": null
+    },
+    "best_correct_ms": {
+      "value": null,
+      "round": null,
+      "speedup_vs_compile": null
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 06:46:38",
+    "finished_at": "2026-05-24 06:51:14",
+    "elapsed_seconds": 275.938
+  }
+}

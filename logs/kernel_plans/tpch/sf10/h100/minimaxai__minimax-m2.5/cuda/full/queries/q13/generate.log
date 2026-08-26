@@ -1,0 +1,21 @@
+baseline eager=61.622ms compile=61.660ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=7842 out=4940
+  Error building extension 'q13_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q13_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q13_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q13_cuda_r6fz2aor/_q13_kernels.cu -o _q13_kernels.cuda.o 
+round 2: status=no_speedup correctness=pass in=13423 out=1884
+  compile_ref=61.66ms candidate=59.459ms speedup=1.037x
+round 3: status=fail correctness=error_load_candidate in=15303 out=2386
+  Error building extension 'q13_cuda_ext_v2': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q13_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q13_cuda_ext_v2 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q13_cuda_pkabp0gz/_q13_kernels.cu -o _q13_kernels.cuda.o 
+round 4: status=no_speedup correctness=pass in=21019 out=1832
+  compile_ref=61.66ms candidate=59.02ms speedup=1.045x
+round 5: status=fail correctness=error_run_candidate in=22877 out=2843
+  run_query exceeded timed timeout: 332.7ms > 3×61.7ms=185.0ms (baseline_compile=61.7ms)
+round 6: status=no_speedup correctness=pass in=25416 out=2302
+  compile_ref=61.66ms candidate=59.615ms speedup=1.034x
+round 7: status=fail correctness=error_load_candidate in=27354 out=2436
+  Error building extension 'q13_cuda_ext_v6': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q13_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q13_cuda_ext_v6 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q13_cuda_gbhq6cjx/_q13_kernels.cu -o _q13_kernels.cuda.o 
+round 8: status=fail correctness=error_run_candidate in=33204 out=2034
+  CUDA error: invalid device ordinal
+CUDA illegal access in round 8 — stopping repair loop for q13
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/cuda/full/q13.py from round 4 (59.020ms, speedup=1.045x, best correct)
+---- q13 ---- finished 2026-05-24 03:25:52 (elapsed 11m 27.4s)
+

@@ -1,0 +1,10 @@
+baseline eager=101.279ms compile=105.868ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=7997 out=5721
+  type object 'DataFrame' has no attribute 'from_pandas'
+round 2: status=fail correctness=error_run_candidate in=11126 out=2938
+  run_query exceeded timed timeout: 332.9ms > 3×105.9ms=317.6ms (baseline_compile=105.9ms)
+round 3: status=pass correctness=pass in=13786 out=3853
+  compile_ref=105.868ms candidate=99.074ms speedup=1.069x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/full/q09.py from round 3 (99.074ms, speedup=1.069x, best correct)
+---- q09 ---- finished 2026-05-24 02:03:48 (elapsed 3m 39.6s)
+

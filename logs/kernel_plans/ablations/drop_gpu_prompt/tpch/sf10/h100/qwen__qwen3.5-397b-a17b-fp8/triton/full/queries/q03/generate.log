@@ -1,0 +1,6 @@
+baseline eager=77.306ms compile=81.628ms (from results/, reference for all rounds)
+round 1: status=pass correctness=pass in=8542 out=6063
+  compile_ref=81.628ms candidate=66.249ms speedup=1.232x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_gpu_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/q03.py from round 1 (66.249ms, speedup=1.232x, best correct)
+---- q03 ---- finished 2026-05-24 06:37:06 (elapsed 1m 20.9s)
+

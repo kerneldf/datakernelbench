@@ -1,0 +1,11 @@
+{
+  "benchmark": "tpch",
+  "scale_factor": 10,
+  "gpu": "h100",
+  "model": "baseline_torch_compile",
+  "warmup": 2,
+  "runs": 5,
+  "limit": null,
+  "debug": false,
+  "resolved_gpu": "h100"
+}

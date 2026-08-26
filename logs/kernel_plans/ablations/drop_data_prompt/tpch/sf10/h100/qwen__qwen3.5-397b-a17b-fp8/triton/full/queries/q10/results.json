@@ -1,0 +1,98 @@
+{
+  "query": "q10",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 3,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/ablations/drop_data_prompt/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/q10.py",
+  "baseline": {
+    "baseline_eager_ms": 71.267,
+    "baseline_eager_spread_ms": 0.17,
+    "baseline_compile_ms": 72.337,
+    "baseline_compile_spread_ms": 6.534,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 8169,
+        "output_tokens": 6031,
+        "total_tokens": 14200
+      },
+      "timing": null,
+      "message": "'o_orderdate'",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan_efg7ap4i/q10.py\", line 251, in run_query\n    ((loc[\"o_orderdate\"].astype(\"int64\") // 86400).astype(\"int32\")).to_cupy(),\n      ~~~^^^^^^^^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/dataframe.py\", line 1495, in __getitem__\n    out = self._get_columns_by_label(arg)\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/indexed_frame.py\", line 386, in _get_columns_by_label\n    self._data.select_by_label(labels),\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/column_accessor.py\", line 431, in select_by_label\n    return self._select_by_label_grouped(key)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/cudf/core/column_accessor.py\", line 599, in _select_by_label_grouped\n    result = self._grouped_data[key]\n             ~~~~~~~~~~~~~~~~~~^^^^^\nKeyError: 'o_orderdate'\n"
+    },
+    {
+      "round": 2,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 12331,
+        "output_tokens": 3744,
+        "total_tokens": 16075
+      },
+      "timing": null,
+      "message": "run_query exceeded timed timeout: 240.4ms > 3\u00d772.3ms=217.0ms (baseline_compile=72.3ms)",
+      "py_file": "round_02.py"
+    },
+    {
+      "round": 3,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 15203,
+        "output_tokens": 2764,
+        "total_tokens": 17967
+      },
+      "timing": {
+        "baseline_eager_ms": 71.267,
+        "baseline_eager_spread_ms": 0.17,
+        "baseline_compile_ms": 72.337,
+        "baseline_compile_spread_ms": 6.534,
+        "candidate_ms": 55.443,
+        "candidate_spread_ms": 0.17,
+        "speedup_vs_eager": 1.285,
+        "speedup_vs_compile": 1.305,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_03.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 3,
+    "total_input_tokens": 35703,
+    "total_output_tokens": 12539,
+    "total_tokens": 48242,
+    "last_round": {
+      "round": 3,
+      "status": "pass",
+      "input_tokens": 15203,
+      "output_tokens": 2764,
+      "total_tokens": 17967
+    },
+    "max_speedup": {
+      "value": 1.305,
+      "round": 3
+    },
+    "best_correct_ms": {
+      "value": 55.443,
+      "round": 3,
+      "speedup_vs_compile": 1.305
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 07:05:09",
+    "finished_at": "2026-05-24 07:07:26",
+    "elapsed_seconds": 136.385
+  }
+}

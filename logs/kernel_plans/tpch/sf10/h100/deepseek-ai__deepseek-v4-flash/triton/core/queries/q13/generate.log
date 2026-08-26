@@ -1,0 +1,24 @@
+baseline eager=61.622ms compile=61.660ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8562 out=2648
+  'out_ptr'
+round 2: status=fail correctness=error_run_candidate in=12414 out=1605
+  at 20:8:
+round 3: status=no_speedup correctness=pass in=15416 out=1586
+  compile_ref=61.66ms candidate=60.209ms speedup=1.024x
+round 4: status=fail correctness=error_run_candidate in=17163 out=2080
+  dynamic_func() missing 1 required positional argument: 'BLOCK_SIZE'
+round 5: status=fail correctness=error_run_candidate in=20071 out=1578
+  run_query exceeded timed timeout: 346.7ms > 3×61.7ms=185.0ms (baseline_compile=61.7ms)
+round 6: status=no_speedup correctness=pass in=21790 out=1468
+  compile_ref=61.66ms candidate=60.211ms speedup=1.024x
+round 7: status=fail correctness=error_run_candidate in=23419 out=2277
+  error encountered during parsing
+round 8: status=fail correctness=error_run_candidate in=27117 out=2270
+  at 18:12:
+round 9: status=fail correctness=error_run_candidate in=31073 out=2261
+  error encountered during parsing
+round 10: status=no_speedup correctness=pass in=34759 out=1842
+  compile_ref=61.66ms candidate=60.231ms speedup=1.024x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/triton/core/q13.py from round 3 (60.209ms, speedup=1.024x, best correct)
+---- q13 ---- finished 2026-05-24 11:32:27 (elapsed 3m 47.4s)
+

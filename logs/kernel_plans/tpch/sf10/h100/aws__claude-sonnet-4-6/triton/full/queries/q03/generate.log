@@ -1,0 +1,8 @@
+baseline eager=77.306ms compile=81.628ms (from results/, reference for all rounds)
+round 1: status=fail correctness=mismatch_values in=10569 out=4768
+  table: 10 rows x 4 columns: ['l_orderkey', 'revenue', 'o_orderdate', 'o_shippriority']
+round 2: status=pass correctness=pass in=15705 out=3965
+  compile_ref=81.628ms candidate=76.18ms speedup=1.072x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/triton/full/q03.py from round 2 (76.180ms, speedup=1.072x, best correct)
+---- q03 ---- finished 2026-05-24 01:19:28 (elapsed 2m 11.0s)
+

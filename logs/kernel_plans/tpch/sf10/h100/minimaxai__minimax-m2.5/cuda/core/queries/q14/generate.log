@@ -1,0 +1,12 @@
+baseline eager=87.082ms compile=87.850ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=7938 out=12000
+  'bool' object is not callable
+round 2: status=fail correctness=error_run_candidate in=10902 out=7992
+  run_query exceeded timed timeout: 287.1ms > 3×87.8ms=263.5ms (baseline_compile=87.8ms)
+round 3: status=error_extract correctness=None in=13404 out=16384
+  Response hit max_output_tokens=16384 before a complete ```python ... ``` block (output truncated).
+round 4: status=pass correctness=pass in=13526 out=1232
+  compile_ref=87.85ms candidate=83.603ms speedup=1.051x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/cuda/core/q14.py from round 4 (83.603ms, speedup=1.051x, best correct)
+---- q14 ---- finished 2026-05-24 12:59:28 (elapsed 14m 29.8s)
+

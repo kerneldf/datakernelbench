@@ -1,0 +1,15 @@
+baseline eager=127.969ms compile=129.895ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=9523 out=2111
+  at 14:10:
+round 2: status=fail correctness=error_run_candidate in=13663 out=2158
+  at 15:10:
+round 3: status=fail correctness=error_run_candidate in=17862 out=2448
+  at 46:31:
+round 4: status=fail correctness=error_run_candidate in=22514 out=2453
+  at 46:31:
+round 5: status=fail correctness=error_run_candidate in=26884 out=2212
+  std::bad_alloc: out_of_memory: CUDA error (failed to allocate 1589702202 bytes) at: /tmp/pip-build-env-2ukpgnrr/normal/lib/python3.11/site-packages/librmm/include/rmm/mr/cuda_memory_resource.hpp:51: cudaErrorMemoryAllocation out of memory
+CUDA illegal access in round 5 — stopping repair loop for q21
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/core/q21.py from round 5 (latest, no correct output)
+---- q21 ---- finished 2026-05-24 16:35:26 (elapsed 3m 28.0s)
+

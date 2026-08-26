@@ -1,0 +1,145 @@
+run started: 2026-05-24 01:08:56 resume=False
+gpu=h100 framework=cuda level=full
+benchmark=tpch scale_factor=10
+llm_provider=litellm model=aws/claude-sonnet-4-6
+max_rounds=10 max_output_tokens=16384 min_speedup=1.05
+warmup=2 runs=5 max_diffs=5 limit=None load_baseline_timing=True
+baseline timing: using results/ (22 queries)
+baseline validation: using results/ (22 queries, 0 failed references — skip those)
+candidate timeouts: correctness+warmup=20× compile (floor 1min), timed=3× compile (-1=off), query_wall_timeout_min=15
+isolate_queries=True (fresh CUDA subprocess per query)
+per-query details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/queries/<q>/generate.log
+
+---- per-query ----
+
+---- q01 ---- started 2026-05-24 01:08:56
+q01 results.json: 1 rounds passed=True incomplete=False
+---- q01 ---- parent waited 2m 14.9s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/queries/q01/generate.log)
+
+---- q02 ---- started 2026-05-24 01:11:11
+q02 results.json: 2 rounds passed=True incomplete=False
+---- q02 ---- parent waited 3m 47.5s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/queries/q02/generate.log)
+
+---- q03 ---- started 2026-05-24 01:14:58
+q03 results.json: 2 rounds passed=True incomplete=False
+---- q03 ---- parent waited 3m 14.9s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/queries/q03/generate.log)
+
+---- q04 ---- started 2026-05-24 01:18:13
+q04 results.json: 2 rounds passed=True incomplete=False
+---- q04 ---- parent waited 2m 48.7s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/queries/q04/generate.log)
+
+---- q05 ---- started 2026-05-24 01:21:02
+q05 results.json: 1 rounds passed=True incomplete=False
+---- q05 ---- parent waited 1m 47.9s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/queries/q05/generate.log)
+
+---- q06 ---- started 2026-05-24 01:22:49
+q06 results.json: 2 rounds passed=True incomplete=False
+---- q06 ---- parent waited 2m 44.4s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/queries/q06/generate.log)
+
+---- q07 ---- started 2026-05-24 01:25:34
+q07 results.json: 1 rounds passed=True incomplete=False
+---- q07 ---- parent waited 1m 53.6s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/queries/q07/generate.log)
+
+---- q08 ---- started 2026-05-24 01:27:28
+q08 results.json: 1 rounds passed=True incomplete=False
+---- q08 ---- parent waited 1m 50.8s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/queries/q08/generate.log)
+
+---- q09 ---- started 2026-05-24 01:29:18
+q09 results.json: 4 rounds passed=True incomplete=False
+---- q09 ---- parent waited 6m 29.5s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/queries/q09/generate.log)
+
+---- q10 ---- started 2026-05-24 01:35:48
+q10 results.json: 2 rounds passed=True incomplete=False
+---- q10 ---- parent waited 3m 7.3s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/queries/q10/generate.log)
+
+---- q11 ---- started 2026-05-24 01:38:55
+q11 results.json: 3 rounds passed=True incomplete=False
+---- q11 ---- parent waited 4m 52.0s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/queries/q11/generate.log)
+
+---- q12 ---- started 2026-05-24 01:43:47
+q12 results.json: 2 rounds passed=True incomplete=False
+---- q12 ---- parent waited 3m 1.9s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/queries/q12/generate.log)
+
+---- q13 ---- started 2026-05-24 01:46:49
+q13 results.json: 4 rounds passed=True incomplete=False
+---- q13 ---- parent waited 5m 36.4s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/queries/q13/generate.log)
+
+---- q14 ---- started 2026-05-24 01:52:25
+q14 results.json: 1 rounds passed=True incomplete=False
+---- q14 ---- parent waited 1m 39.1s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/queries/q14/generate.log)
+
+---- q15 ---- started 2026-05-24 01:54:05
+q15 results.json: 1 rounds passed=True incomplete=False
+---- q15 ---- parent waited 1m 54.4s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/queries/q15/generate.log)
+
+---- q16 ---- started 2026-05-24 01:55:59
+q16 results.json: 1 rounds passed=True incomplete=False
+---- q16 ---- parent waited 2m 0.9s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/queries/q16/generate.log)
+
+---- q17 ---- started 2026-05-24 01:58:00
+q17 results.json: 1 rounds passed=True incomplete=False
+---- q17 ---- parent waited 1m 33.8s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/queries/q17/generate.log)
+
+---- q18 ---- started 2026-05-24 01:59:34
+q18 results.json: 2 rounds passed=True incomplete=False
+---- q18 ---- parent waited 3m 14.9s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/queries/q18/generate.log)
+
+---- q19 ---- started 2026-05-24 02:02:48
+q19 results.json: 1 rounds passed=True incomplete=False
+---- q19 ---- parent waited 1m 44.8s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/queries/q19/generate.log)
+
+---- q20 ---- started 2026-05-24 02:04:33
+q20 results.json: 1 rounds passed=True incomplete=False
+---- q20 ---- parent waited 1m 51.3s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/queries/q20/generate.log)
+
+---- q21 ---- started 2026-05-24 02:06:25
+q21 results.json: 2 rounds passed=True incomplete=False
+---- q21 ---- parent waited 3m 22.4s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/queries/q21/generate.log)
+
+---- q22 ---- started 2026-05-24 02:09:47
+q22 results.json: 2 rounds passed=True incomplete=False
+---- q22 ---- parent waited 2m 58.9s (details: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/queries/q22/generate.log)
+
+run finished: 2026-05-24 02:12:46 (elapsed 1h 3m 50.3s)
+---- summary ----
+
+queries total: 22
+passed (correct + speedup): 22/22 — q01, q02, q03, q04, q05, q06, q07, q08, q09, q10, q11, q12, q13, q14, q15, q16, q17, q18, q19, q20, q21, q22
+failed: 0/22
+written (best correct, else latest): 22
+total tokens: 681350
+
+log: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/generate_kernel_plans.log
+json: /u/gok/code/DataKernelBench/logs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full/generate_kernel_plans.json
+outputs: /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-sonnet-4-6/cuda/full
+
+per-query overview:
+  query  passed  correct  rounds  tokens  best_speedup  best_ms
+    q01    True     True       1   15226         1.734  170.820
+    q02    True     True       2   41079         2.126   21.409
+    q03    True     True       2   40723         1.254   65.068
+    q04    True     True       2   39470         1.358   37.048
+    q05    True     True       1   14048         1.882   42.084
+    q06    True     True       2   26298         1.640    5.897
+    q07    True     True       1   16100         1.432   32.556
+    q08    True     True       1   14522         1.537   41.906
+    q09    True     True       4   78796         1.845   57.371
+    q10    True     True       2   31769         1.275   56.738
+    q11    True     True       3   54005         2.168   12.203
+    q12    True     True       2   45289         1.340   74.476
+    q13    True     True       4   71673         1.531   40.267
+    q14    True     True       1   13031         1.080   81.375
+    q15    True     True       1   14668         1.377    9.416
+    q16    True     True       1   14707         1.800   31.117
+    q17    True     True       1   12827         1.230    7.121
+    q18    True     True       2   31064         1.061   19.971
+    q19    True     True       1   14763         1.733   39.570
+    q20    True     True       1   15605         1.208   49.522
+    q21    True     True       2   34427         1.065  121.973
+    q22    True     True       2   41260         1.834   12.442
+
+best speedup vs compile — distribution (non-null best_speedup only):
+                     cohort  count  mean   std   min   25%   50%   75%   max
+  queries with best_speedup   22.0 1.523 0.332 1.061 1.259 1.482 1.784 2.168
+
+overall_speedup_vs_torch_compile: 1.463x (22 queries; below min speedup or no candidate time → torch.compile baseline)

@@ -1,0 +1,14 @@
+baseline eager=69.059ms compile=68.594ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8707 out=15669
+  'int' object has no attribute 'zero_'
+round 2: status=fail correctness=error_run_candidate in=11926 out=3172
+  at 35:10:
+round 3: status=fail correctness=error_run_candidate in=15730 out=2335
+  at 35:10:
+round 4: status=fail correctness=error_run_candidate in=19769 out=2710
+  at 35:10:
+round 5: status=pass correctness=pass in=23812 out=2959
+  compile_ref=68.594ms candidate=40.776ms speedup=1.682x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/triton/full/q19.py from round 5 (40.776ms, speedup=1.682x, best correct)
+---- q19 ---- finished 2026-05-24 03:11:56 (elapsed 8m 54.5s)
+

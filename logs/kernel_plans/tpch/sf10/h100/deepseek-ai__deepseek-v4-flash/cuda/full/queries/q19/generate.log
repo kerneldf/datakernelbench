@@ -1,0 +1,8 @@
+baseline eager=69.059ms compile=68.594ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=9437 out=3075
+  Error building extension 'q19_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q19_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q19_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q19_cuda_wj8kamsh/_q19_kernels.cu -o _q19_kernels.cuda.o 
+round 2: status=pass correctness=pass in=15136 out=3059
+  compile_ref=68.594ms candidate=47.043ms speedup=1.458x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/deepseek-ai__deepseek-v4-flash/cuda/full/q19.py from round 2 (47.043ms, speedup=1.458x, best correct)
+---- q19 ---- finished 2026-05-24 03:02:04 (elapsed 2m 1.5s)
+

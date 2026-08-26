@@ -1,0 +1,24 @@
+baseline eager=9.847ms compile=8.759ms (from results/, reference for all rounds)
+round 1: status=fail correctness=mismatch_values in=8469 out=2094
+  table: 1 rows x 1 columns: ['value']
+round 2: status=fail correctness=mismatch_values in=10760 out=2143
+  table: 1 rows x 1 columns: ['value']
+round 3: status=fail correctness=error_load_candidate in=13100 out=2251
+  Error building extension 'q17_cuda_ext_v2': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q17_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q17_cuda_ext_v2 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q17_cuda_qdpu8v82/_q17_kernels.cu -o _q17_kernels.cuda.o 
+round 4: status=fail correctness=error_load_candidate in=17872 out=1978
+  Error building extension 'q17_cuda_ext_v3': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q17_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q17_cuda_ext_v3 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q17_cuda_6ntdbysi/_q17_kernels.cu -o _q17_kernels.cuda.o 
+round 5: status=fail correctness=mismatch_values in=22421 out=1948
+  table: 1 rows x 1 columns: ['value']
+round 6: status=fail correctness=error_load_candidate in=24566 out=2005
+  Error building extension 'q17_cuda_ext_v5': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q17_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q17_cuda_ext_v5 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q17_cuda_en_8vnlo/_q17_kernels.cu -o _q17_kernels.cuda.o 
+round 7: status=fail correctness=mismatch_values in=29078 out=1972
+  table: 1 rows x 1 columns: ['value']
+round 8: status=fail correctness=mismatch_values in=31247 out=1862
+  table: 1 rows x 1 columns: ['value']
+round 9: status=fail correctness=mismatch_values in=33305 out=1920
+  table: 1 rows x 1 columns: ['value']
+round 10: status=pass correctness=pass in=35407 out=1998
+  compile_ref=8.759ms candidate=6.645ms speedup=1.318x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/cuda/full/q17.py from round 10 (6.645ms, speedup=1.318x, best correct)
+---- q17 ---- finished 2026-05-24 08:49:58 (elapsed 11m 43.3s)
+

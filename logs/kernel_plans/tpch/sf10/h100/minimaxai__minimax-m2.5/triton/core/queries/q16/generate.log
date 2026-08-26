@@ -1,0 +1,16 @@
+baseline eager=55.871ms compile=56.000ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8457 out=4406
+  at 14:18:
+round 2: status=fail correctness=error_run_candidate in=13664 out=2308
+  at 21:8:
+round 3: status=fail correctness=error_run_candidate in=16807 out=2150
+  run_query exceeded timed timeout: 931.8ms > 3×56.0ms=168.0ms (baseline_compile=56.0ms)
+round 4: status=fail correctness=error_run_candidate in=18942 out=3614
+  at 23:13:
+round 5: status=fail correctness=mismatch_values in=22906 out=2622
+  table: 27840 rows x 4 columns: ['p_brand', 'p_type', 'p_size', 'supplier_cnt']
+round 6: status=pass correctness=pass in=25244 out=4482
+  compile_ref=56.0ms candidate=40.723ms speedup=1.375x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/triton/core/q16.py from round 6 (40.723ms, speedup=1.375x, best correct)
+---- q16 ---- finished 2026-05-24 12:34:38 (elapsed 6m 12.0s)
+

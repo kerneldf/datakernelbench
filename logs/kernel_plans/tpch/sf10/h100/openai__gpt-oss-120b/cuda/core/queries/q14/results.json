@@ -1,0 +1,56 @@
+{
+  "query": "q14",
+  "passed": false,
+  "correct": false,
+  "output_source": "latest",
+  "output_round": 1,
+  "final_status": "fail",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/cuda/core/q14.py",
+  "baseline": {
+    "baseline_eager_ms": 87.082,
+    "baseline_eager_spread_ms": 0.256,
+    "baseline_compile_ms": 87.85,
+    "baseline_compile_spread_ms": 6.445,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "correctness": "error_run_candidate",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 7865,
+        "output_tokens": 4057,
+        "total_tokens": 11922
+      },
+      "timing": null,
+      "message": "expected scalar type Byte but found Bool",
+      "py_file": "round_01.py",
+      "traceback": "Traceback (most recent call last):\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 384, in validate_candidate_vs_ref\n    candidate_df = _run_query_df(\n        candidate_mod,\n    ...<3 lines>...\n        phase=phase,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 342, in _run_query_df\n    out, _ = _run_query_call(mod, tables, limit_ms=limit_ms, phase=phase)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 280, in _run_query_call\n    return _run_query_call_hard(\n        mod,\n    ...<3 lines>...\n        slack_s=_HARD_TIMEOUT_SLACK_S,\n    )\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 327, in _run_query_call_hard\n    raise result[\"exc\"]\n  File \"/u/gok/code/DataKernelBench/kernel_plans/benchmark_kernel_plans.py\", line 311, in _runner\n    out = mod.run_query(snap)\n  File \"/tmp/dkb_kernel_plan__sw5r6fd/q14.py\", line 254, in run_query\n    res = _query_core(\n        l_extendedprice_t,\n    ...<4 lines>...\n        shipdate_hi_days,\n    )\n  File \"/tmp/dkb_kernel_plan__sw5r6fd/q14.py\", line 203, in _query_core\n    return _launch_promo(\n        l_extendedprice,\n    ...<4 lines>...\n        shipdate_hi_days,\n    )\n  File \"/tmp/dkb_kernel_plan__sw5r6fd/q14.py\", line 177, in _launch_promo\n    ratio = _EXT.promo_launcher(\n        l_extendedprice,\n    ...<4 lines>...\n        shipdate_hi_days,\n    )\nRuntimeError: expected scalar type Byte but found Bool\n"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 1,
+    "total_input_tokens": 7865,
+    "total_output_tokens": 4057,
+    "total_tokens": 11922,
+    "last_round": {
+      "round": 1,
+      "status": "fail",
+      "input_tokens": 7865,
+      "output_tokens": 4057,
+      "total_tokens": 11922
+    },
+    "max_speedup": {
+      "value": null,
+      "round": null
+    },
+    "best_correct_ms": {
+      "value": null,
+      "round": null,
+      "speedup_vs_compile": null
+    }
+  },
+  "incomplete": true
+}

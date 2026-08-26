@@ -1,0 +1,24 @@
+baseline eager=61.622ms compile=61.660ms (from results/, reference for all rounds)
+round 1: status=fail correctness=mismatch_values in=9606 out=2809
+  table: 45 rows x 2 columns: ['c_count', 'custdist']
+round 2: status=fail correctness=error_load_candidate in=12726 out=2362
+  No module named 'importfile'
+round 3: status=no_speedup correctness=pass in=15447 out=2364
+  compile_ref=61.66ms candidate=60.126ms speedup=1.026x
+round 4: status=no_speedup correctness=pass in=17981 out=3011
+  compile_ref=61.66ms candidate=59.857ms speedup=1.03x
+round 5: status=fail correctness=error_run_candidate in=21162 out=2019
+  module 'torch' has no attribute 'lexsort'
+round 6: status=no_speedup correctness=pass in=23844 out=1944
+  compile_ref=61.66ms candidate=60.554ms speedup=1.018x
+round 7: status=fail correctness=mismatch_rows in=25958 out=2269
+  table: 45 rows x 2 columns: ['c_count', 'custdist']
+round 8: status=no_speedup correctness=pass in=28375 out=1929
+  compile_ref=61.66ms candidate=60.133ms speedup=1.025x
+round 9: status=no_speedup correctness=pass in=30474 out=1953
+  compile_ref=61.66ms candidate=60.15ms speedup=1.025x
+round 10: status=fail correctness=mismatch_rows in=32597 out=1755
+  table: 45 rows x 2 columns: ['c_count', 'custdist']
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-haiku-4-5/triton/full/q13.py from round 4 (59.857ms, speedup=1.030x, best correct)
+---- q13 ---- finished 2026-05-24 01:35:34 (elapsed 3m 23.1s)
+

@@ -1,0 +1,7 @@
+baseline eager=46.062ms compile=46.615ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=11757 out=4146
+  CUDA error: an illegal memory access was encountered
+CUDA illegal access in round 1 — stopping repair loop for q07
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-haiku-4-5/triton/core/q07.py from round 1 (latest, no correct output)
+---- q07 ---- finished 2026-05-24 10:59:55 (elapsed 28.4s)
+

@@ -1,0 +1,12 @@
+baseline eager=55.871ms compile=56.000ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=10249 out=2573
+  No module named 'importfile'
+round 2: status=fail correctness=mismatch_values in=13183 out=2450
+  table: 27840 rows x 4 columns: ['p_brand', 'p_type', 'p_size', 'supplier_cnt']
+round 3: status=fail correctness=error_load_candidate in=15954 out=3068
+  unterminated triple-quoted string literal (detected at line 264) (q16.py, line 110)
+round 4: status=pass correctness=pass in=19447 out=2327
+  compile_ref=56.0ms candidate=40.798ms speedup=1.373x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-haiku-4-5/triton/full/q16.py from round 4 (40.798ms, speedup=1.373x, best correct)
+---- q16 ---- finished 2026-05-24 01:38:15 (elapsed 1m 24.5s)
+

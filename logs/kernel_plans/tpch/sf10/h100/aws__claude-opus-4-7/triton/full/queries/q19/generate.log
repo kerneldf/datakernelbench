@@ -1,0 +1,8 @@
+baseline eager=69.059ms compile=68.594ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=14237 out=3141
+  type object 'Series' has no attribute 'from_pandas'
+round 2: status=pass correctness=pass in=18337 out=2993
+  compile_ref=68.594ms candidate=26.495ms speedup=2.589x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/full/q19.py from round 2 (26.495ms, speedup=2.589x, best correct)
+---- q19 ---- finished 2026-05-24 01:35:25 (elapsed 57.8s)
+

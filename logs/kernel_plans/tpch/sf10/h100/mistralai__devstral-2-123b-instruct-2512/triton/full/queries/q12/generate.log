@@ -1,0 +1,17 @@
+baseline eager=98.891ms compile=99.832ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8938 out=2085
+  at 37:20:
+round 2: status=fail correctness=error_run_candidate in=13070 out=2028
+  at 31:20:
+round 3: status=fail correctness=error_run_candidate in=17193 out=2006
+  name 'receipt_lo_ds' is not defined
+round 4: status=fail correctness=error_run_candidate in=19796 out=2006
+  at 31:20:
+round 5: status=fail correctness=error_run_candidate in=23891 out=2028
+  at 33:8:
+round 6: status=fail correctness=error_run_candidate in=28413 out=1954
+  std::bad_alloc: out_of_memory: CUDA error (failed to allocate 719788494 bytes) at: /tmp/pip-build-env-2ukpgnrr/normal/lib/python3.11/site-packages/librmm/include/rmm/mr/cuda_memory_resource.hpp:51: cudaErrorMemoryAllocation out of memory
+CUDA illegal access in round 6 — stopping repair loop for q12
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/full/q12.py from round 6 (latest, no correct output)
+---- q12 ---- finished 2026-05-24 07:26:50 (elapsed 3m 36.4s)
+

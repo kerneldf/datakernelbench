@@ -1,0 +1,10 @@
+column_name,column_type,min,max,approx_unique,avg,std,q25,q50,q75,count,null_percentage
+o_orderkey,BIGINT,1,6000000,1279960,2999991.5,1732051.384920557,1527660,2991949,4480164,1500000,0.0
+o_custkey,BIGINT,1,149999,100303,75006.04057466667,43304.48900767423,37539,74997,112522,1500000,0.0
+o_orderstatus,VARCHAR,F,P,2,,,,,,1500000,0.0
+o_totalprice,"DECIMAL(15,2)",857.71,555285.16,1182929,151219.53763164,88621.43136365109,77858,144385,215330,1500000,0.0
+o_orderdate,DATE,1992-01-01,1998-08-02,2321,1995-04-19 00:40:05.7216,,1993-08-27,1995-04-19,1996-12-10,1500000,0.0
+o_orderpriority,VARCHAR,1-URGENT,5-LOW,5,,,,,,1500000,0.0
+o_clerk,VARCHAR,Clerk#000000001,Clerk#000001000,860,,,,,,1500000,0.0
+o_shippriority,INTEGER,0,0,1,0.0,0.0,0,0,0,1500000,0.0
+o_comment,VARCHAR, Tiresias about the quickly express ideas detect quickly regular depen,zzle? furiously ironic packages are sil,1428301,,,,,,1500000,0.0

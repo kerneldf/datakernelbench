@@ -1,0 +1,16 @@
+baseline eager=9.847ms compile=8.759ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=7946 out=4797
+  name 'triton' is not defined
+round 2: status=fail correctness=mismatch_values in=11260 out=2337
+  table: 1 rows x 1 columns: ['value']
+round 3: status=fail correctness=mismatch_values in=13510 out=2700
+  table: 1 rows x 1 columns: ['value']
+round 4: status=fail correctness=mismatch_values in=15811 out=3007
+  table: 1 rows x 1 columns: ['value']
+round 5: status=fail correctness=mismatch_values in=18058 out=2434
+  table: 1 rows x 1 columns: ['value']
+round 6: status=pass correctness=pass in=20312 out=2985
+  compile_ref=8.759ms candidate=6.742ms speedup=1.299x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/openai__gpt-oss-120b/triton/core/q17.py from round 6 (6.742ms, speedup=1.299x, best correct)
+---- q17 ---- finished 2026-05-24 11:38:59 (elapsed 2m 10.7s)
+

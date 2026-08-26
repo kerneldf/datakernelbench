@@ -1,0 +1,15 @@
+baseline eager=60.342ms compile=59.821ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=14738 out=5810
+  at 16:8:
+round 2: status=fail correctness=error_run_candidate in=22536 out=4948
+  error encountered during parsing
+round 3: status=fail correctness=error_run_candidate in=29057 out=4849
+  error encountered during parsing
+round 4: status=fail correctness=error_run_candidate in=35482 out=4808
+  error encountered during parsing
+round 5: status=fail correctness=error_run_candidate in=41840 out=3825
+  CUDA error: an illegal memory access was encountered
+CUDA illegal access in round 5 — stopping repair loop for q20
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/aws__claude-opus-4-7/triton/full/q20.py from round 5 (latest, no correct output)
+---- q20 ---- finished 2026-05-24 01:38:53 (elapsed 3m 20.3s)
+

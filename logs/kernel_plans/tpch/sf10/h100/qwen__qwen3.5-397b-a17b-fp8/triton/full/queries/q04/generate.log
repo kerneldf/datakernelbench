@@ -1,0 +1,18 @@
+baseline eager=48.305ms compile=50.300ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8618 out=3553
+  at 46:25:
+round 2: status=no_speedup correctness=pass in=13415 out=4337
+  compile_ref=50.3ms candidate=57.571ms speedup=0.874x
+round 3: status=fail correctness=error_run_candidate in=16140 out=3104
+  at 45:19:
+round 4: status=fail correctness=error_run_candidate in=20867 out=3072
+  at 35:11:
+round 5: status=fail correctness=error_run_candidate in=25343 out=2914
+  run_query exceeded timed timeout: 252.7ms > 3×50.3ms=150.9ms (baseline_compile=50.3ms)
+round 6: status=no_speedup correctness=pass in=27590 out=3070
+  compile_ref=50.3ms candidate=49.157ms speedup=1.023x
+round 7: status=pass correctness=pass in=30150 out=3177
+  compile_ref=50.3ms candidate=42.658ms speedup=1.179x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/qwen__qwen3.5-397b-a17b-fp8/triton/full/q04.py from round 7 (42.658ms, speedup=1.179x, best correct)
+---- q04 ---- finished 2026-05-24 01:47:09 (elapsed 4m 18.3s)
+

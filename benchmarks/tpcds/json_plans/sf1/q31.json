@@ -1,0 +1,540 @@
+[
+    {
+        "name": "CTE",
+        "children": [
+            {
+                "name": "PROJECTION",
+                "children": [
+                    {
+                        "name": "HASH_GROUP_BY",
+                        "children": [
+                            {
+                                "name": "PROJECTION",
+                                "children": [
+                                    {
+                                        "name": "PROJECTION",
+                                        "children": [
+                                            {
+                                                "name": "HASH_JOIN",
+                                                "children": [
+                                                    {
+                                                        "name": "SEQ_SCAN",
+                                                        "children": [],
+                                                        "extra_info": {
+                                                            "Table": "memory.main.customer_address",
+                                                            "Type": "Sequential Scan",
+                                                            "Projections": [
+                                                                "ca_address_sk",
+                                                                "ca_county"
+                                                            ],
+                                                            "Estimated Cardinality": "50000"
+                                                        }
+                                                    },
+                                                    {
+                                                        "name": "HASH_JOIN",
+                                                        "children": [
+                                                            {
+                                                                "name": "SEQ_SCAN",
+                                                                "children": [],
+                                                                "extra_info": {
+                                                                    "Table": "memory.main.store_sales",
+                                                                    "Type": "Sequential Scan",
+                                                                    "Projections": [
+                                                                        "ss_sold_date_sk",
+                                                                        "ss_addr_sk",
+                                                                        "ss_ext_sales_price"
+                                                                    ],
+                                                                    "Estimated Cardinality": "2880404"
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "FILTER",
+                                                                "children": [
+                                                                    {
+                                                                        "name": "SEQ_SCAN",
+                                                                        "children": [],
+                                                                        "extra_info": {
+                                                                            "Table": "memory.main.date_dim",
+                                                                            "Type": "Sequential Scan",
+                                                                            "Projections": [
+                                                                                "d_date_sk",
+                                                                                "d_qoy",
+                                                                                "d_year"
+                                                                            ],
+                                                                            "Filters": [
+                                                                                "(((d_qoy = 1) OR (d_qoy = 2)) OR (d_qoy = 3)) AND (((d_qoy = 1) OR (d_qoy = 2)) OR (d_qoy = 3))",
+                                                                                "d_year=2000"
+                                                                            ],
+                                                                            "Estimated Cardinality": "585"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "extra_info": {
+                                                                    "Expression": "(d_date_sk BETWEEN 2450816 AND 2452642)",
+                                                                    "Estimated Cardinality": "585"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "extra_info": {
+                                                            "Join Type": "INNER",
+                                                            "Conditions": "ss_sold_date_sk = d_date_sk",
+                                                            "Estimated Cardinality": "23067"
+                                                        }
+                                                    }
+                                                ],
+                                                "extra_info": {
+                                                    "Join Type": "INNER",
+                                                    "Conditions": "ca_address_sk = ss_addr_sk",
+                                                    "Estimated Cardinality": "30430"
+                                                }
+                                            }
+                                        ],
+                                        "extra_info": {
+                                            "Projections": [
+                                                "#0",
+                                                "#1",
+                                                "__internal_compress_integral_utinyint(#2, 1)",
+                                                "__internal_compress_integral_utinyint(#3, 2000)"
+                                            ],
+                                            "Estimated Cardinality": "30430"
+                                        }
+                                    }
+                                ],
+                                "extra_info": {
+                                    "Projections": [
+                                        "ca_county",
+                                        "d_qoy",
+                                        "d_year",
+                                        "ss_ext_sales_price"
+                                    ],
+                                    "Estimated Cardinality": "30430"
+                                }
+                            }
+                        ],
+                        "extra_info": {
+                            "Groups": [
+                                "#0",
+                                "#1",
+                                "#2"
+                            ],
+                            "Aggregates": "sum(#3)",
+                            "Estimated Cardinality": "30429"
+                        }
+                    }
+                ],
+                "extra_info": {
+                    "Projections": [
+                        "#0",
+                        "__internal_decompress_integral_bigint(#1, 1)",
+                        "__internal_decompress_integral_bigint(#2, 2000)",
+                        "#3"
+                    ],
+                    "Estimated Cardinality": "30429"
+                }
+            },
+            {
+                "name": "CTE",
+                "children": [
+                    {
+                        "name": "PROJECTION",
+                        "children": [
+                            {
+                                "name": "HASH_GROUP_BY",
+                                "children": [
+                                    {
+                                        "name": "PROJECTION",
+                                        "children": [
+                                            {
+                                                "name": "PROJECTION",
+                                                "children": [
+                                                    {
+                                                        "name": "HASH_JOIN",
+                                                        "children": [
+                                                            {
+                                                                "name": "SEQ_SCAN",
+                                                                "children": [],
+                                                                "extra_info": {
+                                                                    "Table": "memory.main.customer_address",
+                                                                    "Type": "Sequential Scan",
+                                                                    "Projections": [
+                                                                        "ca_address_sk",
+                                                                        "ca_county"
+                                                                    ],
+                                                                    "Estimated Cardinality": "50000"
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "HASH_JOIN",
+                                                                "children": [
+                                                                    {
+                                                                        "name": "SEQ_SCAN",
+                                                                        "children": [],
+                                                                        "extra_info": {
+                                                                            "Table": "memory.main.web_sales",
+                                                                            "Type": "Sequential Scan",
+                                                                            "Projections": [
+                                                                                "ws_sold_date_sk",
+                                                                                "ws_bill_addr_sk",
+                                                                                "ws_ext_sales_price"
+                                                                            ],
+                                                                            "Estimated Cardinality": "719384"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "name": "FILTER",
+                                                                        "children": [
+                                                                            {
+                                                                                "name": "SEQ_SCAN",
+                                                                                "children": [],
+                                                                                "extra_info": {
+                                                                                    "Table": "memory.main.date_dim",
+                                                                                    "Type": "Sequential Scan",
+                                                                                    "Projections": [
+                                                                                        "d_date_sk",
+                                                                                        "d_qoy",
+                                                                                        "d_year"
+                                                                                    ],
+                                                                                    "Filters": [
+                                                                                        "(((d_qoy = 1) OR (d_qoy = 2)) OR (d_qoy = 3)) AND (((d_qoy = 1) OR (d_qoy = 2)) OR (d_qoy = 3))",
+                                                                                        "d_year=2000"
+                                                                                    ],
+                                                                                    "Estimated Cardinality": "585"
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "extra_info": {
+                                                                            "Expression": "(d_date_sk BETWEEN 2450816 AND 2452642)",
+                                                                            "Estimated Cardinality": "585"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "extra_info": {
+                                                                    "Join Type": "INNER",
+                                                                    "Conditions": "ws_sold_date_sk = d_date_sk",
+                                                                    "Estimated Cardinality": "5761"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "extra_info": {
+                                                            "Join Type": "INNER",
+                                                            "Conditions": "ca_address_sk = ws_bill_addr_sk",
+                                                            "Estimated Cardinality": "7600"
+                                                        }
+                                                    }
+                                                ],
+                                                "extra_info": {
+                                                    "Projections": [
+                                                        "#0",
+                                                        "#1",
+                                                        "__internal_compress_integral_utinyint(#2, 1)",
+                                                        "__internal_compress_integral_utinyint(#3, 2000)"
+                                                    ],
+                                                    "Estimated Cardinality": "7600"
+                                                }
+                                            }
+                                        ],
+                                        "extra_info": {
+                                            "Projections": [
+                                                "ca_county",
+                                                "d_qoy",
+                                                "d_year",
+                                                "ws_ext_sales_price"
+                                            ],
+                                            "Estimated Cardinality": "7600"
+                                        }
+                                    }
+                                ],
+                                "extra_info": {
+                                    "Groups": [
+                                        "#0",
+                                        "#1",
+                                        "#2"
+                                    ],
+                                    "Aggregates": "sum(#3)",
+                                    "Estimated Cardinality": "7600"
+                                }
+                            }
+                        ],
+                        "extra_info": {
+                            "Projections": [
+                                "#0",
+                                "__internal_decompress_integral_bigint(#1, 1)",
+                                "__internal_decompress_integral_bigint(#2, 2000)",
+                                "#3"
+                            ],
+                            "Estimated Cardinality": "7600"
+                        }
+                    },
+                    {
+                        "name": "ORDER_BY",
+                        "children": [
+                            {
+                                "name": "PROJECTION",
+                                "children": [
+                                    {
+                                        "name": "FILTER",
+                                        "children": [
+                                            {
+                                                "name": "HASH_JOIN",
+                                                "children": [
+                                                    {
+                                                        "name": "HASH_JOIN",
+                                                        "children": [
+                                                            {
+                                                                "name": "HASH_JOIN",
+                                                                "children": [
+                                                                    {
+                                                                        "name": "PROJECTION",
+                                                                        "children": [
+                                                                            {
+                                                                                "name": "FILTER",
+                                                                                "children": [
+                                                                                    {
+                                                                                        "name": "CTE_SCAN",
+                                                                                        "children": [],
+                                                                                        "extra_info": {
+                                                                                            "CTE Index": "0",
+                                                                                            "Estimated Cardinality": "30429"
+                                                                                        }
+                                                                                    }
+                                                                                ],
+                                                                                "extra_info": {
+                                                                                    "Expression": "((d_qoy = 2) AND (d_year = 2000))",
+                                                                                    "Estimated Cardinality": "30429"
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "extra_info": {
+                                                                            "Projections": [
+                                                                                "#0",
+                                                                                "#3"
+                                                                            ],
+                                                                            "Estimated Cardinality": "30429"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "name": "PROJECTION",
+                                                                        "children": [
+                                                                            {
+                                                                                "name": "FILTER",
+                                                                                "children": [
+                                                                                    {
+                                                                                        "name": "CTE_SCAN",
+                                                                                        "children": [],
+                                                                                        "extra_info": {
+                                                                                            "CTE Index": "1",
+                                                                                            "Estimated Cardinality": "7600"
+                                                                                        }
+                                                                                    }
+                                                                                ],
+                                                                                "extra_info": {
+                                                                                    "Expression": "((d_qoy = 1) AND (d_year = 2000))",
+                                                                                    "Estimated Cardinality": "7600"
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "extra_info": {
+                                                                            "Projections": [
+                                                                                "#0",
+                                                                                "#3"
+                                                                            ],
+                                                                            "Estimated Cardinality": "7600"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "extra_info": {
+                                                                    "Join Type": "INNER",
+                                                                    "Conditions": "ca_county = ca_county",
+                                                                    "Estimated Cardinality": "116211"
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "PROJECTION",
+                                                                "children": [
+                                                                    {
+                                                                        "name": "FILTER",
+                                                                        "children": [
+                                                                            {
+                                                                                "name": "CTE_SCAN",
+                                                                                "children": [],
+                                                                                "extra_info": {
+                                                                                    "CTE Index": "0",
+                                                                                    "Estimated Cardinality": "30429"
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "extra_info": {
+                                                                            "Expression": "((d_qoy = 1) AND (d_year = 2000))",
+                                                                            "Estimated Cardinality": "30429"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "extra_info": {
+                                                                    "Projections": [
+                                                                        "#0",
+                                                                        "#2",
+                                                                        "#3"
+                                                                    ],
+                                                                    "Estimated Cardinality": "30429"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "extra_info": {
+                                                            "Join Type": "INNER",
+                                                            "Conditions": "ca_county = ca_county",
+                                                            "Estimated Cardinality": "888490"
+                                                        }
+                                                    },
+                                                    {
+                                                        "name": "HASH_JOIN",
+                                                        "children": [
+                                                            {
+                                                                "name": "HASH_JOIN",
+                                                                "children": [
+                                                                    {
+                                                                        "name": "PROJECTION",
+                                                                        "children": [
+                                                                            {
+                                                                                "name": "FILTER",
+                                                                                "children": [
+                                                                                    {
+                                                                                        "name": "CTE_SCAN",
+                                                                                        "children": [],
+                                                                                        "extra_info": {
+                                                                                            "CTE Index": "1",
+                                                                                            "Estimated Cardinality": "7600"
+                                                                                        }
+                                                                                    }
+                                                                                ],
+                                                                                "extra_info": {
+                                                                                    "Expression": "((d_qoy = 2) AND (d_year = 2000))",
+                                                                                    "Estimated Cardinality": "7600"
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "extra_info": {
+                                                                            "Projections": [
+                                                                                "#0",
+                                                                                "#3"
+                                                                            ],
+                                                                            "Estimated Cardinality": "7600"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "name": "PROJECTION",
+                                                                        "children": [
+                                                                            {
+                                                                                "name": "FILTER",
+                                                                                "children": [
+                                                                                    {
+                                                                                        "name": "CTE_SCAN",
+                                                                                        "children": [],
+                                                                                        "extra_info": {
+                                                                                            "CTE Index": "1",
+                                                                                            "Estimated Cardinality": "7600"
+                                                                                        }
+                                                                                    }
+                                                                                ],
+                                                                                "extra_info": {
+                                                                                    "Expression": "((d_qoy = 3) AND (d_year = 2000))",
+                                                                                    "Estimated Cardinality": "7600"
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "extra_info": {
+                                                                            "Projections": [
+                                                                                "#0",
+                                                                                "#3"
+                                                                            ],
+                                                                            "Estimated Cardinality": "7600"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "extra_info": {
+                                                                    "Join Type": "INNER",
+                                                                    "Conditions": "ca_county = ca_county",
+                                                                    "Estimated Cardinality": "29025"
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "PROJECTION",
+                                                                "children": [
+                                                                    {
+                                                                        "name": "FILTER",
+                                                                        "children": [
+                                                                            {
+                                                                                "name": "CTE_SCAN",
+                                                                                "children": [],
+                                                                                "extra_info": {
+                                                                                    "CTE Index": "0",
+                                                                                    "Estimated Cardinality": "30429"
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "extra_info": {
+                                                                            "Expression": "((d_qoy = 3) AND (d_year = 2000))",
+                                                                            "Estimated Cardinality": "30429"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "extra_info": {
+                                                                    "Projections": [
+                                                                        "#0",
+                                                                        "#3"
+                                                                    ],
+                                                                    "Estimated Cardinality": "30429"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "extra_info": {
+                                                            "Join Type": "INNER",
+                                                            "Conditions": "ca_county = ca_county",
+                                                            "Estimated Cardinality": "221910"
+                                                        }
+                                                    }
+                                                ],
+                                                "extra_info": {
+                                                    "Join Type": "INNER",
+                                                    "Conditions": "ca_county = ca_county",
+                                                    "Estimated Cardinality": "9870343904329824"
+                                                }
+                                            }
+                                        ],
+                                        "extra_info": {
+                                            "Expression": "((CASE  WHEN ((web_sales > 0.00)) THEN ((CAST((web_sales * 1.0000) AS DOUBLE) / CAST(web_sales AS DOUBLE))) ELSE NULL END > CASE  WHEN ((store_sales > 0.00)) THEN ((CAST((store_sales * 1.0000) AS DOUBLE) / CAST(store_sales AS DOUBLE))) ELSE NULL END) AND (CASE  WHEN ((web_sales > 0.00)) THEN ((CAST((web_sales * 1.0000) AS DOUBLE) / CAST(web_sales AS DOUBLE))) ELSE NULL END > CASE  WHEN ((store_sales > 0.00)) THEN ((CAST((store_sales * 1.0000) AS DOUBLE) / CAST(store_sales AS DOUBLE))) ELSE NULL END))",
+                                            "Estimated Cardinality": "9870343904329824"
+                                        }
+                                    }
+                                ],
+                                "extra_info": {
+                                    "Projections": [
+                                        "ca_county",
+                                        "d_year",
+                                        "web_q1_q2_increase",
+                                        "store_q1_q2_increase",
+                                        "web_q2_q3_increase",
+                                        "store_q2_q3_increase"
+                                    ],
+                                    "Estimated Cardinality": "9870343904329824"
+                                }
+                            }
+                        ],
+                        "extra_info": {
+                            "Order By": "ss1.ca_county ASC"
+                        }
+                    }
+                ],
+                "extra_info": {
+                    "CTE Name": "ws",
+                    "Table Index": "1",
+                    "Estimated Cardinality": "9870343904329824"
+                }
+            }
+        ],
+        "extra_info": {
+            "CTE Name": "ss",
+            "Table Index": "0",
+            "Estimated Cardinality": "9870343904329824"
+        }
+    }
+]

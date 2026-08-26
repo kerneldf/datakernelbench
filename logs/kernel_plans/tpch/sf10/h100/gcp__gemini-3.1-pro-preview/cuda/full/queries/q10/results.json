@@ -1,0 +1,83 @@
+{
+  "query": "q10",
+  "passed": true,
+  "correct": true,
+  "output_source": "best_correct",
+  "output_round": 2,
+  "final_status": "pass",
+  "output_py": "/u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/gcp__gemini-3.1-pro-preview/cuda/full/q10.py",
+  "baseline": {
+    "baseline_eager_ms": 71.267,
+    "baseline_eager_spread_ms": 0.17,
+    "baseline_compile_ms": 72.337,
+    "baseline_compile_spread_ms": 6.534,
+    "baseline_timing_source": "results"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "error_extract",
+      "correctness": null,
+      "extract_ok": false,
+      "tokens": {
+        "input_tokens": 9896,
+        "output_tokens": 16380,
+        "total_tokens": 26276
+      },
+      "timing": null,
+      "message": "No ```python ... ``` code block in the response.",
+      "py_file": null
+    },
+    {
+      "round": 2,
+      "status": "pass",
+      "correctness": "pass",
+      "extract_ok": true,
+      "tokens": {
+        "input_tokens": 10661,
+        "output_tokens": 15147,
+        "total_tokens": 25808
+      },
+      "timing": {
+        "baseline_eager_ms": 71.267,
+        "baseline_eager_spread_ms": 0.17,
+        "baseline_compile_ms": 72.337,
+        "baseline_compile_spread_ms": 6.534,
+        "candidate_ms": 34.476,
+        "candidate_spread_ms": 1.982,
+        "speedup_vs_eager": 2.067,
+        "speedup_vs_compile": 2.098,
+        "min_speedup": 1.05
+      },
+      "message": "",
+      "py_file": "round_02.py"
+    }
+  ],
+  "aggregate": {
+    "num_rounds": 2,
+    "total_input_tokens": 20557,
+    "total_output_tokens": 31527,
+    "total_tokens": 52084,
+    "last_round": {
+      "round": 2,
+      "status": "pass",
+      "input_tokens": 10661,
+      "output_tokens": 15147,
+      "total_tokens": 25808
+    },
+    "max_speedup": {
+      "value": 2.098,
+      "round": 2
+    },
+    "best_correct_ms": {
+      "value": 34.476,
+      "round": 2,
+      "speedup_vs_compile": 2.098
+    }
+  },
+  "timing": {
+    "started_at": "2026-05-24 07:07:05",
+    "finished_at": "2026-05-24 07:12:27",
+    "elapsed_seconds": 321.904
+  }
+}

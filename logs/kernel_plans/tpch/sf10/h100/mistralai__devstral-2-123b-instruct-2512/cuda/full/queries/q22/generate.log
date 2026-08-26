@@ -1,0 +1,10 @@
+baseline eager=20.644ms compile=22.816ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8984 out=2927
+  q22_launcher(): incompatible function arguments. The following argument types are supported:
+round 2: status=fail correctness=mismatch_values in=14632 out=2303
+  table: 7 rows x 3 columns: ['cntrycode', 'numcust', 'totacctbal']
+round 3: status=pass correctness=pass in=17536 out=2427
+  compile_ref=22.816ms candidate=11.282ms speedup=2.022x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/cuda/full/q22.py from round 3 (11.282ms, speedup=2.022x, best correct)
+---- q22 ---- finished 2026-05-24 09:23:59 (elapsed 5m 13.2s)
+

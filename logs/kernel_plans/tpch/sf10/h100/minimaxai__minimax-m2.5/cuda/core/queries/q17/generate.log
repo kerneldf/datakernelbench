@@ -1,0 +1,10 @@
+baseline eager=9.847ms compile=8.759ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_load_candidate in=8050 out=13453
+  Error building extension 'q17_cuda_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF _q17_kernels.cuda.o.d -DTORCH_EXTENSION_NAME=q17_cuda_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include -isystem /u/gok/.cache/pypoetry/virtualenvs/datakernelbench-IEabDXiq-py3.13/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /u/gok/miniconda3/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -arch=sm_90 -std=c++20 -c /tmp/q17_cuda_t10whvvb/_q17_kernels.cu -o _q17_kernels.cuda.o 
+round 2: status=fail correctness=error_run_candidate in=12818 out=2817
+  'bool' object is not callable
+round 3: status=pass correctness=pass in=15820 out=3641
+  compile_ref=8.759ms candidate=6.563ms speedup=1.335x
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/minimaxai__minimax-m2.5/cuda/core/q17.py from round 3 (6.563ms, speedup=1.335x, best correct)
+---- q17 ---- finished 2026-05-24 13:20:06 (elapsed 8m 14.2s)
+

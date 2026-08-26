@@ -1,0 +1,11 @@
+baseline eager=26.288ms compile=26.460ms (from results/, reference for all rounds)
+round 1: status=fail correctness=error_run_candidate in=8414 out=1877
+  'Tensor' object has no attribute 'uitem'
+round 2: status=fail correctness=error_run_candidate in=10786 out=1541
+  at 23:28:
+round 3: status=fail correctness=error_run_candidate in=14417 out=1448
+  CUDA error: an illegal memory access was encountered
+CUDA illegal access in round 3 — stopping repair loop for q11
+wrote /u/gok/code/DataKernelBench/outputs/kernel_plans/tpch/sf10/h100/mistralai__devstral-2-123b-instruct-2512/triton/full/q11.py from round 3 (latest, no correct output)
+---- q11 ---- finished 2026-05-24 07:23:03 (elapsed 1m 53.0s)
+
