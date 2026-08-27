@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "DataKernelBench: Can LLMs Optimize Database Queries on GPUs?"
-message: If you use these artifacts, please cite the EMNLP 2026 paper.
+message: If you use these artifacts, please cite the paper.
 type: dataset
 version: 1.0.0
 license: Apache-2.0
@@ -15,7 +15,7 @@ authors:
     given-names: Andrea
   - family-names: Hose
     given-names: Katja
-url: https://kerneldf.github.io/datakernelbench
+url: https://arxiv.org/abs/2608.25061
 year: 2026
 keywords:
   - GPU
@@ -25,7 +25,7 @@ keywords:
   - TPC-H
   - LLM
 preferred-citation:
-  type: conference-paper
+  type: generic
   title: "DataKernelBench: Can LLMs Optimize Database Queries on GPUs?"
   authors:
     - family-names: Kumar
@@ -39,5 +39,9 @@ preferred-citation:
     - family-names: Hose
       given-names: Katja
   year: 2026
-  collection-title: "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing"
-  url: https://kerneldf.github.io/datakernelbench
+  url: https://arxiv.org/abs/2608.25061
+  identifiers:
+    - type: other
+      value: "arXiv:2608.25061"
+      description: arXiv preprint
+  notes: "arXiv:2608.25061 [cs.CL]"

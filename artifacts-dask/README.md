@@ -1,6 +1,6 @@
 # Dask artifacts (preview)
 
-**Links:** [Project page](https://kerneldf.github.io/datakernelbench/) · [Paper](https://openreview.net/forum?id=zdhc3ohUgX#discussion) · [Code](https://github.com/kerneldf/datakernelbench)
+**Links:** [Project page](https://kerneldf.github.io/datakernelbench/) · [Paper](https://arxiv.org/abs/2608.25061) · [Code](https://github.com/kerneldf/datakernelbench)
 
 TPC-H SF100 TorchPlans and GPT-5.5 kernels (`q01`–`q22`). Same query folders as [`artifacts/`](../artifacts/) (`sql/`, `torchplans/`, `kernels/`). Copied from the `dask` branch. **Not a release.** For a hands-on tutorial, see [`../artifacts/datakernelbench_tutorial.ipynb`](../artifacts/datakernelbench_tutorial.ipynb): it covers the main cuDF variant, where tables are loaded fully into one GPU's memory, unlike the Dask-cuDF variant here, which loads partitions on demand.
 
@@ -120,11 +120,13 @@ print(q06.run_query(tables))
 If you use DataKernelBench, please cite:
 
 ```bibtex
-@inproceedings{kumar-etal-2026-datakernelbench,
-  title     = {{DataKernelBench}: Can {LLM}s Optimize Database Queries on {GPU}s?},
-  author    = {Kumar, Gokul Karthik and Perlitz, Yotam and Lammie, Corey and Giovannini, Andrea and Hose, Katja},
-  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2026},
-  year      = {2026},
-  publisher = {Association for Computational Linguistics}
+@misc{datakernelbench,
+      title={DataKernelBench: Can LLMs Optimize Database Queries on GPUs?}, 
+      author={Gokul Karthik Kumar and Yotam Perlitz and Corey Lammie and Andrea Giovannini and Katja Hose},
+      year={2026},
+      eprint={2608.25061},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2608.25061}, 
 }
 ```

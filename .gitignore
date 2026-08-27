@@ -5,6 +5,7 @@ output_open_evolve/
 # Ignore generated table CSVs per scale factor; track sql_queries, json_plans, meta_data
 benchmarks/*/data/
 cufile.log
+**/cufile.log
 log/
 baseline_db/sirius/sirius.env
 

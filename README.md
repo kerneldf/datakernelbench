@@ -6,7 +6,7 @@ DataKernelBench evaluates LLMs on a **novel task**: optimizing analytical databa
 
 On TPC-H SF10 using one NVIDIA H100, the strongest configuration—GPT-5.5 with CUDA at the full-query level—achieves **2.11× overall speedup over compiled TorchPlan with a 100% pass rate**. The paper evaluates ten proprietary and open-weight models and analyzes how model strength, backend, optimization scope, and prompt context affect correctness and performance.
 
-**Links:** [Project page](https://kerneldf.github.io/datakernelbench/) · [Paper](https://openreview.net/forum?id=zdhc3ohUgX#discussion) · [Code](https://github.com/kerneldf/datakernelbench)
+**Links:** [Project page](https://kerneldf.github.io/datakernelbench/) · [Paper](https://arxiv.org/abs/2608.25061) · [Code](https://github.com/kerneldf/datakernelbench)
 
 ## Benchmark artifacts
 
@@ -304,12 +304,14 @@ Rows are sorted by hyperparameters then `query_id`. See **[results/README.md](re
 If you use DataKernelBench, please cite:
 
 ```bibtex
-@inproceedings{kumar-etal-2026-datakernelbench,
-  title     = {{DataKernelBench}: Can {LLM}s Optimize Database Queries on {GPU}s?},
-  author    = {Kumar, Gokul Karthik and Perlitz, Yotam and Lammie, Corey and Giovannini, Andrea and Hose, Katja},
-  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2026},
-  year      = {2026},
-  publisher = {Association for Computational Linguistics}
+@misc{datakernelbench,
+      title={DataKernelBench: Can LLMs Optimize Database Queries on GPUs?}, 
+      author={Gokul Karthik Kumar and Yotam Perlitz and Corey Lammie and Andrea Giovannini and Katja Hose},
+      year={2026},
+      eprint={2608.25061},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2608.25061}, 
 }
 ```
 
