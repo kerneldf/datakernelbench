@@ -25,7 +25,7 @@ DataKernelBench evaluates LLMs on a **novel task**: optimizing analytical databa
 
 On TPC-H SF10 using one NVIDIA H100, the strongest configuration—GPT-5.5 with CUDA at the full-query level—achieves **2.11× overall speedup over compiled TorchPlan with a 100% pass rate**. The paper evaluates ten proprietary and open-weight models and analyzes how model strength, backend, optimization scope, and prompt context affect correctness and performance.
 
-**Links:** [Project page](https://kerneldf.github.io/datakernelbench/) · [Paper](https://arxiv.org/abs/2608.25061) · [Code](https://github.com/kerneldf/datakernelbench)
+**Links:** [Project page](https://kerneldf.github.io/datakernelbench/) · [Paper](https://arxiv.org/abs/2608.25061) · [Code](https://github.com/kerneldf/datakernelbench) · Data: [Hugging Face](https://huggingface.co/datasets/kerneldf/datakernelbench) · [Zenodo](https://zenodo.org/records/22103819)
 
 TPC-H SF10 (H100). Query files are `q01`–`q22`. This archive is the SQL, TorchPlans, and GPT-5.5 kernels.
 

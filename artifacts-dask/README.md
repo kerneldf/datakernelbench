@@ -1,6 +1,6 @@
 # Dask artifacts (preview)
 
-**Links:** [Project page](https://kerneldf.github.io/datakernelbench/) · [Paper](https://arxiv.org/abs/2608.25061) · [Code](https://github.com/kerneldf/datakernelbench)
+**Links:** [Project page](https://kerneldf.github.io/datakernelbench/) · [Paper](https://arxiv.org/abs/2608.25061) · [Code](https://github.com/kerneldf/datakernelbench) · Data: [Hugging Face](https://huggingface.co/datasets/kerneldf/datakernelbench) · [Zenodo](https://zenodo.org/records/22103819)
 
 TPC-H SF100 TorchPlans and GPT-5.5 kernels (`q01`–`q22`). Same query folders as [`artifacts/`](../artifacts/) (`sql/`, `torchplans/`, `kernels/`). Copied from the `dask` branch. **Not a release.** For a hands-on tutorial, see [`../artifacts/datakernelbench_tutorial.ipynb`](../artifacts/datakernelbench_tutorial.ipynb): it covers the main cuDF variant, where tables are loaded fully into one GPU's memory, unlike the Dask-cuDF variant here, which loads partitions on demand.
 
